@@ -3,7 +3,8 @@
 - 范围：TODO「修复与可选配置」F31 行为修复与可选配置
 - 基线：CGC `core1.20.1`（提交 `67507c7`），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
 - 功能提交：`eaa26e4 feat: implement F31 behavior fixes and optional config`
-- 文档 / 测试 / Wiki：本分支后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md`、`docs/wiki/Client-tooltip-and-placeholders.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 同步更新对应页面（`GunsmithLib-extension.md` wiki 版本 `.12` → `.13`，`Client-tooltip-and-placeholders.md` `.9` → `.10`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；未推送
+- 文档 / 测试 / Wiki：本分支后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md`、`docs/wiki/Client-tooltip-and-placeholders.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 同步更新对应页面（`GunsmithLib-extension.md` wiki 版本 `.12` → `.13`，`Client-tooltip-and-placeholders.md` `.9` → `.10`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；分支与本地 wiki 均已推送
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/10（待审查）
 - 运行时测试状态：**尚未进行运行时 / 游戏内验证**；未启动游戏、未创建测试服务器 / 测试枪包 / 测试模组。待测项见 [TESTING.md](../../TESTING.md) 的「当前测试」F31 小节
 
 ## 功能清单
