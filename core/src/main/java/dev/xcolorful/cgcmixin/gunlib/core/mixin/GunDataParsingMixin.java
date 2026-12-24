@@ -43,8 +43,6 @@ public abstract class GunDataParsingMixin implements OldFireControlHolder {
     @Unique
     private @Nullable OldFireControlData cgcm$oldFireControlData;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "<init>()V", at = @At("TAIL"), remap = false)
     private void cgcm$captureConstructedGunData(CallbackInfo ci) {
         cgcm$PARSING_GUN_DATA.set((GunData) (Object) this);
@@ -53,15 +51,11 @@ public abstract class GunDataParsingMixin implements OldFireControlHolder {
     private static final String FROM_JSON_READER_DESC =
             "fromJsonReader(Lcom/google/gson/stream/JsonReader;)Ldev/xcolorful/customgun/core/resource/data/data/GunData;";
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = FROM_JSON_READER_DESC, at = @At("RETURN"), remap = false)
     private void cgcm$clearParsingGunData(JsonReader reader, CallbackInfoReturnable<GunData> cir) {
         cgcm$PARSING_GUN_DATA.remove();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = FROM_JSON_READER_DESC,
             at = @At(
@@ -76,8 +70,6 @@ public abstract class GunDataParsingMixin implements OldFireControlHolder {
         return ((GunDataReadCustomKeyInvoker) (Object) target).cgcm$invokeReadCustomKey(reader, key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "readCustomKey", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcm$readOldFireControlKey(JsonReader reader, String key, CallbackInfoReturnable<Boolean> cir) throws IOException {
         if (!OLD_FIRE_CONTROL_KEY.equals(key)) {
@@ -93,15 +85,11 @@ public abstract class GunDataParsingMixin implements OldFireControlHolder {
         cir.cancel();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @Nullable OldFireControlData cgcm$getOldFireControlData() {
         return this.cgcm$oldFireControlData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void cgcm$setOldFireControlData(@Nullable OldFireControlData data) {
         this.cgcm$oldFireControlData = data;

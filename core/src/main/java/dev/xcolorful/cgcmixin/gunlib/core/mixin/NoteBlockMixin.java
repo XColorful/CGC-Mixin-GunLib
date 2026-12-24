@@ -29,8 +29,6 @@ import java.util.Optional;
 @Mixin(NoteBlock.class)
 public abstract class NoteBlockMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "triggerEvent",
             at = @At(
@@ -45,8 +43,6 @@ public abstract class NoteBlockMixin {
         level.playSeededSound(player, x, y, z, resolved, source, volume, pitch, seed);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Holder<SoundEvent> cgcm$resolveCustomSound(Level level, BlockPos noteBlockPos, Holder<SoundEvent> fallback) {
         BlockState above = level.getBlockState(noteBlockPos.above());
         BlockState candidate = null;

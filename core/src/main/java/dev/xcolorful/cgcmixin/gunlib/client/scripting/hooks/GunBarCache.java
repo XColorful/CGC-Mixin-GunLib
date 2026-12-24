@@ -10,7 +10,6 @@ import org.jetbrains.annotations.Nullable;
 import java.awt.Color;
 import java.util.Map;
 import java.util.Optional;
-import java.util.OptionalDouble;
 
 /**
  * 每帧缓存由动画脚本计算出的耐久条长度与颜色
@@ -30,8 +29,6 @@ public class GunBarCache {
     public record Frame(long ticks, float partialTicks) {
         public static final Frame ZERO = new Frame(0, 0);
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static Frame current() {
             Minecraft minecraft = Minecraft.getInstance();
             long ticks = minecraft.level != null ? minecraft.level.getGameTime() : 0L;
@@ -58,15 +55,11 @@ public class GunBarCache {
     @Nullable
     Color barColor = null;
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public OptionalDouble getBarWidth() {
+    public @Nullable Double getBarWidth() {
         float width = barWidth;
-        return Float.isFinite(width) ? OptionalDouble.of(width) : OptionalDouble.empty();
+        return Float.isFinite(width) ? (double) width : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<Color> getBarColor() {
         return Optional.ofNullable(barColor);
     }

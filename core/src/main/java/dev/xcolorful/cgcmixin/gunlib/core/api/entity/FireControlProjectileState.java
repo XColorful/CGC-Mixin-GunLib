@@ -10,7 +10,5 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 @PureAiGenerated
 public interface FireControlProjectileState {
 
-    @NeedHumanReview
-    @PureAiGenerated
     FireControlBulletData cgcm$getFireControlData();
 }

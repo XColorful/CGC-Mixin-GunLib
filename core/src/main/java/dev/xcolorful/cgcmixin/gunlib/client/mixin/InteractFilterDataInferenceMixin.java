@@ -36,15 +36,13 @@ public abstract class InteractFilterDataInferenceMixin {
     @Shadow
     private static volatile Map<ResourceLocation, Boolean> ENTITY_FILTER;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "canInteract(Lnet/minecraft/world/level/block/state/BlockState;)Z", at = @At("RETURN"), cancellable = true)
     private static void cgcm$inferBlockInteractable(BlockState blockState, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValueZ() || !GunLibConfig.isInteractKeyInferencingEnabled()) {
             return;
         }
-        ResourceLocation blockId = CustomGun.getMcRegistry().getBlockRl(blockState.getBlock());
-        if (blockId != null && BLOCK_FILTER.get(blockId) != null) {
+        var blockLocation = CustomGun.getMcRegistry().getBlockRl(blockState.getBlock());
+        if (blockLocation != null && BLOCK_FILTER.get(blockLocation) != null) {
             return;
         }
         if (blockState.is(InteractKeyType.BLOCK.getBlacklist())) {
@@ -55,15 +53,13 @@ public abstract class InteractFilterDataInferenceMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "canInteract(Lnet/minecraft/world/entity/Entity;)Z", at = @At("RETURN"), cancellable = true)
     private static void cgcm$inferEntityInteractable(Entity entity, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValueZ() || !GunLibConfig.isInteractKeyInferencingEnabled()) {
             return;
         }
-        ResourceLocation entityId = CustomGun.getMcRegistry().getEntityTypeRl(entity.getType());
-        if (entityId != null && ENTITY_FILTER.get(entityId) != null) {
+        var entityLocation = CustomGun.getMcRegistry().getEntityTypeRl(entity.getType());
+        if (entityLocation != null && ENTITY_FILTER.get(entityLocation) != null) {
             return;
         }
         if (EntityUtils.is(entity, InteractKeyType.ENTITY.getBlacklist())) {

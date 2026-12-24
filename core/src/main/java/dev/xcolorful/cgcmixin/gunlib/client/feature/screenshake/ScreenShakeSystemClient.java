@@ -4,7 +4,7 @@ import dev.xcolorful.cgcmixin.gunlib.CgcmGunLib;
 import dev.xcolorful.cgcmixin.gunlib.client.mixin.CameraAccessor;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageScreenShake;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.screenshake.S2CMessageScreenShake;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.client.api.event.IComputeCameraAnglesEvent;
 import dev.xcolorful.customgun.core.api.event.EventType;
@@ -29,8 +29,6 @@ public final class ScreenShakeSystemClient implements IEventHandler {
     private ScreenShakeSystemClient() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -41,15 +39,11 @@ public final class ScreenShakeSystemClient implements IEventHandler {
         register.register(INSTANCE, EventType.COMPUTE_CAMERA_ANGLES_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":screen_shake_client";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
@@ -63,8 +57,6 @@ public final class ScreenShakeSystemClient implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void receiveShake(S2CMessageScreenShake message) {
         ScreenShakeHandler handler = ScreenShakeHandlers.next();
         handler.bindData(message.intensity(), message.restitution(), message.drag());

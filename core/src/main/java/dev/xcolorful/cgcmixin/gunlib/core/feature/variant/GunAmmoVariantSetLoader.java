@@ -43,14 +43,10 @@ public final class GunAmmoVariantSetLoader
     private GunAmmoVariantSetLoader() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Map<ResourceLocation, String> getRawJsonMap() {
         return this.rawJsonMap;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected @NotNull Map<ResourceLocation, String> prepare(@NotNull ResourceManager resourceManager,
                                                                @NotNull ProfilerFiller profiler) {
@@ -59,15 +55,15 @@ public final class GunAmmoVariantSetLoader
         try {
             for (Map.Entry<ResourceLocation, Resource> entry
                     : CONVERTER.listMatchingResources(resourceManager).entrySet()) {
-                ResourceLocation id = CONVERTER.fileToId(entry.getKey());
+                var entryLocation = CONVERTER.fileToId(entry.getKey());
                 try (Reader reader = entry.getValue().openAsReader();
                      JsonReader jsonReader = new JsonReader(reader)) {
                     jsonReader.setLenient(true);
                     JsonElement element = JsonParser.parseReader(jsonReader);
-                    result.put(id, element.toString());
+                    result.put(entryLocation, element.toString());
                 } catch (Exception e) {
                     CgcmGunLib.LOGGER.error("GunAmmoVariantSetLoader: failed to read variant set {}",
-                            id, e);
+                            entryLocation, e);
                 }
             }
         } finally {
@@ -76,8 +72,6 @@ public final class GunAmmoVariantSetLoader
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected void apply(@NotNull Map<ResourceLocation, String> data,
                          @NotNull ResourceManager resourceManager,
@@ -86,7 +80,7 @@ public final class GunAmmoVariantSetLoader
         try {
             this.rawJsonMap = Collections.unmodifiableMap(new HashMap<>(data));
             Map<ResourceLocation, GunAmmoVariantSet> parsed = parseRawMap(data);
-            GunVariantRegistry.mergeByGunId(parsed.values());
+            GunVariantRegistry.mergeByGunLocation(parsed.values());
         } finally {
             profiler.pop();
         }
@@ -95,8 +89,6 @@ public final class GunAmmoVariantSetLoader
     /**
      * 解析「资源位置 -> 原始 JSON 字符串」映射；单条记录失败记录错误并跳过
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<ResourceLocation, GunAmmoVariantSet> parseRawMap(
             Map<ResourceLocation, String> rawJsonMap) {
         Map<ResourceLocation, GunAmmoVariantSet> parsed = new HashMap<>();

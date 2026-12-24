@@ -27,8 +27,6 @@ public final class RangefinderClientState {
     private RangefinderClientState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String getResultString(LocalPlayer shooter, GunInfo gun) {
         Minecraft minecraft = Minecraft.getInstance();
         long now = shooter.level().getGameTime();

@@ -18,6 +18,7 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * 弹药物品 Tooltip 换行修复：本地化文本包含 {@code \n} 时拆分为多行独立组件
@@ -31,22 +32,16 @@ public final class AmmoTooltipNewLineFix implements IEventHandler {
     private AmmoTooltipNewLineFix() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(INSTANCE, EventType.ITEM_TOOLTIP_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return "cgcmgunlib:ammo_tooltip_newline_fix";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (event instanceof IItemTooltipEvent tooltipEvent) {
@@ -54,14 +49,12 @@ public final class AmmoTooltipNewLineFix implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onTooltip(IItemTooltipEvent event) {
         Player player = event.getPlayer();
         if (player != null && !player.level().isClientSide()) {
             return;
         }
-        IAmmo ammo = IAmmoGetter.fromItemStack(event.getItemStack());
+        @Nullable IAmmo ammo = IAmmoGetter.fromItemStack(event.getItemStack());
         if (ammo == null) {
             return;
         }

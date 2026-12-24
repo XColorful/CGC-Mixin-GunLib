@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
-import java.util.OptionalDouble;
 
 /**
  * {@code gunsmithlib_extension.fire_control} 数据
@@ -39,8 +38,6 @@ public final class FireControlData {
         this.torqueLerpRate = torqueLerpRate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable FireControlData fromJson(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -58,44 +55,30 @@ public final class FireControlData {
         return new FireControlData(angularRange, rangeOverride, torque, torqueLerpRate);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<FireControlData> fromGun(GunInfo gun) {
         return Optional.ofNullable(GunsmithLibExtensions.getFireControl(gun.index().getGunData()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<FireControlData> fromGun(ItemStack stack) {
         return Gunsmith.getGunInfo(stack).flatMap(FireControlData::fromGun);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<FireControlData> fromGunData(@Nullable GunData gunData) {
         return Optional.ofNullable(gunData == null ? null : GunsmithLibExtensions.getFireControl(gunData));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getAngularRange() {
         return this.angularRange;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getRangeOverride() {
         return this.rangeOverride;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public OptionalDouble getTorque() {
-        return this.torque == null ? OptionalDouble.empty() : OptionalDouble.of(this.torque);
+    public @Nullable Double getTorque() {
+        return this.torque;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getTorqueLerpRate() {
         return this.torqueLerpRate;
     }

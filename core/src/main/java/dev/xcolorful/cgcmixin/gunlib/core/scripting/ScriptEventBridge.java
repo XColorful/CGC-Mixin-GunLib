@@ -63,8 +63,6 @@ public final class ScriptEventBridge implements ICustomEventHandler {
     private ScriptEventBridge() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -78,15 +76,11 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         register.register(ENTITY_JOIN_HANDLER, EventType.ENTITY_JOIN_LEVEL_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":script_event_bridge";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof ProjectileHitEntityFinishEvent finishEvent) {
@@ -102,8 +96,6 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onJoinLevel(IEntityJoinLevelEvent joinEvent) {
         if (joinEvent.getLevel().isClientSide) {
             return;
@@ -124,8 +116,6 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         invokeCallbacks("gunsmithlib_on_bullet_create", event);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onHitEntity(ProjectileHitEntityEvent event) {
         if (event.getLogicalSide().isClient()) {
             return;
@@ -161,8 +151,6 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onHitEntityFinish(ProjectileHitEntityFinishEvent event) {
         if (event.getLogicalSide().isClient()) {
             return;
@@ -190,8 +178,6 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         invokeCallbacks("gunsmithlib_on_ammo_hit_entity_post", entityEvent);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onHitBlock(ProjectileHitBlockEvent event) {
         Entity bullet = event.getGunProjectile();
         if (bullet == null || bullet.level().isClientSide) {
@@ -212,8 +198,6 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         invokeCallbacks("gunsmithlib_on_ammo_hit_anything_post", post);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onShooterDraw(ShooterDrawEvent event) {
         if (event.getLogicalSide().isClient()) {
             return;
@@ -226,8 +210,6 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         runDrawHook(event, event.getCurrentItem(), "gunsmithlib_on_draw");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void runDrawHook(ShooterDrawEvent event, ItemStack item, String hookName) {
         LivingEntity shooter = event.getLivingShooter();
         if (shooter == null || item == null || item.isEmpty()) {
@@ -242,30 +224,24 @@ public final class ScriptEventBridge implements ICustomEventHandler {
             return;
         }
         try {
-            GunScriptApi api = GunScriptApi.of(event.getILivingShooter(), shooter, gun.gunItem(), gun.gunStack());
+            GunScriptApi api = GunScriptApi.of(event.getILivingShooter(), shooter, gun.iGun(), gun.gunItem());
             function.call(CoerceJavaToLua.coerce(api));
         } catch (Exception exception) {
-            CgcmGunLib.LOGGER.warn("Script hook {} failed for gun {}", hookName, gun.gunId(), exception);
+            CgcmGunLib.LOGGER.warn("Script hook {} failed for gun {}", hookName, gun.gunLocation(), exception);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean postGunReloadFeedPre(GunReloadFeedEvent.Pre event, Level level) {
         boolean canceled = postAndCheck(event);
         invokeCallbacks("gunsmithlib_on_gun_reload_feed_pre", event);
         return canceled;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void postGunReloadFeedPost(GunReloadFeedEvent.Post event, Level level) {
         CustomGun.getEventPoster().postCustomEvent(event);
         invokeCallbacks("gunsmithlib_on_gun_reload_feed_post", event);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean postSelfExplodePre(AmmoHitAnythingEvent.Pre anyPre, Level level) {
         Entity ammo = anyPre.getAmmo();
         AmmoSelfExplodeEvent.Pre selfPre = new AmmoSelfExplodeEvent.Pre(level, ammo);
@@ -276,8 +252,6 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         return anyCanceled || selfCanceled || anyPre.isCanceled() || selfPre.isCanceled();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void postSelfExplodePost(AmmoSelfExplodeEvent.Post selfPost, Level level) {
         AmmoHitAnythingEvent.Post anyPost = new AmmoHitAnythingEvent.Post(level, selfPost.getHitResult(), selfPost.getAmmo());
         CustomGun.getEventPoster().postCustomEvent(anyPost);
@@ -286,8 +260,6 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         invokeCallbacks("gunsmithlib_on_ammo_self_explode_post", selfPost);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void invokeCallbacks(String name, Object... args) {
         try {
             if (ScriptCallbackRegistry.get(name) != null) {
@@ -321,20 +293,18 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         return event.isCanceled();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunInfo> gunInfoFromBullet(Entity bullet) {
         if (!(bullet instanceof IGunProjectile projectile)) {
             return Optional.empty();
         }
-        ResourceLocation gunLocation = projectile.getGunLocation(bullet);
+        var gunLocation = projectile.getGunLocation(bullet);
         if (gunLocation == null) {
             return Optional.empty();
         }
         if (bullet instanceof Projectile entityProjectile
                 && entityProjectile.getOwner() instanceof LivingEntity shooter) {
             GunInfo handGun = Gunsmith.getGunInfo(shooter.getMainHandItem()).orElse(null);
-            if (handGun != null && gunLocation.equals(handGun.gunId())) {
+            if (handGun != null && gunLocation.equals(handGun.gunLocation())) {
                 return Optional.of(handGun);
             }
         }

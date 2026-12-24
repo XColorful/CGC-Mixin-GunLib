@@ -23,37 +23,29 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 @NeedHumanReview
 @PureAiGenerated
 public class InitAmmoInfo extends LootItemConditionalFunction {
-    private final ResourceLocation ammoId;
+    private final ResourceLocation ammoLocation;
 
-    public InitAmmoInfo(LootItemCondition[] conditions, ResourceLocation ammoId) {
+    public InitAmmoInfo(LootItemCondition[] conditions, ResourceLocation ammoLocation) {
         super(conditions);
-        this.ammoId = ammoId;
+        this.ammoLocation = ammoLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static LootItemConditionalFunction.Builder<?> initAmmoInfo(ResourceLocation ammoId) {
-        return simpleBuilder(conditions -> new InitAmmoInfo(conditions, ammoId));
+    public static LootItemConditionalFunction.Builder<?> initAmmoInfo(ResourceLocation ammoLocation) {
+        return simpleBuilder(conditions -> new InitAmmoInfo(conditions, ammoLocation));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getAmmoId() {
-        return this.ammoId;
+        return this.ammoLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ItemStack run(ItemStack stack, LootContext context) {
         if (IAmmoGetter.fromItemStack(stack) != null) {
-            GunContentType.AMMO.setId(stack, this.ammoId);
+            GunContentType.AMMO.setId(stack, this.ammoLocation);
         }
         return stack;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public LootItemFunctionType getType() {
         return GunLootFunctions.INIT_AMMO_INFO.get();
@@ -62,24 +54,20 @@ public class InitAmmoInfo extends LootItemConditionalFunction {
     @NeedHumanReview
     @PureAiGenerated
     public static class Serializer extends LootItemConditionalFunction.Serializer<InitAmmoInfo> {
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void serialize(JsonObject json, InitAmmoInfo instance, JsonSerializationContext serializationContext) {
             super.serialize(json, instance, serializationContext);
-            json.addProperty("ammo_id", instance.ammoId.toString());
+            json.addProperty("ammo_id", instance.ammoLocation.toString());
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public InitAmmoInfo deserialize(JsonObject json, JsonDeserializationContext deserializationContext, LootItemCondition[] conditions) {
-            String ammoIdStr = GsonHelper.getAsString(json, "ammo_id");
-            ResourceLocation ammoId = ResourceLocation.tryParse(ammoIdStr);
-            if (ammoId == null) {
-                throw new JsonParseException("Invalid resource location: " + ammoIdStr);
+            String ammoLocationStr = GsonHelper.getAsString(json, "ammo_id");
+            var ammoLocation = ResourceLocation.tryParse(ammoLocationStr);
+            if (ammoLocation == null) {
+                throw new JsonParseException("Invalid resource location: " + ammoLocationStr);
             }
-            return new InitAmmoInfo(conditions, ammoId);
+            return new InitAmmoInfo(conditions, ammoLocation);
         }
     }
 }

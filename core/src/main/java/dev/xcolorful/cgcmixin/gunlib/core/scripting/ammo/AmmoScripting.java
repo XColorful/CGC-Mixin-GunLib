@@ -65,8 +65,6 @@ public final class AmmoScripting implements ICustomEventHandler {
     private AmmoScripting() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -79,15 +77,11 @@ public final class AmmoScripting implements ICustomEventHandler {
         register.register(INSTANCE, ProjectileKillEntityEvent.class, EventPriority.NORMAL, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":ammo_scripting";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (!(event instanceof ProjectileHitEntityEvent hitEvent)) {
@@ -106,8 +100,6 @@ public final class AmmoScripting implements ICustomEventHandler {
     /**
      * 调用弹药脚本修改枪械属性；没有弹药脚本、函数缺失或异常时返回原值
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> T modifyProperty(ItemStack gunItem,
                                        @Nullable ILivingShooter iLivingShooter,
                                        @Nullable LivingEntity shooter,
@@ -122,7 +114,7 @@ public final class AmmoScripting implements ICustomEventHandler {
         if (shooter != null && shooter.level().isClientSide) {
             return original;
         }
-        IGun gunInterface = iGun != null ? iGun : IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun gunInterface = iGun != null ? iGun : IGunGetter.fromItemStack(gunItem);
         if (gunInterface == null) {
             return original;
         }
@@ -160,24 +152,20 @@ public final class AmmoScripting implements ICustomEventHandler {
             return ScriptLuaUtil.coerceResult(result, type, original);
         } catch (Exception exception) {
             CgcmGunLib.LOGGER.warn("Ammo {} failed to modify gun property {}={}",
-                    ammoInfo.ammoId(), id, original, exception);
+                    ammoInfo.ammoLocation(), id, original, exception);
             return original;
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable AmmoInfo resolveAmmoInfo(GunIndexInstance gunIndex) {
         GunData gunData = gunIndex.getGunData();
-        ResourceLocation ammoLocation = gunData != null ? gunData.getAmmoLocation() : null;
+        var ammoLocation = gunData != null ? gunData.getAmmoLocation() : null;
         if (ammoLocation == null) {
             return null;
         }
         return Gunsmith.getAmmoInfo(Gunsmith.createAmmoItemFromId(ammoLocation)).orElse(null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onAmmoHitEntity(ProjectileHitEntityEvent event, String luaMethodName, boolean pre) {
         if (event.getLogicalSide().isClient()) {
             return;
@@ -226,7 +214,7 @@ public final class AmmoScripting implements ICustomEventHandler {
         try {
             ILivingShooter iLivingShooter = shooter != null
                     ? ILivingShooterGetter.cgc$fromLivingEntity(shooter) : null;
-            GunScriptApi gunApi = GunScriptApi.of(iLivingShooter, shooter, gun.gunItem(), gun.gunStack());
+            GunScriptApi gunApi = GunScriptApi.of(iLivingShooter, shooter, gun.iGun(), gun.gunItem());
             AmmoScriptingAPI ammoApi = new AmmoScriptingAPI(gunApi, ammoInfo, data.getScriptParams());
             function.call(CoerceJavaToLua.coerce(ammoApi), CoerceJavaToLua.coerce(luaEvent));
             if (pre) {
@@ -235,12 +223,10 @@ public final class AmmoScripting implements ICustomEventHandler {
                 event.context.setHeadshot(backing.isHeadshot());
             }
         } catch (Exception exception) {
-            CgcmGunLib.LOGGER.warn("Ammo {} failed to handle event {}", ammoInfo.ammoId(), luaMethodName, exception);
+            CgcmGunLib.LOGGER.warn("Ammo {} failed to handle event {}", ammoInfo.ammoLocation(), luaMethodName, exception);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable LivingEntity resolveShooter(ProjectileHitEntityEvent event, Entity bullet) {
         Entity causing = event.context.getCausingEntity();
         if (causing instanceof LivingEntity living) {
@@ -252,14 +238,12 @@ public final class AmmoScripting implements ICustomEventHandler {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable GunInfo resolveGun(ProjectileHitEntityEvent event, Entity bullet,
                                                 @Nullable LivingEntity shooter) {
-        ResourceLocation gunLocation = event.context.getGunLocation();
+        var gunLocation = event.context.getGunLocation();
         if (shooter != null) {
             GunInfo handGun = Gunsmith.getGunInfo(shooter.getMainHandItem()).orElse(null);
-            if (handGun != null && (gunLocation == null || gunLocation.equals(handGun.gunId()))) {
+            if (handGun != null && (gunLocation == null || gunLocation.equals(handGun.gunLocation()))) {
                 return handGun;
             }
         }

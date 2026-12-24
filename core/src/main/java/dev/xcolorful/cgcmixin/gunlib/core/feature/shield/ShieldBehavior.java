@@ -10,7 +10,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.AttachmentInfo;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.GunInfo;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.Gunsmith;
 import dev.xcolorful.cgcmixin.gunlib.core.init.registry.ModSounds;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageGunAnimation;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.shield.S2CMessageGunAnimation;
 import dev.xcolorful.customgun.core.api.entity.ShooterProperty;
 import dev.xcolorful.customgun.core.api.entity.shooter.ILivingShooterGetter;
 import dev.xcolorful.customgun.core.api.item.attachment.AttachmentCategory;
@@ -43,32 +43,22 @@ public final class ShieldBehavior {
     private ShieldBehavior() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean canBlockVanillaDamage(LivingEntity user, Vec3 sourcePos, ItemStack weapon) {
         return canBlockDamage(user, sourcePos, weapon, ShieldData::blockVanillaDamageAngle);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean canBlockBulletDamage(LivingEntity user, Vec3 sourcePos, ItemStack weapon) {
         return canBlockDamage(user, sourcePos, weapon, ShieldData::blockBulletDamageAngle);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ShieldData getUsedShieldForBlockingVanillaDamage(LivingEntity user, ItemStack weapon) {
         return getUsedShield(user, weapon, ShieldData::blockVanillaDamageAngle);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ShieldData getUsedShieldForBlockingBulletDamage(LivingEntity user, ItemStack weapon) {
         return getUsedShield(user, weapon, ShieldData::blockBulletDamageAngle);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean canBlockDamage(LivingEntity user, Vec3 sourcePos, ItemStack weapon,
                                           Function<ShieldData, Double> angleField) {
         // 物品冷却时完全不能格挡（与上游一致）
@@ -86,8 +76,6 @@ public final class ShieldBehavior {
         return checkAngle(sourcePos.subtract(user.getEyePosition()), user.getLookAngle(), angle);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean checkAngle(Vec3 offset, Vec3 look, double angle) {
         double distance = offset.length();
         if (distance <= 1.0E-3D) {
@@ -97,8 +85,6 @@ public final class ShieldBehavior {
         return cos >= Math.cos(angle);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean testCondition(LivingEntity user, ShieldData data) {
         ShooterProperty property = ILivingShooterGetter.cgc$fromLivingEntity(user).cgc$getShooterProperty();
         boolean isReloading = property.reloadStateType.isReloading();
@@ -111,8 +97,6 @@ public final class ShieldBehavior {
                 || (condition == ShieldData.Condition.WHEN_AIMING) == isAiming;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable ShieldData getUsedShield(LivingEntity user, ItemStack weapon,
                                                       Function<ShieldData, Double> angleField) {
         @Nullable GunInfo gun = Gunsmith.getGunInfo(weapon).orElse(null);
@@ -124,11 +108,11 @@ public final class ShieldBehavior {
             if (category == AttachmentCategory.NONE) {
                 continue;
             }
-            ItemStack attachmentStack = gun.gunItem().getAttachment(gun.gunStack(), category);
-            if (attachmentStack.isEmpty()) {
+            ItemStack attachmentItem = gun.iGun().getAttachment(gun.gunItem(), category);
+            if (attachmentItem.isEmpty()) {
                 continue;
             }
-            @Nullable AttachmentInfo attachment = Gunsmith.getAttachmentInfo(attachmentStack).orElse(null);
+            @Nullable AttachmentInfo attachment = Gunsmith.getAttachmentInfo(attachmentItem).orElse(null);
             if (attachment == null) {
                 continue;
             }
@@ -137,8 +121,6 @@ public final class ShieldBehavior {
         return best;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable ShieldData considerShield(LivingEntity user, @Nullable ShieldData candidate,
                                                        Function<ShieldData, Double> angleField,
                                                        @Nullable ShieldData currentBest) {
@@ -154,8 +136,6 @@ public final class ShieldBehavior {
     /**
      * 与上游一致：优先使用伤害源显式位置，否则取直接实体位置（生物取 75% 身高处）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Vec3 getBetterSourcePosition(DamageSource source) {
         Vec3 override = source.sourcePositionRaw();
         if (override != null) {
@@ -171,23 +151,17 @@ public final class ShieldBehavior {
         return direct.position();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void playBlockSound(LivingEntity victim) {
         victim.level().playSound(null, victim, ModSounds.SHIELD_BLOCKS_BULLET.get(), victim.getSoundSource(),
                 1.0F, 1.0F);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void sendBlockAnimation(LivingEntity victim, String animationKey) {
         if (victim instanceof ServerPlayer serverPlayer) {
             SendUtils.sendMessageToPlayer(serverPlayer, new S2CMessageGunAnimation(animationKey));
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void debugLog(String kind, LivingEntity victim) {
         CgcmGunLib.LOGGER.debug("[cgcmgunlib-debug] gun shield blocked kind={} entity={}",
                 kind, victim.getName().getString());

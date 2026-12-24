@@ -42,8 +42,6 @@ public final class TracerStartPositionFixClient implements IEventHandler {
     private TracerStartPositionFixClient() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -53,15 +51,11 @@ public final class TracerStartPositionFixClient implements IEventHandler {
         register.register(INSTANCE, EventType.ENTITY_JOIN_LEVEL_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":tracer_start_position_fix_client";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.ENTITY_JOIN_LEVEL_EVENT && event instanceof IEntityJoinLevelEvent joinEvent) {
@@ -69,8 +63,6 @@ public final class TracerStartPositionFixClient implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onEntityJoinLevel(IEntityJoinLevelEvent event) {
         if (!event.getLevel().isClientSide()
                 || !GunLibClientConfig.isImproveTracerStartPositionWhenAimingEnabled()) {
@@ -100,8 +92,6 @@ public final class TracerStartPositionFixClient implements IEventHandler {
         CLIENT_RANGES.put(entity, range);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getRange(Entity projectile) {
         Double range = CLIENT_RANGES.get(projectile);
         return range != null ? range : DEFAULT_RANGE_REFERENCE;

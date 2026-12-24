@@ -24,8 +24,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = _GunHudBuilder.class, remap = false)
 public abstract class GunHudBuilderMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getMessage", at = @At("RETURN"), cancellable = true, remap = false)
     private static void cgcm$modifyGunHudMessage(LocalPlayer localPlayer, IGun iGun, ItemStack gunItem,
                                                  CallbackInfoReturnable<Component> cir) {

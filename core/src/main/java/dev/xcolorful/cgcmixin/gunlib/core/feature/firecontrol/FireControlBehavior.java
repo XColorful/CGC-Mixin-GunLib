@@ -18,7 +18,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
-import java.util.OptionalDouble;
 
 /**
  * F12 火控行为（服务端主逻辑）
@@ -39,8 +38,6 @@ public final class FireControlBehavior {
     private FireControlBehavior() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onBulletCreate(@Nullable LivingEntity shooter, @Nullable GunData gunData, Projectile bullet) {
         if (shooter == null || gunData == null) {
             return;
@@ -58,8 +55,8 @@ public final class FireControlBehavior {
             return;
         }
         FireControlData fireControlData = GunsmithLibExtensions.getFireControl(gunData);
-        OptionalDouble torque = fireControlData != null ? fireControlData.getTorque() : OptionalDouble.empty();
-        if (torque.isEmpty()) {
+        Double torque = fireControlData != null ? fireControlData.getTorque() : null;
+        if (torque == null) {
             if (!(bullet instanceof FireControlProjectileState holder)) {
                 return;
             }
@@ -82,7 +79,7 @@ public final class FireControlBehavior {
                     fireControlData != null ? fireControlData.getAngularRange() : -1.0D,
                     fireControlData != null ? fireControlData.getRangeOverride() : -1.0D);
         } else {
-            HomingProjectileBehavior.onBulletCreate(shooter, bullet, torque.getAsDouble(),
+            HomingProjectileBehavior.onBulletCreate(shooter, bullet, torque,
                     fireControlData.getTorqueLerpRate(), aimResult.entity());
         }
     }
@@ -90,8 +87,6 @@ public final class FireControlBehavior {
     /**
      * 高速弹每 tick 在物理移动前朝目标实时命中点修正速度矢量（仅服务端执行）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void beforeTick(Projectile bullet) {
         if (!(bullet instanceof FireControlProjectileState holder)) {
             return;
@@ -117,8 +112,6 @@ public final class FireControlBehavior {
         updateBulletMotion(bullet, direction.normalize().scale(speed));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void updateBulletMotion(Entity bullet, Vec3 motion) {
         bullet.setDeltaMovement(motion);
         double xz = motion.with(Direction.Axis.Y, 0.0D).length();

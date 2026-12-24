@@ -47,41 +47,33 @@ public final class GunVariantSorting {
     private GunVariantSorting() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void sortChecked(java.util.List<? extends Prioritized> collection, Supplier<String> debugLabel) {
         collection.sort(SORTER);
         checkPriorityConflict(collection, debugLabel);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static Object variantEq(GunAmmoVariantSet.Variant variant) {
         if (variant instanceof GunAmmoVariantSet.FireModeInvariantVariant fixed) {
-            return fixed.gunId();
+            return fixed.gunLocation();
         }
         if (variant instanceof GunAmmoVariantSet.FireModeVariantVariant dynamic) {
-            return dynamic.getGunIds();
+            return dynamic.getGunLocations();
         }
         throw new IllegalArgumentException("Unknown variant type: " + variant.getClass().getCanonicalName());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String transformPriorityStrings(String masterPriorityString) {
-        ResourceLocation rl = ResourceLocation.tryParse(masterPriorityString);
-        if (rl == null) {
+        var priorityLocation = ResourceLocation.tryParse(masterPriorityString);
+        if (priorityLocation == null) {
             return PRIORITY_MAP_TABLE.getOrDefault(masterPriorityString, masterPriorityString);
         }
-        String ns0 = rl.getNamespace();
+        String ns0 = priorityLocation.getNamespace();
         String ns = NS_PRIORITY_MAP_TABLE.getOrDefault(ns0, ns0);
-        String path0 = rl.getPath();
+        String path0 = priorityLocation.getPath();
         String path = PATH_PRIORITY_MAP_TABLE.getOrDefault(path0, path0);
         return "%s:%s".formatted(ns, path);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void checkPriorityConflict(Collection<? extends Prioritized> collection,
                                                Supplier<String> debugLabel) {
         int unsortedCount = collection.size();

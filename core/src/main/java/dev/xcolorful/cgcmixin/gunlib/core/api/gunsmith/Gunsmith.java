@@ -48,82 +48,68 @@ public final class Gunsmith {
     private Gunsmith() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunInfo> getGunInfo(ItemStack gun) {
         @Nullable IGun iGun = IGunGetter.fromItemStack(gun);
         if (iGun == null) {
             return Optional.empty();
         }
-        ResourceLocation gunId = iGun.getGunLocation(gun);
-        @Nullable GunIndexInstance index = ResourceApi.getGunIndexInstance(gunId);
+        var gunLocation = iGun.getGunLocation(gun);
+        @Nullable GunIndexInstance index = ResourceApi.getGunIndexInstance(gunLocation);
         if (index == null) {
             return Optional.empty();
         }
-        return Optional.of(new GunInfo(gun, iGun, gunId, index));
+        return Optional.of(new GunInfo(gun, iGun, gunLocation, index));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<AmmoInfo> getAmmoInfo(ItemStack ammo) {
         @Nullable IAmmo iAmmo = IAmmoGetter.fromItemStack(ammo);
         if (iAmmo == null) {
             return Optional.empty();
         }
-        ResourceLocation ammoId = iAmmo.getAmmoLocation(ammo);
-        @Nullable AmmoIndexInstance index = ResourceApi.getAmmoIndexInstance(ammoId);
+        var ammoLocation = iAmmo.getAmmoLocation(ammo);
+        @Nullable AmmoIndexInstance index = ResourceApi.getAmmoIndexInstance(ammoLocation);
         if (index == null) {
             return Optional.empty();
         }
-        return Optional.of(new AmmoInfo(ammo, iAmmo, ammoId, index));
+        return Optional.of(new AmmoInfo(ammo, iAmmo, ammoLocation, index));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<AttachmentInfo> getAttachmentInfo(ItemStack attachment) {
         @Nullable IAttachment iAttachment = IAttachmentGetter.fromItemStack(attachment);
         if (iAttachment == null) {
             return Optional.empty();
         }
-        ResourceLocation attachmentId = iAttachment.getAttachmentLocation(attachment);
-        @Nullable AttachmentIndexInstance index = ResourceApi.getAttachmentIndexInstance(attachmentId);
+        var attachmentLocation = iAttachment.getAttachmentLocation(attachment);
+        @Nullable AttachmentIndexInstance index = ResourceApi.getAttachmentIndexInstance(attachmentLocation);
         if (index == null) {
             return Optional.empty();
         }
-        return Optional.of(new AttachmentInfo(attachment, iAttachment, attachmentId, index));
+        return Optional.of(new AttachmentInfo(attachment, iAttachment, attachmentLocation, index));
     }
 
     /**
      * 构造仅用于查询数据的枪械物品，可能不具备实际射击所需数据
      */
-    @NeedHumanReview
-    @PureAiGenerated
-    public static ItemStack createGunItemFromId(ResourceLocation id) {
+    public static ItemStack createGunItemFromId(ResourceLocation contentLocation) {
         return GunBuilder.create(ModItems.GUN.get())
-                .setProperty(GunProperty.GUN_LOCATION, ResourceLocation.class, id)
+                .setProperty(GunProperty.GUN_LOCATION, ResourceLocation.class, contentLocation)
                 .build();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static ItemStack createAmmoItemFromId(ResourceLocation id) {
-        return createAmmoItemFromId(id, 1);
+    public static ItemStack createAmmoItemFromId(ResourceLocation contentLocation) {
+        return createAmmoItemFromId(contentLocation, 1);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static ItemStack createAmmoItemFromId(ResourceLocation id, int count) {
+    public static ItemStack createAmmoItemFromId(ResourceLocation contentLocation, int count) {
         return AmmoBuilder.create(ModItems.AMMO.get())
-                .setProperty(AmmoProperty.AMMO_LOCATION, ResourceLocation.class, id)
+                .setProperty(AmmoProperty.AMMO_LOCATION, ResourceLocation.class, contentLocation)
                 .setProperty(AmmoProperty.AMMO_COUNT, Integer.class, count)
                 .build();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static ItemStack createAttachmentItemFromId(ResourceLocation id) {
+    public static ItemStack createAttachmentItemFromId(ResourceLocation contentLocation) {
         return AttachmentBuilder.create(ModItems.ATTACHMENT.get())
-                .setProperty(AttachmentProperty.ATTACHMENT_LOCATION, ResourceLocation.class, id)
+                .setProperty(AttachmentProperty.ATTACHMENT_LOCATION, ResourceLocation.class, contentLocation)
                 .build();
     }
 
@@ -132,8 +118,6 @@ public final class Gunsmith {
      *
      * @return 实际装填的弹药数
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int magicReload(LivingEntity shooter, ItemStack gun, int reloadCount, MagicReloadOptions... options) {
         if (shooter == null || gun == null || reloadCount <= 0) {
             return 0;
@@ -207,14 +191,12 @@ public final class Gunsmith {
         return iGun.findAndExtractInventoryAmmo(inventory, iGun, gun, requested);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated(comments = {"未包含上游客户端 bob 补偿，CGC core 侧无等价客户端相机偏移接口"})
+    // 未包含上游客户端 bob 补偿，CGC core 侧无等价客户端相机偏移接口
     public static Vec3 getProximityMuzzlePos(LivingEntity shooter) {
         return getProximityMuzzlePos(shooter, shooter.getEyePosition());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated(comments = {"未包含上游客户端 bob 补偿，CGC core 侧无等价客户端相机偏移接口"})
+    // 未包含上游客户端 bob 补偿，CGC core 侧无等价客户端相机偏移接口
     public static Vec3 getProximityMuzzlePos(LivingEntity shooter, float partial) {
         return getProximityMuzzlePos(shooter, shooter.getEyePosition(partial));
     }
@@ -234,13 +216,11 @@ public final class Gunsmith {
         return eyePosition.add(axisX.scale(x).add(axisY.scale(y)).add(axisZ.scale(z)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasScope(LivingEntity shooter) {
         @Nullable GunInfo info = getGunInfo(shooter.getMainHandItem()).orElse(null);
         if (info == null) {
             return false;
         }
-        return !info.gunItem().getAttachment(info.gunStack(), AttachmentCategory.SCOPE).isEmpty();
+        return !info.iGun().getAttachment(info.gunItem(), AttachmentCategory.SCOPE).isEmpty();
     }
 }

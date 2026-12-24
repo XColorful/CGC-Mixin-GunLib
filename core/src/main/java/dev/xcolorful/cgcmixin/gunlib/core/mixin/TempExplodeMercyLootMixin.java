@@ -41,8 +41,6 @@ public abstract class TempExplodeMercyLootMixin {
     @Unique
     private boolean cgcm$preventDestroyingLootItems;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "<init>", at = @At("TAIL"))
     private void cgcm$cachePreventDestroyingLootItems(
             Level level, @Nullable Entity owner, Entity exploder, Vec3 hitPos,
@@ -55,8 +53,6 @@ public abstract class TempExplodeMercyLootMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "explode",
             at = @At(

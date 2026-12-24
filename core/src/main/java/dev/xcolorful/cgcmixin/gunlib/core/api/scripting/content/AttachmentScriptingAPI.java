@@ -45,65 +45,45 @@ public final class AttachmentScriptingAPI {
         this.scriptParams = scriptParams != null ? scriptParams : new LuaTable();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public GunScriptApi gun() {
         return this.gun;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String attachment_type() {
         return this.category != null ? this.category.name() : AttachmentCategory.NONE.name();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ItemStack attachment_stack() {
-        return this.attachmentInfo.attachmentStack();
-    }
-
-    @NeedHumanReview
-    @PureAiGenerated
-    public IAttachment attachment_item_interface() {
         return this.attachmentInfo.attachmentItem();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public ResourceLocation attachment_id() {
-        return this.attachmentInfo.attachmentId();
+    public IAttachment attachment_item_interface() {
+        return this.attachmentInfo.iAttachment();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
+    public ResourceLocation attachment_id() {
+        return this.attachmentInfo.attachmentLocation();
+    }
+
     public AttachmentIndexInstance attachment_index() {
         return this.attachmentInfo.index();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LuaTable script_params() {
         return this.scriptParams;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ShooterStates shooter_states() {
         LivingEntity shooter = this.gun.getLivingShooter();
         return shooter != null ? ShooterStates.of(shooter) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SyncedData synced_data() {
         LivingEntity shooter = this.gun.getLivingShooter();
         boolean readonly = shooter != null && shooter.level().isClientSide;
-        return new ItemSyncedDataImpl(this.attachmentInfo.attachmentStack(), readonly, this::updateAttachment);
+        return new ItemSyncedDataImpl(this.attachmentInfo.attachmentItem(), readonly, this::updateAttachment);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int damage_attachment(int amount) {
         if (amount <= 0 || this.category == null) {
             return 0;
@@ -119,81 +99,57 @@ public final class AttachmentScriptingAPI {
         return DurabilitySystem.damageAttachment(gun, this.category, amount, shooter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public GunScriptApi getGunApi() {
         return this.gun;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LuaTable getScriptParams() {
         return this.scriptParams;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getAttachmentType() {
         return this.attachment_type();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ItemStack getAttachmentItemStack() {
         return this.attachment_stack();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public IAttachment getIAttachment() {
         return this.attachment_item_interface();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public ResourceLocation getAttachmentId() {
+    public ResourceLocation getAttachmentLocation() {
         return this.attachment_id();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public AttachmentIndexInstance getAttachmentIndex() {
         return this.attachment_index();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ShooterStates getShooterStates() {
         return this.shooter_states();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SyncedData getSyncedData() {
         return this.synced_data();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int damageAttachment(int amount) {
         return this.damage_attachment(amount);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public AttachmentInfo getAttachmentInfo() {
         return this.attachmentInfo;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void updateAttachment(ItemStack attachment) {
-        IGun gunItem = this.gun.getIGun();
-        ItemStack gunStack = this.gun.getGunItem();
-        if (gunItem == null || gunStack == null || gunStack.isEmpty() || this.category == null) {
+        IGun iGun = this.gun.getIGun();
+        ItemStack gunItem = this.gun.getGunItem();
+        if (iGun == null || gunItem == null || gunItem.isEmpty() || this.category == null) {
             return;
         }
-        gunItem.setAttachmentCustomDataTag(gunStack, this.category,
+        iGun.setAttachmentCustomDataTag(gunItem, this.category,
                 attachment != null && !attachment.isEmpty() ? attachment.getTag() : null);
         LivingEntity shooter = this.gun.getLivingShooter();
         if (shooter instanceof ServerPlayer serverPlayer) {

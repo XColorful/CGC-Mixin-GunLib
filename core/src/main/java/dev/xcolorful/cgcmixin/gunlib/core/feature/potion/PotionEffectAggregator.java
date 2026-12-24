@@ -46,8 +46,6 @@ public final class PotionEffectAggregator {
     /**
      * 收集投射物关联的枪械、已安装配件与弹药扩展数据
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Result collect(IGunProjectile projectile, Entity gunProjectile, @Nullable LivingEntity shooter) {
         Accumulator accumulator = new Accumulator();
 
@@ -61,14 +59,14 @@ public final class PotionEffectAggregator {
 
         @Nullable GunInfo gunInfo = null;
         if (shooter != null) {
-            ItemStack gunStack = shooter.getMainHandItem();
-            gunInfo = Gunsmith.getGunInfo(gunStack).orElse(null);
+            ItemStack gunItem = shooter.getMainHandItem();
+            gunInfo = Gunsmith.getGunInfo(gunItem).orElse(null);
             if (gunInfo != null) {
-                ResourceLocation projectileGun = projectile.getGunLocation(gunProjectile);
+                var projectileGunLocation = projectile.getGunLocation(gunProjectile);
                 if (gunIndex == null) {
                     accumulator.add(GunsmithLibExtensions.get(gunInfo.index().getGunData()));
                 }
-                if (gunInfo.gunId().equals(projectileGun)) {
+                if (gunInfo.gunLocation().equals(projectileGunLocation)) {
                     collectAttachments(gunInfo, accumulator);
                 }
             }
@@ -85,17 +83,15 @@ public final class PotionEffectAggregator {
         return accumulator.build();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void collectAttachments(GunInfo gunInfo, Accumulator accumulator) {
-        ItemStack gunStack = gunInfo.gunStack();
+        ItemStack gunItem = gunInfo.gunItem();
         for (AttachmentCategory category : AttachmentCategory.values()) {
             if (category == AttachmentCategory.NONE) {
                 continue;
             }
-            ResourceLocation attachmentLocation = gunInfo.gunItem().getAttachmentLocation(gunStack, category);
+            var attachmentLocation = gunInfo.iGun().getAttachmentLocation(gunItem, category);
             if (ResourceTag.NULL_LOCATION.equals(attachmentLocation)) {
-                attachmentLocation = gunInfo.gunItem().getBuiltinAttachmentLocation(gunStack, category);
+                attachmentLocation = gunInfo.iGun().getBuiltinAttachmentLocation(gunItem, category);
             }
             if (ResourceTag.NULL_LOCATION.equals(attachmentLocation)) {
                 continue;
@@ -115,8 +111,6 @@ public final class PotionEffectAggregator {
         private int areaEffectCloudDuration = 0;
         private float areaEffectCloudMinSizeRate = 0.0F;
 
-        @NeedHumanReview
-        @PureAiGenerated
         void add(@Nullable GunsmithLibSharedDataExtension extension) {
             if (extension == null) {
                 return;
@@ -130,8 +124,6 @@ public final class PotionEffectAggregator {
             }
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         Result build() {
             if (this.effects.isEmpty()) {
                 return Result.EMPTY;

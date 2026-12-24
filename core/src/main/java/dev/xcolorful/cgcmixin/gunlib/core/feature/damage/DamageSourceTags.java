@@ -17,16 +17,12 @@ public final class DamageSourceTags {
     private DamageSourceTags() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void injectIs(DamageSource source, TagKey<DamageType> tag) {
         if (source instanceof InjectedDamageSource injected) {
             injected.cgcm$injectIs(tag);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void injectIsNot(DamageSource source, TagKey<DamageType> tag) {
         if (source instanceof InjectedDamageSource injected) {
             injected.cgcm$injectIsNot(tag);

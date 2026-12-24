@@ -33,69 +33,47 @@ public final class AmmoScriptingAPI {
         this.scriptParams = scriptParams != null ? scriptParams : new LuaTable();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public GunScriptApi gun() {
         return this.gun;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LuaTable script_params() {
         return this.scriptParams;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation ammo_id() {
-        return this.ammoInfo.ammoId();
+        return this.ammoInfo.ammoLocation();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public AmmoIndexInstance ammo_index() {
         return this.ammoInfo.index();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ShooterStates shooter_states() {
         var shooter = this.gun.getLivingShooter();
         return shooter != null ? ShooterStates.of(shooter) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public GunScriptApi getGunApi() {
         return this.gun;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LuaTable getScriptParams() {
         return this.scriptParams;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getAmmoId() {
         return this.ammo_id();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public AmmoIndexInstance getAmmoIndex() {
         return this.ammo_index();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ShooterStates getShooterStates() {
         return this.shooter_states();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public AmmoInfo getAmmoInfo() {
         return this.ammoInfo;
     }

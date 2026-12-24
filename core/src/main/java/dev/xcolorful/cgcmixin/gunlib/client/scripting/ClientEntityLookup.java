@@ -19,8 +19,6 @@ public final class ClientEntityLookup {
     private ClientEntityLookup() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Entity find(Level level, UUID uuid) {
         if (!(level instanceof ClientLevel clientLevel)) {
             return null;

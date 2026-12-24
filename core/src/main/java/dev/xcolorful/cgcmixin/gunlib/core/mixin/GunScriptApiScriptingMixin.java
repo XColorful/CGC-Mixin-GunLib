@@ -34,70 +34,48 @@ public abstract class GunScriptApiScriptingMixin implements AbstractGunScriptAPI
     @Unique
     private final GunsmithLibLogicScriptExtension cgcm$v2Extension = new GunsmithLibLogicScriptExtension(this);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public GunsmithLibLogicScriptExtension gunsmithlib_extension() {
         return this.cgcm$v2Extension;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Shadow
     public abstract @Nullable LivingEntity getLivingShooter();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Shadow
     public abstract IGun getIGun();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Shadow
     public abstract ItemStack getGunItem();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Shadow
     public abstract @Nullable LuaTable getScriptParams();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ItemStack gunsmithlib$getCurrentItem() {
         return this.getGunItem();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public IGun gunsmithlib$getGunItemInterface() {
         return this.getIGun();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Optional<LivingEntity> gunsmithlib$getShooter() {
         return Optional.ofNullable(this.getLivingShooter());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean gunsmithlib$isClientSide() {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public float gunsmithlib$getPartialTick() {
         return 1.0F;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @NotNull LuaTable gunsmithlib$getScriptParams() {
         LuaTable params = this.getScriptParams();

@@ -36,8 +36,6 @@ public record ItemSyncedDataImpl(
         });
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Integer optional_get_int(String key) {
         return this.getStorage(PDK_INT)
@@ -46,8 +44,6 @@ public record ItemSyncedDataImpl(
                 .orElse(null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Double optional_get_number(String key) {
         return this.getStorage(PDK_DBL)
@@ -56,8 +52,6 @@ public record ItemSyncedDataImpl(
                 .orElse(null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String optional_get_string(String key) {
         return this.getStorage(PDK_STR)
@@ -66,8 +60,6 @@ public record ItemSyncedDataImpl(
                 .orElse(null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void set_int(String key, int value) {
         this.checkWriteAccess();
@@ -75,8 +67,6 @@ public record ItemSyncedDataImpl(
         this.writeback.accept(this.stack);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void set_number(String key, double value) {
         this.checkWriteAccess();
@@ -84,8 +74,6 @@ public record ItemSyncedDataImpl(
         this.writeback.accept(this.stack);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void set_string(String key, String value) {
         this.checkWriteAccess();
@@ -93,8 +81,6 @@ public record ItemSyncedDataImpl(
         this.writeback.accept(this.stack);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private Optional<CompoundTag> getStorage(String pdk) {
         if (this.stack == null || this.stack.isEmpty()) {
             return Optional.empty();
@@ -104,16 +90,12 @@ public record ItemSyncedDataImpl(
                 .map(itemTag -> itemTag.getCompound(pdk));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void checkWriteAccess() {
         if (this.readonly) {
             throw new UnsupportedOperationException("Can't write to synced data on client side");
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private CompoundTag getOrCreateStorage(String pdk) {
         CompoundTag itemTag = this.stack.getOrCreateTag();
         if (itemTag.contains(pdk, Tag.TAG_COMPOUND)) {

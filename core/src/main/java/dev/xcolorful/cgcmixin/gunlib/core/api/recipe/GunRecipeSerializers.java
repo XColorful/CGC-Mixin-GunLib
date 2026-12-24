@@ -27,8 +27,6 @@ public final class GunRecipeSerializers {
     private GunRecipeSerializers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(Object registrarHook) {
         SERIALIZERS.registerAll(registrarHook);
     }

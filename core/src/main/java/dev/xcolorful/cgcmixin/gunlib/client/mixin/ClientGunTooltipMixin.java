@@ -50,32 +50,24 @@ public abstract class ClientGunTooltipMixin {
     @Unique
     private final EnumSet<GunTooltipMask> cgcm$hiddenMasks = EnumSet.noneOf(GunTooltipMask.class);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "<init>(Ldev/xcolorful/customgun/core/gui/tooltip/gun/GunTooltip;)V", at = @At("TAIL"), remap = false)
     private void cgcm$fireInitialize(GunTooltip gunTooltip, CallbackInfo ci) {
         ClientGunTooltip self = (ClientGunTooltip) (Object) this;
         TooltipEventHooks.fireInitialize(self, this.context);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getWidth(Lnet/minecraft/client/gui/Font;)I", at = @At("RETURN"), cancellable = true)
     private void cgcm$fireComputeWidth(Font font, CallbackInfoReturnable<Integer> cir) {
         ClientGunTooltip self = (ClientGunTooltip) (Object) this;
         cir.setReturnValue(TooltipEventHooks.fireComputeWidth(self, this.context, cir.getReturnValueI()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getHeight(Lnet/minecraft/client/gui/Font;)I", at = @At("RETURN"), cancellable = true, remap = false)
     private void cgcm$fireComputeHeight(Font font, CallbackInfoReturnable<Integer> cir) {
         ClientGunTooltip self = (ClientGunTooltip) (Object) this;
         cir.setReturnValue(TooltipEventHooks.fireComputeHeight(self, this.context, cir.getReturnValueI()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderText(II)V", at = @At("HEAD"), remap = false)
     private void cgcm$beforeRenderText(int x, int y, CallbackInfo ci) {
         this.cgcm$renderStartX = x;
@@ -86,8 +78,6 @@ public abstract class ClientGunTooltipMixin {
         this.cgcm$hiddenMasks.clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "renderText(II)V",
             at = @At(
@@ -112,8 +102,6 @@ public abstract class ClientGunTooltipMixin {
         part.renderText(gunContext, x, y + result.extraHeight());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "renderText(II)V",
             at = @At(
@@ -135,8 +123,6 @@ public abstract class ClientGunTooltipMixin {
         return height;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "renderText(II)V", at = @At("TAIL"), remap = false)
     private void cgcm$afterRenderText(int x, int y, CallbackInfo ci) {
         ClientGunTooltip self = (ClientGunTooltip) (Object) this;
@@ -144,8 +130,6 @@ public abstract class ClientGunTooltipMixin {
         TooltipEventHooks.fireAfterPackInfo(self, this.context, this.cgcm$renderStartX, endY);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "renderImage(II)V",
             at = @At(
@@ -162,8 +146,6 @@ public abstract class ClientGunTooltipMixin {
         part.renderImage((ClientGunTooltip.Context) rawContext, x, y);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "renderImage(II)V",
             at = @At(

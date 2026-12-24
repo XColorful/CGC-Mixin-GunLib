@@ -34,43 +34,31 @@ public class GuiGraphicsAPIImpl extends AbstractGuiGraphicsAPIImpl {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public int width() {
         return impl.guiWidth();
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public int height() {
         return impl.guiHeight();
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void push_pose() {
         impl.pose().pushPose();
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void pop_pose() {
         impl.pose().popPose();
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void translate(float x, float y, float z) {
         impl.pose().translate(x, y, z);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void rotate(String axis, float degrees) {
         var quaternion = switch (axis.toLowerCase(Locale.ROOT)) {
             case "x" -> Axis.XP.rotationDegrees(degrees);
@@ -82,93 +70,67 @@ public class GuiGraphicsAPIImpl extends AbstractGuiGraphicsAPIImpl {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void scale(float x, float y, float z) {
         impl.pose().scale(x, y, z);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void fill(int min_x, int min_y, int max_x, int max_y, Color color) {
         impl.fill(min_x, min_y, max_x, max_y, color.getRGB());
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void fill_gradient(int x1, int y1, int x2, int y2, Color color_from, Color color_to) {
         impl.fillGradient(x1, y1, x2, y2, color_from.getRGB(), color_to.getRGB());
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void h_line(int min_x, int max_x, int y, Color color) {
         impl.hLine(min_x, max_x, y, color.getRGB());
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void v_line(int x, int min_y, int max_y, Color color) {
         impl.vLine(x, min_y, max_y, color.getRGB());
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void render_outline(int x, int y, int width, int height, Color color) {
         impl.renderOutline(x, y, width, height, color.getRGB());
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void set_color(Color color) {
         var rgba = color.getRGBComponents(GET_COLOR_BUFFER.get());
         impl.setColor(rgba[0], rgba[1], rgba[2], rgba[3]);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public int draw_string(String text, float x, float y, Color color, boolean drop_shadow) {
         return impl.drawString(font(), parseText(text), Mth.floor(x), Mth.floor(y), color.getRGB(), drop_shadow);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void draw_string_centered(String text, int x, int y, Color color) {
         impl.drawCenteredString(font(), parseText(text), x, y, color.getRGB());
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void draw_string_wrapped(String text, int x, int y, int line_width, Color color) {
         impl.drawWordWrap(font(), parseText(text), x, y, line_width, color.getRGB());
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void blit(String texture, int x, int y, int u, int v, int width, int height) {
         impl.blit(parseTexture(texture), x, y, 0, u, v, width, height, 256, 256);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void blit(String texture, int x, int y, int width, int height, int z, float u, float v, float u_width, float v_height) {
         ((GuiGraphicsAccessor) impl).invokeInnerBlit(parseTexture(texture), x, x + width, y, y + height, z, u, u + u_width, v, v + v_height);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void blit_nine_sliced(
             String texture, int x, int y, int width, int height,
             int slice_size, int u, int v, int source_width, int source_height
@@ -179,8 +141,6 @@ public class GuiGraphicsAPIImpl extends AbstractGuiGraphicsAPIImpl {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void blit_nine_sliced(
             String texture, int x, int y, int width, int height,
             int left_slice, int top_slice, int right_slice, int bottom_slice,
@@ -192,8 +152,6 @@ public class GuiGraphicsAPIImpl extends AbstractGuiGraphicsAPIImpl {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void blit_repeating(
             String texture, int x, int y, int width, int height,
             int u, int v, int source_width, int source_height
@@ -202,8 +160,6 @@ public class GuiGraphicsAPIImpl extends AbstractGuiGraphicsAPIImpl {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void blit_repeating(
             String texture, int x, int y, int width, int height,
             int u, int v, int source_width, int source_height,
@@ -213,37 +169,27 @@ public class GuiGraphicsAPIImpl extends AbstractGuiGraphicsAPIImpl {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void render_item(ItemStack stack, int x, int y) {
         impl.renderItem(stack, x, y);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void render_item_decorations(ItemStack stack, int x, int y) {
         impl.renderItemDecorations(font(), stack, x, y);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void enable_scissor(int min_x, int min_y, int max_x, int max_y) {
         impl.enableScissor(min_x, min_y, max_x, max_y);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void disable_scissor() {
         impl.disableScissor();
     }
 
     private static final ThreadLocal<float[]> GET_COLOR_BUFFER = ThreadLocal.withInitial(() -> new float[4]);
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Font font() {
         return Objects.requireNonNull(Minecraft.getInstance().font, "font");
     }

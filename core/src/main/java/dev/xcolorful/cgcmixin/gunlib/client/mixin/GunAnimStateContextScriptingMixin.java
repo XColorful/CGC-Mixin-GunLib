@@ -36,70 +36,48 @@ public abstract class GunAnimStateContextScriptingMixin implements AbstractCommo
     @Unique
     private final GunsmithLibAnimationScriptExtension cgcm$v2Extension = new GunsmithLibAnimationScriptExtension(this);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public GunsmithLibAnimationScriptExtension gunsmithlib_extension() {
         return this.cgcm$v2Extension;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Shadow
     public abstract ItemStack getGunItem();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Shadow
     public abstract @Nullable IGun getIGun();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Shadow
     public abstract @Nullable GunIndexInstance getGunIndexInstance();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Shadow
     public abstract @Nullable net.minecraft.client.player.LocalPlayer getLocalShooter();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ItemStack gunsmithlib$getCurrentItem() {
         return this.getGunItem();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public IGun gunsmithlib$getGunItemInterface() {
         return this.getIGun();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Optional<LivingEntity> gunsmithlib$getShooter() {
         return Optional.ofNullable(this.getLocalShooter());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean gunsmithlib$isClientSide() {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public float gunsmithlib$getPartialTick() {
         return ((ItemAnimStateContext) (Object) this).getPartialTicks();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @NotNull LuaTable gunsmithlib$getScriptParams() {
         GunIndexInstance index = this.getGunIndexInstance();
@@ -107,8 +85,6 @@ public abstract class GunAnimStateContextScriptingMixin implements AbstractCommo
         return params != null ? params : new LuaTable();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String translate(String langKey, Object... args) {
         if (langKey == null) {
             return "";

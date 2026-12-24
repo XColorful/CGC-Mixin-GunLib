@@ -49,8 +49,6 @@ public final class ScreenShakeEntryData {
         this.translationMagnitudeZ = translationMagnitudeZ;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ScreenShakeEntryData fromJson(@Nullable JsonElement element, String path) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -77,68 +75,46 @@ public final class ScreenShakeEntryData {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getBasePower() {
         return this.basePower;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getRange() {
         return this.range;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getYawMagnitude() {
         return this.yawMagnitude;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getPitchMagnitude() {
         return this.pitchMagnitude;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getRollMagnitude() {
         return this.rollMagnitude;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getIntensity() {
         return this.intensity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getRestitution() {
         return this.restitution;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getDrag() {
         return this.drag;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getTranslationMagnitudeX() {
         return this.translationMagnitudeX;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getTranslationMagnitudeY() {
         return this.translationMagnitudeY;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getTranslationMagnitudeZ() {
         return this.translationMagnitudeZ;
     }

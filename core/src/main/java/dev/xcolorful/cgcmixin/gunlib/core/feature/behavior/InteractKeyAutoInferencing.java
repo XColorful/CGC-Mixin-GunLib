@@ -48,8 +48,6 @@ public final class InteractKeyAutoInferencing {
     private InteractKeyAutoInferencing() {
     }
 
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     public static boolean inferenceCanInteractBlock(BlockState state) {
         if (!GunLibConfig.isInteractKeyInferencingEnabled()) {
             return false;
@@ -62,8 +60,6 @@ public final class InteractKeyAutoInferencing {
         return BLOCK_INHERITANCE_CHECKER.isInherited(block.getClass());
     }
 
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     public static boolean inferenceCanInteractEntity(Entity entity) {
         if (!GunLibConfig.isInteractKeyInferencingEnabled()) {
             return false;

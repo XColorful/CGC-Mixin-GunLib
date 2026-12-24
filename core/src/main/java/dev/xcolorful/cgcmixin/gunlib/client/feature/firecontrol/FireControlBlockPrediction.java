@@ -50,8 +50,6 @@ public final class FireControlBlockPrediction {
     public record Prediction(Vec3 impactPos, double distance, double drop) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Prediction predict(LocalPlayer player, GunInfo gun, float partialTicks) {
         if (!GunLibClientConfig.isOfficialFireControlOnBlocksEnabled()) {
             return null;
@@ -115,8 +113,6 @@ public final class FireControlBlockPrediction {
         return new Prediction(predictedHit, distance, drop);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float getBulletSpeedPerTick(LocalPlayer player, _BulletData bulletData) {
         ShooterGunModifierCache cache = ILivingShooterGetter.cgc$fromLivingEntity(player).cgc$getGunModifierCache();
         Float modifiedSpeed = cache != null
@@ -127,8 +123,6 @@ public final class FireControlBlockPrediction {
         return Mth.clamp((float) (speed / 20.0D), 0.0F, Float.MAX_VALUE);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double calculateDrop(double distance, double lookY, float speedPerTick, double gravity, double friction) {
         double traveled = 0.0D;
         double vertical = 0.0D;
@@ -146,8 +140,6 @@ public final class FireControlBlockPrediction {
         return vertical - lookY * distance;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void logDebug(LocalPlayer player, GunInfo gun, Vec3 pos, double distance, double drop) {
         long gameTime = player.level().getGameTime();
         if (gameTime / 10L == lastDebugTick / 10L) {
@@ -155,6 +147,6 @@ public final class FireControlBlockPrediction {
         }
         lastDebugTick = gameTime;
         CgcmGunLib.LOGGER.debug("[cgcmgunlib-debug] fire control block prediction gun={} distance={} drop={} pos=({}, {}, {})",
-                gun.gunId(), distance, drop, pos.x, pos.y, pos.z);
+                gun.gunLocation(), distance, drop, pos.x, pos.y, pos.z);
     }
 }

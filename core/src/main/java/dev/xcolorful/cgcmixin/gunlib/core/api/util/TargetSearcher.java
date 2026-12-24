@@ -62,21 +62,15 @@ public final class TargetSearcher {
             this(entity, pos, toLocal(entity, pos.subtract(entity.position())));
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public Vec3 realtimeHitPosition(@Nullable Entity shooter) {
             return TargetSearcher.realtimeHitPosition(this.entity, this.relativePos, shooter);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<SearchResult> search(LivingEntity shooter, GunInfo gun, float partialTicks) {
         return search(shooter, gun.index().getGunData(), partialTicks);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<SearchResult> search(LivingEntity shooter, GunData gunData, float partialTicks) {
         FireControlData data = GunsmithLibExtensions.getFireControl(gunData);
         ShooterGunModifierCache cache = ILivingShooterGetter.cgc$fromLivingEntity(shooter).cgc$getGunModifierCache();
@@ -101,8 +95,6 @@ public final class TargetSearcher {
         return search(shooter, Math.min(modifiedRange, MAX_DISTANCE), Math.toRadians(angularRange / 2.0D), partialTicks);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double getOldAimConeSizeOfGun(@Nullable GunData gunData) {
         OldFireControlData oldData = GunsmithLibExtensions.getOldFireControl(gunData);
         return oldData != null ? oldData.aimConeAngle() : 0.0D;
@@ -112,8 +104,6 @@ public final class TargetSearcher {
      * @param range    最大锁定距离
      * @param maxAngle 最大锁定夹角（半角，单位弧度）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<SearchResult> search(LivingEntity shooter, double range, double maxAngle, float partialTicks) {
         if (!TargetSearcherCache.isThreadSupported(Thread.currentThread())) {
             return search0(shooter, range, maxAngle, partialTicks);
@@ -128,8 +118,6 @@ public final class TargetSearcher {
         return Optional.ofNullable(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Optional<SearchResult> search0(LivingEntity shooter, double range, double maxAngle, float partialTicks) {
         Vec3 lookAngle = shooter.getViewVector(partialTicks);
         Vec3 muzzle = shooter.getEyePosition(partialTicks);
@@ -164,8 +152,6 @@ public final class TargetSearcher {
         return Optional.ofNullable(best);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<Vec3> getEstimatedHitPos(LivingEntity shooter, Entity target, float partialTicks) {
         if (!(target instanceof LivingEntity)) {
             return getEstimatedHitPosForNonHumanoidTarget(shooter, target, partialTicks);
@@ -187,15 +173,11 @@ public final class TargetSearcher {
         return Optional.empty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Optional<Vec3> getEstimatedHitPosForNonHumanoidTarget(LivingEntity shooter, Entity target, float partialTicks) {
         Vec3 position = target.getEyePosition(partialTicks);
         return hasLineOfSight(shooter, position, partialTicks) ? Optional.of(position) : Optional.empty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasLineOfSight(LivingEntity shooter, Vec3 point, float partialTicks) {
         Vec3 start = shooter.getEyePosition(partialTicks);
         return shooter.level().clip(new ClipContext(start, point, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, null))
@@ -205,8 +187,6 @@ public final class TargetSearcher {
     /**
      * 使用目标点离视线直线的距离作为优先级
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static double getAimPriority(Vec3 muzzle, Vec3 targetPos, Vec3 lookDir) {
         double c2 = muzzle.distanceToSqr(targetPos);
         double a = lookDir.dot(targetPos.subtract(muzzle));
@@ -216,23 +196,17 @@ public final class TargetSearcher {
     /**
      * 按目标固定命中箱与 body 基还原预测命中点
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Vec3 realtimeHitPosition(Entity target, Vec3 relativePos, @Nullable Entity shooter) {
         AABB bb = EntityUtils.Hitbox.getTracedHitbox(target, shooter);
         Vec3 pos = bb.getCenter().with(Direction.Axis.Y, bb.minY);
         return pos.add(toGlobal(target, relativePos));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double getBodyYawRadians(Entity entity) {
         float yaw = entity instanceof LivingEntity living ? living.yBodyRot : entity.getYRot();
         return Math.toRadians(yaw);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec3 toLocal(Entity entity, Vec3 worldOffset) {
         double yaw = getBodyYawRadians(entity);
         double cos = Math.cos(yaw);
@@ -243,8 +217,6 @@ public final class TargetSearcher {
                 -sin * worldOffset.x + cos * worldOffset.z);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec3 toGlobal(Entity entity, Vec3 localOffset) {
         double yaw = getBodyYawRadians(entity);
         double cos = Math.cos(yaw);

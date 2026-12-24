@@ -37,16 +37,12 @@ public final class ScreenShakeHandler {
     private Vec3 translationAcceleration = Vec3.ZERO;
     private boolean translationActive;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void bindData(double intensity, double restitution, double drag) {
         this.intensity = intensity;
         this.restitution = restitution;
         this.drag = drag;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void clear() {
         this.rotationDisplacement = Vec3.ZERO;
         this.rotationVelocity = Vec3.ZERO;
@@ -58,14 +54,10 @@ public final class ScreenShakeHandler {
         this.translationActive = false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isActive() {
         return this.rotationActive || this.translationActive;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void addEffect(double yawMagnitude, double pitchMagnitude, double rollMagnitude,
                           double translationX, double translationY, double translationZ) {
         if (Math.abs(yawMagnitude) + Math.abs(pitchMagnitude) + Math.abs(rollMagnitude) > 3.0E-6D) {
@@ -84,8 +76,6 @@ public final class ScreenShakeHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void tick() {
         if (!this.rotationActive && !this.translationActive) {
             return;
@@ -98,8 +88,6 @@ public final class ScreenShakeHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Vec3 getRotation(double partialTick) {
         if (!this.rotationActive) {
             return Vec3.ZERO;
@@ -109,8 +97,6 @@ public final class ScreenShakeHandler {
                 .add(this.rotationAcceleration.scale(partialTick * partialTick * 0.5D));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Vec3 getTranslation(double partialTick) {
         if (!this.translationActive) {
             return Vec3.ZERO;
@@ -120,8 +106,6 @@ public final class ScreenShakeHandler {
                 .add(this.translationAcceleration.scale(partialTick * partialTick * 0.5D));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private double impulse(double magnitude) {
         if (magnitude == 0.0D) {
             return 0.0D;
@@ -129,8 +113,6 @@ public final class ScreenShakeHandler {
         return magnitude * this.random.nextDouble() - this.random.nextDouble() * 0.5D;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void tickRotation() {
         double dt = 1.0D / INTEGRATION_ITERATIONS;
         double spring = Math.max(MIN_SPRING, this.restitution);
@@ -158,8 +140,6 @@ public final class ScreenShakeHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void tickTranslation() {
         double dt = 1.0D / INTEGRATION_ITERATIONS;
         double spring = Math.max(MIN_SPRING, this.restitution);
@@ -187,8 +167,6 @@ public final class ScreenShakeHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void applyRotationConstraints() {
         double maxRotation = MAX_ROTATION * this.intensity;
         if (Math.abs(this.rotationDisplacement.x) > maxRotation) {
@@ -214,8 +192,6 @@ public final class ScreenShakeHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void applyTranslationConstraints() {
         double maxOffset = MAX_TRANSLATION_OFFSET * this.intensity;
         if (Math.abs(this.translationDisplacement.x) > maxOffset) {

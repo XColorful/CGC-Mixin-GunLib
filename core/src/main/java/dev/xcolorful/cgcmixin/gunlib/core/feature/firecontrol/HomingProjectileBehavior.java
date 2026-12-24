@@ -5,7 +5,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.api.entity.FireControlBulletData;
 import dev.xcolorful.cgcmixin.gunlib.core.api.entity.FireControlProjectileState;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageSyncLockedTarget;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.firecontrol.S2CMessageSyncLockedTarget;
 import dev.xcolorful.customgun.core.util.EntityUtils;
 import dev.xcolorful.customgun.core.util.SendUtils;
 import net.minecraft.server.level.ServerLevel;
@@ -36,8 +36,6 @@ public final class HomingProjectileBehavior {
     private HomingProjectileBehavior() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onBulletCreate(@Nullable LivingEntity shooter, Projectile bullet, double torque,
                                       double torqueLerpRate, @Nullable Entity target) {
         if (target == null || !(bullet instanceof FireControlProjectileState holder)) {
@@ -60,8 +58,6 @@ public final class HomingProjectileBehavior {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onBulletTick(Projectile bullet) {
         if (!(bullet instanceof FireControlProjectileState holder)) {
             return;
@@ -100,8 +96,6 @@ public final class HomingProjectileBehavior {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Entity findTarget(Entity bullet, FireControlBulletData state) {
         Level level = bullet.level();
         if (state.targetUuid != null && level instanceof ServerLevel serverLevel) {
@@ -119,8 +113,6 @@ public final class HomingProjectileBehavior {
     /**
      * modified from Godot's Vector3.slerp with Rodrigues rotation
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec3 slerp(Vec3 start, Vec3 end, double percent) {
         double startLengthSqr = start.lengthSqr();
         double endLengthSqr = end.lengthSqr();
@@ -145,8 +137,6 @@ public final class HomingProjectileBehavior {
         return rotated.scale(resultLength / startLength);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double angleTo(Vec3 start, Vec3 end) {
         return Math.atan2(start.cross(end).length(), start.dot(end));
     }

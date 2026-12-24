@@ -34,22 +34,16 @@ public final class ShieldVanillaDamageSystem implements IEventHandler {
     private ShieldVanillaDamageSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(INSTANCE, EventType.LIVING_ATTACK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":shield_vanilla_damage";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.LIVING_ATTACK_EVENT && event instanceof ILivingAttackEvent attackEvent) {
@@ -57,8 +51,6 @@ public final class ShieldVanillaDamageSystem implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onLivingAttack(ILivingAttackEvent event) {
         LivingEntity victim = event.getEntity();
         if (victim.level().isClientSide()) {

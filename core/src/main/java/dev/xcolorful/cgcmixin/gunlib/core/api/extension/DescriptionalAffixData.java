@@ -29,8 +29,6 @@ public final class DescriptionalAffixData {
         this.replace = replace;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable DescriptionalAffixData fromJson(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -45,27 +43,19 @@ public final class DescriptionalAffixData {
                 readLines(object, "replace"));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable List<String> readLines(JsonObject object, String key) {
         String[] array = ExtensionJson.getStringArray(object, key, null);
         return array == null ? null : List.of(array);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<List<String>> getBefore() {
         return Optional.ofNullable(this.before);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<List<String>> getAfter() {
         return Optional.ofNullable(this.after);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<List<String>> getReplace() {
         return Optional.ofNullable(this.replace);
     }

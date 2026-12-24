@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.gunlib.core.api.block.BlockTag;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.core.api.resource.data.tag.RaytraceType;
 import net.minecraft.core.registries.Registries;
@@ -25,8 +26,8 @@ import java.util.function.Predicate;
 @PureAiGenerated(comments = {"CGC 适配版：默认忽略标签 #tacz:bullet_ignore 映射为 CGC 穿透标签，未匹配时回退 CGC 全局方块过滤"})
 public final class RaytraceControlData {
 
-    private static final String DEFAULT_IGNORE = "#tacz:bullet_ignore";
-    private static final ResourceLocation TACZ_BULLET_IGNORE = Objects.requireNonNull(ResourceLocation.tryParse("tacz:bullet_ignore"));
+    private static final String DEFAULT_IGNORE = "#" + BlockTag.TACZ_BULLET_IGNORE;
+    private static final ResourceLocation TACZ_BULLET_IGNORE = BlockTag.TACZ_BULLET_IGNORE;
 
     private final String[] ignores;
     private final String[] obstructs;
@@ -40,8 +41,6 @@ public final class RaytraceControlData {
         this.obstructMatchers = compile(obstructs);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable RaytraceControlData fromJson(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -55,14 +54,10 @@ public final class RaytraceControlData {
         return new RaytraceControlData(ignores, obstructs);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<String> getIgnoreList() {
         return List.of(this.ignores);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<String> getObstructList() {
         return List.of(this.obstructs);
     }
@@ -70,8 +65,6 @@ public final class RaytraceControlData {
     /**
      * 按 obstructs > ignores > CGC 默认过滤 的顺序判定方块是否应被射线忽略
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean shouldIgnore(BlockState state, Predicate<BlockState> fallback) {
         for (Matcher matcher : this.obstructMatchers) {
             if (matcher.matches(state)) {
@@ -93,20 +86,20 @@ public final class RaytraceControlData {
                 continue;
             }
             if (entry.charAt(0) == '#') {
-                ResourceLocation id = ResourceLocation.tryParse(entry.substring(1));
-                if (id == null) {
+                var location = ResourceLocation.tryParse(entry.substring(1));
+                if (location == null) {
                     continue;
                 }
-                TagKey<Block> tag = id.equals(TACZ_BULLET_IGNORE)
+                TagKey<Block> tag = location.equals(TACZ_BULLET_IGNORE)
                         ? RaytraceType.BLOCK.getProjectilePassthrough()
-                        : TagKey.create(Registries.BLOCK, id);
+                        : TagKey.create(Registries.BLOCK, location);
                 result.add(new Matcher(tag, null));
             } else {
-                ResourceLocation id = ResourceLocation.tryParse(entry);
-                if (id == null) {
+                var location = ResourceLocation.tryParse(entry);
+                if (location == null) {
                     continue;
                 }
-                result.add(new Matcher(null, id));
+                result.add(new Matcher(null, location));
             }
         }
         return List.copyOf(result);
@@ -114,15 +107,15 @@ public final class RaytraceControlData {
 
     @NeedHumanReview
     @PureAiGenerated
-    private record Matcher(@Nullable TagKey<Block> tag, @Nullable ResourceLocation blockId) {
+    private record Matcher(@Nullable TagKey<Block> tag, @Nullable ResourceLocation blockLocation) {
         boolean matches(BlockState state) {
             if (this.tag != null) {
                 return state.is(this.tag);
             }
-            if (this.blockId == null) {
+            if (this.blockLocation == null) {
                 return false;
             }
-            Block block = CustomGun.getMcRegistry().getBlock(this.blockId);
+            Block block = CustomGun.getMcRegistry().getBlock(this.blockLocation);
             return block != null && state.is(block);
         }
     }

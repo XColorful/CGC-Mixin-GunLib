@@ -51,8 +51,6 @@ public final class HitParticleData {
         this.aaaParticleData = aaaParticleData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable HitParticleData[] fromJsonArray(@Nullable JsonElement element, String path) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -73,8 +71,6 @@ public final class HitParticleData {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static HitParticleData fromJsonObject(JsonObject object, String path) {
         String particleId = ExtensionJson.getString(object, "particle_id", "minecraft:explosion");
         double dx = ExtensionJson.getDouble(object, "dx", 0.0D);
@@ -96,14 +92,10 @@ public final class HitParticleData {
                 adaptiveBlockParticle, aaaParticle, aaaParticleData);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getParticleId() {
         return ResourceLocation.tryParse(this.particleId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ParticleOptions getParticle() {
         if (this.particle == null && !this.particleError) {
             try {
@@ -118,56 +110,38 @@ public final class HitParticleData {
         return this.particle;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getDX() {
         return this.dx;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getDY() {
         return this.dy;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getDZ() {
         return this.dz;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getSpeed() {
         return this.speed;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getCount() {
         return this.count;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isExplosiveParticleAlternate() {
         return this.explosiveParticleAlternate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Boolean isAdaptiveBlockParticle() {
         return this.adaptiveBlockParticle;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Boolean isAaaParticle() {
         return this.aaaParticle;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable AAAParticleData getAaaParticleData() {
         return this.aaaParticleData;
     }
@@ -175,8 +149,6 @@ public final class HitParticleData {
     /**
      * 该条目在当前 AAA Particles 安装状态与实际事件下是否生效
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isActivated(boolean isExplosionEvent) {
         Boolean isAaa = this.aaaParticle;
         boolean installed = AaaParticleProxy.isInstalled();

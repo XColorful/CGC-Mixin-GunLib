@@ -29,26 +29,24 @@ public final class AttributeModifierData {
 
     private static final String DEFAULT_NAME = "Gun / Attachment";
 
-    private final ResourceLocation attributeId;
+    private final ResourceLocation attributeLocation;
     private final UUID modifierId;
     private final String modifierName;
     private final double amount;
     private final AttributeModifier.Operation operation;
 
-    private AttributeModifierData(ResourceLocation attributeId,
+    private AttributeModifierData(ResourceLocation attributeLocation,
                                   UUID modifierId,
                                   String modifierName,
                                   double amount,
                                   AttributeModifier.Operation operation) {
-        this.attributeId = attributeId;
+        this.attributeLocation = attributeLocation;
         this.modifierId = modifierId;
         this.modifierName = modifierName;
         this.amount = amount;
         this.operation = operation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<AttributeModifierData> fromJsonArray(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return List.of();
@@ -69,19 +67,15 @@ public final class AttributeModifierData {
         return List.copyOf(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static AttributeModifierData fromJsonObject(JsonObject object, String path) {
-        ResourceLocation attributeId = parseResourceLocation(requireString(object, "attribute", path), path + ".attribute");
+        var attributeLocation = parseResourceLocation(requireString(object, "attribute", path), path + ".attribute");
         UUID modifierId = parseUuid(requireString(object, "id", path), path + ".id");
         String modifierName = optionalString(object, "name", DEFAULT_NAME, path + ".name");
         double amount = readAmount(object, path + ".amount");
         AttributeModifier.Operation operation = readOperation(object, path + ".operation");
-        return new AttributeModifierData(attributeId, modifierId, modifierName, amount, operation);
+        return new AttributeModifierData(attributeLocation, modifierId, modifierName, amount, operation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String requireString(JsonObject object, String key, String path) {
         if (!ExtensionJson.hasValue(object, key)) {
             throw new IllegalArgumentException(path + "." + key + " is required");
@@ -93,8 +87,6 @@ public final class AttributeModifierData {
         return element.getAsString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String optionalString(JsonObject object, String key, String defaultValue, String path) {
         if (!ExtensionJson.hasValue(object, key)) {
             return defaultValue;
@@ -106,8 +98,6 @@ public final class AttributeModifierData {
         return element.getAsString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double readAmount(JsonObject object, String path) {
         if (!ExtensionJson.hasValue(object, "amount")) {
             throw new IllegalArgumentException(path + " is required");
@@ -128,8 +118,6 @@ public final class AttributeModifierData {
         throw new IllegalArgumentException(path + " must be a number");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static AttributeModifier.Operation readOperation(JsonObject object, String path) {
         if (!ExtensionJson.hasValue(object, "operation")) {
             return AttributeModifier.Operation.ADDITION;
@@ -145,18 +133,14 @@ public final class AttributeModifierData {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ResourceLocation parseResourceLocation(String value, String path) {
-        ResourceLocation location = ResourceLocation.tryParse(value);
+        var location = ResourceLocation.tryParse(value);
         if (location == null) {
             throw new IllegalArgumentException(path + " is not a valid resource location: " + value);
         }
         return location;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static UUID parseUuid(String value, String path) {
         try {
             return UUID.fromString(value);
@@ -165,32 +149,22 @@ public final class AttributeModifierData {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getAttributeId() {
-        return this.attributeId;
+        return this.attributeLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public UUID getModifierId() {
         return this.modifierId;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getModifierName() {
         return this.modifierName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getAmount() {
         return this.amount;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public AttributeModifier.Operation getOperation() {
         return this.operation;
     }
@@ -198,14 +172,10 @@ public final class AttributeModifierData {
     /**
      * 解析目标属性，未知属性返回 {@code null}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Attribute resolveAttribute() {
-        return EntityUtils._Attribute.resolveAttributeLocation(this.attributeId);
+        return EntityUtils._Attribute.resolveAttributeLocation(this.attributeLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public AttributeModifier createModifier() {
         return new AttributeModifier(this.modifierId, this.modifierName, this.amount, this.operation);
     }

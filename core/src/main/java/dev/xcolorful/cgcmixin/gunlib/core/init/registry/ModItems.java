@@ -27,8 +27,6 @@ public final class ModItems {
     private ModItems() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(Object registrarHook) {
         ITEMS.registerAll(registrarHook);
     }

@@ -34,75 +34,67 @@ public final class GunVariantRegistry {
 
     private static final String MERGED_PRIORITY = "MERGED";
 
-    private static volatile Map<ResourceLocation, GunAmmoVariantSet> byGunId = Collections.emptyMap();
+    private static volatile Map<ResourceLocation, GunAmmoVariantSet> byGunLocation = Collections.emptyMap();
 
     private GunVariantRegistry() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<ResourceLocation, GunAmmoVariantSet> all() {
-        return Collections.unmodifiableMap(byGunId);
+        return Collections.unmodifiableMap(byGunLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static @Nullable GunAmmoVariantSet getByGunId(@Nullable ResourceLocation gunId) {
-        return gunId == null ? null : byGunId.get(gunId);
+    public static @Nullable GunAmmoVariantSet getByGunLocation(@Nullable ResourceLocation gunLocation) {
+        return gunLocation == null ? null : byGunLocation.get(gunLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isEnabledFor(ItemStack gun) {
-        Map<ResourceLocation, GunAmmoVariantSet> current = byGunId;
+        Map<ResourceLocation, GunAmmoVariantSet> current = byGunLocation;
         return Gunsmith.getGunInfo(gun)
-                .map(GunInfo::gunId)
+                .map(GunInfo::gunLocation)
                 .filter(current::containsKey)
                 .isPresent();
     }
 
     /**
-     * 用完整的变体集合重新生成「枪械 ID -> 生效集合」映射（对应上游 mergeByGunId）
+     * 用完整的变体集合重新生成「枪械 ID -> 生效集合」映射（对应上游 mergeByGunLocation）
      */
-    @NeedHumanReview
-    @PureAiGenerated
-    public static void mergeByGunId(Collection<GunAmmoVariantSet> data) {
-        Map<ResourceLocation, List<GunAmmoVariantSet>> unmergedByGunIdPass0 = new HashMap<>();
+    public static void mergeByGunLocation(Collection<GunAmmoVariantSet> data) {
+        Map<ResourceLocation, List<GunAmmoVariantSet>> unmergedByGunLocationPass0 = new HashMap<>();
         for (GunAmmoVariantSet entry : data) {
-            for (ResourceLocation gunId : entry.allGunIds()) {
-                unmergedByGunIdPass0.computeIfAbsent(gunId, id -> new ArrayList<>(4)).add(entry);
+            for (var gunLocation : entry.allGunLocations()) {
+                unmergedByGunLocationPass0.computeIfAbsent(gunLocation, id -> new ArrayList<>(4)).add(entry);
             }
         }
-        Map<ResourceLocation, Set<GunAmmoVariantSet>> unmergedByGunIdPass1 = new HashMap<>();
-        for (List<GunAmmoVariantSet> pass0 : unmergedByGunIdPass0.values()) {
-            Set<ResourceLocation> allGunIds = pass0.stream()
-                    .map(GunAmmoVariantSet::allGunIds)
+        Map<ResourceLocation, Set<GunAmmoVariantSet>> unmergedByGunLocationPass1 = new HashMap<>();
+        for (List<GunAmmoVariantSet> pass0 : unmergedByGunLocationPass0.values()) {
+            Set<ResourceLocation> allGunLocations = pass0.stream()
+                    .map(GunAmmoVariantSet::allGunLocations)
                     .flatMap(Collection::stream)
                     .collect(Collectors.toUnmodifiableSet());
-            for (ResourceLocation gunId : allGunIds) {
-                unmergedByGunIdPass1.computeIfAbsent(gunId, id -> new HashSet<>()).addAll(pass0);
+            for (var gunLocation : allGunLocations) {
+                unmergedByGunLocationPass1.computeIfAbsent(gunLocation, id -> new HashSet<>()).addAll(pass0);
             }
         }
-        Map<ResourceLocation, List<GunAmmoVariantSet>> unmergedByGunIdPass2 = new HashMap<>();
-        unmergedByGunIdPass1.forEach((gunId, set) -> unmergedByGunIdPass2.put(gunId, new ArrayList<>(set)));
+        Map<ResourceLocation, List<GunAmmoVariantSet>> unmergedByGunLocationPass2 = new HashMap<>();
+        unmergedByGunLocationPass1.forEach((gunLocation, set) -> unmergedByGunLocationPass2.put(gunLocation, new ArrayList<>(set)));
 
         Map<ResourceLocation, GunAmmoVariantSet> finalMap = new HashMap<>();
         Map<ResourceLocation, GunAmmoVariantSet> cache = new HashMap<>();
 
-        unmergedByGunIdPass2.forEach((gunId, sets) -> {
+        unmergedByGunLocationPass2.forEach((gunLocation, sets) -> {
             if (sets.size() == 1) {
-                finalMap.put(gunId, sets.get(0));
+                finalMap.put(gunLocation, sets.get(0));
                 return;
             }
-            GunAmmoVariantSet cached = cache.get(gunId);
+            GunAmmoVariantSet cached = cache.get(gunLocation);
             if (cached != null) {
-                finalMap.put(gunId, cached);
+                finalMap.put(gunLocation, cached);
                 return;
             }
 
             List<GunAmmoVariantSet> sortedSets = new ArrayList<>(sets);
-            GunVariantSorting.sortChecked(sortedSets, gunId::toString);
-            var masterId = sortedSets.get(0).masterId();
+            GunVariantSorting.sortChecked(sortedSets, gunLocation::toString);
+            var masterLocation = sortedSets.get(0).masterLocation();
 
             Set<String> sortedPartNames = new LinkedHashSet<>();
             for (GunAmmoVariantSet set : sortedSets) {
@@ -121,7 +113,7 @@ public final class GunVariantRegistry {
             Map<String, GunAmmoVariantSet.Part> mergedParts = new HashMap<>();
             unmergedPartMap.forEach((name, parts) -> {
                 List<GunAmmoVariantSet.Part> sortedParts = new ArrayList<>(parts);
-                GunVariantSorting.sortChecked(sortedParts, () -> "%s:%s".formatted(gunId, name));
+                GunVariantSorting.sortChecked(sortedParts, () -> "%s:%s".formatted(gunLocation, name));
                 Map<Object, GunAmmoVariantSet.Variant> uniqueVariants = new LinkedHashMap<>();
                 for (GunAmmoVariantSet.Part part : sortedParts) {
                     for (GunAmmoVariantSet.Variant variant : part.variants()) {
@@ -137,15 +129,15 @@ public final class GunVariantRegistry {
                     .filter(Objects::nonNull)
                     .toList();
             GunAmmoVariantSet mergedVariantSet =
-                    new GunAmmoVariantSet(mergedPartList, MERGED_PRIORITY, masterId);
-            finalMap.put(gunId, mergedVariantSet);
+                    new GunAmmoVariantSet(mergedPartList, MERGED_PRIORITY, masterLocation);
+            finalMap.put(gunLocation, mergedVariantSet);
 
-            for (ResourceLocation id : mergedVariantSet.allGunIds()) {
-                cache.put(id, mergedVariantSet);
+            for (var mergedGunLocation : mergedVariantSet.allGunLocations()) {
+                cache.put(mergedGunLocation, mergedVariantSet);
             }
         });
 
-        byGunId = finalMap;
+        byGunLocation = finalMap;
     }
 
     /**
@@ -153,11 +145,9 @@ public final class GunVariantRegistry {
      * <p>
      * 对应上游 {@code injectGunDisplayInstanceRedirectingDataToClient} 构造的映射。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<ResourceLocation, List<ResourceLocation>> buildDisplayRedirectionMap() {
         Map<ResourceLocation, List<ResourceLocation>> result = new LinkedHashMap<>();
-        byGunId.forEach((gunId, set) -> {
+        byGunLocation.forEach((gunLocation, set) -> {
             if (set == null || set.parts().isEmpty()) {
                 return;
             }
@@ -165,14 +155,16 @@ public final class GunVariantRegistry {
             if (firstPart.variants().isEmpty()) {
                 return;
             }
-            ResourceLocation master = set.masterId().orElseGet(() ->
-                    firstPart.variants().get(0).getGunIds().stream().findFirst().orElse(null));
+            var master = set.masterLocation();
+            if (master == null) {
+                master = firstPart.variants().get(0).getGunLocations().stream().findFirst().orElse(null);
+            }
             if (master == null) {
                 return;
             }
-            List<ResourceLocation> ids = new ArrayList<>(set.allGunIds().size() + 1);
+            List<ResourceLocation> ids = new ArrayList<>(set.allGunLocations().size() + 1);
             ids.add(master);
-            ids.addAll(set.allGunIds());
+            ids.addAll(set.allGunLocations());
             result.put(master, ids.subList(1, ids.size()));
         });
         return result;

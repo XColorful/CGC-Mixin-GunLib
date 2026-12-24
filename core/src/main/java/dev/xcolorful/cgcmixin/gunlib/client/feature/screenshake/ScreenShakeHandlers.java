@@ -27,8 +27,6 @@ public final class ScreenShakeHandlers {
     private ScreenShakeHandlers() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ScreenShakeHandler next() {
         ScreenShakeHandler handler = INSTANCES[next];
         handler.clear();
@@ -36,14 +34,10 @@ public final class ScreenShakeHandlers {
         return handler;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<ScreenShakeHandler> all() {
         return Arrays.asList(INSTANCES);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void tickAll() {
         for (ScreenShakeHandler handler : INSTANCES) {
             handler.tick();

@@ -28,8 +28,6 @@ public final class ScriptLuaUtil {
     private ScriptLuaUtil() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LuaValue[] coerceArray(Object... objects) {
         if (objects == null) {
             return new LuaValue[0];
@@ -41,14 +39,10 @@ public final class ScriptLuaUtil {
         return values;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Varargs varargsOf(Object... objects) {
         return LuaValue.varargsOf(coerceArray(objects));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Varargs varargsWithPrefix(Object prefix, Object... params) {
         if (params == null || params.length == 0) {
             return CoerceJavaToLua.coerce(prefix);
@@ -61,8 +55,6 @@ public final class ScriptLuaUtil {
         return LuaValue.varargsOf(values);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Varargs varargsWithPrefixAndCounter(Object prefix, int counter, Object... params) {
         if (params == null || params.length == 0) {
             return LuaValue.varargsOf(new LuaValue[]{CoerceJavaToLua.coerce(prefix), LuaValue.valueOf(counter)});
@@ -76,8 +68,6 @@ public final class ScriptLuaUtil {
         return LuaValue.varargsOf(values);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LuaFunction checkFunction(LuaValue value) {
         if (value == null || !value.isfunction()) {
             return null;
@@ -85,8 +75,6 @@ public final class ScriptLuaUtil {
         return value.checkfunction();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static JsonElement lua2json(LuaValue value) {
         if (value == null || value.isnil()) {
             return JsonNull.INSTANCE;
@@ -140,8 +128,6 @@ public final class ScriptLuaUtil {
         return JsonNull.INSTANCE;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isArray(LuaTable table) {
         for (LuaValue key : table.keys()) {
             if (!key.isint()) {
@@ -154,8 +140,6 @@ public final class ScriptLuaUtil {
     /**
      * 把 Lua 表转为 JSON 数组：数组表直接转换，单个对象表包装为单元素数组
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static JsonArray luaToJsonArray(LuaValue value) {
         JsonElement element = lua2json(value);
         if (element.isJsonArray()) {
@@ -168,8 +152,6 @@ public final class ScriptLuaUtil {
         return array;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LuaTable tableOf(Object... keyValues) {
         LuaTable table = new LuaTable();
         for (int i = 0; i + 1 < keyValues.length; i += 2) {
@@ -178,8 +160,6 @@ public final class ScriptLuaUtil {
         return table;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Object luaToJava(LuaValue value, Class<?> type) {
         return CoerceLuaToJava.coerce(value, type);
     }
@@ -187,8 +167,6 @@ public final class ScriptLuaUtil {
     /**
      * F26 将脚本返回值转换为指定 Java 类型；转换失败时返回 fallback
      */
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("unchecked")
     public static <T> T coerceResult(LuaValue result, Class<T> type, T fallback) {
         if (result == null || result.isnil()) {

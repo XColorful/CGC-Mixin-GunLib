@@ -21,8 +21,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(GameRenderer.class)
 public abstract class GameRendererFovClientMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getFov", at = @At("RETURN"))
     private void cgcm$captureWorldFov(Camera camera, float partialTicks, boolean useFovSetting,
                                       CallbackInfoReturnable<Double> cir) {

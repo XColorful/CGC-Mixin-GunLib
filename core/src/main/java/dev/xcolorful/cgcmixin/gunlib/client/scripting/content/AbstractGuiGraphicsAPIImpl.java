@@ -19,8 +19,6 @@ public abstract class AbstractGuiGraphicsAPIImpl implements GuiGraphicsAPI {
     protected final Deque<Style> styles = new ArrayDeque<>();
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void push_format(String chat_formatting) {
         ChatFormatting formatObj;
         try {
@@ -38,22 +36,16 @@ public abstract class AbstractGuiGraphicsAPIImpl implements GuiGraphicsAPI {
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void push_style(Style style) {
         var base = styles.isEmpty() ? Style.EMPTY : styles.peek();
         styles.push(style.applyTo(base));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void pop_style() {
         styles.poll();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Component parseText(String text) {
         var component = Component.translatable(text);
         return styles.isEmpty()
@@ -61,8 +53,6 @@ public abstract class AbstractGuiGraphicsAPIImpl implements GuiGraphicsAPI {
                 : component.setStyle(styles.peek());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ResourceLocation parseTexture(String id) {
         var location = ResourceLocation.tryParse(id);
         if (location == null) {

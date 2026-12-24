@@ -35,7 +35,7 @@ import java.util.function.Function;
 })
 public final class PotionEffectData {
 
-    private final ResourceLocation effectId;
+    private final ResourceLocation effectLocation;
     private final int duration;
     private final int level;
     private final boolean ambient;
@@ -47,7 +47,7 @@ public final class PotionEffectData {
     private final @Nullable Integer areaCloudLevel;
     private final @Nullable Float areaCloudChance;
 
-    private PotionEffectData(ResourceLocation effectId,
+    private PotionEffectData(ResourceLocation effectLocation,
                              int duration,
                              int level,
                              boolean ambient,
@@ -58,7 +58,7 @@ public final class PotionEffectData {
                              boolean force,
                              @Nullable Integer areaCloudLevel,
                              @Nullable Float areaCloudChance) {
-        this.effectId = effectId;
+        this.effectLocation = effectLocation;
         this.duration = duration;
         this.level = level;
         this.ambient = ambient;
@@ -71,8 +71,6 @@ public final class PotionEffectData {
         this.areaCloudChance = areaCloudChance;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<PotionEffectData> fromJsonArray(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return List.of();
@@ -93,15 +91,13 @@ public final class PotionEffectData {
         return List.copyOf(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static PotionEffectData fromJsonObject(JsonObject object, String path) {
         String effectIdRaw = ExtensionJson.getString(object, "effect_id", null);
         if (effectIdRaw == null) {
             throw new IllegalArgumentException(path + ".effect_id is required");
         }
-        ResourceLocation effectId = ResourceLocation.tryParse(effectIdRaw);
-        if (effectId == null) {
+        var effectLocation = ResourceLocation.tryParse(effectIdRaw);
+        if (effectLocation == null) {
             throw new IllegalArgumentException(path + ".effect_id must be a valid resource location");
         }
         int duration = ExtensionJson.getInt(object, "duration", 20);
@@ -118,22 +114,20 @@ public final class PotionEffectData {
         @Nullable Float areaCloudChance = ExtensionJson.hasValue(object, "area_cloud_chance")
                 ? ExtensionJson.getFloat(object, "area_cloud_chance", chance)
                 : null;
-        return new PotionEffectData(effectId, duration, level, ambient, visible, showIcon, chance,
+        return new PotionEffectData(effectLocation, duration, level, ambient, visible, showIcon, chance,
                 maxStackLevel, force, areaCloudLevel, areaCloudChance);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable PotionEffectData load(CompoundTag tag) {
         if (!tag.contains("effect_id", Tag.TAG_STRING)) {
             return null;
         }
-        ResourceLocation effectId = ResourceLocation.tryParse(tag.getString("effect_id"));
-        if (effectId == null) {
+        var effectLocation = ResourceLocation.tryParse(tag.getString("effect_id"));
+        if (effectLocation == null) {
             return null;
         }
         return new PotionEffectData(
-                effectId,
+                effectLocation,
                 tag.getInt("duration"),
                 tag.getInt("level"),
                 tag.getBoolean("is_ambient"),
@@ -146,11 +140,9 @@ public final class PotionEffectData {
                 tag.contains("area_cloud_chance") ? tag.getFloat("area_cloud_chance") : null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
-        tag.putString("effect_id", this.effectId.toString());
+        tag.putString("effect_id", this.effectLocation.toString());
         tag.putInt("duration", this.duration);
         tag.putInt("level", this.level);
         tag.putBoolean("is_ambient", this.ambient);
@@ -168,80 +160,54 @@ public final class PotionEffectData {
         return tag;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getEffectId() {
-        return this.effectId;
+        return this.effectLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable MobEffect getEffect() {
-        return CustomGun.getMcRegistry().getMobEffect(this.effectId);
+        return CustomGun.getMcRegistry().getMobEffect(this.effectLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getDuration() {
         return this.duration;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getLevel() {
         return this.level;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isAmbient() {
         return this.ambient;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isVisible() {
         return this.visible;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean willShowIcon() {
         return this.showIcon;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getChance() {
         return this.chance;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getMaxStackLevel() {
         return this.maxStackLevel;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isUsingForceApplyMethod() {
         return this.force;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getAreaCloudLevel() {
         return Objects.requireNonNullElse(this.areaCloudLevel, this.level);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getAreaCloudChance() {
         return Objects.requireNonNullElse(this.areaCloudChance, this.chance);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void applyTo(LivingEntity target, @Nullable Entity owner) {
         applyTo(target.getRandom(), target::getEffect, target::addEffect,
                 (instance, cause) -> {
@@ -254,15 +220,11 @@ public final class PotionEffectData {
                 owner, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean applyTo(AreaEffectCloud3D cloud) {
         BiConsumer<MobEffectInstance, @Nullable Entity> applyMethod = (instance, entity) -> cloud.addEffect(instance);
         return applyTo(cloud.getRandom(), effect -> null, applyMethod, applyMethod, null, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean applyTo(RandomSource random,
                             Function<MobEffect, @Nullable MobEffectInstance> current,
                             BiConsumer<MobEffectInstance, @Nullable Entity> applyMethod,
@@ -300,8 +262,6 @@ public final class PotionEffectData {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private MobEffectInstance createInstance(MobEffect effect, int level) {
         return new MobEffectInstance(effect, this.duration, Math.max(0, level - 1),
                 this.ambient, this.visible, this.showIcon);

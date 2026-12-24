@@ -40,8 +40,6 @@ public final class FragSystem {
     private FragSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onExplosion(Vec3 hitPos, IGunProjectile iGunProjectile, Entity gunProjectile) {
         GunExplosiveData data = GunsmithLibExtensions.getGunExplosive(iGunProjectile, gunProjectile);
         GunExplosiveFragData fragData = data != null ? data.getFragData() : null;
@@ -57,8 +55,6 @@ public final class FragSystem {
      * @param explicitData               显式破片配置；为 null 时读取枪械配置的破片数据
      * @param triggersScriptModification 是否允许脚本 modify_property 修改 frag_count
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void createFragile(Entity gunProjectile, Vec3 center,
                                      @Nullable GunExplosiveFragData explicitData,
                                      boolean triggersScriptModification) {
@@ -76,8 +72,6 @@ public final class FragSystem {
         spawnFromData(gunProjectile, center, fragData, triggersScriptModification);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void spawnFromData(Entity gunProjectile, Vec3 hitPos,
                                       GunExplosiveFragData fragData,
                                       boolean triggersScriptModification) {
@@ -86,20 +80,20 @@ public final class FragSystem {
         }
         LivingEntity shooter = gunProjectile instanceof Projectile projectile
                 && projectile.getOwner() instanceof LivingEntity le ? le : null;
-        ResourceLocation launcherId = fragData.getConfigId();
-        if (launcherId == null) {
+        var launcherLocation = fragData.getConfigId();
+        if (launcherLocation == null) {
             return;
         }
-        GunIndex launcherIndexPojo = ResourceApi.getGunIndex(launcherId);
-        GunIndexInstance launcherIndex = ResourceApi.getGunIndexInstance(launcherId);
+        GunIndex launcherIndexPojo = ResourceApi.getGunIndex(launcherLocation);
+        GunIndexInstance launcherIndex = ResourceApi.getGunIndexInstance(launcherLocation);
         if (launcherIndexPojo == null || launcherIndex == null) {
             return;
         }
-        ResourceLocation displayLocation = launcherIndexPojo.getDisplayIndexLocation();
+        var displayLocation = launcherIndexPojo.getDisplayIndexLocation();
         if (displayLocation == null) {
-            displayLocation = launcherId;
+            displayLocation = launcherLocation;
         }
-        ResourceLocation ammoLocation = launcherIndex.getGunData().getAmmoLocation();
+        var ammoLocation = launcherIndex.getGunData().getAmmoLocation();
         if (ammoLocation == null) {
             ammoLocation = ResourceTag.NULL_LOCATION;
         }
@@ -112,13 +106,13 @@ public final class FragSystem {
             return;
         }
         RandomSource rng = shooter != null ? shooter.getRandom() : serverLevel.getRandom();
-        ResourceLocation finalAmmoLocation = ammoLocation;
+        var finalAmmoLocation = ammoLocation;
         switch (fragData.getDistribution()) {
             case RANDOM -> {
                 for (int i = 0; i < count; i++) {
                     Vec3 direction = randomDirection(rng);
                     float velocity = (float) fragData.sampleFragVelocity(rng);
-                    spawnFragment(serverLevel, shooter, hitPos, launcherId, displayLocation,
+                    spawnFragment(serverLevel, shooter, hitPos, launcherLocation, displayLocation,
                             finalAmmoLocation, direction, velocity);
                 }
             }
@@ -140,7 +134,7 @@ public final class FragSystem {
                         double yaw = baseYaw + (yi + saltYaw) * stepYaw;
                         Vec3 direction = rot2fwd(pitch, yaw);
                         float velocity = (float) fragData.sampleFragVelocity(rng);
-                        spawnFragment(serverLevel, shooter, hitPos, launcherId, displayLocation,
+                        spawnFragment(serverLevel, shooter, hitPos, launcherLocation, displayLocation,
                                 finalAmmoLocation, direction, velocity);
                     }
                 }
@@ -148,13 +142,11 @@ public final class FragSystem {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void spawnFragment(ServerLevel level, @Nullable LivingEntity shooter, Vec3 spawnPos,
-                                      ResourceLocation launcherId, ResourceLocation displayLocation,
+                                      ResourceLocation launcherLocation, ResourceLocation displayLocation,
                                       ResourceLocation ammoLocation, Vec3 direction, float velocity) {
         GunProjectile frag = GunProjectile.create(ModEntities.GUN_PROJECTILE.get(), level, spawnPos,
-                null, launcherId, displayLocation, ammoLocation);
+                null, launcherLocation, displayLocation, ammoLocation);
         if (shooter != null) {
             frag.setOwner(shooter);
         }
@@ -162,8 +154,6 @@ public final class FragSystem {
         level.addFreshEntity(frag);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec3 randomDirection(RandomSource rng) {
         double x = rng.nextGaussian();
         double y = rng.nextGaussian();
@@ -175,8 +165,6 @@ public final class FragSystem {
         return new Vec3(x / length, y / length, z / length);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec3 rot2fwd(double pitch, double yaw) {
         double cosPitch = Math.cos(pitch);
         return new Vec3(Math.sin(yaw) * cosPitch, Math.sin(pitch), Math.cos(yaw) * cosPitch);

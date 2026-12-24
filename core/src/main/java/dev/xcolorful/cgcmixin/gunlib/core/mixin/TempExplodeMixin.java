@@ -21,8 +21,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = _TempExplode.class, remap = false)
 public abstract class TempExplodeMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "explode", at = @At("HEAD"))
     private static void cgcm$onExplode(Vec3 hitPos, IGunProjectile iGunProjectile, Entity gunProjectile, CallbackInfo ci) {
         // F13 安全距离阻止爆炸时，不与其它 HEAD 注入争抢顺序，直接跳过屏幕震动

@@ -64,8 +64,6 @@ public final class ScriptGunModifierHook implements ICustomEventHandler {
     private ScriptGunModifierHook() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -75,15 +73,11 @@ public final class ScriptGunModifierHook implements ICustomEventHandler {
         register.register(INSTANCE, ShooterGunModifierCacheEvent.class);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":script_gun_modifier_hook";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof ShooterGunModifierCacheEvent cacheEvent) {
@@ -93,8 +87,6 @@ public final class ScriptGunModifierHook implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void applyCacheModifications(ShooterGunModifierCacheEvent event) {
         if (event.getLogicalSide().isClient() || IN_MODIFIER.get()) {
             return;
@@ -141,8 +133,6 @@ public final class ScriptGunModifierHook implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static <T> void apply(ShooterGunModifierCache cache,
                                   AttachmentModifierType type,
                                   String scriptId,
@@ -156,9 +146,9 @@ public final class ScriptGunModifierHook implements ICustomEventHandler {
         if (original == null) {
             return;
         }
-        T value = AmmoScripting.modifyProperty(gun.gunStack(), iLivingShooter, shooter, gun.gunItem(),
+        T value = AmmoScripting.modifyProperty(gun.gunItem(), iLivingShooter, shooter, gun.iGun(),
                 "modify_property", scriptId, valueType, original);
-        value = AttachmentScripting.modifyGunProperty(value, gun.gunItem(), iLivingShooter, gun.gunStack(),
+        value = AttachmentScripting.modifyGunProperty(value, gun.iGun(), iLivingShooter, gun.gunItem(),
                 shooter, "modify_property", scriptId, valueType);
         if (value != null && !value.equals(original)) {
             setter.set(cache, type, value);
@@ -168,8 +158,6 @@ public final class ScriptGunModifierHook implements ICustomEventHandler {
     /**
      * 运行时属性修改：由 GunScriptManager#evalByScript 的混入在枪械脚本计算后调用
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Object modifyRuntimeValue(ItemStack gunItem, GunScriptApi scriptApi,
                                             GunModifierType modifierType, Object value) {
         if (value == null || gunItem == null || gunItem.isEmpty() || scriptApi == null || IN_MODIFIER.get()) {
@@ -204,32 +192,28 @@ public final class ScriptGunModifierHook implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Object modifyFloat(GunInfo gun, GunScriptApi scriptApi,
                                       @Nullable LivingEntity shooter, String scriptId, Object value) {
         if (!(value instanceof Float original)) {
             return value;
         }
         ILivingShooter iLivingShooter = scriptApi.getILivingShooter();
-        Float modified = AmmoScripting.modifyProperty(gun.gunStack(), iLivingShooter, shooter, gun.gunItem(),
+        Float modified = AmmoScripting.modifyProperty(gun.gunItem(), iLivingShooter, shooter, gun.iGun(),
                 "modify_property", scriptId, Float.class, original);
-        modified = AttachmentScripting.modifyGunProperty(modified, gun.gunItem(), iLivingShooter, gun.gunStack(),
+        modified = AttachmentScripting.modifyGunProperty(modified, gun.iGun(), iLivingShooter, gun.gunItem(),
                 shooter, "modify_property", scriptId, Float.class);
         return modified != null ? modified : original;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Object modifyInt(GunInfo gun, GunScriptApi scriptApi,
                                     @Nullable LivingEntity shooter, String scriptId, Object value) {
         if (!(value instanceof Integer original)) {
             return value;
         }
         ILivingShooter iLivingShooter = scriptApi.getILivingShooter();
-        Integer modified = AmmoScripting.modifyProperty(gun.gunStack(), iLivingShooter, shooter, gun.gunItem(),
+        Integer modified = AmmoScripting.modifyProperty(gun.gunItem(), iLivingShooter, shooter, gun.iGun(),
                 "modify_property", scriptId, Integer.class, original);
-        modified = AttachmentScripting.modifyGunProperty(modified, gun.gunItem(), iLivingShooter, gun.gunStack(),
+        modified = AttachmentScripting.modifyGunProperty(modified, gun.iGun(), iLivingShooter, gun.gunItem(),
                 shooter, "modify_property", scriptId, Integer.class);
         return modified != null ? modified : original;
     }

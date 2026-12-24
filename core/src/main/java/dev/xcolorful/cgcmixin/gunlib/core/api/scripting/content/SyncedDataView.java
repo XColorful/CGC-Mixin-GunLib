@@ -15,33 +15,21 @@ import java.util.Objects;
 @SuppressWarnings("unused")
 public interface SyncedDataView {
 
-    @NeedHumanReview
-    @PureAiGenerated
     default int get_int(String key) {
         return Objects.requireNonNull(this.optional_get_int(key), () -> "Int key " + key + " does not exist");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default double get_number(String key) {
         return Objects.requireNonNull(this.optional_get_number(key), () -> "Number key " + key + " does not exist");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     default String get_string(String key) {
         return Objects.requireNonNull(this.optional_get_string(key), () -> "String key " + key + " does not exist");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     Integer optional_get_int(String key);
 
-    @NeedHumanReview
-    @PureAiGenerated
     Double optional_get_number(String key);
 
-    @NeedHumanReview
-    @PureAiGenerated
     String optional_get_string(String key);
 }

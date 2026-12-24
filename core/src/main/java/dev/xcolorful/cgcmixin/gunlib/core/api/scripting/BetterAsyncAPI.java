@@ -13,11 +13,7 @@ import org.luaj.vm2.LuaValue;
 @PureAiGenerated
 public interface BetterAsyncAPI {
 
-    @NeedHumanReview
-    @PureAiGenerated
     void gunsmith_asyncRunDelayed(LuaValue callback, int delayTicks, Object... params);
 
-    @NeedHumanReview
-    @PureAiGenerated
     void gunsmith_asyncRunCycled(LuaValue callback, int period, int count, Object... params);
 }

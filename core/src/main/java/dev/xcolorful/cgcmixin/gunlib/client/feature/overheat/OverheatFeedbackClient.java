@@ -42,8 +42,6 @@ public final class OverheatFeedbackClient implements IEventHandler {
     private OverheatFeedbackClient() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -53,15 +51,11 @@ public final class OverheatFeedbackClient implements IEventHandler {
         register.register(INSTANCE, EventType.PREPARE_CLIENT_TICK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":overheat_feedback_client";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.PREPARE_CLIENT_TICK_EVENT) {
@@ -69,8 +63,6 @@ public final class OverheatFeedbackClient implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onClientTick() {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
@@ -90,7 +82,7 @@ public final class OverheatFeedbackClient implements IEventHandler {
             if (!OverheatFeedbackSystem.isEnabled(gunInfo)) {
                 continue;
             }
-            if (!gunInfo.gunItem().hasOverheatLock(gunItem)) {
+            if (!gunInfo.iGun().hasOverheatLock(gunItem)) {
                 continue;
             }
             if ((gameTime + living.hashCode()) % UPDATE_INTERVAL != 0) {
@@ -100,8 +92,6 @@ public final class OverheatFeedbackClient implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void spawnCooldownSmoke(ClientLevel level, LivingEntity shooter) {
         Vec3 muzzle = Gunsmith.getProximityMuzzlePos(shooter);
         level.addParticle(ParticleTypes.POOF,

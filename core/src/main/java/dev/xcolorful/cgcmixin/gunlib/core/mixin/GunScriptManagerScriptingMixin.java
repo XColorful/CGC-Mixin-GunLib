@@ -26,8 +26,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = GunScriptManager.class, remap = false)
 public abstract class GunScriptManagerScriptingMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "evalByScript", at = @At("RETURN"), cancellable = true, remap = false)
     private void cgcm$modifyRuntimeValue(ItemStack gunItem, GunScriptApi scriptApi,
                                          GunModifierType modifierType, Object value,

@@ -13,15 +13,9 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 @SuppressWarnings("unused")
 public interface SyncedData extends SyncedDataView {
 
-    @NeedHumanReview
-    @PureAiGenerated
     void set_int(String key, int value);
 
-    @NeedHumanReview
-    @PureAiGenerated
     void set_number(String key, double value);
 
-    @NeedHumanReview
-    @PureAiGenerated
     void set_string(String key, String value);
 }

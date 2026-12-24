@@ -12,7 +12,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedHashSet;
 import java.util.Optional;
-import java.util.OptionalDouble;
 import java.util.Set;
 
 /**
@@ -52,8 +51,6 @@ public final class GunExplosiveData {
         this.safetyDistanceFlags = safetyDistanceFlags;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunExplosiveData fromJson(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -76,8 +73,6 @@ public final class GunExplosiveData {
                 preventLoot, fragData, safetyDistance, flags);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double[] parseDoubleArray(JsonObject object, String key) {
         if (!ExtensionJson.hasValue(object, key)) {
             return new double[0];
@@ -98,8 +93,6 @@ public final class GunExplosiveData {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable GunExplosiveFragData parseFragData(JsonObject object) {
         if (!ExtensionJson.hasValue(object, "fragments")) {
             return null;
@@ -112,8 +105,6 @@ public final class GunExplosiveData {
                 "gunsmithlib_extension.gun_explosive.fragments");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Set<SafetyDistanceFlag> parseSafetyFlags(JsonObject object) {
         if (!ExtensionJson.hasValue(object, "safety_distance_flags")) {
             return Set.of(SafetyDistanceFlag.PREVENTS_PROXIMITY_FUSE);
@@ -131,76 +122,50 @@ public final class GunExplosiveData {
         return Set.copyOf(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double[] getAirburstDistances() {
         return this.airburstDistances.clone();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getAirburstDistanceCount() {
         return this.airburstDistances.length;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getAirburstDistancesDistribution() {
         return this.airburstDistancesDistribution;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public OptionalDouble getAirburstRangefinderMaxDistance() {
-        return this.airburstRangefinderMaxDistance == null
-                ? OptionalDouble.empty()
-                : OptionalDouble.of(this.airburstRangefinderMaxDistance);
+    public @Nullable Double getAirburstRangefinderMaxDistance() {
+        return this.airburstRangefinderMaxDistance;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getProximityFuseDistance() {
         return this.proximityFuseDistance;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean willPreventDestroyingLootItems() {
         return this.preventDestroyingLootItems;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable GunExplosiveFragData getFragData() {
         return this.fragData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getSafetyDistance() {
         return this.safetyDistance;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Set<SafetyDistanceFlag> getSafetyDistanceFlags() {
         return this.safetyDistanceFlags;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean hasSafetyDistanceFlag(SafetyDistanceFlag flag) {
         return this.safetyDistanceFlags.contains(flag);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunExplosiveData> fromGun(GunInfo gun) {
         return Optional.ofNullable(GunsmithLibExtensions.getGunExplosive(gun.index().getGunData()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunExplosiveData> fromGun(ItemStack stack) {
         return Gunsmith.getGunInfo(stack).flatMap(GunExplosiveData::fromGun);
     }

@@ -16,8 +16,6 @@ public interface Papi extends Function<ItemStack, String> {
 
     String FALLBACK_TEXT = "-";
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     String apply(ItemStack stack);
 }

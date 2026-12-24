@@ -37,8 +37,6 @@ public abstract class LivingEntityForceEffectMixin implements MobEffectForceAppl
     @Shadow
     protected abstract void onEffectUpdated(MobEffectInstance effect, boolean forced, @Nullable Entity cause);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void cgcm$forceAddEffectPrime(MobEffectInstance effect, @Nullable Entity cause) {
         LivingEntity self = (LivingEntity) (Object) this;

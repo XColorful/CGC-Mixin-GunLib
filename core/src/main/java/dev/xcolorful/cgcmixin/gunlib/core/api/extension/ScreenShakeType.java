@@ -16,8 +16,6 @@ public enum ScreenShakeType {
     IMPACT,
     EXPLOSION;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<ScreenShakeEntryData> get(ScreenShakeData data) {
         if (data == null) {
             return Optional.empty();
@@ -30,8 +28,6 @@ public enum ScreenShakeType {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ScreenShakeType fromNetworkId(int id) {
         ScreenShakeType[] values = values();
         return id >= 0 && id < values.length ? values[id] : SHOOT;

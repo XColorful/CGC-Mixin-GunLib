@@ -6,7 +6,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.GunInfo;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.Gunsmith;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.explosive.AirburstSystem;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.C2SMessageSelectAirburst;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.explosive.C2SMessageSelectAirburst;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.core.api.event.CustomEventType;
 import dev.xcolorful.customgun.core.api.event.ICustomEvent;
@@ -33,8 +33,6 @@ public final class AirburstSelectClientSystem implements ICustomEventHandler {
     private AirburstSelectClientSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -43,15 +41,11 @@ public final class AirburstSelectClientSystem implements ICustomEventHandler {
         CustomGun.getEventRegister().register(INSTANCE, ShooterSwitchFireModeEvent.class);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":airburst_select_client";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof ShooterSwitchFireModeEvent switchEvent && switchEvent.getLogicalSide().isClient()) {
@@ -59,15 +53,13 @@ public final class AirburstSelectClientSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onClientSwitchFireMode(ShooterSwitchFireModeEvent event) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || player.isSpectator()) {
             return;
         }
-        ItemStack gunStack = event.getGunItem();
-        GunInfo gun = Gunsmith.getGunInfo(gunStack).orElse(null);
+        ItemStack gunItem = event.getGunItem();
+        GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);
         if (gun == null) {
             return;
         }
@@ -76,12 +68,12 @@ public final class AirburstSelectClientSystem implements ICustomEventHandler {
             return;
         }
         event.setCanceled(true);
-        int next = (AirburstSystem.getSelectedDistanceIndex(gunStack) + 1) % count;
-        AirburstSystem.setSelectedDistanceIndex(gunStack, next);
+        int next = (AirburstSystem.getSelectedDistanceIndex(gunItem) + 1) % count;
+        AirburstSystem.setSelectedDistanceIndex(gunItem, next);
         if (AirburstSystem.isAirburstRangefinderSupported(gun)) {
             ExplosiveSoundClient.playComputerButtonSound();
         } else {
-            ExplosiveSoundClient.playFireSelectSound(gunStack);
+            ExplosiveSoundClient.playFireSelectSound(gunItem);
         }
         SendUtils.sendMessageToServer(new C2SMessageSelectAirburst(next));
     }

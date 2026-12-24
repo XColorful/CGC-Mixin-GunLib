@@ -30,8 +30,6 @@ public final class GunsmithLibLuaLibrary {
     private GunsmithLibLuaLibrary() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Map<String, Object> buildConstants() {
         Map<String, Object> map = new HashMap<>();
         map.put("GUNSMITHLIB_INSTALLED", GunsmithLibScriptingConstants.GUNSMITHLIB_INSTALLED);
@@ -50,8 +48,6 @@ public final class GunsmithLibLuaLibrary {
         return map;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void install(LuaValue env) {
         if (env == null) {
             return;
@@ -63,8 +59,6 @@ public final class GunsmithLibLuaLibrary {
         GunsmithLibStdlib.install(env);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void installCallbackFunctions(LuaValue env) {
         installCallbackFunction(env, "gunsmithlib_register_callback", args -> {
             String name = args.checkjstring(1);
@@ -89,8 +83,6 @@ public final class GunsmithLibLuaLibrary {
         LuaValue invoke(Varargs args);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void installCallbackFunction(LuaValue env, String name, CallbackBody body) {
         env.set(name, new VarArgFunction() {
             @Override

@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = _AssetsInstanceManager.class, remap = false)
 public abstract class AssetsInstanceManagerMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "reload", at = @At("RETURN"), remap = false)
     private static void cgcm$refreshDisplayRedirections(CallbackInfo ci) {
         GunDisplayRedirection.applyCurrent();

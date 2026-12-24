@@ -30,8 +30,6 @@ public final class ScreenShakeData {
         this.onExplosion = onExplosion;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ScreenShakeData fromJson(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -47,26 +45,18 @@ public final class ScreenShakeData {
                 ScreenShakeEntryData.fromJson(object.get("on_explosion"), "gunsmithlib_extension.screen_shake.on_explosion"));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<ScreenShakeEntryData> getOnShoot() {
         return Optional.ofNullable(this.onShoot);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<ScreenShakeEntryData> getOnHit() {
         return Optional.ofNullable(this.onHit);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<ScreenShakeEntryData> getOnImpact() {
         return Optional.ofNullable(this.onImpact);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<ScreenShakeEntryData> getOnExplosionRaw() {
         return Optional.ofNullable(this.onExplosion);
     }
@@ -74,8 +64,6 @@ public final class ScreenShakeData {
     /**
      * 爆炸条目为空时回退到 {@link #getOnImpact()}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<ScreenShakeEntryData> getOnExplosion() {
         return getOnExplosionRaw().or(this::getOnImpact);
     }

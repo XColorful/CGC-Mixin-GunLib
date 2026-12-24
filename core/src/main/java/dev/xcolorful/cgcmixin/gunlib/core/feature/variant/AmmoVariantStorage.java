@@ -30,8 +30,6 @@ public record AmmoVariantStorage(
     public static final String PDK = "gunsmithlib:ammo_variant_storage";
     public static final AmmoVariantStorage DEFAULT = new AmmoVariantStorage(Collections.emptyMap());
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static AmmoVariantStorage of(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         if (tag == null || !tag.contains(PDK, Tag.TAG_COMPOUND)) {
@@ -55,8 +53,6 @@ public record AmmoVariantStorage(
         return map.isEmpty() ? DEFAULT : new AmmoVariantStorage(Collections.unmodifiableMap(map));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void set(ItemStack stack, AmmoVariantStorage value) {
         Optional<AmmoVariantStorage> cleaned = cleanup(value);
         if (cleaned.isEmpty()) {
@@ -77,8 +73,6 @@ public record AmmoVariantStorage(
         stack.getOrCreateTag().put(PDK, root);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<AmmoVariantStorage> cleanup(AmmoVariantStorage original) {
         Map<String, OfSinglePart> table = new HashMap<>(original.byPartStorage());
         table.entrySet().removeIf(entry -> OfSinglePart.DEFAULT.equals(entry.getValue()));

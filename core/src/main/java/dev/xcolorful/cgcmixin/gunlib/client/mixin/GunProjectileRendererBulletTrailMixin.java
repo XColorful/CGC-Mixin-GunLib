@@ -29,8 +29,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(GunProjectileRenderer.class)
 public abstract class GunProjectileRendererBulletTrailMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "_renderTracer", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcm$hideVanillaBulletTrail(PoseStack poseStack,
                                              MultiBufferSource buffer,

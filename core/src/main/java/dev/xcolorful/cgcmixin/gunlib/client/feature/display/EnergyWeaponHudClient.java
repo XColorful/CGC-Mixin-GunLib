@@ -32,8 +32,6 @@ public final class EnergyWeaponHudClient {
     /**
      * 修改 CGC 生成的枪械 HUD 消息；非电池显示模式仍交给 F21 弹药类型 HUD 装饰后返回
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Component modifyMessage(LocalPlayer player, IGun iGun, ItemStack gunItem, Component original) {
         if (gunItem == null || gunItem.isEmpty() || iGun == null) {
             return original;

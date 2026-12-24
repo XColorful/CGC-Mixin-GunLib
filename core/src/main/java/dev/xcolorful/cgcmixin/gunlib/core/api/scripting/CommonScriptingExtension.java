@@ -13,11 +13,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 @PureAiGenerated
 public interface CommonScriptingExtension extends VanillaCooldownAPI, RangefinderAPI, BetterAsyncAPI {
 
-    @NeedHumanReview
-    @PureAiGenerated
     dev.xcolorful.cgcmixin.gunlib.core.scripting.GunsmithLibCommonScriptExtension gunsmithlib_extension();
 
-    @NeedHumanReview
-    @PureAiGenerated
     String gunsmith_getGunId();
 }

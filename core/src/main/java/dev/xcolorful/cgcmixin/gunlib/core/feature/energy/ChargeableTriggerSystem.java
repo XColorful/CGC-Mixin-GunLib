@@ -52,39 +52,29 @@ public final class ChargeableTriggerSystem {
     private ChargeableTriggerSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(HANDLER, GunFireEvent.class);
         register.register(TICK_HANDLER, EventType.SERVER_PLAYER_TICK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void beginCharging(Player user, GunInfo gun) {
         if (user == null || gun == null || user.level().isClientSide) {
             return;
         }
-        setChargeBeginTime(gun.gunStack(), user.level().getGameTime());
+        setChargeBeginTime(gun.gunItem(), user.level().getGameTime());
         CgcmGunLib.LOGGER.debug("[cgcmgunlib-debug] chargeable trigger began time={} gun={}",
-                user.level().getGameTime(), gun.gunId());
+                user.level().getGameTime(), gun.gunLocation());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isCharging(ItemStack gun) {
         return gun.hasTag() && Objects.requireNonNull(gun.getTag()).getBoolean(PDK_CHARGING);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isInChargingSequence(ItemStack gun) {
         return gun.hasTag() && Objects.requireNonNull(gun.getTag()).contains(PDK_CHARGE_BEGIN_TIME);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long getChargeBeginTime(ItemStack gun) {
         return (gun.hasTag() && isInChargingSequence(gun))
                 ? Objects.requireNonNull(gun.getTag()).getLong(PDK_CHARGE_BEGIN_TIME)
@@ -94,30 +84,22 @@ public final class ChargeableTriggerSystem {
     /**
      * 单位为刻
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static long getChargeTime(ItemStack gun, long now) {
         return isInChargingSequence(gun) ? Math.max(0L, now - getChargeBeginTime(gun)) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setChargeBeginTime(ItemStack gun, long value) {
         CompoundTag tag = gun.getOrCreateTag();
         tag.putBoolean(PDK_CHARGING, true);
         tag.putLong(PDK_CHARGE_BEGIN_TIME, value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setChargeFinished(ItemStack gun) {
         if (gun.hasTag()) {
             Objects.requireNonNull(gun.getTag()).remove(PDK_CHARGING);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void removeChargeBeginTimeIfNeeded(ItemStack gun) {
         if (gun.hasTag() && !isCharging(gun)) {
             Objects.requireNonNull(gun.getTag()).remove(PDK_CHARGE_BEGIN_TIME);
@@ -131,15 +113,11 @@ public final class ChargeableTriggerSystem {
         private Handler() {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public String getEventHandlerName() {
             return CgcmGunLib.MOD_ID + ":chargeable_trigger";
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void handleEvent(CustomEventType eventType, ICustomEvent event) {
             if (event instanceof GunFireEvent fireEvent) {
@@ -160,15 +138,11 @@ public final class ChargeableTriggerSystem {
         private TickHandler() {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public String getEventHandlerName() {
             return CgcmGunLib.MOD_ID + ":chargeable_trigger_tick";
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void handleEvent(EventType eventType, IEvent event) {
             if (eventType == EventType.SERVER_PLAYER_TICK_EVENT && event instanceof IServerPlayerTickEvent tickEvent) {

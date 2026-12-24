@@ -13,25 +13,15 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 @SuppressWarnings("unused")
 public interface BatteryExtension {
 
-    @NeedHumanReview
-    @PureAiGenerated
     default long energy_stored() {
         return this.get_energy_stored();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     long get_energy_stored();
 
-    @NeedHumanReview
-    @PureAiGenerated
     long get_configured_battery_capacity();
 
-    @NeedHumanReview
-    @PureAiGenerated
     long get_configured_max_energy_input_speed();
 
-    @NeedHumanReview
-    @PureAiGenerated
     long get_configured_max_energy_output_speed();
 }

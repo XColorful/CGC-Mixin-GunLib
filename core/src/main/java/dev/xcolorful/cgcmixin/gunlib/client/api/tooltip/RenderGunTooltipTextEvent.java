@@ -48,8 +48,6 @@ public abstract class RenderGunTooltipTextEvent extends GunTooltipEvent {
             this(font, x, new MutableInt(y), matrix, buffer);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public int y() {
             return this.y0.getValue();
         }
@@ -70,14 +68,10 @@ public abstract class RenderGunTooltipTextEvent extends GunTooltipEvent {
         this.renderContext = renderContext;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public RenderContext getRenderContext() {
         return this.renderContext;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getHeight() {
         return this.height;
     }
@@ -85,14 +79,10 @@ public abstract class RenderGunTooltipTextEvent extends GunTooltipEvent {
     /**
      * 追加固定高度的空白占位，用于在额外渲染器之前留出间距
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public void pumpHeight(int height) {
         this.enqueue(ctx -> height);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void enqueue(RenderFunc renderer) {
         if (this.renderers == null) {
             this.renderers = new ArrayList<>();
@@ -100,15 +90,11 @@ public abstract class RenderGunTooltipTextEvent extends GunTooltipEvent {
         this.renderers.add(renderer);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean isCancelable() {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @ApiStatus.Internal
     public void doRender() {
         if (this.renderers == null) {
@@ -183,8 +169,6 @@ public abstract class RenderGunTooltipTextEvent extends GunTooltipEvent {
             super(context, renderContext);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public boolean isCancelable() {
             return false;

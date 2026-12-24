@@ -30,8 +30,6 @@ public final class LightSampler {
         REALTIME_SKY
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Integer sample(LocalPlayer player, LightKind kind) {
         Level level = player.level();
         if (level == null) {
@@ -43,8 +41,6 @@ public final class LightSampler {
         return Math.max(body, head);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static String format(@Nullable LocalPlayer player, LightKind kind) {
         if (player == null) {
             return "-";
@@ -53,8 +49,6 @@ public final class LightSampler {
         return value == null ? "-" : String.valueOf(value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int lightAt(Level level, BlockPos pos, LightKind kind) {
         if (!level.isLoaded(pos)) {
             return 0;

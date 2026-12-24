@@ -15,7 +15,5 @@ public interface ClientShootStates extends ShooterStates {
     String SCOPE_TYPE_SIGHT = "SIGHT";
     String SCOPE_TYPE_SCOPE = "SCOPE";
 
-    @NeedHumanReview
-    @PureAiGenerated
     String get_scope_type();
 }

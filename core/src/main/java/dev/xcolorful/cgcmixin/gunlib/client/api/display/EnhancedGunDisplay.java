@@ -14,7 +14,5 @@ import org.jetbrains.annotations.Nullable;
 @PureAiGenerated(comments = {"CGC 适配版：对应上游 EnhancedGunDisplay，数据来源为 ResourcePojo 上的 gunsmithlib_extension"})
 public interface EnhancedGunDisplay {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable GunDisplayExtensionData getGunsmithLibDisplayExtension();
 }

@@ -29,8 +29,6 @@ public final class GunLibClientConfig {
     private GunLibClientConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init(IModConfigSpecBuilder builder) {
         builder.addComment("If true, hint users to install TaCZ Arcana for weapons that use its ammo type system.");
         HINT_ARCANA_INSTALLATION = builder.addConfig("hint_arcana_installation", true);
@@ -75,54 +73,40 @@ public final class GunLibClientConfig {
                 DEFAULT_OFFICIAL_FIRE_CONTROL_ON_BLOCK_CALIBRATION_PASSES, 0, Integer.MAX_VALUE);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isHintArcanaInstallationEnabled() {
         return HINT_ARCANA_INSTALLATION == null || HINT_ARCANA_INSTALLATION.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getPapiRangefindingDistance() {
         return PAPI_RANGEFINDING_DISTANCE == null
                 ? DEFAULT_PAPI_RANGEFINDING_DISTANCE
                 : PAPI_RANGEFINDING_DISTANCE.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isImproveTracerStartPositionWhenAimingEnabled() {
         return IMPROVE_TRACER_START_POSITION_WHEN_AIMING == null
                 ? DEFAULT_IMPROVE_TRACER_START_POSITION_WHEN_AIMING
                 : IMPROVE_TRACER_START_POSITION_WHEN_AIMING.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static AmmoTypeHudMode getHudAmmoTypeNameOption() {
         return HUD_AMMO_TYPE_NAME_OPTION == null
                 ? DEFAULT_HUD_AMMO_TYPE_OPTION
                 : HUD_AMMO_TYPE_NAME_OPTION.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static AmmoTypeHudMode getHudAmmoTypeIconOption() {
         return HUD_AMMO_TYPE_ICON_OPTION == null
                 ? DEFAULT_HUD_AMMO_TYPE_OPTION
                 : HUD_AMMO_TYPE_ICON_OPTION.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isOfficialFireControlOnBlocksEnabled() {
         return OFFICIAL_FIRE_CONTROL_ON_BLOCKS == null
                 ? DEFAULT_OFFICIAL_FIRE_CONTROL_ON_BLOCKS
                 : OFFICIAL_FIRE_CONTROL_ON_BLOCKS.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getOfficialFireControlOnBlockCalibrationPasses() {
         return OFFICIAL_FIRE_CONTROL_ON_BLOCK_CALIBRATION_PASSES == null
                 ? DEFAULT_OFFICIAL_FIRE_CONTROL_ON_BLOCK_CALIBRATION_PASSES

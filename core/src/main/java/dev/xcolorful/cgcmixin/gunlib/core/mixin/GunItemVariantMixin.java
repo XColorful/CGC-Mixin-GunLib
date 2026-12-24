@@ -22,8 +22,6 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(value = GunItem.class, remap = false)
 public abstract class GunItemVariantMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean switchItemNeedReset(ItemStack oldItem, ItemStack newItem) {
         if (AmmoVariantSystem.hasVariantConnection(oldItem, newItem)) {
             return false;

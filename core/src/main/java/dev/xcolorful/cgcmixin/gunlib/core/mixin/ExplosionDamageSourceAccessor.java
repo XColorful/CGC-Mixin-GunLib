@@ -16,13 +16,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(Explosion.class)
 public interface ExplosionDamageSourceAccessor {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Accessor("damageSource")
     DamageSource cgcm$getDamageSource();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Mutable
     @Accessor("damageSource")
     void cgcm$setDamageSource(DamageSource source);

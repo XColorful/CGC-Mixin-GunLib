@@ -27,8 +27,6 @@ import java.util.List;
 @Mixin(value = ScriptManager.class, remap = false)
 public abstract class ScriptManagerScriptingMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "secureGlobals", at = @At("RETURN"))
     private static void cgcm$installGunsmithLibScripting(List<LuaLibrary> libraries, boolean strict,
                                                          CallbackInfoReturnable<Globals> cir) {

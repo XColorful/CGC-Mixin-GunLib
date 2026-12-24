@@ -28,20 +28,14 @@ public final class FireControlTargetSync {
     private FireControlTargetSync() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void putPending(int bulletId, PendingTarget target) {
         PENDING.put(bulletId, target);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable PendingTarget consumePending(int bulletId) {
         return PENDING.remove(bulletId);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         PENDING.clear();
     }

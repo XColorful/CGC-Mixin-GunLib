@@ -20,18 +20,12 @@ import org.luaj.vm2.LuaTable;
 @SuppressWarnings("unused")
 public interface BulletEntityAPI extends EntityStates {
 
-    @NeedHumanReview
-    @PureAiGenerated
     static BulletEntityAPI of(Entity bullet) {
         return new BulletEntityImpl(bullet);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     ControlPanel control_panel();
 
-    @NeedHumanReview
-    @PureAiGenerated
     Vector3d get_context_position();
 
     /**
@@ -41,32 +35,18 @@ public interface BulletEntityAPI extends EntityStates {
     @PureAiGenerated
     interface ControlPanel {
 
-        @NeedHumanReview
-        @PureAiGenerated
         void create_fragments();
 
-        @NeedHumanReview
-        @PureAiGenerated
         void create_fragments(Vector3d pos);
 
-        @NeedHumanReview
-        @PureAiGenerated
         void create_fragments(Vector3d pos, LuaTable config, boolean triggers_script_modification);
 
-        @NeedHumanReview
-        @PureAiGenerated
         void explode();
 
-        @NeedHumanReview
-        @PureAiGenerated
         void explode(Vector3d pos);
 
-        @NeedHumanReview
-        @PureAiGenerated
         void explode(Vector3d pos, LuaTable config, boolean triggers_script_modification);
 
-        @NeedHumanReview
-        @PureAiGenerated
         void discard();
     }
 }

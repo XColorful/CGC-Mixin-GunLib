@@ -25,21 +25,17 @@ public final class ExplosiveSoundClient {
     private ExplosiveSoundClient() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void playComputerButtonSound() {
         Minecraft.getInstance().getSoundManager().play(
                 SimpleSoundInstance.forUI(ModSounds.BALLISTIC_COMPUTER.get(), 1.0F, 1.0F));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static void playFireSelectSound(ItemStack gunStack) {
+    public static void playFireSelectSound(ItemStack gunItem) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
             return;
         }
-        GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(gunStack);
+        GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(gunItem);
         if (display == null) {
             return;
         }

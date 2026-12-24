@@ -37,54 +37,38 @@ public abstract class GunTooltipEvent extends CustomEvent {
         this.context = context;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ClientGunTooltip getTooltipComponent() {
         return this.context.instance();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<GunInfo> getGunInfo() {
         return this.context.getGunInfo();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     protected GunTooltipContext getContext() {
         return this.context;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean isCancelable() {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @Nullable CommandSourceStack createCommandSourceStack(@Nullable CommandSource source) {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getTextName() {
         return this.getClass().getSimpleName();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Component getDisplayName() {
         return Component.literal(this.getTextName());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     @SuppressWarnings("unchecked")
     public @NotNull EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> getEventDispatcher() {
@@ -132,26 +116,18 @@ public abstract class GunTooltipEvent extends CustomEvent {
             this.originalWidth = width;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public int getOriginalWidth() {
             return this.originalWidth;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public int getWidth() {
             return this.width;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public void pumpWidth(int width) {
             this.width = Math.max(width, this.width);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public void setWidth(int width) {
             this.width = width;
         }
@@ -173,26 +149,18 @@ public abstract class GunTooltipEvent extends CustomEvent {
             this.originalHeight = height;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public int getOriginalHeight() {
             return this.originalHeight;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public int getHeight() {
             return this.height;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public void pumpHeight(int height) {
             this.height += height;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public void setHeight(int height) {
             this.height = height;
         }

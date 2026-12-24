@@ -53,8 +53,6 @@ public final class AttachmentScripting {
     private AttachmentScripting() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<AttachmentCategory> buildScriptOrder() {
         List<AttachmentCategory> order = new ArrayList<>(Arrays.asList(
                 AttachmentCategory.MAGAZINE,
@@ -74,8 +72,6 @@ public final class AttachmentScripting {
     /**
      * 修改配件自身属性（方法名 {@code gunsmithlib_modify_attachment_property}）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> T modifyAttachmentProperty(GunInfo gun, AttachmentInfo attachment,
                                                  @Nullable LivingEntity shooter,
                                                  String id, Class<T> type, T original) {
@@ -100,7 +96,7 @@ public final class AttachmentScripting {
         try {
             ILivingShooter iLivingShooter = shooter != null
                     ? ILivingShooterGetter.cgc$fromLivingEntity(shooter) : null;
-            GunScriptApi gunApi = GunScriptApi.of(iLivingShooter, shooter, gun.gunItem(), gun.gunStack());
+            GunScriptApi gunApi = GunScriptApi.of(iLivingShooter, shooter, gun.iGun(), gun.gunItem());
             AttachmentCategory category = attachment.index().getPojo().getAttachmentCategory();
             AttachmentScriptingAPI attachApi = new AttachmentScriptingAPI(gunApi, category, attachment,
                     data.getScriptParams());
@@ -111,7 +107,7 @@ public final class AttachmentScripting {
             return ScriptLuaUtil.coerceResult(result, type, original);
         } catch (Exception exception) {
             CgcmGunLib.LOGGER.warn("Failed to modify attachment {}'s property {}={}",
-                    attachment.attachmentId(), id, original, exception);
+                    attachment.attachmentLocation(), id, original, exception);
             return original;
         }
     }
@@ -119,8 +115,6 @@ public final class AttachmentScripting {
     /**
      * 按固定顺序调用所有已安装配件脚本，链式修改枪械属性
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> T modifyGunProperty(T original,
                                           @Nullable IGun gunInterface,
                                           @Nullable ILivingShooter iLivingShooter,
@@ -143,11 +137,11 @@ public final class AttachmentScripting {
         T value = original;
         String primaryMethod = "gunsmithlib_attachment_" + luaMethodName;
         for (AttachmentCategory category : SCRIPT_ORDER) {
-            ItemStack attachmentStack = gunInterface.getAttachment(gunItem, category);
-            if (attachmentStack == null || attachmentStack.isEmpty()) {
+            ItemStack attachmentItem = gunInterface.getAttachment(gunItem, category);
+            if (attachmentItem == null || attachmentItem.isEmpty()) {
                 continue;
             }
-            AttachmentInfo attachmentInfo = AttachmentInfo.of(attachmentStack).orElse(null);
+            AttachmentInfo attachmentInfo = AttachmentInfo.of(attachmentItem).orElse(null);
             if (attachmentInfo == null) {
                 continue;
             }
@@ -178,7 +172,7 @@ public final class AttachmentScripting {
                 value = ScriptLuaUtil.coerceResult(result, type, value);
             } catch (Exception exception) {
                 CgcmGunLib.LOGGER.warn("Attachment {} failed to modify gun property {}={}",
-                        attachmentInfo.attachmentId(), id, value, exception);
+                        attachmentInfo.attachmentLocation(), id, value, exception);
                 return value;
             }
         }

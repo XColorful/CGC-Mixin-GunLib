@@ -23,8 +23,6 @@ public abstract class GunProjectileClientMixin {
     @Unique
     private int cgcm$ricochetRevision;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tick", at = @At("TAIL"))
     private void cgcm$applyRicochetSync(CallbackInfo ci) {
         GunProjectile self = (GunProjectile) (Object) this;

@@ -33,22 +33,16 @@ public abstract class GunDisplayInstanceMixin implements EnhancedGunDisplayInsta
     @Unique
     private @Nullable GunDisplayInstance cgcm$override;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public GunDisplayExtensionData getGunsmithLibDisplayExtension() {
         return GunsmithLibExtensions.getGunDisplayExtensionData(((GunDisplayInstance) (Object) this).getPojo());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void cgcm$acceptOverride(@Nullable GunDisplayInstance override) {
         this.cgcm$override = override == (Object) this ? null : override;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getGunModel", at = @At("RETURN"), cancellable = true, remap = false)
     private void cgcm$overrideGunModel(CallbackInfoReturnable<GunModelObject> cir) {
         if (this.cgcm$override != null) {
@@ -56,8 +50,6 @@ public abstract class GunDisplayInstanceMixin implements EnhancedGunDisplayInsta
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getAnimStateMachine", at = @At("RETURN"), cancellable = true, remap = false)
     private void cgcm$overrideAnimStateMachine(
             CallbackInfoReturnable<LuaAnimStateMachine<GunAnimStateContext>> cir) {

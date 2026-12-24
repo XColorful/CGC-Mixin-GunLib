@@ -26,25 +26,23 @@ import java.util.Optional;
 })
 public class ClientShooterStatesImpl extends BaseShooterStatesImpl implements ClientShootStates {
 
-    private final ItemStack gunStack;
+    private final ItemStack gunItem;
 
-    public ClientShooterStatesImpl(LivingEntity shooter, ItemStack gunStack) {
+    public ClientShooterStatesImpl(LivingEntity shooter, ItemStack gunItem) {
         super(shooter);
-        this.gunStack = gunStack;
+        this.gunItem = gunItem;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String get_scope_type() {
-        if (this.gunStack == null || this.gunStack.isEmpty()) {
+        if (this.gunItem == null || this.gunItem.isEmpty()) {
             return SCOPE_TYPE_IRON_ZOOM;
         }
         ItemStack scope = ItemStack.EMPTY;
-        if (this.gunStack.getItem() instanceof IGun gunItem) {
-            scope = gunItem.getAttachment(this.gunStack, AttachmentCategory.SCOPE);
+        if (this.gunItem.getItem() instanceof IGun iGun) {
+            scope = iGun.getAttachment(this.gunItem, AttachmentCategory.SCOPE);
             if (scope.isEmpty()) {
-                scope = gunItem.getBuiltinAttachment(this.gunStack, AttachmentCategory.SCOPE);
+                scope = iGun.getBuiltinAttachment(this.gunItem, AttachmentCategory.SCOPE);
             }
         }
         if (scope.isEmpty()) {
@@ -66,9 +64,9 @@ public class ClientShooterStatesImpl extends BaseShooterStatesImpl implements Cl
                 return SCOPE_TYPE_IRON_ZOOM;
             }
             int zoomIndex = 0;
-            IAttachment attachment = info.attachmentItem();
+            IAttachment attachment = info.iAttachment();
             if (attachment != null) {
-                zoomIndex = Math.floorMod(attachment.getZoomNumber(info.attachmentStack()), zooms.length);
+                zoomIndex = Math.floorMod(attachment.getZoomNumber(info.attachmentItem()), zooms.length);
             }
             float minZoom = Float.MAX_VALUE;
             for (float zoom : zooms) {
@@ -85,9 +83,7 @@ public class ClientShooterStatesImpl extends BaseShooterStatesImpl implements Cl
         return SCOPE_TYPE_IRON_ZOOM;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static ShooterStates of(LivingEntity shooter, ItemStack gunStack) {
-        return new ClientShooterStatesImpl(shooter, gunStack);
+    public static ShooterStates of(LivingEntity shooter, ItemStack gunItem) {
+        return new ClientShooterStatesImpl(shooter, gunItem);
     }
 }

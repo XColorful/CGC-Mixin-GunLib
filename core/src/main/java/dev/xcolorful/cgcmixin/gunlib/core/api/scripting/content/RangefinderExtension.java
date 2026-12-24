@@ -11,11 +11,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 @SuppressWarnings("unused")
 public interface RangefinderExtension {
 
-    @NeedHumanReview
-    @PureAiGenerated
     double get_estimated_range();
 
-    @NeedHumanReview
-    @PureAiGenerated
     double get_estimated_range(int pierce);
 }

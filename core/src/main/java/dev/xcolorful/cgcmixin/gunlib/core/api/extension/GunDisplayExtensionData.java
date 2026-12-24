@@ -25,26 +25,24 @@ public final class GunDisplayExtensionData {
     private final boolean hideHeatBarOverlay;
     private final CurrentAmmoDisplayType currentAmmoDisplayType;
     private final @Nullable String variantName;
-    private final @Nullable ResourceLocation variantIcon;
+    private final @Nullable ResourceLocation variantIconLocation;
     private final boolean unlockTransparency;
     private final int fireControlHudVersion;
 
     private GunDisplayExtensionData(boolean hideHeatBarOverlay,
                                     CurrentAmmoDisplayType currentAmmoDisplayType,
                                     @Nullable String variantName,
-                                    @Nullable ResourceLocation variantIcon,
+                                    @Nullable ResourceLocation variantIconLocation,
                                     boolean unlockTransparency,
                                     int fireControlHudVersion) {
         this.hideHeatBarOverlay = hideHeatBarOverlay;
         this.currentAmmoDisplayType = currentAmmoDisplayType;
         this.variantName = variantName;
-        this.variantIcon = variantIcon;
+        this.variantIconLocation = variantIconLocation;
         this.unlockTransparency = unlockTransparency;
         this.fireControlHudVersion = fireControlHudVersion;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunDisplayExtensionData fromJson(JsonObject rawJson) {
         if (!hasAnyDisplayKey(rawJson)) {
             return null;
@@ -61,10 +59,10 @@ public final class GunDisplayExtensionData {
         }
         String variantName = ExtensionJson.getString(rawJson, "variant_name", null);
         String variantIconRaw = ExtensionJson.getString(rawJson, "variant_icon", null);
-        ResourceLocation variantIcon = null;
+        @Nullable ResourceLocation variantIconLocation = null;
         if (variantIconRaw != null) {
-            variantIcon = ResourceLocation.tryParse(variantIconRaw);
-            if (variantIcon == null) {
+            variantIconLocation = ResourceLocation.tryParse(variantIconRaw);
+            if (variantIconLocation == null) {
                 throw new IllegalArgumentException(
                         "gunsmithlib_extension.variant_icon must be a valid resource location");
             }
@@ -72,7 +70,7 @@ public final class GunDisplayExtensionData {
         boolean unlockTransparency = ExtensionJson.getBoolean(rawJson, "unlock_transparency", false);
         int fireControlHudVersion = ExtensionJson.getInt(rawJson, "fire_control_hud_version",
                 DEFAULT_FIRE_CONTROL_HUD_VERSION);
-        return new GunDisplayExtensionData(hideHeatBarOverlay, displayType, variantName, variantIcon,
+        return new GunDisplayExtensionData(hideHeatBarOverlay, displayType, variantName, variantIconLocation,
                 unlockTransparency, fireControlHudVersion);
     }
 
@@ -86,38 +84,26 @@ public final class GunDisplayExtensionData {
                 || ExtensionJson.hasValue(rawJson, "descriptional_affixes");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean hideHeatBarOverlay() {
         return this.hideHeatBarOverlay;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public CurrentAmmoDisplayType getCurrentAmmoDisplayType() {
         return this.currentAmmoDisplayType;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable String getVariantName() {
         return this.variantName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getVariantIcon() {
-        return this.variantIcon;
+        return this.variantIconLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean unlocksTransparency() {
         return this.unlockTransparency;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getFireControlHudVersion() {
         return this.fireControlHudVersion;
     }

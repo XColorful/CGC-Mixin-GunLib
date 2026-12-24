@@ -11,7 +11,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.entity.RangefinderMarker;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.explosive.AirburstSystem;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.explosive.GunExplosiveProperties;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.explosive.SafetyDistanceSystem;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageBallisticComputerFeedback;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.rangefinder.S2CMessageBallisticComputerFeedback;
 import dev.xcolorful.customgun.core.api.entity.shooter.ILivingShooterGetter;
 import dev.xcolorful.customgun.core.util.SendUtils;
 import net.minecraft.server.level.ServerLevel;
@@ -33,8 +33,6 @@ public final class BallisticComputerSystem {
     private BallisticComputerSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onPressed(ServerPlayer user) {
         if (user == null || user.level().isClientSide || !user.isAlive()) {
             return;
@@ -43,7 +41,10 @@ public final class BallisticComputerSystem {
         if (gun == null) {
             return;
         }
-        double maxDistance = AirburstSystem.getAirburstRangefinderMaxDistance(gun).orElse(-1.0D);
+        Double maxDistance = AirburstSystem.getAirburstRangefinderMaxDistance(gun);
+        if (maxDistance == null) {
+            return;
+        }
         if (maxDistance <= 0.0D) {
             return;
         }
@@ -56,7 +57,7 @@ public final class BallisticComputerSystem {
                 double safeCheck = SafetyDistanceSystem.checkSafetyDistance(gun, distance,
                         SafetyDistanceFlag.PREVENTS_AIRBURST_RANGEFINDING, user);
                 if (safeCheck <= 0.0D) {
-                    AirburstSystem.setAirburstRangefinderStoredDistance(gun.gunStack(), distance);
+                    AirburstSystem.setAirburstRangefinderStoredDistance(gun.gunItem(), distance);
                     user.inventoryMenu.broadcastChanges();
                     Vec3 hitPos = result.asHitResult().getLocation();
                     spawnMarker(user, hitPos);
@@ -69,14 +70,12 @@ public final class BallisticComputerSystem {
             } else {
                 user.displayClientMessage(AirburstSystem.MSG_TOO_FAR, true);
             }
-        } else if (AirburstSystem.clearAirburstRangefinderStoredDistance(gun.gunStack())) {
+        } else if (AirburstSystem.clearAirburstRangefinderStoredDistance(gun.gunItem())) {
             user.inventoryMenu.broadcastChanges();
             SendUtils.sendMessageToPlayer(user, new S2CMessageBallisticComputerFeedback());
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void spawnMarker(ServerPlayer user, Vec3 hitPos) {
         if (!(user.level() instanceof ServerLevel serverLevel)) {
             return;

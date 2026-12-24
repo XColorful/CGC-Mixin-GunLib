@@ -9,7 +9,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.extension.ScreenShakeEntryData;
 import dev.xcolorful.cgcmixin.gunlib.core.api.extension.ScreenShakeType;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.GunInfo;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.Gunsmith;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageScreenShake;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.screenshake.S2CMessageScreenShake;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.core.api.entity.IGunProjectile;
 import dev.xcolorful.customgun.core.api.event.CustomEventType;
@@ -46,8 +46,6 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
     private ScreenShakeSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(INSTANCE, GunFireEvent.class);
@@ -55,15 +53,11 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
         register.register(INSTANCE, ProjectileHitEntityFinishEvent.class);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":screen_shake";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof GunFireEvent fireEvent) {
@@ -78,8 +72,6 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
     /**
      * 按目标到震源的距离平方衰减，受 {@code range} 截断并限制最大 45
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static double computePower(ScreenShakeEntryData data, double distanceSqr) {
         double range = data.getRange();
         if (range <= 0.0D) {
@@ -92,8 +84,6 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
     /**
      * 由 {@code _TempExplode#explode} Mixin 在服务端爆炸发生时调用
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onExplosion(Vec3 hitPos, @Nullable IGunProjectile iGunProjectile, Entity gunProjectile) {
         if (iGunProjectile == null || !isExplosive(iGunProjectile, gunProjectile)) {
             return;
@@ -112,8 +102,6 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
         sendNearby(serverLevel, hitPos, entry, ScreenShakeType.EXPLOSION);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onGunFire(GunFireEvent event) {
         if (!event.getLogicalSide().isServer()) {
             return;
@@ -138,8 +126,6 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
         sendNearby((ServerLevel) shooter.level(), shooter.getEyePosition(), entry, ScreenShakeType.SHOOT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onProjectileHitBlock(ProjectileHitBlockEvent event) {
         Entity gunProjectile = event.getGunProjectile();
         IGunProjectile iGunProjectile = event.getIGunProjectile();
@@ -161,8 +147,6 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
         sendNearby(serverLevel, event.getBlockHitResult().getLocation(), entry, ScreenShakeType.IMPACT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onProjectileHitEntity(ProjectileHitEntityFinishEvent event) {
         if (!event.getLogicalSide().isServer()) {
             return;
@@ -197,8 +181,6 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void sendToHitTarget(ServerPlayer victim, @Nullable Entity gunProjectile,
                                         ScreenShakeEntryData entry) {
         Vec3 eyePos = victim.getEyePosition();
@@ -225,8 +207,6 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
                 ScreenShakeType.HIT.name(), sourcePos.x, sourcePos.y, sourcePos.z);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void sendNearby(ServerLevel level, Vec3 pos, ScreenShakeEntryData entry, ScreenShakeType type) {
         double range = entry.getRange();
         if (range <= 0.0D) {
@@ -250,8 +230,6 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
                 type.name(), pos.x, pos.y, pos.z, sent);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static S2CMessageScreenShake createMessage(Vec3 pos, double power, ScreenShakeEntryData entry,
                                                        ScreenShakeType type) {
         return new S2CMessageScreenShake(
@@ -269,8 +247,6 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
                 type);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isExplosive(IGunProjectile iGunProjectile, Entity gunProjectile) {
         _ExplosionData explosionData = iGunProjectile.getExplosionData(gunProjectile);
         return explosionData != null && explosionData.getEnableExplode();

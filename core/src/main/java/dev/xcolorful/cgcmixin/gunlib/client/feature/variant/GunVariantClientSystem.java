@@ -13,7 +13,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.scripting.GunsmithLibScriptingCons
 import dev.xcolorful.cgcmixin.gunlib.core.feature.variant.GunAmmoVariantSet;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.variant.GunAmmoVariantSetLoader;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.variant.GunVariantRegistry;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageVariantSwitched;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.variant.S2CMessageVariantSwitched;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.client.animation.statemachine.GunAnimStateContext;
 import dev.xcolorful.customgun.client.animation.statemachine.LuaAnimStateMachine;
@@ -58,14 +58,12 @@ public final class GunVariantClientSystem implements IEventHandler {
     private static final @Nullable Field LOCAL_RELOAD_FIELD = findLocalReloadField();
     private static boolean registered;
 
-    private static @Nullable ResourceLocation pendingReloadGunId;
+    private static @Nullable ResourceLocation pendingReloadGunLocation;
     private static int pendingReloadTicks;
 
     private GunVariantClientSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -75,15 +73,11 @@ public final class GunVariantClientSystem implements IEventHandler {
         register.register(INSTANCE, EventType.CLIENT_TICK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":gun_variant_client";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
@@ -95,39 +89,35 @@ public final class GunVariantClientSystem implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onVariantSetsSync(Map<ResourceLocation, String> rawSets,
                                          Map<ResourceLocation, List<ResourceLocation>> redirections) {
         Map<ResourceLocation, GunAmmoVariantSet> parsed = GunAmmoVariantSetLoader.parseRawMap(rawSets);
         try {
-            GunVariantRegistry.mergeByGunId(parsed.values());
+            GunVariantRegistry.mergeByGunLocation(parsed.values());
         } catch (Exception e) {
             CgcmGunLib.LOGGER.error("GunVariantClientSystem: failed to merge variant sets", e);
         }
         GunDisplayRedirection.setRedirectionData(redirections);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onVariantSwitched(S2CMessageVariantSwitched message) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
             return;
         }
         ItemStack stack = player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(stack);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(stack);
         if (iGun == null) {
             return;
         }
-        iGun.setGunLocation(stack, message.newGunId());
+        iGun.setGunLocation(stack, message.newGunLocation());
         updateStateMachineContext(stack);
 
         if (message.reloadInstead()) {
             Gunsmith.getGunInfo(stack).ifPresent(gun -> gun.setTotalAmmo(0));
             ShooterGunModifierManager.postChangeEvent(player, stack);
             ClientGunScriptingState.onVariantSwitchFinished();
-            queueClientReload(message.newGunId());
+            queueClientReload(message.newGunLocation());
             tryPendingClientReload();
             return;
         }
@@ -135,20 +125,18 @@ public final class GunVariantClientSystem implements IEventHandler {
         String animationKey = message.isVariant()
                 ? GunsmithLibScriptingConstants.GUNSMITHLIB_INPUT_VARIANT_SWITCHED
                 : GunsmithLibScriptingConstants.GUNSMITHLIB_INPUT_CURRENT_PART_SWITCHED;
-        ClientGunScriptingState.setPreviousGunId(message.prevGunId());
+        ClientGunScriptingState.setPreviousGunLocation(message.prevGunLocation());
         ClientGunScriptingState.setPreviousAmmoInfo(message.prevAmmo(), message.prevBarrel());
         try {
             triggerStateMachineInput(stack, animationKey);
         } finally {
-            ClientGunScriptingState.setPreviousGunId(null);
+            ClientGunScriptingState.setPreviousGunLocation(null);
             ClientGunScriptingState.setPreviousAmmoInfo(-1, false);
             ClientGunScriptingState.onVariantSwitchFinished();
         }
         ShooterGunModifierManager.postChangeEvent(player, stack);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void updateStateMachineContext(ItemStack stack) {
         GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(stack);
         if (display == null) {
@@ -160,8 +148,6 @@ public final class GunVariantClientSystem implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void triggerStateMachineInput(ItemStack stack, String animationKey) {
         GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(stack);
         if (display == null) {
@@ -175,8 +161,6 @@ public final class GunVariantClientSystem implements IEventHandler {
         stateMachine.trigger(animationKey);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void cancelLocalReload(LocalPlayer player) {
         if (LOCAL_RELOAD_FIELD == null) {
             return;
@@ -191,8 +175,6 @@ public final class GunVariantClientSystem implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Field findLocalReloadField() {
         try {
             Field field = LocalPlayer.class.getDeclaredField("cgc$localReload");
@@ -204,32 +186,24 @@ public final class GunVariantClientSystem implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void receiveBackpackAmmoCount(int slot, int count) {
         if (Minecraft.getInstance().screen instanceof GunVariantSelectWheelScreen screen) {
             screen.receiveBackpackAmmoCount(slot, count);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    private static void queueClientReload(ResourceLocation newGunId) {
-        pendingReloadGunId = newGunId;
+    private static void queueClientReload(ResourceLocation newGunLocation) {
+        pendingReloadGunLocation = newGunLocation;
         pendingReloadTicks = PENDING_RELOAD_TIMEOUT_TICKS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void clearPendingReload() {
-        pendingReloadGunId = null;
+        pendingReloadGunLocation = null;
         pendingReloadTicks = 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void tryPendingClientReload() {
-        if (pendingReloadGunId == null || pendingReloadTicks <= 0) {
+        if (pendingReloadGunLocation == null || pendingReloadTicks <= 0) {
             clearPendingReload();
             return;
         }
@@ -240,7 +214,7 @@ public final class GunVariantClientSystem implements IEventHandler {
         }
         ItemStack stack = player.getMainHandItem();
         GunInfo gun = Gunsmith.getGunInfo(stack).orElse(null);
-        if (gun == null || !gun.gunId().equals(pendingReloadGunId)) {
+        if (gun == null || !gun.gunLocation().equals(pendingReloadGunLocation)) {
             clearPendingReload();
             return;
         }
@@ -252,7 +226,7 @@ public final class GunVariantClientSystem implements IEventHandler {
             pendingReloadTicks--;
             if (pendingReloadTicks <= 0) {
                 CgcmGunLib.LOGGER.warn("GunVariantClientSystem: timed out waiting to reload {}",
-                        pendingReloadGunId);
+                        pendingReloadGunLocation);
                 clearPendingReload();
             }
             return;

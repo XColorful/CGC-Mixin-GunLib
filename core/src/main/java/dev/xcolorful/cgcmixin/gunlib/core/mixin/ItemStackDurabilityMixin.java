@@ -25,8 +25,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ItemStack.class)
 public abstract class ItemStackDurabilityMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "hurt", at = @At("RETURN"), cancellable = true)
     private void cgcm$handleDurabilityExhausted(int amount, RandomSource random, @Nullable ServerPlayer player,
                                                 CallbackInfoReturnable<Boolean> cir) {
@@ -41,9 +39,9 @@ public abstract class ItemStackDurabilityMixin {
         if (data == null) {
             return;
         }
-        ResourceLocation transformTo = data.getTransformToOnDurabilityExhausted();
-        if (transformTo != null) {
-            boolean transformed = DurabilitySystem.transformOnExhausted(self, transformTo);
+        var transformToLocation = data.getTransformToOnDurabilityExhausted();
+        if (transformToLocation != null) {
+            boolean transformed = DurabilitySystem.transformOnExhausted(self, transformToLocation);
             if (transformed) {
                 cir.setReturnValue(false);
                 return;

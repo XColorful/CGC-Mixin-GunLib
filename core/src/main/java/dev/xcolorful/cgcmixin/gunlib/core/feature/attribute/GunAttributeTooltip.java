@@ -34,8 +34,6 @@ public final class GunAttributeTooltip {
     private GunAttributeTooltip() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void appendAttachmentTooltip(ItemStack stack, List<Component> tooltip) {
         if (stack == null || stack.isEmpty()) {
             return;

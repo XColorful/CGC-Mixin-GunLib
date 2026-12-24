@@ -33,8 +33,6 @@ public final class RicochetData {
         this.maxBounciness = maxBounciness;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable RicochetData fromJson(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -54,32 +52,22 @@ public final class RicochetData {
     /**
      * @return 最小入射角，单位为弧度
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public double getMinAngleOfIncidence() {
         return Math.toRadians(this.minAngleOfIncidenceDegrees);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getMaxRicochetTimes() {
         return this.maxRicochetTimes;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getGravityScale() {
         return this.gravityScale;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getMinBounciness() {
         return this.minBounciness;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getMaxBounciness() {
         return this.maxBounciness;
     }

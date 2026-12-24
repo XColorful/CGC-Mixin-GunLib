@@ -41,8 +41,6 @@ public class BulletEntityImpl extends EntityStatesImpl implements BulletEntityAP
         this.bullet = bullet;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ControlPanel control_panel() {
         if (this.bullet.level().isClientSide) {
@@ -51,21 +49,15 @@ public class BulletEntityImpl extends EntityStatesImpl implements BulletEntityAP
         return new ControlPanelImpl();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Vector3d get_context_position() {
         return EntityStatesImpl.toJoml(ScriptBulletContext.getHitPosOrDefault(this.bullet));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private Vec3 contextPos() {
         return ScriptBulletContext.getHitPosOrDefault(this.bullet);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private @Nullable LivingEntity shooter() {
         if (this.bullet instanceof Projectile projectile
                 && projectile.getOwner() instanceof LivingEntity living) {
@@ -78,23 +70,17 @@ public class BulletEntityImpl extends EntityStatesImpl implements BulletEntityAP
     @PureAiGenerated
     public class ControlPanelImpl implements ControlPanel {
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void create_fragments() {
             FragSystem.createFragile(BulletEntityImpl.this.bullet, BulletEntityImpl.this.contextPos(), null, true);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void create_fragments(Vector3d pos) {
             Objects.requireNonNull(pos);
             FragSystem.createFragile(BulletEntityImpl.this.bullet, toVec3(pos), null, true);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void create_fragments(Vector3d pos, LuaTable config, boolean triggers_script_modification) {
             Objects.requireNonNull(pos);
@@ -108,23 +94,17 @@ public class BulletEntityImpl extends EntityStatesImpl implements BulletEntityAP
             FragSystem.createFragile(BulletEntityImpl.this.bullet, toVec3(pos), data, triggers_script_modification);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void explode() {
             explode0(BulletEntityImpl.this.contextPos(), null, true);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void explode(Vector3d pos) {
             Objects.requireNonNull(pos);
             explode0(toVec3(pos), null, true);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void explode(Vector3d pos, LuaTable config, boolean triggers_script_modification) {
             Objects.requireNonNull(pos);
@@ -137,15 +117,11 @@ public class BulletEntityImpl extends EntityStatesImpl implements BulletEntityAP
             explode0(toVec3(pos), data, triggers_script_modification);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void discard() {
             BulletEntityImpl.this.bullet.discard();
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private void explode0(Vec3 pos, @Nullable _ExplosionData explicitData, boolean triggersScriptModification) {
             _ExplosionData data = explicitData;
             if (data == null) {
@@ -182,14 +158,10 @@ public class BulletEntityImpl extends EntityStatesImpl implements BulletEntityAP
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec3 toVec3(Vector3d vec) {
         return new Vec3(vec.x, vec.y, vec.z);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static _ExplosionData parseExplosionData(JsonObject object) {
         _ExplosionData data = new _ExplosionData();
         data.setEnableExplode(bool(object, "enable_explode", true));
@@ -202,8 +174,6 @@ public class BulletEntityImpl extends EntityStatesImpl implements BulletEntityAP
         return data;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean bool(JsonObject object, String key, boolean fallback) {
         JsonElement element = object.get(key);
         if (element == null || !element.isJsonPrimitive() || !element.getAsJsonPrimitive().isBoolean()) {
@@ -212,8 +182,6 @@ public class BulletEntityImpl extends EntityStatesImpl implements BulletEntityAP
         return element.getAsBoolean();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double number(JsonObject object, String key, double fallback) {
         JsonElement element = object.get(key);
         if (element == null || !element.isJsonPrimitive() || !element.getAsJsonPrimitive().isNumber()) {

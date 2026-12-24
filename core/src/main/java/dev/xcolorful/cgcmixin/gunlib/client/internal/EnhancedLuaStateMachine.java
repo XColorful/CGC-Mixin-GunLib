@@ -20,24 +20,16 @@ import java.util.Optional;
 @PureAiGenerated
 public interface EnhancedLuaStateMachine {
 
-    @NeedHumanReview
-    @PureAiGenerated
     LuaTable gunsmithlib$getScript();
 
-    @NeedHumanReview
-    @PureAiGenerated
     void gunsmithlib$setScript(LuaTable value);
 
-    @NeedHumanReview
-    @PureAiGenerated
     static Optional<LuaTable> getScript(AnimStateMachine<?> asm) {
         return asm instanceof EnhancedLuaStateMachine enhanced
                 ? Optional.ofNullable(enhanced.gunsmithlib$getScript())
                 : Optional.empty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static Optional<LuaTable> getScript(ItemStack stack) {
         if (stack == null || stack.isEmpty()) {
             return Optional.empty();

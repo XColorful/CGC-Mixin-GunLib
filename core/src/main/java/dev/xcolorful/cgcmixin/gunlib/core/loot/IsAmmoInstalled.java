@@ -22,33 +22,25 @@ import java.util.Objects;
 @NeedHumanReview
 @PureAiGenerated(comments = {"使用 CGC ResourceApi.getAmmoIndexInstance 判断弹药是否已安装"})
 public class IsAmmoInstalled implements LootItemCondition {
-    private final ResourceLocation ammoId;
+    private final ResourceLocation ammoLocation;
 
-    public IsAmmoInstalled(ResourceLocation ammoId) {
-        this.ammoId = ammoId;
+    public IsAmmoInstalled(ResourceLocation ammoLocation) {
+        this.ammoLocation = ammoLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public static Builder isAmmoInstalled(ResourceLocation ammoId) {
-        return new Builder().ammoId(ammoId);
+    public static Builder isAmmoInstalled(ResourceLocation ammoLocation) {
+        return new Builder().ammoLocation(ammoLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getAmmoId() {
-        return this.ammoId;
+        return this.ammoLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean test(LootContext context) {
-        return ResourceApi.getAmmoIndexInstance(this.ammoId) != null;
+        return ResourceApi.getAmmoIndexInstance(this.ammoLocation) != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public LootItemConditionType getType() {
         return Objects.requireNonNull(GunLootFunctions.IS_AMMO_INSTALLED.get());
@@ -57,43 +49,35 @@ public class IsAmmoInstalled implements LootItemCondition {
     @NeedHumanReview
     @PureAiGenerated
     public static class Builder implements LootItemCondition.Builder {
-        private ResourceLocation ammoId;
+        private ResourceLocation ammoLocation;
 
-        @NeedHumanReview
-        @PureAiGenerated
-        public Builder ammoId(ResourceLocation ammoId) {
-            this.ammoId = ammoId;
+        public Builder ammoLocation(ResourceLocation ammoLocation) {
+            this.ammoLocation = ammoLocation;
             return this;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public IsAmmoInstalled build() {
-            return new IsAmmoInstalled(this.ammoId);
+            return new IsAmmoInstalled(this.ammoLocation);
         }
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<IsAmmoInstalled> {
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void serialize(JsonObject json, IsAmmoInstalled instance, JsonSerializationContext serializationContext) {
-            json.addProperty("ammo_id", instance.ammoId.toString());
+            json.addProperty("ammo_id", instance.ammoLocation.toString());
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public IsAmmoInstalled deserialize(JsonObject json, JsonDeserializationContext deserializationContext) {
-            String ammoIdStr = GsonHelper.getAsString(json, "ammo_id");
-            ResourceLocation ammoId = ResourceLocation.tryParse(ammoIdStr);
-            if (ammoId == null) {
-                throw new JsonParseException("Invalid resource location: " + ammoIdStr);
+            String ammoLocationStr = GsonHelper.getAsString(json, "ammo_id");
+            var ammoLocation = ResourceLocation.tryParse(ammoLocationStr);
+            if (ammoLocation == null) {
+                throw new JsonParseException("Invalid resource location: " + ammoLocationStr);
             }
-            return new IsAmmoInstalled(ammoId);
+            return new IsAmmoInstalled(ammoLocation);
         }
     }
 }

@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = AnimStateContext.class, remap = false)
 public abstract class AnimStateContextInanimatableMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "checkStateMachine", at = @At("HEAD"), remap = false)
     private void cgcm$throwForInanimatableContext(CallbackInfoReturnable<AnimStateMachine<?>> cir) {
         if ((Object) this instanceof InanimatableContext) {

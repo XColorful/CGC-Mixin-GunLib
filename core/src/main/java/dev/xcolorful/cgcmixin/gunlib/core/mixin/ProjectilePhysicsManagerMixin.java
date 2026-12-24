@@ -30,8 +30,6 @@ import java.util.function.Predicate;
 @Mixin(value = ProjectilePhysicsManager.class, remap = false)
 public abstract class ProjectilePhysicsManagerMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "physicTick",
             at = @At(

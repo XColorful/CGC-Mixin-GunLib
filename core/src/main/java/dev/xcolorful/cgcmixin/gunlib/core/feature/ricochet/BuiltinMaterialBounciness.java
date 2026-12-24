@@ -2,9 +2,8 @@ package dev.xcolorful.cgcmixin.gunlib.core.feature.ricochet;
 
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.gunlib.core.api.block.BlockTag;
 import dev.xcolorful.cgcmixin.gunlib.core.api.extension.RicochetData;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -14,7 +13,6 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * 内置方块材质弹性表
@@ -23,8 +21,7 @@ import java.util.Objects;
 @PureAiGenerated
 public final class BuiltinMaterialBounciness {
 
-    private static final TagKey<Block> GOLD_STORAGE_BLOCKS = TagKey.create(
-            Registries.BLOCK, Objects.requireNonNull(ResourceLocation.tryParse("forge:storage_blocks/gold")));
+    private static final TagKey<Block> GOLD_STORAGE_BLOCKS = BlockTag.GOLD_STORAGE_BLOCKS;
     private static final Map<SoundType, Float> SOUND_TYPE_BOUNCINESS = new HashMap<>();
 
     static {
@@ -59,8 +56,6 @@ public final class BuiltinMaterialBounciness {
     private BuiltinMaterialBounciness() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float getMaterialBounciness(Level level, BlockHitResult hitResult) {
         BlockState state = level.getBlockState(hitResult.getBlockPos());
         if (state.is(GOLD_STORAGE_BLOCKS)) {

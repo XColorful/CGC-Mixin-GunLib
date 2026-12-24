@@ -17,14 +17,12 @@ import java.util.Optional;
 @NeedHumanReview
 @PureAiGenerated
 public record AttachmentInfo(
-        ItemStack attachmentStack,
-        IAttachment attachmentItem,
-        ResourceLocation attachmentId,
+        ItemStack attachmentItem,
+        IAttachment iAttachment,
+        ResourceLocation attachmentLocation,
         AttachmentIndexInstance index
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<AttachmentInfo> of(ItemStack attachment) {
         return Gunsmith.getAttachmentInfo(attachment);
     }

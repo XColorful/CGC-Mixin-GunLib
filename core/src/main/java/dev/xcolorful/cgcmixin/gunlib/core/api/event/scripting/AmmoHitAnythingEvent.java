@@ -37,47 +37,33 @@ public class AmmoHitAnythingEvent extends CustomEvent {
         this.ammo = ammo;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public final Level getLevel() {
         return this.level;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public final HitResult getHitResult() {
         return this.hitResult;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public final Entity getAmmo() {
         return this.ammo;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public CustomEventType getEventType() {
         return CustomEventType.CUSTOM_EVENT;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @Nullable CommandSourceStack createCommandSourceStack(@Nullable CommandSource source) {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getTextName() {
         return this.getClass().getSimpleName();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Component getDisplayName() {
         return Component.literal(this.getTextName());
@@ -86,8 +72,6 @@ public class AmmoHitAnythingEvent extends CustomEvent {
     private static final EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> _EVENT_DISPATCHER =
             CustomGun.getEventPoster().getEventDispatcher(AmmoHitAnythingEvent.class);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @NotNull EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> getEventDispatcher() {
         return _EVENT_DISPATCHER;
@@ -103,8 +87,6 @@ public class AmmoHitAnythingEvent extends CustomEvent {
             super(level, hitResult, ammo);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public boolean isCancelable() {
             return true;
@@ -113,8 +95,6 @@ public class AmmoHitAnythingEvent extends CustomEvent {
         private static final EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> _EVENT_DISPATCHER =
                 CustomGun.getEventPoster().getEventDispatcher(AmmoHitAnythingEvent.Pre.class);
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public @NotNull EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> getEventDispatcher() {
             return _EVENT_DISPATCHER;
@@ -131,8 +111,6 @@ public class AmmoHitAnythingEvent extends CustomEvent {
             super(level, hitResult, ammo);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public boolean isCancelable() {
             return false;
@@ -141,8 +119,6 @@ public class AmmoHitAnythingEvent extends CustomEvent {
         private static final EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> _EVENT_DISPATCHER =
                 CustomGun.getEventPoster().getEventDispatcher(AmmoHitAnythingEvent.Post.class);
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public @NotNull EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> getEventDispatcher() {
             return _EVENT_DISPATCHER;

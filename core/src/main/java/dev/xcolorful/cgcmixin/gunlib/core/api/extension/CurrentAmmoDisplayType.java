@@ -25,14 +25,10 @@ public enum CurrentAmmoDisplayType {
         this.jsonName = jsonName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getJsonName() {
         return this.jsonName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable CurrentAmmoDisplayType fromString(@Nullable String name) {
         if (name == null) {
             return null;

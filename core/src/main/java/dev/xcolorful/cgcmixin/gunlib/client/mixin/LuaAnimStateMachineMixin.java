@@ -19,15 +19,11 @@ public class LuaAnimStateMachineMixin implements EnhancedLuaStateMachine {
     @Unique
     private LuaTable cgcm$script;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public LuaTable gunsmithlib$getScript() {
         return this.cgcm$script;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void gunsmithlib$setScript(LuaTable value) {
         this.cgcm$script = value;

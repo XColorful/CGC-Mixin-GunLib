@@ -27,15 +27,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = GunDisplay.class, remap = false)
 public abstract class GunDisplayMixin implements EnhancedGunDisplay {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public GunDisplayExtensionData getGunsmithLibDisplayExtension() {
         return GunsmithLibExtensions.getGunDisplayExtensionData((GunDisplay) (Object) this);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getEnableTransparency", at = @At("RETURN"), cancellable = true, remap = false)
     private void cgcm$unlockTransparency(CallbackInfoReturnable<Boolean> cir) {
         if (Boolean.TRUE.equals(cir.getReturnValue())) {

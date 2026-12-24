@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * CGC 枪械内容类型（枪械 / 弹药 / 配件）内容 ID 读写与按 ID 构造物品
@@ -28,72 +29,64 @@ public enum GunContentType {
     AMMO,
     ATTACHMENT;
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public Optional<ResourceLocation> getId(ItemStack stack) {
-        ResourceLocation id = switch (this) {
+    public @Nullable ResourceLocation getId(ItemStack stack) {
+        var location = switch (this) {
             case GUN -> {
-                IGun gun = IGunGetter.fromItemStack(stack);
+                @Nullable IGun gun = IGunGetter.fromItemStack(stack);
                 yield gun != null ? gun.getGunLocation(stack) : null;
             }
             case AMMO -> {
-                IAmmo ammo = IAmmoGetter.fromItemStack(stack);
+                @Nullable IAmmo ammo = IAmmoGetter.fromItemStack(stack);
                 yield ammo != null ? ammo.getAmmoLocation(stack) : null;
             }
             case ATTACHMENT -> {
-                IAttachment attachment = IAttachmentGetter.fromItemStack(stack);
+                @Nullable IAttachment attachment = IAttachmentGetter.fromItemStack(stack);
                 yield attachment != null ? attachment.getAttachmentLocation(stack) : null;
             }
         };
-        return id == null || ResourceTag.NULL_LOCATION.equals(id) ? Optional.empty() : Optional.of(id);
+        return location == null || ResourceTag.NULL_LOCATION.equals(location) ? null : location;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public void setId(ItemStack stack, ResourceLocation value) {
+    public void setId(ItemStack stack, ResourceLocation contentLocation) {
         switch (this) {
             case GUN -> {
-                IGun gun = IGunGetter.fromItemStack(stack);
+                @Nullable IGun gun = IGunGetter.fromItemStack(stack);
                 if (gun != null) {
-                    gun.setGunLocation(stack, value);
+                    gun.setGunLocation(stack, contentLocation);
                 }
             }
             case AMMO -> {
-                IAmmo ammo = IAmmoGetter.fromItemStack(stack);
+                @Nullable IAmmo ammo = IAmmoGetter.fromItemStack(stack);
                 if (ammo != null) {
-                    ammo.setAmmoLocation(stack, value);
+                    ammo.setAmmoLocation(stack, contentLocation);
                 }
             }
             case ATTACHMENT -> {
-                IAttachment attachment = IAttachmentGetter.fromItemStack(stack);
+                @Nullable IAttachment attachment = IAttachmentGetter.fromItemStack(stack);
                 if (attachment != null) {
-                    attachment.setAttachmentLocation(stack, value);
+                    attachment.setAttachmentLocation(stack, contentLocation);
                 }
             }
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    public ItemStack createWithId(ResourceLocation id) {
+    public ItemStack createWithId(ResourceLocation contentLocation) {
         return switch (this) {
-            case GUN -> createGunItem(id);
-            case AMMO -> Gunsmith.createAmmoItemFromId(id);
-            case ATTACHMENT -> Gunsmith.createAttachmentItemFromId(id);
+            case GUN -> createGunItem(contentLocation);
+            case AMMO -> Gunsmith.createAmmoItemFromId(contentLocation);
+            case ATTACHMENT -> Gunsmith.createAttachmentItemFromId(contentLocation);
         };
     }
 
     /**
      * 枪械设置内容 ID 后按目标枪械数据初始化默认开火模式；非枪械类型无操作
      */
-    @NeedHumanReview
-    @PureAiGenerated
-    public void initDefaultFireMode(ItemStack stack, ResourceLocation contentId) {
+    public void initDefaultFireMode(ItemStack stack, ResourceLocation contentLocation) {
         if (this != GUN) {
             return;
         }
-        GunIndexInstance index = ResourceApi.getGunIndexInstance(contentId);
-        IGun gun = IGunGetter.fromItemStack(stack);
+        GunIndexInstance index = ResourceApi.getGunIndexInstance(contentLocation);
+        @Nullable IGun gun = IGunGetter.fromItemStack(stack);
         if (index == null || gun == null) {
             return;
         }
@@ -103,22 +96,18 @@ public enum GunContentType {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunContentType> of(ItemStack stack) {
         for (GunContentType type : values()) {
-            if (type.getId(stack).isPresent()) {
+            if (type.getId(stack) != null) {
                 return Optional.of(type);
             }
         }
         return Optional.empty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    private static ItemStack createGunItem(ResourceLocation id) {
-        ItemStack stack = Gunsmith.createGunItemFromId(id);
-        GUN.initDefaultFireMode(stack, id);
+    private static ItemStack createGunItem(ResourceLocation contentLocation) {
+        ItemStack stack = Gunsmith.createGunItemFromId(contentLocation);
+        GUN.initDefaultFireMode(stack, contentLocation);
         return stack;
     }
 }

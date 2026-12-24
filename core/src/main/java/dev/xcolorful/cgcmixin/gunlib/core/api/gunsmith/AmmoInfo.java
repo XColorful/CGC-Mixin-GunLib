@@ -17,14 +17,12 @@ import java.util.Optional;
 @NeedHumanReview
 @PureAiGenerated
 public record AmmoInfo(
-        ItemStack ammoStack,
-        IAmmo ammoItem,
-        ResourceLocation ammoId,
+        ItemStack ammoItem,
+        IAmmo iAmmo,
+        ResourceLocation ammoLocation,
         AmmoIndexInstance index
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<AmmoInfo> of(ItemStack ammo) {
         return Gunsmith.getAmmoInfo(ammo);
     }

@@ -22,8 +22,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = ModEntities.class, remap = false)
 public abstract class ModEntitiesUpdateIntervalMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "lambda$static$0",
             at = @At(

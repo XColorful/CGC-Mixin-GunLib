@@ -23,8 +23,6 @@ public final class GunAnimationTriggerClient {
     private GunAnimationTriggerClient() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void trigger(String animation) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {

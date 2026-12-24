@@ -21,22 +21,16 @@ public class ServerShooterStatesImpl extends BaseShooterStatesImpl implements Se
         super(shooter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean shoot_needs_ammo() {
         return !(this.shooter instanceof Player player && player.isCreative());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean shoot_consumes_ammo() {
         return !this.livingShooter.cgc$bypassGunFireConsumption();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ShooterStates of(LivingEntity shooter) {
         return new ServerShooterStatesImpl(shooter);
     }

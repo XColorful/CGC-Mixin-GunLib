@@ -38,8 +38,6 @@ public final class GunDisplayRedirection {
     /**
      * 更新 redirection 数据并立即重新应用到当前客户端枪械显示实例
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setRedirectionData(@Nullable Map<ResourceLocation, List<ResourceLocation>> data) {
         Map<ResourceLocation, List<ResourceLocation>> copy = new HashMap<>();
         if (data != null) {
@@ -57,8 +55,6 @@ public final class GunDisplayRedirection {
     /**
      * 清空已有覆盖并按当前 redirection 数据重新挂载（客户端资源重载后调用）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void applyCurrent() {
         for (Map.Entry<ResourceLocation, GunDisplayInstance> entry : ClientResourceApi.getAllGunDisplayInstance()) {
             if ((Object) entry.getValue() instanceof EnhancedGunDisplayInstance enhanced) {
@@ -70,16 +66,16 @@ public final class GunDisplayRedirection {
         }
     }
 
-    private static void applyOne(ResourceLocation masterGunId, List<ResourceLocation> variantGunIds) {
-        GunDisplayInstance master = resolveDisplay(masterGunId);
+    private static void applyOne(ResourceLocation masterGunLocation, List<ResourceLocation> variantGunLocations) {
+        GunDisplayInstance master = resolveDisplay(masterGunLocation);
         if (master == null) {
             return;
         }
-        for (ResourceLocation variantId : variantGunIds) {
-            if (variantId == null) {
+        for (var variantLocation : variantGunLocations) {
+            if (variantLocation == null) {
                 continue;
             }
-            GunDisplayInstance variant = resolveDisplay(variantId);
+            GunDisplayInstance variant = resolveDisplay(variantLocation);
             if (variant == null || variant == master) {
                 continue;
             }
@@ -89,19 +85,19 @@ public final class GunDisplayRedirection {
         }
     }
 
-    private static @Nullable GunDisplayInstance resolveDisplay(ResourceLocation gunId) {
-        ClientGunIndexInstance clientIndex = ClientResourceApi.getClientGunIndexInstance(gunId);
+    private static @Nullable GunDisplayInstance resolveDisplay(ResourceLocation gunLocation) {
+        ClientGunIndexInstance clientIndex = ClientResourceApi.getClientGunIndexInstance(gunLocation);
         if (clientIndex != null) {
             GunDisplayInstance display = clientIndex.getGunDisplayInstance();
             if (display != null) {
                 return display;
             }
         }
-        GunIndex index = ResourceApi.getGunIndex(gunId);
+        GunIndex index = ResourceApi.getGunIndex(gunLocation);
         if (index == null) {
             return null;
         }
-        ResourceLocation displayLocation = index.getDisplayIndexLocation();
+        var displayLocation = index.getDisplayIndexLocation();
         return displayLocation != null ? ClientResourceApi.getGunDisplayInstance(displayLocation) : null;
     }
 }

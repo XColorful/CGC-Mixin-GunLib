@@ -75,8 +75,6 @@ public final class FireControlVisuals implements IEventHandler {
     private FireControlVisuals() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -90,15 +88,11 @@ public final class FireControlVisuals implements IEventHandler {
         register.register(INSTANCE, EventType.RENDER_GUI_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":fire_control_visuals";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.RENDER_LEVEL_STAGE_EVENT && event instanceof IRenderLevelStageEvent renderEvent) {
@@ -110,8 +104,6 @@ public final class FireControlVisuals implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onRenderLevelStage(IRenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStage.AFTER_ENTITIES) {
             return;
@@ -122,8 +114,6 @@ public final class FireControlVisuals implements IEventHandler {
         projectionAvailable = true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onRenderGui(IRenderGuiEvent event) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.player == null) {
@@ -154,8 +144,6 @@ public final class FireControlVisuals implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void refreshCachedAimingEntity(Minecraft minecraft, float partialTick) {
         if (minecraft.level == null) {
             aiming = null;
@@ -176,9 +164,9 @@ public final class FireControlVisuals implements IEventHandler {
         }
         TargetSearcher.SearchResult previous = aiming;
         Entity oldEntity = previous != null ? previous.entity() : null;
-        ItemStack gunStack = player.getMainHandItem();
-        version = GunDisplayExtensionApi.getFireControlHudVersion(gunStack);
-        GunInfo gun = Gunsmith.getGunInfo(gunStack).orElse(null);
+        ItemStack gunItem = player.getMainHandItem();
+        version = GunDisplayExtensionApi.getFireControlHudVersion(gunItem);
+        GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);
         aiming = gun != null ? TargetSearcher.search(player, gun, partialTick).orElse(null) : null;
         Entity newEntity = aiming != null ? aiming.entity() : null;
         if (newEntity != oldEntity) {
@@ -197,8 +185,6 @@ public final class FireControlVisuals implements IEventHandler {
                 : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Vector2f projectToScreen(Vec3 worldPos) {
         if (!projectionAvailable) {
             return null;
@@ -225,8 +211,6 @@ public final class FireControlVisuals implements IEventHandler {
                 (0.5F - ndcY * 0.5F) * height);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isOnScreen(Vector2f screen, Minecraft minecraft) {
         int width = minecraft.getWindow().getGuiScaledWidth();
         int height = minecraft.getWindow().getGuiScaledHeight();
@@ -234,8 +218,6 @@ public final class FireControlVisuals implements IEventHandler {
                 && screen.y >= -32.0F && screen.y <= height + 32.0F;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderV1(GuiGraphics graphics, Font font, Vector2f screen) {
         String glyph = "[+]";
         int color = 0xFFFF5555;
@@ -243,8 +225,6 @@ public final class FireControlVisuals implements IEventHandler {
         graphics.drawString(font, glyph, screen.x - width * 0.5F, screen.y, color, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderV2(GuiGraphics graphics, Minecraft minecraft, Vector2f screen,
                                  TargetSearcher.SearchResult currentAiming) {
         Entity target = currentAiming.entity();
@@ -272,8 +252,6 @@ public final class FireControlVisuals implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float computeIconScale(Minecraft minecraft, @Nullable Entity target) {
         if (target == null || minecraft.level == null) {
             return 1.0F;
@@ -286,8 +264,6 @@ public final class FireControlVisuals implements IEventHandler {
         return Mth.lerp(eased, 3.0F, 1.0F);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void drawCrosshair(GuiGraphics graphics, int cx, int cy, int color) {
         graphics.fill(cx - 1, cy - 1, cx + 1, cy + 1, color);
         graphics.fill(cx - 8, cy - 1, cx - 3, cy + 1, color);
@@ -297,8 +273,6 @@ public final class FireControlVisuals implements IEventHandler {
         drawPixelRing(graphics, cx, cy, 5.0D, color, 0.0D);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void drawPixelRing(GuiGraphics graphics, int cx, int cy, double radius, int color, double phase) {
         int points = Math.max(16, (int) Math.ceil(radius * 4.0D));
         for (int i = 0; i < points; i++) {
@@ -309,8 +283,6 @@ public final class FireControlVisuals implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderBlockPredictionMarker(GuiGraphics graphics, Vector2f screen) {
         int color = 0xFFFFAA00;
         int cx = Math.round(screen.x);
@@ -323,8 +295,6 @@ public final class FireControlVisuals implements IEventHandler {
         drawPixelRing(graphics, cx, cy, 4.0D, color, Math.PI / 4.0D);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int iff(@Nullable Entity actor, Entity target) {
         if (target instanceof TraceableEntity traceable && traceable.getOwner() != null && traceable.getOwner() != target) {
             return iff(actor, traceable.getOwner());

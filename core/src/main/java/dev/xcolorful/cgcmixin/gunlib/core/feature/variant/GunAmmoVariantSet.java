@@ -31,8 +31,8 @@ import java.util.Set;
  *
  * @param parts       部位列表
  * @param priority    集合优先级
- * @param masterId    主枪械 ID（决定模型与动画）
- * @param allGunIds   集合内所有枪械 ID
+ * @param masterLocation    主枪械 ID（决定模型与动画）
+ * @param allGunLocations   集合内所有枪械 ID
  * @param partByName  按名称索引的部位
  * @param partToIndex 按部位实例索引的下标
  */
@@ -45,58 +45,48 @@ import java.util.Set;
 public record GunAmmoVariantSet(
         List<Part> parts,
         String priority,
-        Optional<ResourceLocation> masterId,
-        Set<ResourceLocation> allGunIds,
+        @Nullable ResourceLocation masterLocation,
+        Set<ResourceLocation> allGunLocations,
         Map<String, Part> partByName,
         Map<Part, Integer> partToIndex
 ) implements GunVariantSorting.Prioritized {
 
-    @NeedHumanReview
-    @PureAiGenerated(comments = {"与上游一致使用对象身份相等，避免内容相同的不同变体集合在合并集合中被错误去重"})
+    // 与上游一致使用对象身份相等，避免内容相同的不同变体集合在合并集合中被错误去重
     @Override
     public boolean equals(Object obj) {
         return this == obj;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int hashCode() {
         return System.identityHashCode(this);
     }
 
-    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-    public GunAmmoVariantSet(List<Part> parts, String priority, Optional<ResourceLocation> masterId) {
-        this(List.copyOf(parts), priority, masterId,
-                mergeGunIds(parts), gatherPartByName(parts), index(parts));
+    public GunAmmoVariantSet(List<Part> parts, String priority, @Nullable ResourceLocation masterLocation) {
+        this(List.copyOf(parts), priority, masterLocation,
+                mergeGunLocations(parts), gatherPartByName(parts), index(parts));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunAmmoVariantSet> of(ItemStack gun) {
         return Gunsmith.getGunInfo(gun).flatMap(GunAmmoVariantSet::of);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunAmmoVariantSet> of(GunInfo gun) {
-        return Optional.ofNullable(GunVariantRegistry.getByGunId(gun.gunId()));
+        return Optional.ofNullable(GunVariantRegistry.getByGunLocation(gun.gunLocation()));
     }
 
     /**
      * 解析数据包 JSON；类型错误抛出 {@link IllegalArgumentException}，由加载器按文件记录错误并跳过
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunAmmoVariantSet parse(JsonElement root) {
         if (root == null || !root.isJsonObject()) {
             throw new IllegalArgumentException("Variant set root must be a JSON object");
         }
         JsonObject object = root.getAsJsonObject();
         String priority = optionalString(object, "priority", "");
-        Optional<ResourceLocation> master = Optional.empty();
+        @Nullable ResourceLocation masterLocation = null;
         if (hasValue(object, "master")) {
-            master = Optional.of(parseResourceLocation(requiredString(object, "master"), "master"));
+            masterLocation = parseResourceLocation(requiredString(object, "master"), "master");
         }
         if (!object.has("parts") || !object.get("parts").isJsonArray()) {
             throw new IllegalArgumentException("Variant set must contain a parts array");
@@ -106,17 +96,13 @@ public record GunAmmoVariantSet(
         for (JsonElement partElement : partsJson) {
             parts.add(parsePart(partElement));
         }
-        return new GunAmmoVariantSet(parts, priority, master);
+        return new GunAmmoVariantSet(parts, priority, masterLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunAmmoVariantSet parse(String json) {
         return parse(JsonParser.parseString(json));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Part parsePart(JsonElement element) {
         if (element == null || !element.isJsonObject()) {
             throw new IllegalArgumentException("Variant part must be a JSON object");
@@ -139,8 +125,6 @@ public record GunAmmoVariantSet(
         return new Part(name, priority, List.copyOf(variants));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Variant parseVariant(JsonElement element) {
         if (element == null) {
             throw new IllegalArgumentException("Variant must not be null");
@@ -153,20 +137,18 @@ public record GunAmmoVariantSet(
             Map<FireModeType, ResourceLocation> map = new LinkedHashMap<>();
             for (Map.Entry<String, JsonElement> entry : object.entrySet()) {
                 FireModeType fireMode = parseFireMode(entry.getKey());
-                ResourceLocation gunId = parseResourceLocation(entry.getValue(), "variant." + entry.getKey());
-                if (map.containsValue(gunId)) {
+                var gunLocation = parseResourceLocation(entry.getValue(), "variant." + entry.getKey());
+                if (map.containsValue(gunLocation)) {
                     throw new IllegalArgumentException(
-                            "Duplicate gun id " + gunId + " in fire-mode variant");
+                            "Duplicate gun id " + gunLocation + " in fire-mode variant");
                 }
-                map.put(fireMode, gunId);
+                map.put(fireMode, gunLocation);
             }
             return new FireModeVariantVariant(map);
         }
         throw new IllegalArgumentException("Variant must be a gun id string or fire-mode object");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static FireModeType parseFireMode(String raw) {
         return switch (raw.toLowerCase(Locale.ROOT)) {
             case "auto" -> FireModeType.AUTO;
@@ -177,14 +159,10 @@ public record GunAmmoVariantSet(
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasValue(JsonObject object, String key) {
         return object.has(key) && !object.get(key).isJsonNull();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String requiredString(JsonObject object, String key) {
         if (!hasValue(object, key)) {
             throw new IllegalArgumentException("Missing required string field: " + key);
@@ -196,8 +174,6 @@ public record GunAmmoVariantSet(
         return element.getAsString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String optionalString(JsonObject object, String key, String defaultValue) {
         if (!hasValue(object, key)) {
             return defaultValue;
@@ -205,8 +181,6 @@ public record GunAmmoVariantSet(
         return requiredString(object, key);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ResourceLocation parseResourceLocation(JsonElement element, String field) {
         if (element == null || !element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) {
             throw new IllegalArgumentException(field + " must be a resource location string");
@@ -214,18 +188,14 @@ public record GunAmmoVariantSet(
         return parseResourceLocation(element.getAsString(), field);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ResourceLocation parseResourceLocation(String raw, String field) {
-        ResourceLocation location = ResourceLocation.tryParse(raw);
+        var location = ResourceLocation.tryParse(raw);
         if (location == null) {
             throw new IllegalArgumentException(field + " is not a valid resource location: " + raw);
         }
         return location;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getPartIndex(Part part) {
         return this.partToIndex.getOrDefault(part, -1);
     }
@@ -239,34 +209,29 @@ public record GunAmmoVariantSet(
             String name,
             String priority,
             List<Variant> variants,
-            Map<ResourceLocation, Integer> gunIdToIndex
+            Map<ResourceLocation, Integer> gunLocationToIndex
     ) implements GunVariantSorting.Prioritized {
 
         public Part(String name, String priority, List<Variant> variants) {
-            this(name, priority, List.copyOf(variants), expandVariantIndexToGunIdIndex(indexVariants(variants)));
+            this(name, priority, List.copyOf(variants), expandVariantIndexToGunLocationIndex(indexVariants(variants)));
         }
 
-        @NeedHumanReview
-        @PureAiGenerated(comments = {"与上游一致使用对象身份相等，配合 partToIndex 的 IdentityHashMap 语义"})
+        // 与上游一致使用对象身份相等，配合 partToIndex 的 IdentityHashMap 语义
         @Override
         public boolean equals(Object obj) {
             return this == obj;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public int hashCode() {
             return System.identityHashCode(this);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
-        public Variant getVariantFromGunId(ResourceLocation gunId) {
+        public Variant getVariantFromGunLocation(ResourceLocation gunLocation) {
             if (this.variants.isEmpty()) {
-                return new FireModeInvariantVariant(gunId);
+                return new FireModeInvariantVariant(gunLocation);
             }
-            int index = Mth.clamp(this.gunIdToIndex.getOrDefault(gunId, -1), 0, this.variants.size() - 1);
+            int index = Mth.clamp(this.gunLocationToIndex.getOrDefault(gunLocation, -1), 0, this.variants.size() - 1);
             return this.variants.get(index);
         }
     }
@@ -277,99 +242,82 @@ public record GunAmmoVariantSet(
     @NeedHumanReview
     @PureAiGenerated
     public sealed interface Variant {
-        Optional<ResourceLocation> getGunId(FireModeType fireMode);
+        @Nullable ResourceLocation getGunLocation(@Nullable FireModeType fireMode);
 
-        Collection<ResourceLocation> getGunIds();
+        Collection<ResourceLocation> getGunLocations();
 
-        default Optional<ResourceLocation> getGunIdOrFallback(@Nullable FireModeType fireMode) {
-            return getGunId(fireMode).or(() -> getGunIds().stream().findFirst());
+        default @Nullable ResourceLocation getGunLocationOrFallback(@Nullable FireModeType fireMode) {
+            var gunLocation = getGunLocation(fireMode);
+            return gunLocation != null ? gunLocation : getGunLocations().stream().findFirst().orElse(null);
         }
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public record FireModeInvariantVariant(ResourceLocation gunId) implements Variant {
+    public record FireModeInvariantVariant(ResourceLocation gunLocation) implements Variant {
 
-        @NeedHumanReview
-        @PureAiGenerated(comments = {"与上游一致使用对象身份相等"})
+        // 与上游一致使用对象身份相等
         @Override
         public boolean equals(Object obj) {
             return this == obj;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public int hashCode() {
             return System.identityHashCode(this);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
-        public Optional<ResourceLocation> getGunId(FireModeType fireMode) {
-            return Optional.of(this.gunId);
+        public ResourceLocation getGunLocation(@Nullable FireModeType fireMode) {
+            return this.gunLocation;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
-        public Collection<ResourceLocation> getGunIds() {
-            return List.of(this.gunId);
+        public Collection<ResourceLocation> getGunLocations() {
+            return List.of(this.gunLocation);
         }
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public record FireModeVariantVariant(Map<FireModeType, ResourceLocation> gunIds) implements Variant {
+    public record FireModeVariantVariant(Map<FireModeType, ResourceLocation> gunLocations) implements Variant {
 
         public FireModeVariantVariant {
-            gunIds = Collections.unmodifiableMap(new LinkedHashMap<>(gunIds));
+            gunLocations = Collections.unmodifiableMap(new LinkedHashMap<>(gunLocations));
         }
 
-        @NeedHumanReview
-        @PureAiGenerated(comments = {"与上游一致使用对象身份相等"})
+        // 与上游一致使用对象身份相等
         @Override
         public boolean equals(Object obj) {
             return this == obj;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public int hashCode() {
             return System.identityHashCode(this);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
-        public Optional<ResourceLocation> getGunId(@Nullable FireModeType fireMode) {
-            return fireMode == null ? Optional.empty() : Optional.ofNullable(this.gunIds.get(fireMode));
+        public ResourceLocation getGunLocation(@Nullable FireModeType fireMode) {
+            return fireMode == null ? null : this.gunLocations.get(fireMode);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
-        public Collection<ResourceLocation> getGunIds() {
-            return Collections.unmodifiableSet(new LinkedHashSet<>(this.gunIds.values()));
+        public Collection<ResourceLocation> getGunLocations() {
+            return Collections.unmodifiableSet(new LinkedHashSet<>(this.gunLocations.values()));
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    private static Set<ResourceLocation> mergeGunIds(List<Part> parts) {
+    private static Set<ResourceLocation> mergeGunLocations(List<Part> parts) {
         LinkedHashSet<ResourceLocation> ids = new LinkedHashSet<>();
         for (Part part : parts) {
             for (Variant variant : part.variants()) {
-                ids.addAll(variant.getGunIds());
+                ids.addAll(variant.getGunLocations());
             }
         }
         return Collections.unmodifiableSet(ids);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Map<String, Part> gatherPartByName(List<Part> parts) {
         Map<String, Part> map = new LinkedHashMap<>();
         for (Part part : parts) {
@@ -378,8 +326,6 @@ public record GunAmmoVariantSet(
         return Collections.unmodifiableMap(map);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static <T> Map<T, Integer> index(List<T> objects) {
         Map<T, Integer> map = new IdentityHashMap<>();
         for (int i = 0; i < objects.size(); i++) {
@@ -388,8 +334,6 @@ public record GunAmmoVariantSet(
         return Collections.unmodifiableMap(map);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Map<Variant, Integer> indexVariants(List<Variant> variants) {
         Map<Variant, Integer> map = new IdentityHashMap<>();
         for (int i = 0; i < variants.size(); i++) {
@@ -398,14 +342,12 @@ public record GunAmmoVariantSet(
         return map;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
-    private static Map<ResourceLocation, Integer> expandVariantIndexToGunIdIndex(
+    private static Map<ResourceLocation, Integer> expandVariantIndexToGunLocationIndex(
             Map<Variant, Integer> variantIndex) {
         Map<ResourceLocation, Integer> result = new LinkedHashMap<>();
         for (Map.Entry<Variant, Integer> entry : variantIndex.entrySet()) {
-            for (ResourceLocation gunId : entry.getKey().getGunIds()) {
-                result.put(gunId, entry.getValue());
+            for (var gunLocation : entry.getKey().getGunLocations()) {
+                result.put(gunLocation, entry.getValue());
             }
         }
         return Collections.unmodifiableMap(result);

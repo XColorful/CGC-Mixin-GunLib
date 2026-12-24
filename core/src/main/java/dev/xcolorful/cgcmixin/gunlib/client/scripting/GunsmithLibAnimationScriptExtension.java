@@ -43,48 +43,34 @@ public class GunsmithLibAnimationScriptExtension extends GunsmithLibCommonScript
         super(host);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean has_previous_gun_id() {
-        return ClientGunScriptingState.getPreviousGunId().isPresent();
+        return ClientGunScriptingState.getPreviousGunLocation() != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String get_previous_gun_id() {
-        String ret = ClientGunScriptingState.getPreviousGunId().orElse(null);
+        String ret = ClientGunScriptingState.getPreviousGunLocation();
         if (ret == null) {
             throw new IllegalStateException("get_previous_gun_id can only be called during gun variant switching.");
         }
         return ret;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int get_previous_ammo_amount() {
         return ClientGunScriptingState.getPreviousAmmoAmount();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean get_previous_has_bullet_in_barrel() {
         return ClientGunScriptingState.previousHasAmmoInBarrel();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int get_previous_total_ammo_amount() {
         return get_previous_ammo_amount() + (get_previous_has_bullet_in_barrel() ? 1 : 0);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LuaTable logic_script_params() {
         return this.v1.gunsmithlib$getScriptParams();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ClientShootStates shooter_states() {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
@@ -95,49 +81,35 @@ public class GunsmithLibAnimationScriptExtension extends GunsmithLibCommonScript
         return new ClientShooterStatesImpl(shooter, item);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ClientShootStates client_shoot_states() {
         return this.shooter_states();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public GuiGraphicsAPI gui_graphics() {
         Minecraft minecraft = Minecraft.getInstance();
         GuiGraphics graphics = new GuiGraphics(minecraft, minecraft.renderBuffers().bufferSource());
         return new GuiGraphicsAPIImpl(graphics);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public InWorldGuiGraphics gui_graphics_in_world(Vector3d worldPos) {
         return gui_graphics_in_world(worldPos, 1.0F);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public InWorldGuiGraphics gui_graphics_in_world(Vector3d worldPos, float scale) {
         return gui_graphics_in_world(worldPos, scale, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public InWorldGuiGraphics gui_graphics_in_world(Vector3d worldPos, float scale, boolean distanceScaled) {
         Minecraft minecraft = Minecraft.getInstance();
         GuiGraphics graphics = new GuiGraphics(minecraft, minecraft.renderBuffers().bufferSource());
         return InWorldGuiGraphicsImpl.at(graphics, new Vec3(worldPos.x, worldPos.y, worldPos.z), scale, distanceScaled);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Vector2f world_pos_to_screen_pos(Vector3d worldPos) {
         return WorldToScreenProjection.worldToScreen(new Vec3(worldPos.x, worldPos.y, worldPos.z));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String translate(String langKey, Object... args) {
         if (langKey == null) {
             return "";
@@ -148,14 +120,10 @@ public class GunsmithLibAnimationScriptExtension extends GunsmithLibCommonScript
         return I18n.get(langKey, args);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public final double get_camera_fov() {
         return get_camera_v_fov();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public final double get_camera_h_fov() {
         var window = Minecraft.getInstance().getWindow();
         int w = window.getWidth();
@@ -166,8 +134,6 @@ public class GunsmithLibAnimationScriptExtension extends GunsmithLibCommonScript
         return Math.toDegrees(2 * Math.atan(Math.tan(Math.toRadians(get_camera_v_fov()) / 2) * w / h));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public final double get_camera_v_fov() {
         return ClientGunScriptingState.getCapturedFov();
     }

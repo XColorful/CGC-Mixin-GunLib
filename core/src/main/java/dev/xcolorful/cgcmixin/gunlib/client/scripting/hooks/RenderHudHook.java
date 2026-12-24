@@ -61,8 +61,6 @@ public final class RenderHudHook {
     private RenderHudHook() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void withHudMode(Runnable code) {
         Minecraft minecraft = Minecraft.getInstance();
         var window = minecraft.getWindow();
@@ -97,8 +95,6 @@ public final class RenderHudHook {
     /**
      * 在 HUD 渲染完成后调用脚本，此时手部已经画完，HUD 会盖在手部之上。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onRenderHud(IRenderGuiEvent event) {
         var asr = findMainHandScript().orElse(null);
         if (asr == null) {
@@ -110,8 +106,6 @@ public final class RenderHudHook {
     /**
      * 在世界渲染结束、手部渲染之前调用脚本，此时手部还没画，因此手部会盖在 HUD 之上。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onBeforeRenderingHand(IRenderLevelStageEvent event) {
         if (event == null || event.getStage() != RenderLevelStage.AFTER_LEVEL) {
             return;
@@ -127,16 +121,12 @@ public final class RenderHudHook {
         renderBeforeHand(minecraft, asr);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void renderBeforeHand(Minecraft minecraft, AnimScriptReady asr) {
         var bufferSource = minecraft.renderBuffers().bufferSource();
         var graphics = new GuiGraphicsAPIImpl(new GuiGraphics(minecraft, bufferSource));
         withHudMode(() -> invokeHook(asr, BEFORE_HAND_HOOK_NAME, graphics));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Optional<AnimScriptReady> findMainHandScript() {
         var stack = Optional.ofNullable(Minecraft.getInstance().player)
                 .map(LivingEntity::getMainHandItem)
@@ -147,8 +137,6 @@ public final class RenderHudHook {
         return AnimScriptReady.of(stack);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void invokeHook(AnimScriptReady asr, String hookName, GuiGraphicsAPI gui) {
         try {
             asr.runWithContext(() -> {
@@ -164,8 +152,6 @@ public final class RenderHudHook {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static LuaFunction checkFunction(LuaValue luaValue) {
         if (luaValue == null || luaValue.isnil()) {
             return null;

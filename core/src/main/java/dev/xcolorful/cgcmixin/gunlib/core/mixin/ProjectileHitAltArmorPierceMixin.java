@@ -40,8 +40,6 @@ public abstract class ProjectileHitAltArmorPierceMixin {
     @Unique
     private static final UUID CGCM_AP_MODIFIER_ID = UUID.fromString("9a5f8d71-ac5c-4ad5-87c9-44c134bd7ceb");
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "_executeProjectileHitEntity",
             at = @At(
@@ -62,8 +60,6 @@ public abstract class ProjectileHitAltArmorPierceMixin {
         return cgcm$applyAltArmorPierce(target, source, fullDamage, armorIgnorePercent);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "_executeProjectileHitEntity",
             at = @At(
@@ -90,8 +86,6 @@ public abstract class ProjectileHitAltArmorPierceMixin {
                 cgcm$computeFullDamage(hitEvent), armorIgnorePercent);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float cgcm$computeFullDamage(ProjectileHitEntityEvent hitEvent) {
         float baseDamage = hitEvent.context.getBaseDamage();
         return hitEvent.context.isHeadshot()
@@ -99,8 +93,6 @@ public abstract class ProjectileHitAltArmorPierceMixin {
                 : baseDamage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean cgcm$applyAltArmorPierce(Entity target, DamageSource source,
                                                     float fullDamage, float armorIgnorePercent) {
         if (!(target instanceof LivingEntity victim)) {

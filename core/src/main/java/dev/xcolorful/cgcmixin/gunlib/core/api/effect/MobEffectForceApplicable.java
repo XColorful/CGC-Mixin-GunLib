@@ -16,7 +16,5 @@ import org.jetbrains.annotations.Nullable;
 @PureAiGenerated(comments = {"方法名沿用上游 gunsmith$forceAddEffectPrime 语义，前缀改为 cgcm$"})
 public interface MobEffectForceApplicable {
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcm$forceAddEffectPrime(MobEffectInstance effect, @Nullable Entity cause);
 }

@@ -12,11 +12,7 @@ import net.minecraft.world.damagesource.DamageType;
 @PureAiGenerated(comments = {"非传递性：仅覆盖被显式注入的 tag，不改写其它 tag 的判定"})
 public interface InjectedDamageSource {
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcm$injectIs(TagKey<DamageType> tag);
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcm$injectIsNot(TagKey<DamageType> tag);
 }

@@ -29,8 +29,6 @@ public abstract class AreaEffectCloudMixin extends Entity {
         super(entityType, level);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(
             method = "tick",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;tick()V", shift = At.Shift.AFTER),
@@ -42,8 +40,6 @@ public abstract class AreaEffectCloudMixin extends Entity {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "tick",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getX()D")

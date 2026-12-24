@@ -25,8 +25,6 @@ public final class ExpandableGunTooltip {
     private ExpandableGunTooltip() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<FormattedCharSequence> expand(List<FormattedCharSequence> raw) {
         if (raw.size() <= DEFAULT_MAX_LINES) {
             return raw;

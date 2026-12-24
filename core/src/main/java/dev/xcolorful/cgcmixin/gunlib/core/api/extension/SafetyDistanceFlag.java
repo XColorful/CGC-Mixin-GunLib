@@ -19,8 +19,6 @@ public record SafetyDistanceFlag(String name) {
     public static final SafetyDistanceFlag PREVENTS_EXPLOSION =
             new SafetyDistanceFlag("prevents_explosion");
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SafetyDistanceFlag fromName(String name) {
         if (PREVENTS_AIRBURST_RANGEFINDING.name.equals(name)) {
             return PREVENTS_AIRBURST_RANGEFINDING;

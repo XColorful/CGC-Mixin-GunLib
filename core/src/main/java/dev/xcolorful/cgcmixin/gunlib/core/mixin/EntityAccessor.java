@@ -18,18 +18,12 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(Entity.class)
 public interface EntityAccessor {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Accessor("random")
     RandomSource cgcm$getRandom();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Invoker("isInRain")
     boolean cgcm$invokeIsInRain();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Invoker("isInBubbleColumn")
     boolean cgcm$invokeIsInBubbleColumn();
 }

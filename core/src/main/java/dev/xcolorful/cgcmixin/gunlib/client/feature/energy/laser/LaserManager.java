@@ -42,8 +42,6 @@ public final class LaserManager implements IEventHandler {
     private LaserManager() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -56,21 +54,15 @@ public final class LaserManager implements IEventHandler {
     /**
      * 添加一发脉冲激光（客户端本地显示），从起点沿方向射线裁剪到命中点或最大射程
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void spawnPulse(Entity shooter, Vec3 startPos, Vec3 direction, double range) {
         MagicLaserUtils.clip(LaserType.PULSE, shooter, startPos, direction, range).ifPresent(INSTANCES::add);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":laser_manager";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.RENDER_LEVEL_STAGE_EVENT && event instanceof IRenderLevelStageEvent renderEvent) {
@@ -80,8 +72,6 @@ public final class LaserManager implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onRenderLevelStage(IRenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStage.AFTER_ENTITIES || INSTANCES.isEmpty()) {
             return;

@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = ProjectileImpactManager.class, remap = false)
 public abstract class ProjectileImpactManagerMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(
             method = "impactTick",
             at = @At(
@@ -36,8 +34,6 @@ public abstract class ProjectileImpactManagerMixin {
         cgcm$tryRicochet(tickContext, iGunProjectile, gunProjectile, ci);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(
             method = "impactTick",
             at = @At(
@@ -52,8 +48,6 @@ public abstract class ProjectileImpactManagerMixin {
         cgcm$tryRicochet(tickContext, iGunProjectile, gunProjectile, ci);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void cgcm$tryRicochet(IProjectileProcessRuntime.TickContext tickContext,
                                          IGunProjectile iGunProjectile, Entity gunProjectile, CallbackInfo ci) {
         if (RicochetSystem.tryRicochet(tickContext, iGunProjectile, gunProjectile)) {

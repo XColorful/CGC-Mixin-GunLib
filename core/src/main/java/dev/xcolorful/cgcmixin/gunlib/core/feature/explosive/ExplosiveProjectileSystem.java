@@ -27,7 +27,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.OptionalDouble;
 import java.util.function.Predicate;
 
 /**
@@ -64,8 +63,6 @@ public final class ExplosiveProjectileSystem {
     /**
      * 在 GunProjectile 构造完成时调用（仅服务端），按枪械数据与射手主手物品确定空爆 / 近炸 / 安全距离参数
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init(GunProjectile projectile, @Nullable LivingEntity shooter,
                             ResourceLocation gunLocation, ExplosiveBulletData state) {
         if (projectile.level().isClientSide || gunLocation == null) {
@@ -91,11 +88,11 @@ public final class ExplosiveProjectileSystem {
         if (!_TempExplode.isExplode(projectile, projectile)) {
             return;
         }
-        ItemStack gunStack = findMatchingGunStack(shooter, gunLocation);
-        OptionalDouble selected = AirburstSystem.getSelectedDistance(data, gunStack);
-        if (selected.isPresent() && selected.getAsDouble() > 0.0D) {
+        ItemStack gunItem = findMatchingGunStack(shooter, gunLocation);
+        Double selected = AirburstSystem.getSelectedDistance(data, gunItem);
+        if (selected != null && selected > 0.0D) {
             double distance = GunExplosiveProperties.resolve(projectile, shooter,
-                    GunExplosiveProperties.PROGRAMMED_AIRBURST_DISTANCE, selected.getAsDouble());
+                    GunExplosiveProperties.PROGRAMMED_AIRBURST_DISTANCE, selected);
             double distribution = data.getAirburstDistancesDistribution();
             if (distribution > 0.0D) {
                 double gaussian = (shooter != null ? shooter.getRandom() : projectile.level().getRandom()).nextGaussian();
@@ -115,8 +112,6 @@ public final class ExplosiveProjectileSystem {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable ItemStack findMatchingGunStack(@Nullable LivingEntity shooter, ResourceLocation gunLocation) {
         if (shooter == null) {
             return null;
@@ -126,7 +121,7 @@ public final class ExplosiveProjectileSystem {
                 continue;
             }
             var info = dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.Gunsmith.getGunInfo(stack).orElse(null);
-            if (info != null && info.gunId().equals(gunLocation)) {
+            if (info != null && info.gunLocation().equals(gunLocation)) {
                 return stack;
             }
         }
@@ -138,8 +133,6 @@ public final class ExplosiveProjectileSystem {
      *
      * @return true 表示本 tick 已触发爆炸并应跳过物理 tick（避免重复爆炸 / 重复命中）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean tickPrePhysics(IGunProjectile iGunProjectile, Entity gunProjectile, ExplosiveBulletData state) {
         if (gunProjectile.level().isClientSide || state.gunExplosive == null) {
             return false;
@@ -158,8 +151,6 @@ public final class ExplosiveProjectileSystem {
                 && tryProximityFuse(iGunProjectile, gunProjectile, state, start, end);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void updateMovedDistance(ExplosiveBulletData state, Vec3 currentPos) {
         if (state.lastTracePos != null) {
             state.movedDistance += state.lastTracePos.distanceTo(currentPos);
@@ -167,8 +158,6 @@ public final class ExplosiveProjectileSystem {
         state.lastTracePos = currentPos;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean tryAirburst(IGunProjectile iGunProjectile, Entity gunProjectile,
                                        ExplosiveBulletData state, Vec3 start, Vec3 end) {
         double deltaLength = start.distanceTo(end);
@@ -191,8 +180,6 @@ public final class ExplosiveProjectileSystem {
         return _TempExplode.explode(explodePos, iGunProjectile, gunProjectile);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean tryProximityFuse(IGunProjectile iGunProjectile, Entity gunProjectile,
                                             ExplosiveBulletData state, Vec3 start, Vec3 end) {
         if (!(gunProjectile.level() instanceof ServerLevel serverLevel)) {
@@ -250,8 +237,6 @@ public final class ExplosiveProjectileSystem {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean testProximityTarget(Entity candidate, @Nullable Entity owner) {
         if (!(candidate instanceof LivingEntity victim)) {
             return false;
@@ -272,8 +257,6 @@ public final class ExplosiveProjectileSystem {
     /**
      * 将运行时状态写入独立 NBT 键（不修改 CGC extraDataTag / extraStateTag）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void saveNbt(CompoundTag tag, ExplosiveBulletData state) {
         if (state.gunExplosive == null) {
             return;
@@ -295,13 +278,11 @@ public final class ExplosiveProjectileSystem {
     /**
      * 从 NBT 恢复运行时状态；GunProjectile#readAdditionalSaveData 末尾调用
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void loadNbt(GunProjectile projectile, CompoundTag tag, ExplosiveBulletData state) {
         if (!tag.contains(NBT_SAFETY_DISTANCE)) {
             return;
         }
-        ResourceLocation gunLocation = projectile.getGunLocation(projectile);
+        var gunLocation = projectile.getGunLocation(projectile);
         GunIndexInstance gunIndex = ResourceApi.getGunIndexInstance(gunLocation);
         GunExplosiveData data = gunIndex != null ? GunsmithLibExtensions.getGunExplosive(gunIndex.getGunData()) : null;
         if (data == null) {

@@ -33,301 +33,215 @@ public class EntityStatesImpl implements EntityStates {
         this.entity = Objects.requireNonNull(entity);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Vector3d position() {
         return toJoml(this.entity.position());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Vector3d eye_position() {
         return toJoml(this.entity.getEyePosition());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Vector3d center_position() {
         return toJoml(this.entity.getBoundingBox().getCenter());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Vector2f rotation_degrees() {
         return new Vector2f(this.entity.getXRot(), this.entity.getYRot());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Vector2f rotation() {
         return this.rotation_degrees().mul(Mth.PI / 180.0F, new Vector2f());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public AABB bounding_box() {
         return new AABB(this.entity.getBoundingBox());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Vector3d velocity_per_tick() {
         return toJoml(this.entity.getDeltaMovement());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Vector3d get_look_direction() {
         return toJoml(this.entity.getLookAngle());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Pose get_entity_pose_object() {
         return this.entity.getPose();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public RandomGenerator get_random_generator() {
         return new MojangRandomGenerator(((EntityAccessor) this.entity).cgcm$getRandom());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_alive() {
         return this.entity.isAlive();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_removed() {
         return this.entity.isRemoved();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_moving() {
         return Math.abs(this.entity.walkDist - this.entity.walkDistO) > 0.05D;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_sprinting() {
         return this.entity.isSprinting();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_crouching() {
         return this.entity.isCrouching();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_crawling() {
         return !this.entity.isSwimming() && this.entity.getPose() == Pose.SWIMMING;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_swimming() {
         return this.entity.isSwimming();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_on_ground() {
         return this.entity.onGround();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_silent() {
         return this.entity.isSilent();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_affected_by_gravity() {
         return !this.entity.isNoGravity();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_fire_immune() {
         return this.entity.fireImmune();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_in_water() {
         return this.entity.isInWater();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_in_rain() {
         return ((EntityAccessor) this.entity).cgcm$invokeIsInRain();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_in_bubble() {
         return ((EntityAccessor) this.entity).cgcm$invokeIsInBubbleColumn();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_in_water_or_rain() {
         return this.entity.isInWaterOrRain();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_in_water_or_bubble() {
         return this.entity.isInWaterOrBubble();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_in_water_or_rain_or_bubble() {
         return this.entity.isInWaterRainOrBubble();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_under_water() {
         return this.entity.isUnderWater();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_in_lava() {
         return this.entity.isInLava();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean is_on_fire() {
         return this.entity.isOnFire();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long remaining_fire_ticks() {
         return this.entity.getRemainingFireTicks();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int light_level_at_body() {
         return lightAt(this.entity.getPosition(1.0F), LightHelper.LightType.REALTIME);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int light_level_at_head() {
         return lightAt(this.entity.getLightProbePosition(1.0F), LightHelper.LightType.REALTIME);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int block_light_level_at_body() {
         return lightAt(this.entity.getPosition(1.0F), LightHelper.LightType.BLOCK);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int block_light_level_at_head() {
         return lightAt(this.entity.getLightProbePosition(1.0F), LightHelper.LightType.BLOCK);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int sky_light_level_at_body() {
         return lightAt(this.entity.getPosition(1.0F), LightHelper.LightType.SKY);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int sky_light_level_at_head() {
         return lightAt(this.entity.getLightProbePosition(1.0F), LightHelper.LightType.SKY);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int realtime_sky_light_level_at_body() {
         return lightAt(this.entity.getPosition(1.0F), LightHelper.LightType.REALTIME_SKY);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int realtime_sky_light_level_at_head() {
         return lightAt(this.entity.getLightProbePosition(1.0F), LightHelper.LightType.REALTIME_SKY);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int theoretical_light_level_at_body() {
         return lightAt(this.entity.getPosition(1.0F), LightHelper.LightType.THEORETICAL);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int theoretical_light_level_at_head() {
         return lightAt(this.entity.getLightProbePosition(1.0F), LightHelper.LightType.THEORETICAL);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private int lightAt(Vec3 pos, LightHelper.LightType type) {
         return LightHelper.getLightAt(this.entity.level(), BlockPos.containing(pos), type).orElse(0);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Vector3d toJoml(Vec3 vec) {
         return new Vector3d(vec.x, vec.y, vec.z);
     }

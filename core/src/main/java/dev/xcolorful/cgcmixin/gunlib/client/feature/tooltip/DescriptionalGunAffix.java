@@ -58,8 +58,6 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
     private DescriptionalGunAffix() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(INSTANCE, GunTooltipEvent.ComputeWidth.class);
@@ -67,15 +65,11 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         register.register(INSTANCE, RenderGunTooltipTextEvent.AfterBaseInfo.class);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return "cgcmgunlib:descriptional_gun_affix";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof GunTooltipEvent.ComputeWidth widthEvent) {
@@ -87,8 +81,6 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onComputeWidth(GunTooltipEvent.ComputeWidth event) {
         GunInfo gun = event.getGunInfo().orElse(null);
         if (gun == null) {
@@ -105,8 +97,6 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onComputeHeight(GunTooltipEvent.ComputeHeight event) {
         GunInfo gun = event.getGunInfo().orElse(null);
         if (gun == null) {
@@ -118,8 +108,6 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onRender(RenderGunTooltipTextEvent.AfterBaseInfo event) {
         GunInfo gun = event.getGunInfo().orElse(null);
         if (gun == null) {
@@ -139,8 +127,6 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<AffixLine> collectLines(GunInfo gun) {
         List<AffixLine> lines = new ArrayList<>();
         DescriptionalAffixData configured = getAffixData(gun);
@@ -159,8 +145,6 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         return lines;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void appendConfigured(List<AffixLine> lines, List<String> configuredLines) {
         for (String line : configuredLines) {
             if (line == null) {
@@ -171,8 +155,6 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void appendBuiltin(List<AffixLine> lines, GunInfo gun) {
         if (shouldHintArcanaInstallation(gun)) {
             lines.add(new AffixLine(Component.translatable("gunsmithlib.affix.arcana_hint"), false));
@@ -203,14 +185,10 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static AffixLine affixLine(String key) {
         return new AffixLine(Component.translatable(key).withStyle(ChatFormatting.WHITE), true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int renderLine(RenderGunTooltipTextEvent.RenderContext ctx,
                                   Component text,
                                   boolean addPrefix) {
@@ -220,55 +198,39 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         return LINE_HEIGHT;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Component withPrefix(Component content) {
         return Component.literal("")
                 .append(Component.translatable(PREFIX_KEY).withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD))
                 .append(content);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable DescriptionalAffixData getAffixData(GunInfo gun) {
         GunsmithLibSharedDataExtension displayExtension = getDisplayExtension(gun);
         return displayExtension == null ? null : displayExtension.getDescriptionalAffixData();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable GunsmithLibSharedDataExtension getGunExtension(GunInfo gun) {
         return GunsmithLibExtensions.get(gun.index().getGunData());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable GunsmithLibSharedDataExtension getDisplayExtension(GunInfo gun) {
-        GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(gun.gunStack());
+        GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(gun.gunItem());
         return display == null ? null : GunsmithLibExtensions.get(display.getPojo());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable GunsmithLibSharedDataExtension getAmmoExtension(GunInfo gun) {
-        ResourceLocation ammoLocation = gun.index().getGunData().getAmmoLocation();
+        var ammoLocation = gun.index().getGunData().getAmmoLocation();
         return ammoLocation == null ? null : GunsmithLibExtensions.get(ResourceApi.getAmmoIndex(ammoLocation));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isExplosive(GunInfo gun) {
         return gun.index().getGunData().getBulletData().getExplosionData().getEnableExplode();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable JsonObject gunExplosiveData(GunInfo gun) {
         return objectField(getGunExtension(gun), "gun_explosive");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isProgrammableExplosive(GunInfo gun) {
         if (!isExplosive(gun)) {
             return false;
@@ -282,15 +244,11 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
                 || hasArrayItems(data.get("airburst_distances"));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isChildBullet(GunInfo gun) {
         JsonObject data = gunExplosiveData(gun);
         return data != null && objectField(data, "fragments") != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isClusterBomb(GunInfo gun) {
         JsonObject data = gunExplosiveData(gun);
         JsonObject fragments = data == null ? null : objectField(data, "fragments");
@@ -298,7 +256,7 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         if (configId == null) {
             return false;
         }
-        ResourceLocation location = CustomGun.getMcRegistry().createResourceLocation(configId);
+        var location = CustomGun.getMcRegistry().createResourceLocation(configId);
         if (location == null) {
             return false;
         }
@@ -306,14 +264,10 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         return source != null && source.getGunData().getBulletData().getExplosionData().getEnableExplode();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasDebuff(GunInfo gun) {
         return hasHarmfulPotionEffect(getGunExtension(gun)) || hasHarmfulPotionEffect(getAmmoExtension(gun));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasHarmfulPotionEffect(@Nullable GunsmithLibSharedDataExtension extension) {
         if (extension == null) {
             return false;
@@ -331,7 +285,7 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
             if (effectId == null) {
                 continue;
             }
-            ResourceLocation location = CustomGun.getMcRegistry().createResourceLocation(effectId);
+            var location = CustomGun.getMcRegistry().createResourceLocation(effectId);
             if (location == null) {
                 continue;
             }
@@ -343,22 +297,16 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isFireControl(GunInfo gun) {
         JsonObject fireControl = objectField(getGunExtension(gun), "fire_control");
         return doubleField(fireControl, "angular_range", 0.0D) > 0.0D;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isWeakAimAssist(GunInfo gun) {
         JsonObject fireControl = objectField(getGunExtension(gun), "fire_control");
         return doubleField(fireControl, "angular_range", 0.0D) < 12.0D;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isChargeable(GunInfo gun) {
         GunsmithLibSharedDataExtension extension = getGunExtension(gun);
         if (objectField(extension, "battery") != null || objectField(extension, "battery_v2") != null) {
@@ -369,8 +317,6 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         return chargingData != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isHeat(GunInfo gun) {
         if (gun.index().getGunData().getHeatData() == null) {
             return false;
@@ -384,16 +330,12 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
                 || !hide.getAsBoolean();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isShield(GunInfo gun) {
         JsonObject shield = objectField(getGunExtension(gun), "shield");
         return doubleField(shield, "block_vanilla_damage_angle", 0.0D) > 0.0D
                 || doubleField(shield, "block_bullet_damage_angle", 0.0D) > 0.0D;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean shouldHintArcanaInstallation(GunInfo gun) {
         if (!GunLibClientConfig.isHintArcanaInstallationEnabled()
                 || CustomGun.getMcRegistry().isModLoaded(ARCANA_MOD_ID)) {
@@ -403,8 +345,6 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         return arcanaExtras != null && hasArrayItems(arcanaExtras.get("ammo_types"));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable JsonObject objectField(@Nullable GunsmithLibSharedDataExtension extension, String key) {
         if (extension == null) {
             return null;
@@ -412,20 +352,14 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         return objectField(extension.getProperty(key));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable JsonObject objectField(@Nullable JsonObject object, String key) {
         return object == null ? null : objectField(object.get(key));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable JsonObject objectField(@Nullable JsonElement element) {
         return element != null && element.isJsonObject() ? element.getAsJsonObject() : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable String stringField(@Nullable JsonObject object, String key) {
         if (object == null || !object.has(key)) {
             return null;
@@ -434,8 +368,6 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         return element.isJsonPrimitive() && element.getAsJsonPrimitive().isString() ? element.getAsString() : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double doubleField(@Nullable JsonObject object, String key, double defaultValue) {
         if (object == null || !object.has(key)) {
             return defaultValue;
@@ -446,8 +378,6 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
                 : defaultValue;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasNumber(@Nullable JsonObject object, String key) {
         if (object == null || !object.has(key)) {
             return false;
@@ -456,8 +386,6 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         return element.isJsonPrimitive() && element.getAsJsonPrimitive().isNumber();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasArrayItems(@Nullable JsonElement element) {
         return element != null && element.isJsonArray() && element.getAsJsonArray().size() > 0;
     }

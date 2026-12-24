@@ -28,8 +28,6 @@ public abstract class MobSpecialHurtMixin extends LivingEntity implements Specia
         super(type, level);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean cgcm$usingSpecialHurt() {
         EntityType<?> type = this.getType();
@@ -38,29 +36,21 @@ public abstract class MobSpecialHurtMixin extends LivingEntity implements Specia
                 && type.is(USE_SPECIAL_HURT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public SpecialHurtable.HurtFunction1 getSpecialHurtFunction1() {
         return this::cgcm$specialHurt1Wrapper;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public SpecialHurtable.HurtFunction2 getSpecialHurtFunction2() {
         return this::cgcm$specialHurt2Wrapper;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public SpecialHurtable.FloatConsumer getSpecialSetHealthFunction() {
         return this::cgcm$specialSetHealthWrapper;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Unique
     private boolean cgcm$specialHurt1Wrapper(DamageSource source, float amount) {
         try {
@@ -76,8 +66,6 @@ public abstract class MobSpecialHurtMixin extends LivingEntity implements Specia
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Unique
     private void cgcm$specialHurt2Wrapper(DamageSource source, float amount) {
         try {
@@ -88,8 +76,6 @@ public abstract class MobSpecialHurtMixin extends LivingEntity implements Specia
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Unique
     private void cgcm$specialSetHealthWrapper(float value) {
         try {

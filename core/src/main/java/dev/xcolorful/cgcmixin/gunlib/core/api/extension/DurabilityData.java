@@ -41,7 +41,7 @@ public final class DurabilityData {
     private final int maxDurability;
     private final boolean maxDurabilityModifiable;
     private final boolean breaksOnDurabilityExhausted;
-    private final @Nullable ResourceLocation transformToOnDurabilityExhausted;
+    private final @Nullable ResourceLocation transformToOnDurabilityExhaustedLocation;
     private final float @Nullable [] minBarColor;
     private final float @Nullable [] maxBarColor;
     private final Map<String, Integer> damageCases;
@@ -50,7 +50,7 @@ public final class DurabilityData {
     private DurabilityData(int maxDurability,
                            boolean maxDurabilityModifiable,
                            boolean breaksOnDurabilityExhausted,
-                           @Nullable ResourceLocation transformToOnDurabilityExhausted,
+                           @Nullable ResourceLocation transformToOnDurabilityExhaustedLocation,
                            float @Nullable [] minBarColor,
                            float @Nullable [] maxBarColor,
                            Map<String, Integer> damageCases,
@@ -58,15 +58,13 @@ public final class DurabilityData {
         this.maxDurability = maxDurability;
         this.maxDurabilityModifiable = maxDurabilityModifiable;
         this.breaksOnDurabilityExhausted = breaksOnDurabilityExhausted;
-        this.transformToOnDurabilityExhausted = transformToOnDurabilityExhausted;
+        this.transformToOnDurabilityExhaustedLocation = transformToOnDurabilityExhaustedLocation;
         this.minBarColor = minBarColor;
         this.maxBarColor = maxBarColor;
         this.damageCases = damageCases;
         this.repairMaterial = repairMaterial;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable DurabilityData fromJson(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -81,34 +79,30 @@ public final class DurabilityData {
         }
         boolean maxDurabilityModifiable = ExtensionJson.getBoolean(object, "max_durability_modifiable", false);
         boolean breaksOnExhausted = ExtensionJson.getBoolean(object, "breaks_on_durability_exhausted", false);
-        @Nullable ResourceLocation transformTo = parseTransformTarget(object);
+        @Nullable var transformToLocation = parseTransformTarget(object);
         float @Nullable [] minColor = parseColor(object, "bar_color_at_min");
         float @Nullable [] maxColor = parseColor(object, "bar_color_at_max");
         Map<String, Integer> damageCases = parseDamageCases(object);
         @Nullable RepairMaterial repairMaterial = parseRepairMaterial(object);
-        return new DurabilityData(maxDurability, maxDurabilityModifiable, breaksOnExhausted, transformTo,
+        return new DurabilityData(maxDurability, maxDurabilityModifiable, breaksOnExhausted, transformToLocation,
                 minColor, maxColor, damageCases, repairMaterial);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable ResourceLocation parseTransformTarget(JsonObject object) {
         String raw = ExtensionJson.getString(object, "transform_to_on_durability_exhausted", null);
         if (raw == null) {
             return null;
         }
-        ResourceLocation id = ResourceLocation.tryParse(raw);
-        if (id == null) {
+        var location = ResourceLocation.tryParse(raw);
+        if (location == null) {
             CgcmGunLib.LOGGER.error(
                     "Invalid content id in gunsmithlib_extension.durability.transform_to_on_durability_exhausted: {}",
                     raw);
             return null;
         }
-        return id;
+        return location;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float @Nullable [] parseColor(JsonObject object, String key) {
         if (!ExtensionJson.hasValue(object, key)) {
             return null;
@@ -136,8 +130,6 @@ public final class DurabilityData {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float[] toRgba(int r, int g, int b, int a) {
         return new float[]{
                 clamp01(r / 255.0F),
@@ -147,14 +139,10 @@ public final class DurabilityData {
         };
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float clamp01(float value) {
         return Math.max(0.0F, Math.min(1.0F, value));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Map<String, Integer> parseDamageCases(JsonObject object) {
         if (!ExtensionJson.hasValue(object, "damage_cases")) {
             return DEFAULT_DAMAGE_CASES;
@@ -179,8 +167,6 @@ public final class DurabilityData {
         return Map.copyOf(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable RepairMaterial parseRepairMaterial(JsonObject object) {
         if (!ExtensionJson.hasValue(object, "repair_material")) {
             return null;
@@ -188,36 +174,26 @@ public final class DurabilityData {
         return RepairMaterial.parse(object.get("repair_material"));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getMaxDurability() {
         return this.maxDurability;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isMaxDurabilityModifiable() {
         return this.maxDurabilityModifiable;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean breaksOnDurabilityExhausted() {
         return this.breaksOnDurabilityExhausted;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getTransformToOnDurabilityExhausted() {
-        return this.transformToOnDurabilityExhausted;
+        return this.transformToOnDurabilityExhaustedLocation;
     }
 
     /**
      * @param durabilityPercent 当前耐久百分比，范围 0~1（1 为满耐久）
      * @return ARGB 颜色；未同时配置两端颜色时返回 {@code null}（沿用原版耐久条颜色）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Integer getBarColor(float durabilityPercent) {
         if (this.minBarColor == null || this.maxBarColor == null) {
             return null;
@@ -230,26 +206,18 @@ public final class DurabilityData {
         return (clampByte(a) << 24) | (clampByte(r) << 16) | (clampByte(g) << 8) | clampByte(b);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float lerp(float from, float to, float delta) {
         return from + (to - from) * delta;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int clampByte(int value) {
         return Math.max(0, Math.min(255, value));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Map<String, Integer> getDamageCases() {
         return this.damageCases;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable RepairMaterial getRepairMaterial() {
         return this.repairMaterial;
     }
@@ -269,8 +237,6 @@ public final class DurabilityData {
             this.tags = List.copyOf(tags);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static @Nullable RepairMaterial parse(@Nullable JsonElement element) {
             if (element == null || element.isJsonNull()) {
                 return null;
@@ -281,8 +247,6 @@ public final class DurabilityData {
             return new RepairMaterial(items, tags);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static void collectEntries(JsonElement element, String path,
                                            List<ResourceLocation> items, List<TagKey<Item>> tags) {
             if (element.isJsonArray()) {
@@ -314,18 +278,14 @@ public final class DurabilityData {
                     + "(custom Forge ingredient types are not supported)");
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         private static ResourceLocation parseResourceLocation(String raw, String path) {
-            ResourceLocation id = ResourceLocation.tryParse(raw);
-            if (id == null) {
+            var location = ResourceLocation.tryParse(raw);
+            if (location == null) {
                 throw new IllegalArgumentException(path + " must be a valid resource location");
             }
-            return id;
+            return location;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public boolean matches(ItemStack material) {
             if (material.isEmpty()) {
                 return false;
@@ -336,9 +296,9 @@ public final class DurabilityData {
                 }
             }
             if (!this.items.isEmpty()) {
-                ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(material.getItem());
-                for (ResourceLocation expected : this.items) {
-                    if (expected.equals(itemId)) {
+                var itemLocation = BuiltInRegistries.ITEM.getKey(material.getItem());
+                for (var expectedLocation : this.items) {
+                    if (expectedLocation.equals(itemLocation)) {
                         return true;
                     }
                 }

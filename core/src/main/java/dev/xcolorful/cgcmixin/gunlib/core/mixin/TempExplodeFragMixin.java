@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = _TempExplode.class, remap = false)
 public abstract class TempExplodeFragMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "explode", at = @At("RETURN"))
     private static void cgcm$spawnFragments(Vec3 hitPos, IGunProjectile iGunProjectile, Entity gunProjectile,
                                             CallbackInfoReturnable<Boolean> cir) {

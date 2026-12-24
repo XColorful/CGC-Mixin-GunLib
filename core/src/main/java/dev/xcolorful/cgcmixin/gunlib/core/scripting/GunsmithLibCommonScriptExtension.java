@@ -69,42 +69,30 @@ public class GunsmithLibCommonScriptExtension implements
 
     // -------- 基础 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LuaValue ternary_op(boolean condition, LuaValue whenTrue, LuaValue whenFalse) {
         return condition ? whenTrue : whenFalse;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String get_gun_id() {
         return this.v1.gunsmith_getGunId();
     }
 
     // -------- 状态访问器 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ShooterStates shooter_states() {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
         return shooter != null ? new BaseShooterStatesImpl(shooter) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable EntityStates entity_states() {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
         return shooter != null ? EntityStates.of(shooter) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable EntityStates entity_states(Entity entity) {
         return entity != null ? EntityStates.of(entity) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ServerShootStates server_shoot_states() {
         if (this.v1.gunsmithlib$isClientSide()) {
             return null;
@@ -116,14 +104,10 @@ public class GunsmithLibCommonScriptExtension implements
     /**
      * 客户端由 {@code GunsmithLibAnimationScriptExtension} 覆盖返回客户端射手状态；逻辑脚本恒为 null
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ClientShootStates client_shoot_states() {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Entity get_entity_by_uid(String uid) {
         if (uid == null) {
             return null;
@@ -131,8 +115,6 @@ public class GunsmithLibCommonScriptExtension implements
         return this.get_entity_by_uuid(UUID.fromString(uid));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Entity get_entity_by_uuid(UUID uuid) {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
         if (shooter == null) {
@@ -141,8 +123,6 @@ public class GunsmithLibCommonScriptExtension implements
         return EntityLookup.find(shooter.level(), uuid);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable EntityStates get_entity_state_by_uid(String uid) {
         if (uid == null) {
             return null;
@@ -150,8 +130,6 @@ public class GunsmithLibCommonScriptExtension implements
         return this.get_entity_state_by_uuid(UUID.fromString(uid));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable EntityStates get_entity_state_by_uuid(UUID uuid) {
         Entity entity = this.get_entity_by_uuid(uuid);
         return entity != null ? EntityStates.of(entity) : null;
@@ -159,20 +137,14 @@ public class GunsmithLibCommonScriptExtension implements
 
     // -------- 同步数据 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public SyncedDataView synced_data() {
         return this.createSyncedData(this.v1.gunsmithlib$isClientSide());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     protected ItemSyncedDataImpl createSyncedData(boolean readonly) {
         return new ItemSyncedDataImpl(this.v1.gunsmithlib$getCurrentItem(), readonly, stack -> this.notifyItemUpdate());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     protected void notifyItemUpdate() {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
         if (shooter instanceof ServerPlayer serverPlayer) {
@@ -185,20 +157,14 @@ public class GunsmithLibCommonScriptExtension implements
 
     // -------- 子弹 / 控制面板 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable BulletEntityAPI bullet_entity() {
         return this.bullet_entity(ScriptExecutionContext.getBullet());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable BulletEntityAPI bullet_entity(Entity bullet) {
         return bullet != null ? BulletEntityAPI.of(bullet) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable BulletEntityAPI.ControlPanel control_panel() {
         Entity bullet = ScriptExecutionContext.getBullet();
         if (bullet == null) {
@@ -209,22 +175,16 @@ public class GunsmithLibCommonScriptExtension implements
 
     // -------- 药水效果 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable PotionEffectInstanceView potion_effect_instance(MobEffectInstance instance) {
         return instance != null ? new MobEffectInstanceWrapper(instance) : null;
     }
 
     // -------- 目标搜索 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public TargetSearcherExtension target_searcher() {
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @Nullable Result search() {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
@@ -237,8 +197,6 @@ public class GunsmithLibCommonScriptExtension implements
                 .orElse(null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @Nullable Result search(double range, double angularRadius) {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
@@ -252,14 +210,10 @@ public class GunsmithLibCommonScriptExtension implements
 
     // -------- 光照 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LightGetterExtension light_getter() {
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int gunsmithlib$internal$uniGetLight(BlockPos pos, LightHelper.LightType type) {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
@@ -271,38 +225,28 @@ public class GunsmithLibCommonScriptExtension implements
 
     // -------- 电池 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public BatteryExtension battery() {
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long get_energy_stored() {
         ItemStack item = this.v1.gunsmithlib$getCurrentItem();
         return item != null && !item.isEmpty() ? GunBattery.getEnergyStored(item) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long get_configured_battery_capacity() {
         ItemStack item = this.v1.gunsmithlib$getCurrentItem();
         return item != null && !item.isEmpty() ? GunBattery.getConfiguredCapacity(item) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long get_configured_max_energy_input_speed() {
         ItemStack item = this.v1.gunsmithlib$getCurrentItem();
         return item != null && !item.isEmpty() ? GunBattery.getConfiguredMaxInputSpeed(item) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long get_configured_max_energy_output_speed() {
         ItemStack item = this.v1.gunsmithlib$getCurrentItem();
@@ -311,61 +255,43 @@ public class GunsmithLibCommonScriptExtension implements
 
     // -------- 测距 / 冷却 / 异步 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public RangefinderExtension rangefinder() {
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public double get_estimated_range() {
         return this.v1.gunsmith_getEstimatedRange();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public double get_estimated_range(int pierce) {
         return this.v1.gunsmith_getEstimatedRange(pierce);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public VanillaCooldownExtension vanilla_cooldown() {
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public float get_cooldown_seconds() {
         return this.v1.gunsmith_getCooldownSeconds();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public float get_cooldown_percent() {
         return this.v1.gunsmith_getCooldownPercent();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public BetterAsyncExtension better_async() {
         return this;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void async_run_delayed(LuaValue callback, int delayTicks, Object... params) {
         this.v1.gunsmith_asyncRunDelayed(callback, delayTicks, params);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void async_run_cycled(LuaValue callback, int period, int count, Object... params) {
         this.v1.gunsmith_asyncRunCycled(callback, period, count, params);
@@ -373,23 +299,17 @@ public class GunsmithLibCommonScriptExtension implements
 
     // -------- 命中事件 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable AmmoHitEntityEventLua ammo_hit_entity_event() {
         AmmoHitEntityEvent event = ScriptExecutionContext.getHitEvent();
         return event != null ? new AmmoHitEntityEventLua(event, true) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable AmmoHitEntityEventLua ammo_hit_entity_event(AmmoHitEntityEvent event) {
         return event != null ? new AmmoHitEntityEventLua(event, true) : null;
     }
 
     // -------- 内部 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     protected java.util.Optional<GunInfo> gunInfo() {
         return Gunsmith.getGunInfo(this.v1.gunsmithlib$getCurrentItem());
     }

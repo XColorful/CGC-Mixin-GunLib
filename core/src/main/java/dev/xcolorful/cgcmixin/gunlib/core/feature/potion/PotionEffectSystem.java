@@ -39,22 +39,16 @@ public final class PotionEffectSystem implements ICustomEventHandler {
     private PotionEffectSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(INSTANCE, ProjectileHitEntityFinishEvent.class);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":potion_effect";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof ProjectileHitEntityFinishEvent finishEvent) {
@@ -62,8 +56,6 @@ public final class PotionEffectSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onHitEntity(ProjectileHitEntityFinishEvent event) {
         if (event.getLogicalSide().isClient()) {
             return;
@@ -88,8 +80,6 @@ public final class PotionEffectSystem implements ICustomEventHandler {
     /**
      * 由 {@code _TempExplode#explode} 成功爆炸后调用
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onExplosion(Vec3 hitPos, @Nullable IGunProjectile iGunProjectile, Entity gunProjectile) {
         if (iGunProjectile == null || !(gunProjectile instanceof PotionEffectHolder holder)) {
             return;

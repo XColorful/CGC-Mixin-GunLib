@@ -51,8 +51,6 @@ public final class ShootParticleClientSystem implements ICustomEventHandler {
     private ShootParticleClientSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -61,15 +59,11 @@ public final class ShootParticleClientSystem implements ICustomEventHandler {
         CustomGun.getEventRegister().register(INSTANCE, GunFireEvent.class);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":shoot_particle_client";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof GunFireEvent fireEvent) {
@@ -77,8 +71,6 @@ public final class ShootParticleClientSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onClientGunFire(GunFireEvent event) {
         if (!event.getLogicalSide().isClient() || !AaaParticleProxy.isInstalled()) {
             return;
@@ -113,11 +105,11 @@ public final class ShootParticleClientSystem implements ICustomEventHandler {
             if (entry == null || !Boolean.TRUE.equals(entry.isAaaParticle())) {
                 continue;
             }
-            ResourceLocation id = entry.getParticleId();
-            if (id == null) {
+            var particleLocation = entry.getParticleId();
+            if (particleLocation == null) {
                 continue;
             }
-            AaaParticleProxy.addParticleZP(user.level(), false, id, spawnPos, front, 1.0F,
+            AaaParticleProxy.addParticleZP(user.level(), false, particleLocation, spawnPos, front, 1.0F,
                     entry.getAaaParticleData());
         }
     }
@@ -125,8 +117,6 @@ public final class ShootParticleClientSystem implements ICustomEventHandler {
     /**
      * 与 CGC 第一人称曳光相同的视图空间 -> 世界轴转换
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vector3f firstPersonOffset(Minecraft minecraft) {
         Camera camera = ClientRenderUtils.getMainCamera(minecraft);
         float cameraXRot = ClientRenderUtils.getCameraXRot(camera);
@@ -137,8 +127,6 @@ public final class ShootParticleClientSystem implements ICustomEventHandler {
         return poseStack.last().pose().transformPosition(new Vector3f(GunItemRenderer.State.muzzleRenderOffset));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vector3f thirdPersonOffset(float partial, Entity user, Vec3 front) {
         float yRot = Mth.lerp(partial, user.yRotO, user.getYRot());
         Vector3f localX = new Vector3f(1.0F, 0.0F, 0.0F)

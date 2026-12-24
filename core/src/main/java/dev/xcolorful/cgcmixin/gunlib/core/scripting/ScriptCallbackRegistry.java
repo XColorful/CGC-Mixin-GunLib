@@ -26,8 +26,6 @@ public final class ScriptCallbackRegistry {
     private ScriptCallbackRegistry() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register(String name, LuaValue callback) {
         if (name == null || name.isEmpty() || callback == null || !callback.isfunction()) {
             return;
@@ -35,20 +33,14 @@ public final class ScriptCallbackRegistry {
         CALLBACKS.put(name, callback);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean unregister(String name) {
         return name != null && CALLBACKS.remove(name) != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LuaValue get(String name) {
         return name != null ? CALLBACKS.get(name) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LuaValue invoke(String name, Object... args) {
         LuaValue callback = get(name);
         if (callback == null) {
@@ -57,14 +49,10 @@ public final class ScriptCallbackRegistry {
         return callback.invoke(ScriptLuaUtil.varargsOf(args)).arg1();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int size() {
         return CALLBACKS.size();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear() {
         CALLBACKS.clear();
     }

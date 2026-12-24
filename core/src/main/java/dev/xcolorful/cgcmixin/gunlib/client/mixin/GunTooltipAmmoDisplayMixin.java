@@ -25,8 +25,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = GunStateInfoPart.class, remap = false)
 public abstract class GunTooltipAmmoDisplayMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "build",
             at = @At(
@@ -42,8 +40,6 @@ public abstract class GunTooltipAmmoDisplayMixin {
                 gunItem, GunDisplayProperties.AMMO_AMOUNT, Integer.class, original);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "build",
             at = @At(

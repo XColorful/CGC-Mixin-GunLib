@@ -40,22 +40,16 @@ public final class GunAttributeCombatSystem implements ICustomEventHandler {
     private GunAttributeCombatSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(INSTANCE, ShooterGunModifierCacheEvent.class);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":gun_attribute_combat";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof ShooterGunModifierCacheEvent cacheEvent) {
@@ -63,8 +57,6 @@ public final class GunAttributeCombatSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void apply(ShooterGunModifierCacheEvent event) {
         @Nullable LivingEntity shooter = event.getLivingShooter();
         if (shooter == null) {
@@ -79,8 +71,6 @@ public final class GunAttributeCombatSystem implements ICustomEventHandler {
         applyRecoil(cache, shooter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void applyDamage(ShooterGunModifierCache cache, LivingEntity shooter) {
         @Nullable List<_DistanceDamageData> base =
                 IDamageCalculationModifier.getValue(cache, AttachmentModifierType.DAMAGE_CALCULATION);
@@ -108,8 +98,6 @@ public final class GunAttributeCombatSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void applyHeadshotMultiplier(ShooterGunModifierCache cache, LivingEntity shooter) {
         @Nullable Float base = IHeadshotMultiplierModifier.getValue(cache, AttachmentModifierType.HEADSHOT_MULTIPLIER);
         if (base == null) {
@@ -122,8 +110,6 @@ public final class GunAttributeCombatSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void applyArmorPiercing(ShooterGunModifierCache cache, LivingEntity shooter) {
         @Nullable Float base = IArmorIgnoreModifier.getValue(cache, AttachmentModifierType.ARMOR_IGNORE_PERCENT);
         if (base == null) {
@@ -136,8 +122,6 @@ public final class GunAttributeCombatSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void applyBulletSpeed(ShooterGunModifierCache cache, LivingEntity shooter) {
         @Nullable Float base = IBulletSpeedModifier.getValue(cache, AttachmentModifierType.BULLET_SPEED);
         if (base == null) {
@@ -151,8 +135,6 @@ public final class GunAttributeCombatSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void applyRpm(ShooterGunModifierCache cache, LivingEntity shooter) {
         @Nullable Integer base = IRpmModifier.getValue(cache, AttachmentModifierType.RPM);
         if (base == null) {
@@ -165,8 +147,6 @@ public final class GunAttributeCombatSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void applyRecoil(ShooterGunModifierCache cache, LivingEntity shooter) {
         @Nullable _RecoilData base = IRecoilDataModifier.getValue(cache, AttachmentModifierType.RECOIL_DATA);
         if (base == null) {
@@ -183,8 +163,6 @@ public final class GunAttributeCombatSystem implements ICustomEventHandler {
         IRecoilDataModifier.setValue(cache, AttachmentModifierType.RECOIL_DATA, result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<_RecoilEntryData> scaleRecoilEntries(List<_RecoilEntryData> entries, double scale) {
         List<_RecoilEntryData> result = new ArrayList<>(entries.size());
         for (_RecoilEntryData entry : entries) {

@@ -67,8 +67,6 @@ public final class GunAttributes {
     private GunAttributes() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Attribute create(String name, double defaultValue, double min, double max,
                                     boolean percentBased, boolean syncable) {
         String descriptionId = "attribute.name." + ModSounds.LEGACY_NAMESPACE + "." + name;
@@ -82,8 +80,6 @@ public final class GunAttributes {
         return attribute;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(Object registrarHook) {
         ATTRIBUTES.registerAll(registrarHook);
     }

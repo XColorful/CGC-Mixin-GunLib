@@ -39,14 +39,10 @@ public final class ModifyDisplayPropertyHook {
     private ModifyDisplayPropertyHook() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> T modifyProperty(ItemStack gunItem, String id, Class<T> type, T original) {
         return modifyProperty(gunItem, DEFAULT_HOOK, id, type, original);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> T modifyProperty(ItemStack gunItem, String luaMethodName, String id, Class<T> type, T original) {
         if (gunItem == null || gunItem.isEmpty()) {
             return original;
@@ -77,29 +73,26 @@ public final class ModifyDisplayPropertyHook {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean modifyIsBarVisible(boolean original, ItemStack stack) {
         if (original) {
             return true;
         }
         return computeDurabilityBarCached(stack)
-                .filter(cache -> cache.getBarWidth().isPresent())
+                .filter(cache -> cache.getBarWidth() != null)
                 .isPresent();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int modifyBarWidth(int original, ItemStack stack) {
         return computeDurabilityBarCached(stack)
-                .map(cache -> cache.getBarWidth().orElse(Double.NaN))
+                .map(cache -> {
+                    Double width = cache.getBarWidth();
+                    return width != null ? width : Double.NaN;
+                })
                 .filter(Double::isFinite)
                 .map(width -> (int) Math.round(width * 13))
                 .orElse(original);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int modifyBarColor(int original, ItemStack stack) {
         return computeDurabilityBarCached(stack)
                 .flatMap(GunBarCache::getBarColor)
@@ -107,8 +100,6 @@ public final class ModifyDisplayPropertyHook {
                 .orElse(original);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Optional<GunBarCache> computeDurabilityBarCached(ItemStack stack) {
         int recursiveDepth = GunBarCache.CALL_STACK.get();
         if (recursiveDepth > 0) {
@@ -143,8 +134,6 @@ public final class ModifyDisplayPropertyHook {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable LuaFunction checkFunction(LuaValue luaValue) {
         if (luaValue == null || luaValue.isnil()) {
             return null;

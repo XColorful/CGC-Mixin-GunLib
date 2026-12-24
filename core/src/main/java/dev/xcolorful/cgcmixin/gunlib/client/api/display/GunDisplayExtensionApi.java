@@ -28,14 +28,10 @@ public final class GunDisplayExtensionApi {
     private GunDisplayExtensionApi() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunDisplayExtensionData get(@Nullable GunDisplay display) {
         return GunsmithLibExtensions.getGunDisplayExtensionData(display);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunDisplayExtensionData get(@Nullable GunDisplayInstance instance) {
         if (instance == null) {
             return null;
@@ -46,8 +42,6 @@ public final class GunDisplayExtensionApi {
         return get(instance.getPojo());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunDisplayExtensionData get(@Nullable ItemStack gun) {
         if (gun == null || gun.isEmpty()) {
             return null;
@@ -55,43 +49,31 @@ public final class GunDisplayExtensionApi {
         return get(ClientResourceApi.getGunDisplayInstance(gun));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String getVariantName(@Nullable ItemStack gun) {
         GunDisplayExtensionData data = get(gun);
         return data != null ? data.getVariantName() : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ResourceLocation getVariantIcon(@Nullable ItemStack gun) {
         GunDisplayExtensionData data = get(gun);
         return data != null ? data.getVariantIcon() : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static CurrentAmmoDisplayType getCurrentAmmoDisplayType(@Nullable ItemStack gun) {
         GunDisplayExtensionData data = get(gun);
         return data != null ? data.getCurrentAmmoDisplayType() : CurrentAmmoDisplayType.DEFAULT;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getFireControlHudVersion(@Nullable ItemStack gun) {
         GunDisplayExtensionData data = get(gun);
         return data != null ? data.getFireControlHudVersion() : GunDisplayExtensionData.DEFAULT_FIRE_CONTROL_HUD_VERSION;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hideHeatBarOverlay(@Nullable ItemStack gun) {
         GunDisplayExtensionData data = get(gun);
         return data != null && data.hideHeatBarOverlay();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean unlocksTransparency(@Nullable ItemStack gun) {
         GunDisplayExtensionData data = get(gun);
         return data != null && data.unlocksTransparency();

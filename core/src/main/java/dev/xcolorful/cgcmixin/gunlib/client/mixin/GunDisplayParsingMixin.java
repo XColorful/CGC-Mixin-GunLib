@@ -30,8 +30,6 @@ public abstract class GunDisplayParsingMixin {
     @Unique
     private static final ThreadLocal<GunDisplay> cgcm$PARSING_GUN_DISPLAY = new ThreadLocal<>();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "<init>()V", at = @At("TAIL"), remap = false)
     private void cgcm$captureConstructedGunDisplay(CallbackInfo ci) {
         cgcm$PARSING_GUN_DISPLAY.set((GunDisplay) (Object) this);
@@ -40,15 +38,11 @@ public abstract class GunDisplayParsingMixin {
     private static final String FROM_JSON_READER_DESC =
             "fromJsonReader(Lcom/google/gson/stream/JsonReader;)Ldev/xcolorful/customgun/client/resource/assets/display/GunDisplay;";
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = FROM_JSON_READER_DESC, at = @At("RETURN"), remap = false)
     private void cgcm$clearParsingGunDisplay(JsonReader reader, CallbackInfoReturnable<GunDisplay> cir) {
         cgcm$PARSING_GUN_DISPLAY.remove();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = FROM_JSON_READER_DESC,
             at = @At(

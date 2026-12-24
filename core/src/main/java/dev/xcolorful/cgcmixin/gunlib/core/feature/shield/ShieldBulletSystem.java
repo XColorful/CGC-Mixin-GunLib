@@ -30,22 +30,16 @@ public final class ShieldBulletSystem implements ICustomEventHandler {
     private ShieldBulletSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(INSTANCE, ProjectileHitEntityEvent.class);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":shield_bullet";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof ProjectileHitEntityEvent hitEvent) {
@@ -53,8 +47,6 @@ public final class ShieldBulletSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onProjectileHitEntity(ProjectileHitEntityEvent event) {
         if (event.getLogicalSide().isClient()) {
             return;

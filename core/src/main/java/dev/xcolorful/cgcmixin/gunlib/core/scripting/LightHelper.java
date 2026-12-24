@@ -29,8 +29,6 @@ public final class LightHelper {
     private LightHelper() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static OptionalInt getLightAt(Level level, BlockPos pos, LightType type) {
         if (level == null || pos == null || type == null || !level.isLoaded(pos)) {
             return OptionalInt.empty();
@@ -38,8 +36,6 @@ public final class LightHelper {
         return OptionalInt.of(dispatch(level, pos, type));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int dispatch(Level level, BlockPos pos, LightType type) {
         return switch (type) {
             case THEORETICAL -> level.getRawBrightness(pos, 0);

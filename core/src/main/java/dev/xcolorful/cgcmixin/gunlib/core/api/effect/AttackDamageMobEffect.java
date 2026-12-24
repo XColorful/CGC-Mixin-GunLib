@@ -23,8 +23,6 @@ public class AttackDamageMobEffect extends MobEffect {
         this.multiplier = multiplier;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public double getAttributeModifierValue(int amplifier, @NotNull AttributeModifier modifier) {
         return this.multiplier.getAsDouble() * (amplifier + 1);

@@ -28,8 +28,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = GunActionManager.class, remap = false)
 public abstract class GunActionManagerVariantMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "switchFireMode", at = @At("RETURN"), remap = false)
     private void cgcm$refreshVariantAfterFireModeSwitch(
             ShooterProperty shooterProperty,

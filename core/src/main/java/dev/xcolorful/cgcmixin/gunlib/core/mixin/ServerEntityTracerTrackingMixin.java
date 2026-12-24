@@ -41,8 +41,6 @@ public abstract class ServerEntityTracerTrackingMixin {
     @Final
     private boolean trackDelta;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "sendChanges",
             at = @At(

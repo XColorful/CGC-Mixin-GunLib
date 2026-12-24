@@ -36,30 +36,22 @@ public class AreaEffectCloud3D extends AreaEffectCloud {
         this.setPos(x, y, z);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static AreaEffectCloud3D createAtCenter(Level level, double x, double y, double z, float radius) {
         AreaEffectCloud3D cloud = new AreaEffectCloud3D(level, x, y, z);
         cloud.setRadius(radius);
         return cloud;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @NotNull EntityDimensions getDimensions(@NotNull Pose pose) {
         float length = this.getRadius() * 2.0F;
         return EntityDimensions.scalable(length, length);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public RandomSource getRandom() {
         return this.random;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void setRadius(float value) {
         float delta = value - this.getRadius();
@@ -68,8 +60,6 @@ public class AreaEffectCloud3D extends AreaEffectCloud {
         this.setPos(this.getX(), this.getY() - delta, this.getZ());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void tick() {
         super.tick();

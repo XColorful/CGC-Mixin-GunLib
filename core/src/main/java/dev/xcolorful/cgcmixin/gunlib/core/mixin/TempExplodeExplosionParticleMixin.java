@@ -3,7 +3,7 @@ package dev.xcolorful.cgcmixin.gunlib.core.mixin;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.particle.HitParticleSystem;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageNoParticleExplosion;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.explosive.S2CMessageNoParticleExplosion;
 import dev.xcolorful.customgun.core.projectile.impact._TempExplode;
 import dev.xcolorful.customgun.core.resource.data.data.gun.bullet._ExplosionData;
 import dev.xcolorful.customgun.core.util.SendUtils;
@@ -38,24 +38,18 @@ public abstract class TempExplodeExplosionParticleMixin {
     @Unique
     private static final ThreadLocal<Boolean> cgcm$hidingExplosionParticles = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "createExplosion", at = @At("HEAD"))
     private static void cgcm$detectHideExplosionParticle(Entity gunProjectile, Vec3 hitPos, _ExplosionData explosionData,
                                                          CallbackInfoReturnable<Boolean> cir) {
         cgcm$hidingExplosionParticles.set(HitParticleSystem.isHidingExplodeParticle(gunProjectile));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "createExplosion", at = @At("RETURN"))
     private static void cgcm$clearHideExplosionParticle(Entity gunProjectile, Vec3 hitPos, _ExplosionData explosionData,
                                                         CallbackInfoReturnable<Boolean> cir) {
         cgcm$hidingExplosionParticles.set(Boolean.FALSE);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "createExplosion",
             at = @At(

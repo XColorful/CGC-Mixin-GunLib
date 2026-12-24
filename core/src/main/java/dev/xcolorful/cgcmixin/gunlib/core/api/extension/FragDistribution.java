@@ -21,14 +21,10 @@ public enum FragDistribution {
         this.jsonName = jsonName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getJsonName() {
         return this.jsonName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable FragDistribution fromJson(@Nullable String raw, String path) {
         if (raw == null) {
             return RANDOM;
@@ -43,14 +39,10 @@ public enum FragDistribution {
     /**
      * 均匀分布模式下的采样网格边长，与上游 {@code FragDistribution.computeUniformModeCount} 一致
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int computeUniformModeCount(int dataCount, boolean isHalfBall) {
         return computeUniformModeCount((double) dataCount, isHalfBall);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int computeUniformModeCount(double dataCount, boolean isHalfBall) {
         return Math.round((float) Math.sqrt(dataCount / (isHalfBall ? 1 : 2)));
     }
