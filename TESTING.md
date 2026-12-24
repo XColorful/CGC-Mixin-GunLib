@@ -2,7 +2,7 @@
 
 > 仅保留尚未在游戏中验证的项目；已通过项请勾选 `[x]` 或标记 `[!]` 并补充现象，回填后由维护者归档到分支记录。
 > 运行时验证前请使用 `:forge-compat:reobfJar` 产物（`forge-compat/build/libs/*.jar`）并复制到测试目录 `mods/`。
-> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)。
+> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/attributes-and-crossfire.md](docs/branches/feat/attributes-and-crossfire.md)、[docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)。
 
 ## 当前测试
 
@@ -25,6 +25,23 @@
 - [ ] `ammo_stock` 输出主手枪械备用弹药整数，虚拟备弹枪械读取 dummy ammo 数量、库存供弹枪械读取背包弹药数，每 tick 更新，未持枪时归零
 - [ ] `heat_percent`：枪械 NBT 含热量值时输出 `0`–`100` 整数（不再如上游只输出 `0`–`1`），无热量数据 / 无 NBT 热量时返回 `-`；`charge_progress`：蓄力枪械输出 `0`–`100` 整数，无蓄力数据 / 无玩家时返回 `-`，不同开火模式分别读取各自 `charging` 数据
 - [ ] 光照占位符（`block_light` / `sky_light` / `realtime_light` / `theoretical_light` / `realtime_sky_light`）输出 `0`–`15` 整数，取身体与头部探测位置较大值；在洞穴 / 露天 / 雷雨 / 夜晚切换时数值与 F3 光照一致，天空变暗在 tick 开始时刷新；未进入世界 / 无玩家时返回 `-`；`-` 占位符不影响其他文字
+
+### F02 枪械属性系统与属性修饰器
+
+- [ ] 启动后确认 `gunsmithlib:*` 属性已注册且无加载异常：`/attribute @s gunsmithlib:bullet_damage get`（及其他挂接属性）可读取默认值；`ammo_capacity` 不挂接到实体、仅在物品属性上生效
+- [ ] 在枪械 / 配件 data 的 `gunsmithlib_extension.attribute_modifiers` 中分别测试数字与数字字符串 `amount`、`operation` 的 `ADDITION` / `MULTIPLY_BASE` / `MULTIPLY_TOTAL`（含大小写形式）、缺省 `operation` / `name`，并验证非法类型、非法 UUID、非法运算模式、非对象条目在加载阶段报错并定位到资源与字段；未知属性 ID 在烘焙时跳过且不阻止加载
+- [ ] 给枪械与多个已安装 / 内置配件配置相同 `(attribute, operation)` 的修饰器：主手物品属性中 `ADDITION` / `MULTIPLY_BASE` 数值为各项相加、`MULTIPLY_TOTAL` 按 `(1 + a) × (1 + b) - 1` 合并；枪械物品 NBT 写入 `AttributeModifiers` 列表时跳过枪械自身修饰器但仍叠加配件修饰器；检查主手属性与 `/attribute` 数值符合合并结果
+- [ ] 伤害 / 穿甲 / 爆头 / 子弹速度实际生效：配置正负 `bullet_damage`、`armor_piercing_ratio`、`headshot_multiplier` 修饰器后射击目标，验证普通命中、爆头与穿甲伤害按属性变化；`bullet_speed` 按米/刻（格/刻）配置（例如 +0.1 格/刻）后弹丸实际速度与运动表现相应变化，且默认无修饰器时与未安装本模组一致
+- [ ] `use_attack_damage`（`config/cgcmgunlib-common.toml`，默认 `true`）切换为 `false` 后，给射手增加 / 减少 `minecraft:generic.attack_damage` 属性不再改变枪械基础伤害；为 `true` 时枪械基础伤害先经过 `attack_damage` 再经过 `gunsmithlib:bullet_damage`，近战伤害路径不受射击属性影响
+- [ ] 射速 / 弹容量 / 换弹 / 后坐力联动：`rpm` 修饰器改变开火间隔并受 `[1, 1200]` 限制；`ammo_capacity` 改变弹匣上限（背包直读供弹枪械忽略该属性）；`reload_speed` 加速 / 减速换弹进度（设为 0 时换弹停留在起始阶段，移除后恢复正常）；`horz_recoil` / `vert_recoil` 按倍率缩放客户端镜头横向 / 纵向后坐力
+- [ ] 配件 Tooltip 在末尾显示空行、`作为配件安装时：` / `When Installed:` 及蓝 / 红色属性修饰器文本；`MULTIPLY_*` 数值按 ×100 显示百分号、击退抗性 ×10、数值为 0 时不显示；无属性修饰器的配件不追加该段文本
+- [ ] 属性修饰器与 CGC 负重移速清理共存：持有 / 切换 / 卸下带 `attribute_modifiers` 的枪械与配件时，`LivingShooterAttribute` 的移动速度修饰器清理正常、无属性残留或报错；确认本模组未改写实体属性 base 值
+
+### F07 Crossfire 状态效果
+
+- [ ] 启动后 `/effect give @s gunsmithlib:crossfire 10 0` 可施加效果，名称显示“交叉火力” / “Crossfire”，类别为增益、图标颜色为浅灰；`config/cgcmgunlib-common.toml` 生成 `crossfire_buff_power`（默认 `0.3`，范围 `Double.MIN_NORMAL` ~ `Double.MAX_VALUE`），非法配置值被拒绝
+- [ ] 伤害倍率：I 级（amplifier 0，默认配置）射击伤害约为无效果时的 `1 + 0.3 = 1.3` 倍，II 级（amplifier 1）约为 `1.6` 倍；与 `bullet_damage` 修饰器同时存在时按 `MULTIPLY_TOTAL` 乘法叠加；修改 `crossfire_buff_power` 后效果数值随配置变化
+- [ ] 效果生命周期与同步：通过 `/effect`、`forceAddEffect`（其他模组 / 指令路径）、效果升级 / 降级、到期、手动移除与清除（如饮用牛奶）验证 `bullet_damage` 修饰器随效果正确添加与移除，无重复或残留；客户端效果图标 / 名称正常同步，服务端伤害结算正确
 
 ## 堆积测试
 

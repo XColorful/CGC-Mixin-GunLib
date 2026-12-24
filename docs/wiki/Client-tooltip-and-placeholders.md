@@ -1,7 +1,7 @@
 [English](#English)
 
 # 客户端 Tooltip 与占位符
-> wiki 版本：`0.0.0`.7
+> wiki 版本：`0.0.0`.8
 
 ## 枪械 Tooltip 展开
 
@@ -63,7 +63,7 @@
 - `RenderGunTooltipTextEvent.BeforeDescription` / `AfterDescription` / `AfterAmmoInfo` / `AfterBaseInfo` / `AfterExtraDamageInfo` / `AfterUpgradeTip` / `AfterPackInfo`：对应 CGC Tooltip 部件渲染阶段，可 `enqueue` 自定义渲染器并使用 `pumpHeight` 留空；取消阶段事件会跳过对应 CGC 部件的文本、图片与高度
 
 # English
-> wiki version: `0.0.0`.7
+> wiki version: `0.0.0`.8
 
 ## Gun tooltip expansion
 
