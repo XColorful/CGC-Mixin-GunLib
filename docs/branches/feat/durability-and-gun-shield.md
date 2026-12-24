@@ -3,9 +3,9 @@
 - 范围：TODO「玩法系统」F04 耐久度系统、F11 枪盾
 - 基线：CGC `core1.20.1`（提交 `f0991ebbb`），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
 - 功能提交：`254094b feat: implement F04 durability system`、`79c6718 feat: implement F11 gun shield`
-- 文档 / 测试 / Wiki：本分支 `docs: record F04/F11 implementation, tests and wiki` 提交更新了 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 提交 `7dbeb57 docs: document durability and gun shield extensions`（wiki 版本 `.9` → `.10`）；`Home.md` / `_Sidebar.md` 无新增页面，无需改动；分支与本地 wiki 均未推送
+- 文档 / 测试 / Wiki：本分支 `docs: record F04/F11 implementation, tests and wiki` 提交更新了 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 提交 `7dbeb57 docs: document durability and gun shield extensions`（wiki 版本 `.9` → `.10`）；`Home.md` / `_Sidebar.md` 无新增页面，无需改动；分支与本地 wiki 均已推送
 - 运行时测试状态：**尚未进行运行时 / 游戏内验证**；未启动游戏、未创建测试服务器 / 测试枪包。待测项见 [TESTING.md](../../TESTING.md) 的「当前测试」F04 / F11 小节
-- PR：未创建
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/7（待审查）
 
 ## 功能清单
 
