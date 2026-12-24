@@ -11,6 +11,7 @@ import dev.xcolorful.cgcmixin.gunlib.client.feature.papi.ClientPlaceholders;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.particle.BulletTrailClientSystem;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.particle.ShootParticleClientSystem;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.papi.PapiTargetCache;
+import dev.xcolorful.cgcmixin.gunlib.client.feature.scripting.ClientScriptingFeature;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.tooltip.AmmoTooltipNewLineFix;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.tooltip.DescriptionalGunAffix;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.tracer.TracerStartPositionFixClient;
@@ -52,5 +53,6 @@ public final class GunLibClientFeatures {
         OverheatFeedbackClient.register();
         FireControlVisuals.register();
         ScriptAsyncScheduler.registerClient();
+        ClientScriptingFeature.register();
     }
 }

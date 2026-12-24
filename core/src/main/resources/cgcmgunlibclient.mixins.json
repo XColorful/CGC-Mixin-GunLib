@@ -19,7 +19,15 @@
     "AssetsInstanceManagerMixin",
     "GunHudBuilderMixin",
     "GuiOverlayMessageAccessor",
-    "GunAnimStateContextScriptingMixin"
+    "GunAnimStateContextScriptingMixin",
+    "LuaAnimStateMachineMixin",
+    "LuaAnimStateMachineBuilderMixin",
+    "AnimStateContextInanimatableMixin",
+    "GuiGraphicsAccessor",
+    "GameRendererFovClientMixin",
+    "ItemStackDisplayPropertyMixin",
+    "GunHudAmmoDisplayMixin",
+    "GunTooltipAmmoDisplayMixin"
   ],
   "injectors": {
     "defaultRequire": 1
