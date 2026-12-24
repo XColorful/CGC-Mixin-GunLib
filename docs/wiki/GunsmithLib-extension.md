@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.9
+> wiki 版本：`0.0.0`.10
 
 ## 数据位置
 
@@ -27,6 +27,8 @@
 | `potion_effects` | array | 枪械数据 / 配件数据 / 弹药索引 | 命中施加与爆炸药水云使用的药水效果列表，见下文 |
 | `area_effect_cloud_duration` | integer | 枪械数据 / 配件数据 / 弹药索引 | 爆炸药水云持续时间（刻），默认 `600`，见下文 |
 | `area_effect_cloud_min_size_rate` | number | 枪械数据 / 配件数据 / 弹药索引 | 爆炸药水云结束时保留的最小半径比例，默认 `0`，见下文 |
+| `durability` | object | 枪械数据 / 配件数据 | 枪械与配件的耐久度配置，见下文 |
+| `shield` | object | 枪械数据 / 配件数据 | 枪盾格挡角度与条件，见下文 |
 | `descriptional_affixes` | object | 客户端枪械显示 | Tooltip 描述性词缀文本行，见下文 |
 
 扩展 JSON 类型错误会在资源加载阶段报错并在日志中定位到对应资源。
@@ -197,6 +199,64 @@
 - 爆炸药水云：子弹爆炸时，若配置了效果且 `area_effect_cloud_duration > 0`，在爆炸位置生成 `gunsmithlib:area_effect_cloud_3d`，初始半径等于爆炸范围，持续指定刻数并线性收缩到初始半径的 `min_size_rate` 比例；范围判定为 3D 球体，客户端显示球形粒子且不显示原版 2D 圆盘粒子
 - 药水云生成时按 `area_cloud_chance` / `area_cloud_level` 逐条检定效果；全部检定失败时不生成药水云；云内效果由原版药水云逻辑施加，`force` 在云内不生效
 
+## 耐久度（`durability`）
+
+```json
+"gunsmithlib_extension": {
+  "durability": {
+    "max_durability": 1500,
+    "max_durability_modifiable": false,
+    "breaks_on_durability_exhausted": false,
+    "transform_to_on_durability_exhausted": "gunsmithlib:example_gun",
+    "bar_color_at_min": [1, 0.25, 0.25],
+    "bar_color_at_max": [0.25, 1, 0.25],
+    "damage_cases": {
+      "gunsmithlib:fire": 1,
+      "gunsmithlib:shoot": 1
+    },
+    "repair_material": {
+      "tag": "forge:ingots/iron"
+    }
+  }
+}
+```
+
+- 适用位置：枪械数据 / 配件数据；未配置 `durability` 的枪械与配件不进入耐久体系，行为与未安装本模组一致
+- `max_durability`：最大耐久，默认 `1500`，必须 ≥ `1`
+- `max_durability_modifiable`：默认 `false`；字段已解析保留，当前不参与计算（脚本显示属性修改待后续功能接入）
+- `breaks_on_durability_exhausted`：耐久耗尽时是否按原版破坏物品，默认 `false`（耐久停在 `0` 保留物品）
+- `transform_to_on_durability_exhausted`：耐久耗尽时变换为另一 CGC 内容物品的策略；枪械只能变换为枪械，配件只能变换为配件；非法资源位置记录错误日志并忽略，变换优先于破坏 / 保留
+- `bar_color_at_min` / `bar_color_at_max`：耐久条最低 / 最高颜色，各为 1（灰度）/ 3（RGB）/ 4（RGBA）个 `0`–`255` 数值，按剩余耐久百分比线性插值；只配置一端时使用默认耐久条颜色
+- `damage_cases`：扣除耐久的触发条件与数值，默认 `{"gunsmithlib:fire": 1}`；内置 case 为 `gunsmithlib:shoot`（射击）与 `gunsmithlib:fire`（开火），数值 ≤ 0 时不扣除
+- `repair_material`：铁砧修理材料，支持 `{"item": "minecraft:iron_ingot"}`、`{"tag": "#namespace:tag"}`、物品 / 标签数组或字符串；不支持 Forge 自定义 ingredient 类型，遇到时资源加载阶段报错
+- 佩戴 / 安装的配件与主手枪械分别按各自扩展的 `damage_cases` 扣除耐久；配件耐久保存在枪械 NBT 的配件数据中，配件破损时自动卸载并刷新枪械修饰器，配件变换为目标附件时保留并刷新
+- 带 `durability` 配置的枪械 / 配件可作为原版可损坏物品参与附魔（经验修补 / 耐久）与铁砧修理，并使用自定义耐久条颜色
+
+## 枪盾（`shield`）
+
+```json
+"gunsmithlib_extension": {
+  "shield": {
+    "block_vanilla_damage_angle": 90,
+    "block_bullet_damage_angle": 60,
+    "condition": "when_aiming",
+    "disable_shield_when_reloading": true,
+    "undisableable_by_axes": false
+  }
+}
+```
+
+- 适用位置：枪械数据 / 配件数据；未配置或两个角度均为 `0` 时不格挡
+- `block_vanilla_damage_angle`：格挡原版伤害的角范围（度），默认 `0`；伤害来源方向与玩家视线夹角在该范围内时格挡
+- `block_bullet_damage_angle`：格挡子弹伤害的角范围（度），默认 `0`；以子弹命中位置与玩家视线夹角判定，格挡时取消本次命中伤害与命中效果
+- `condition`：生效条件，`when_aiming`（默认，瞄准时）/ `when_not_aiming`（未瞄准时）/ `always`；其他值（包括上游脚本条件 `custom`）在资源加载阶段报错
+- `disable_shield_when_reloading`：换弹时停用枪盾，默认 `true`；优先级高于 `condition`
+- `undisableable_by_axes`：是否不可被斧头破盾，默认 `false`
+- 枪械与所有已安装配件各自校验 `condition` 与换弹 / 瞄准状态后，取可用配置中的最大角度
+- 物品冷却中（`Player#getCooldowns`）或玩家距离伤害来源过近时不能格挡；`#minecraft:bypasses_shield` 伤害类型不受格挡
+- 格挡成功时播放 `gunsmithlib:shield_blocks_bullet` 音效、触发客户端枪械动画（`gunsmithlib:shield_blocks_bullet` / `gunsmithlib:shield_blocks_damage`），原版伤害格挡还会复刻举盾击退与斧头破盾（`undisableable_by_axes` 为 `true` 时不破盾）
+- 持有枪盾时 `isBlocking` / `isDamageSourceBlocked` 等价于举盾；未满足条件时原版持盾行为不再生效（主手为枪械时不举其他盾）
+
 ## Gunsmith API
 
 - `Gunsmith.getGunInfo` / `getAmmoInfo` / `getAttachmentInfo`：通过物品查询 CGC 索引实例
@@ -206,7 +266,7 @@
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.9
+> wiki version: `0.0.0`.10
 
 ## Data locations
 
@@ -232,6 +292,8 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | `potion_effects` | array | Gun data / Attachment data / ammo index | Potion effect list for hit application and explosion area effect clouds, see below |
 | `area_effect_cloud_duration` | integer | Gun data / Attachment data / ammo index | Explosion area effect cloud duration in ticks, default `600`, see below |
 | `area_effect_cloud_min_size_rate` | number | Gun data / Attachment data / ammo index | Minimum radius ratio remaining when the explosion cloud expires, default `0`, see below |
+| `durability` | object | Gun data / Attachment data | Durability configuration for guns and attachments, see below |
+| `shield` | object | Gun data / Attachment data | Gun shield blocking angles and conditions, see below |
 | `descriptional_affixes` | object | Client gun display | Tooltip descriptive affix text lines, see below |
 
 Invalid extension JSON types fail resource loading with the offending resource and field reported in the log.
@@ -401,6 +463,64 @@ Invalid extension JSON types fail resource loading with the offending resource a
 - Hit application: when a bullet hits a living entity, each effect is rolled against `chance` and applied; when `max_stack_level > 0`, levels stack with the existing level and clamp to the cap; `force: true` bypasses effect immunity (e.g. undead immunity to poison / regeneration)
 - Explosion area effect cloud: when the bullet explodes with configured effects and `area_effect_cloud_duration > 0`, `gunsmithlib:area_effect_cloud_3d` spawns at the explosion position with initial radius equal to the explosion range, lasts the configured ticks and shrinks linearly to `min_size_rate` of the initial radius; range checks use a 3D sphere and the client renders spherical particles instead of the vanilla 2D disc particles
 - On cloud spawn, effects are rolled individually with `area_cloud_chance` / `area_cloud_level`; no cloud is spawned if all rolls fail; effects inside the cloud are applied by vanilla area effect cloud logic, where `force` does not apply
+
+## Durability (`durability`)
+
+```json
+"gunsmithlib_extension": {
+  "durability": {
+    "max_durability": 1500,
+    "max_durability_modifiable": false,
+    "breaks_on_durability_exhausted": false,
+    "transform_to_on_durability_exhausted": "gunsmithlib:example_gun",
+    "bar_color_at_min": [1, 0.25, 0.25],
+    "bar_color_at_max": [0.25, 1, 0.25],
+    "damage_cases": {
+      "gunsmithlib:fire": 1,
+      "gunsmithlib:shoot": 1
+    },
+    "repair_material": {
+      "tag": "forge:ingots/iron"
+    }
+  }
+}
+```
+
+- Locations: gun data / attachment data; guns and attachments without `durability` do not use the durability system and behave as if this mod were not installed
+- `max_durability`: maximum durability, default `1500`, must be >= `1`
+- `max_durability_modifiable`: default `false`; parsed and preserved, not used in calculation yet (scripted display property modification comes later)
+- `breaks_on_durability_exhausted`: whether the item breaks like vanilla when durability is exhausted, default `false` (durability is clamped to `0` and the item is kept)
+- `transform_to_on_durability_exhausted`: content ID to transform into on exhaustion; guns only transform into guns and attachments only into attachments; invalid resource locations log an error and are ignored; transform takes priority over break / keep
+- `bar_color_at_min` / `bar_color_at_max`: durability bar color at minimum / maximum durability, each 1 (gray) / 3 (RGB) / 4 (RGBA) numbers in `0`–`255`, linearly interpolated by remaining durability percentage; the default bar color is used when only one end is configured
+- `damage_cases`: trigger names and durability loss, default `{"gunsmithlib:fire": 1}`; built-in cases are `gunsmithlib:shoot` (shooting) and `gunsmithlib:fire` (firing); values <= 0 do not damage
+- `repair_material`: anvil repair material, supports `{"item": "minecraft:iron_ingot"}`, `{"tag": "#namespace:tag"}`, arrays of items / tags, or bare strings; custom Forge ingredient types are unsupported and fail resource loading
+- Installed attachments and the main-hand gun each lose durability according to their own extension's `damage_cases`; attachment durability is stored in the attachment data of the gun's NBT, broken attachments are removed automatically and gun modifiers refresh, and attachments transformed into another attachment are kept and refreshed
+- Guns / attachments with `durability` act as vanilla damageable items for enchanting (Mending / Unbreaking) and anvil repair, and use the custom bar colors
+
+## Gun shield (`shield`)
+
+```json
+"gunsmithlib_extension": {
+  "shield": {
+    "block_vanilla_damage_angle": 90,
+    "block_bullet_damage_angle": 60,
+    "condition": "when_aiming",
+    "disable_shield_when_reloading": true,
+    "undisableable_by_axes": false
+  }
+}
+```
+
+- Locations: gun data / attachment data; no blocking when absent or both angles are `0`
+- `block_vanilla_damage_angle`: angle range in degrees for blocking vanilla damage, default `0`; blocks when the angle between the damage source direction and the player's look vector is within the range
+- `block_bullet_damage_angle`: angle range in degrees for blocking bullet damage, default `0`; tested against the bullet hit position and the player's look vector; blocking cancels this hit's damage and hit effects
+- `condition`: activation condition, `when_aiming` (default) / `when_not_aiming` / `always`; other values (including the upstream scripted `custom` condition) fail resource loading
+- `disable_shield_when_reloading`: disables the shield while reloading, default `true`; takes priority over `condition`
+- `undisableable_by_axes`: whether axes cannot disable the shield, default `false`
+- The gun and each installed attachment validate their own `condition` and aiming / reloading state, and the largest angle among eligible entries is used
+- No blocking while the item is on cooldown (`Player#getCooldowns`) or when the player is too close to the source; `#minecraft:bypasses_shield` damage types are never blocked
+- A successful block plays `gunsmithlib:shield_blocks_bullet`, triggers a client gun animation (`gunsmithlib:shield_blocks_bullet` / `gunsmithlib:shield_blocks_damage`), and for vanilla damage also replicates vanilla shield knockback and axe disabling (`undisableable_by_axes: true` prevents disabling)
+- Holding a gun shield makes `isBlocking` / `isDamageSourceBlocked` behave as if raising a shield; when conditions are not met, vanilla shield blocking no longer applies (holding a gun prevents blocking with another shield)
 
 ## Gunsmith API
 

@@ -24,14 +24,14 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F04 | [耐久度系统](docs/todo/F04-durability-system.md) | ⚠️ 待办 | 枪械 / 配件耐久、损坏事件、颜色与耐久条、断裂与变形、修理材料 |
+| F04 | [耐久度系统](docs/todo/F04-durability-system.md) | ✅ 已完成（部分延后） | 解析 `durability` 配置，枪械 / 配件接入原版耐久体系（可损坏、自定义耐久条颜色、修理材料、附魔 / 铁砧），射击 / 开火按 `damage_cases` 扣减枪械与已安装配件耐久，耗尽时保持 / 破坏 / 变换；`max_durability_modifiable` 脚本修改（F27）与 JEI 铁砧配方（F30）未实现，详见 [分支记录](docs/branches/feat/durability-and-gun-shield.md) |
 | F05 | [伤害来源控制](docs/todo/F05-damage-source-control.md) | ✅ 已完成 | 解析 `damage_source_control`，命中 / 爆炸替换伤害类型并注入 / 屏蔽伤害类型标签，创造目标跳过无敌贯穿注入，接入 `remove_explosion_iframe`（默认 `true`），详见 [分支记录](docs/branches/feat/damage-sources-and-hit-effects.md) |
 | F06 | [药水效果与 3D 药水云](docs/todo/F06-potion-effects-area-cloud.md) | ✅ 已完成 | 解析并汇总枪械 / 配件 / 弹药 `potion_effects`，命中按概率 / 等级施加（`force` 绕过抗性 / 免疫），爆炸生成可配置持续时间 / 收缩比例的 `gunsmithlib:area_effect_cloud_3d` 球形药水云，详见 [分支记录](docs/branches/feat/damage-sources-and-hit-effects.md) |
 | F07 | [Crossfire 状态效果](docs/todo/F07-effect-crossfire.md) | ✅ 已完成 | 注册 `gunsmithlib:crossfire` 状态效果与 `crossfire_buff_power` 配置，按等级乘算 `gunsmithlib:bullet_damage`，详见 [分支记录](docs/branches/feat/attributes-and-crossfire.md) |
 | F08 | [多弹种 / 枪械变体系统](docs/todo/F08-gun-ammo-variants.md) | ⚠️ 待办 | 变体集合数据包、多部位 / 开火模式变体切换、状态保存、轮盘与按键、JEI |
 | F09 | [能量武器 V1（旧版 battery）](docs/todo/F09-energy-weapon-v1.md) | ⚠️ 待办 | 旧版充电武器数据与过热换弹机制（上游自 6.2 弃用，仅旧包兼容） |
 | F10 | [能量武器 V2（battery_v2）](docs/todo/F10-energy-weapon-v2.md) | ⚠️ 待办 | 可充放电能力、动态容量 / 功率、充电进度、激光视觉与过热反馈 |
-| F11 | [枪盾](docs/todo/F11-gun-shield.md) | ⚠️ 待办 | 按角度与状态格挡原版 / 子弹伤害，换弹停用与斧头破盾规则 |
+| F11 | [枪盾](docs/todo/F11-gun-shield.md) | ✅ 已完成（部分延后） | 解析 `shield` 配置，按枪械与已安装配件最大角度与状态格挡原版 / 子弹伤害，触发格挡音效与枪械动画，兼容 `isBlocking` / `isDamageSourceBlocked`、击退与斧头破盾（`undisableable_by_axes`）；`custom` 脚本条件（F24/F25）未实现，详见 [分支记录](docs/branches/feat/durability-and-gun-shield.md) |
 | F12 | [火控与制导](docs/todo/F12-fire-control-homing.md) | ⚠️ 待办 | 锁定角 / 距离、子弹发射截获或制导弹道、火控 HUD 与方块目标支持 |
 | F13 | [爆炸弹药扩展](docs/todo/F13-explosive-extensions.md) | ⚠️ 待办 | 空爆距离、近炸引信、破片、安全距离、保护掉落物与空爆 HUD |
 | F14 | [测距仪与弹道计算机](docs/todo/F14-rangefinder-ballistic-computer.md) | ⚠️ 待办 | 测距 API、标记实体、弹道计算机按键、测距 PAPI 与相关修正 |
