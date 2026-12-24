@@ -39,7 +39,7 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 | F16 | [射线检测控制](docs/todo/F16-raytrace-control.md) | ✅ 已完成 | 按枪械 / 弹药扩展数据配置忽略 / 阻挡方块（标签或方块 ID），未匹配时回退 CGC 全局穿透规则 |
 | F17 | [命中 / 开火粒子与 AAA Particles 兼容](docs/todo/F17-hit-shoot-particles.md) | ⚠️ 待办 | 命中 / 开火粒子、自定义爆炸粒子隐藏与可选 AAA Particles 反射兼容 |
 | F18 | [弹道轨迹（AAA 粒子）](docs/todo/F18-bullet-trails.md) | ⚠️ 待办 | 用 AAA 粒子替代原版弹道轨迹，并可隐藏原版轨迹 |
-| F19 | [屏幕震动](docs/todo/F19-screen-shake.md) | ⚠️ 待办 | 开火 / 命中 / 命中环境 / 爆炸触发的镜头震动参数与网络同步 |
+| F19 | [屏幕震动](docs/todo/F19-screen-shake.md) | ✅ 已完成 | 开火 / 命中 / 命中环境 / 爆炸触发的弹簧阻尼镜头震动参数与网络同步 |
 
 ## 客户端界面与显示
 

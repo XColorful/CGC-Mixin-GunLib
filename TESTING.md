@@ -2,9 +2,22 @@
 
 > 仅保留尚未在游戏中验证的项目；已通过项请勾选 `[x]` 或标记 `[!]` 并补充现象，回填后由维护者归档到分支记录。
 > 运行时验证前请使用 `:forge-compat:reobfJar` 产物（`forge-compat/build/libs/*.jar`）并复制到测试目录 `mods/`。
-> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)。
+> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)。
 
-## F01 数据扩展与 Gunsmith API
+## 当前测试
+
+### F19 屏幕震动
+
+- [ ] 在测试枪械 data 的 `gunsmithlib_extension` 中添加 `screen_shake`（含 `on_shoot` / `on_hit` / `on_impact` / `on_explosion`，可只配置部分字段以验证默认值：`base_power=20`、`range=32`、`magnitude_yaw=0.5`、`magnitude_pitch=1`、`magnitude_roll=0.5`、`intensity=1.3`、`restitution=0.08`、`drag=0.3`、`translation_magnitude_*=0`），加载世界日志无解析异常；写入非法类型（如 `"screen_shake": []` 或 `"base_power": "x"`）时加载阶段日志明确报错并定位到该资源 / 字段
+- [ ] 配置 `on_shoot` 后开火，射手与 `range` 内其他玩家出现镜头 yaw / pitch / roll 震动并随时间衰减，`range` 外玩家无震动；靠近震源与接近 `range` 边缘的玩家震动幅度不同（距离平方衰减）；服务端 `debug.log` 出现 `[cgcmgunlib-debug] screen shake trigger=SHOOT ... targets=N`，客户端出现 `[cgcmgunlib-debug] screen shake received trigger=SHOOT ...`
+- [ ] 配置 `on_hit` 与 `on_impact` 后，非爆炸子弹命中方块时周围玩家触发 `IMPACT` 震动；命中玩家实体时命中目标玩家自身触发 `HIT` 震动（非玩家目标不触发 `HIT`）且附近玩家触发 `IMPACT`；`on_hit` 的震源位于目标视线反方向附近，震动方向与子弹来袭方向相关
+- [ ] 爆炸弹药配置 `on_explosion` 后，命中方块 / 实体或引信延迟爆炸时在爆炸位置触发 `EXPLOSION` 震动且不再重复触发 `IMPACT`；`on_explosion` 留空时爆炸回退使用 `on_impact` 参数；普通子弹不触发爆炸震动
+- [ ] 配置 `translation_magnitude_x/y/z` 时相机位置随震动偏移（对应左右 / 上下 / 前后方向）并衰减；`intensity` 改变旋转 / 平移振幅上限（旋转上限 `45 × intensity` 度、平移上限 `1.8 × intensity` 格）；连续快速触发超过 32 次时旧处理器按轮转被复用，不崩溃
+- [ ] 存档未配置 `screen_shake` 的枪械 / 子弹行为与未安装本模组时一致，无额外震动与报错
+
+## 堆积测试
+
+### F01 数据扩展与 Gunsmith API
 
 - [ ] 在测试枪包的枪械 data JSON 中添加 `gunsmithlib_extension`（例如 `{"hidden": true, "raytrace_control": {"obstructs": ["minecraft:stone"]}}`），加载世界后日志无解析异常，且 CGC 数据同步后客户端仍能通过 `GunsmithLibExtensions.get(pojo)` 读到原始扩展 JSON 与已建模字段（需测试扩展模组或调试代码读取）
 - [ ] 枪械 data 的 `gunsmithlib_extension` 写入非法类型（如 `"raytrace_control": []`）时，加载阶段日志明确报出该资源与 `gunsmithlib_extension` 字段错误，而不是静默忽略
@@ -13,14 +26,14 @@
 - [ ] `Gunsmith.hasScope` 在装配/未装配瞄具时分别返回 `true` / `false`；`getProximityMuzzlePos` 随瞄准进度变化且位置位于视线附近
 - [ ] `Gunsmith.magicReload`：弹匣供弹枪械可从背包/虚拟备弹装填并返回实际装填数；非弹匣供弹、主手换弹/切枪/拉栓中、满弹匣（未传 `ALLOW_OVERFLOW`）时不装填；传入 `ALLOW_OVERFLOW` 可溢出；闭膛枪械优先补 1 发枪管子弹
 
-## F16 射线检测控制
+### F16 射线检测控制
 
 - [ ] 在枪械 data 的 `gunsmithlib_extension.raytrace_control` 配置 `{"ignores": ["minecraft:glass"]}` 后，子弹可穿透玻璃方块；未配置 `raytrace_control` 的枪械行为与 CGC 原版一致
 - [ ] 配置 `{"obstructs": ["minecraft:glass"]}` 时，即使玻璃在 `ignores` 或 CGC 默认穿透标签中，子弹仍被玻璃阻挡（`obstructs` 优先于 `ignores`）
 - [ ] 配置标签形式（如 `"#minecraft:leaves"`）与默认 `#tacz:bullet_ignore`（映射为 CGC 穿透标签）均生效；弹药索引中的 `raytrace_control` 可对使用该弹药的枪械生效，且枪械配置优先于弹药配置
 - [ ] 使用未注册或非法条目（如非法资源位置、非数组 `ignores`）时，非法条目被忽略或日志明确报错，不导致崩溃
 
-## F15 跳弹系统
+### F15 跳弹系统
 
 - [ ] 在枪械 data 的 `gunsmithlib_extension.ricochet` 配置 `{"max_ricochet_times": 2, "min_angle_of_incidence": 10, "gravity_scale": 0.5, "min_bounciness": 0.25, "max_bounciness": 1}` 后，子弹以较大入射角击中石墙会反弹，服务端与附近客户端弹道位置基本一致；低于最小入射角的近似垂直命中不反弹
 - [ ] 按最多 `max_ricochet_times` 次反弹，超过次数后子弹不再反弹并进入默认方块命中流程；反弹计数正确
@@ -29,7 +42,7 @@
 - [ ] 通过 CGC 事件注册监听 `RicochetEvent` 可读取命中方块结果 / 法线并修改材质弹力或取消事件；取消后不反弹、按默认方块命中处理
 - [ ] 未配置 `ricochet` 的枪械 / 弹药行为与 CGC 原版一致；开启 F16 `raytrace_control` 时可穿透的方块不会触发跳弹
 
-## F28 内容注册（存储方块 / 音符盒 / 粒子回退）
+### F28 内容注册（存储方块 / 音符盒 / 粒子回退）
 
 - [ ] 启动后 `/give @s gunsmithlib:gun_steel_block` 与 `/give @s gunsmithlib:giga_ammo_block` 可获得物品（使用 `:forge-compat:reobfJar` 产物）；两物品出现在创造模式“建筑方块”标签页，且 `forge:storage_blocks` 方块 / 物品标签、`minecraft:mineable/pickaxe`、`minecraft:needs_stone_tool` 标签包含两者
 - [ ] `gunsmithlib:giga_ammo_block` 放置时默认朝上，按放置朝向显示对应朝向模型，旋转 / 镜像结构时朝向正确；两个方块破坏时掉落自身
@@ -38,7 +51,7 @@
 - [ ] 使用 CGC 枪械 / 配件 / 弹药物品破坏物品实体时，物品粒子图标取自 `gun_steel_block` / `giga_ammo_block` 的粒子模型（配合资源包贴图后不再显示黑紫缺失贴图）；普通物品粒子行为不变
 - [ ] 合成配方：8 铁块 + 煤炭合成 24 个 `gun_steel_block`、8 铜块 + 火药合成 24 个 `giga_ammo_block`，且反向无序合成分别返回 3 个铁锭 / 铜锭
 
-## F29 数据驱动配方与战利品函数
+### F29 数据驱动配方与战利品函数
 
 - [ ] 在数据包 `data/<namespace>/recipes/` 添加 `type: "gunsmithlib:smithing_transform_tacz_content_id"` 的配方（`template` / `base` / `addition` / `tacz_content_type` / `result_id`），`tacz_content_type` 分别测试 `gun` / `ammo` / `attachment`（含大写形式）；配方加载无报错，锻造台中用对应类型物品可产出改写内容 ID 的产物，枪械同时把开火模式设为目标枪械默认模式
 - [ ] 转换空枪或弹尽的枪械始终允许；枪内有弹时，弹药种类一致且总弹药量不超过目标枪械总容量才允许，弹尽不匹配或超容量时锻造台匹配失败；转换前后弹药种类不同且枪内有弹时不允许

@@ -15,7 +15,14 @@
 
 ## 当前状态
 
-- GunsmithLib 7.0.0 新增、7.3.0 保持；震动模拟直接依赖 Ritchie's Projectile Library（通过 JarJar 内置运行）。CGC Mixin GunLib 尚未实现。
+- GunsmithLib 7.0.0 新增、7.3.0 保持；震动模拟直接依赖 Ritchie's Projectile Library（通过 JarJar 内置运行）。
+- ✅ 已在本仓库实现（2026-12-24，分支 `feature/screen-shake`，提交 `ed5c179`）：
+  - `ScreenShakeData` / `ScreenShakeEntryData` / `ScreenShakeType` 解析 `gunsmithlib_extension.screen_shake` 的 `on_shoot`、`on_hit`、`on_impact`、`on_explosion`（为空回退 `on_impact`），默认值沿用上游；通过现有 F01 `GunsmithLibSharedDataExtension` 挂载，非法类型在加载阶段报错。
+  - 服务端 `ScreenShakeSystem` 监听 CGC `GunFireEvent`、`ProjectileHitBlockEvent`、`ProjectileHitEntityFinishEvent`，爆炸通过 `TempExplodeMixin` 注入 `_TempExplode#explode` 入口触发；按目标到震源距离平方衰减、`range` 截断、单次上限 45，并为每个接收玩家单独计算后经 CGC `SendUtils.sendMessageToPlayer` 下发 `S2CMessageScreenShake`（复用 `IMessage` 与 CGC 通道；`ForgeNetworkRegistry` 使用 `CustomGunForge.networkAdapter` 以 ID 1100 注册，未另建 `SimpleChannel`）。`on_hit` 仅对玩家目标触发，位置按上游逻辑沿目标视线偏移 `range / 100`；`on_impact` 对范围附近玩家触发；爆炸弹丸不再重复触发 `on_impact`。
+  - 客户端 `ScreenShakeSystemClient` 通过 CGC `IComputeCameraAnglesEvent` 叠加 yaw / pitch / roll 震动，并通过 `CameraAccessor` 调用原版 `Camera#move(z, y, x)` 应用平移震动；`ScreenShakeHandler` 自实现弹簧-阻尼积分（每 tick 10 次迭代，`restitution` / `drag`，渲染时按 partialTick 插值，`intensity` 缩放振幅与 `45 × intensity` 旋转 / `1.8 × intensity` 平移上限），`ScreenShakeHandlers` 轮转维护最多 32 个并行处理器。
+  - 不依赖 Ritchie's Projectile Library：未引入其编译期依赖，自实现弹簧阻尼即可满足相同数据与模拟语义，因此跳过可选 RPL 兼容（如后续需要 RPL 共存再评估）。
+  - 已知限制：未进行运行时 / 游戏内验证；相机位移通过原版 `Camera#move` 在 CGC 相机角度事件中修改位置（与上游思路一致），若其他模组在同一事件后重置相机位置可能被覆盖；爆炸事件由 CGC 内部 `_TempExplode` Mixin 触发（CGC 暂无爆炸事件 API），对 CGC 内部签名变化敏感；`on_hit` 与距离判定以服务端实体眼位近似相机位置，可能与客户端实际相机位置存在小幅差值；未实现 RPL 兼容。
+  - 调试：服务端触发与客户端接收均输出 `[cgcmgunlib-debug] screen shake ...` 日志（`debug.log` 可见）。
 
 ## 能否接到 CGC
 

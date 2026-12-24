@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.5
+> wiki 版本：`0.0.0`.6
 
 ## 数据位置
 
@@ -21,6 +21,7 @@
 | `hidden` | boolean | 枪械数据 | 兼容 GunsmithLib 枪械隐藏标记；CGC 原生仍以索引 `hide_in_game` 控制创造标签页显示 |
 | `raytrace_control` | object | 枪械数据 / 弹药索引 | 控制子弹忽略 / 阻挡的方块，见下文 |
 | `ricochet` | object | 枪械数据 / 弹药索引 | 控制子弹跳弹，见下文 |
+| `screen_shake` | object | 枪械数据 | 开火 / 命中 / 命中环境 / 爆炸触发的镜头震动，见下文 |
 
 扩展 JSON 类型错误会在资源加载阶段报错并在日志中定位到对应资源。
 
@@ -61,6 +62,28 @@
 - 方块材质弹力按方块标签 / 声音类型估算（金块 0.6，黏液 / 蜂蜜 / 细雪 0，沙子 0.05，羊毛 0.1，泥土 / 草 0.125，木头 0.25，铜 0.75，金属 / 铁砧 0.8，远古残骸 0.9，下界合金块 0.95，默认 0.5）；反弹后速度不超过 0.1 时视作嵌入
 - 优先级：枪械数据优先于弹药索引；可被 `ProjectileHitBlockEvent` 取消或 `RicochetEvent` 取消 / 调整弹力
 
+## 屏幕震动（`screen_shake`）
+
+```json
+"gunsmithlib_extension": {
+  "screen_shake": {
+    "on_shoot": { "base_power": 20, "range": 32, "magnitude_yaw": 0.5, "magnitude_pitch": 1, "magnitude_roll": 0.5 },
+    "on_hit": { "magnitude_yaw": 0.3, "magnitude_pitch": 0.6, "magnitude_roll": 0.3 },
+    "on_impact": { "range": 24 },
+    "on_explosion": { "base_power": 30, "translation_magnitude_x": 0.05, "translation_magnitude_y": 0.05, "translation_magnitude_z": 0.05 }
+  }
+}
+```
+
+- `on_shoot`：开火时对射手与范围内玩家触发
+- `on_hit`：子弹命中玩家时仅对该命中玩家触发
+- `on_impact`：子弹命中方块 / 实体时对范围内玩家触发
+- `on_explosion`：子弹爆炸时对范围内玩家触发，为空时回退 `on_impact`
+- 条目参数（括号内为默认值）：`base_power`（20）、`range`（32 格）、`magnitude_yaw`（0.5）、`magnitude_pitch`（1）、`magnitude_roll`（0.5）、`intensity`（1.3）、`restitution`（0.08）、`drag`（0.3）、`translation_magnitude_x` / `translation_magnitude_y` / `translation_magnitude_z`（0）
+- 震动强度按目标到震源距离平方衰减并受 `range` 截断，单次强度上限 45；`intensity` 同时缩放有效振幅与上限（旋转上限 `45 × intensity` 度，相机位移上限 `1.8 × intensity` 格）
+- 客户端最多同时维护 32 个震动处理器，以弹簧-阻尼模拟衰减并随时间抖动；`translation_magnitude_*` 对应相机左右 / 上下 / 前后方向位移
+- 本模组内置弹簧-阻尼模拟，不需要安装 Ritchie's Projectile Library
+
 ## Gunsmith API
 
 - `Gunsmith.getGunInfo` / `getAmmoInfo` / `getAttachmentInfo`：通过物品查询 CGC 索引实例
@@ -70,7 +93,7 @@
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.5
+> wiki version: `0.0.0`.6
 
 ## Data locations
 
@@ -90,6 +113,7 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | `hidden` | boolean | Gun data | Compatible with GunsmithLib's gun hidden flag; CGC still uses index `hide_in_game` for creative tab visibility |
 | `raytrace_control` | object | Gun data / ammo index | Controls blocks ignored / obstructed by bullets, see below |
 | `ricochet` | object | Gun data / ammo index | Controls bullet ricochet, see below |
+| `screen_shake` | object | Gun data | Camera shake on shoot / hit / impact / explosion, see below |
 
 Invalid extension JSON types fail resource loading with the offending resource and field reported in the log.
 
@@ -129,6 +153,28 @@ Invalid extension JSON types fail resource loading with the offending resource a
 - `min_bounciness` / `max_bounciness`: bullet bounciness range interpolated by incidence angle, default `0.25` ~ `1`
 - Material bounciness is estimated from block tags / sound type (gold block 0.6, slime / honey / powder snow 0, sand 0.05, wool 0.1, dirt / grass 0.125, wood 0.25, copper 0.75, metal / anvil 0.8, ancient debris 0.9, netherite block 0.95, default 0.5); post-ricochet speed <= 0.1 embeds the bullet
 - Priority: gun data over ammo index; a `ProjectileHitBlockEvent` or `RicochetEvent` handler can cancel or adjust bounciness
+
+## Screen shake (`screen_shake`)
+
+```json
+"gunsmithlib_extension": {
+  "screen_shake": {
+    "on_shoot": { "base_power": 20, "range": 32, "magnitude_yaw": 0.5, "magnitude_pitch": 1, "magnitude_roll": 0.5 },
+    "on_hit": { "magnitude_yaw": 0.3, "magnitude_pitch": 0.6, "magnitude_roll": 0.3 },
+    "on_impact": { "range": 24 },
+    "on_explosion": { "base_power": 30, "translation_magnitude_x": 0.05, "translation_magnitude_y": 0.05, "translation_magnitude_z": 0.05 }
+  }
+}
+```
+
+- `on_shoot`: triggered for the shooter and nearby players when firing
+- `on_hit`: triggered only for the hit player when a bullet hits a player
+- `on_impact`: triggered for nearby players when a bullet hits a block / entity
+- `on_explosion`: triggered for nearby players when a bullet explodes; falls back to `on_impact` when empty
+- Entry parameters (defaults in parentheses): `base_power` (20), `range` (32 blocks), `magnitude_yaw` (0.5), `magnitude_pitch` (1), `magnitude_roll` (0.5), `intensity` (1.3), `restitution` (0.08), `drag` (0.3), `translation_magnitude_x` / `translation_magnitude_y` / `translation_magnitude_z` (0)
+- Strength falls off with squared distance from the source and is cut off by `range`, capped at 45; `intensity` scales both effective amplitude and caps (rotation cap `45 × intensity` degrees, camera translation cap `1.8 × intensity` blocks)
+- The client keeps up to 32 concurrent shake handlers simulated with a spring-damper; `translation_magnitude_*` correspond to camera left-right / up-down / forward-backward offsets
+- The spring-damper simulation is built into this mod; Ritchie's Projectile Library is not required
 
 ## Gunsmith API
 
