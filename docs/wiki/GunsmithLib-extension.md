@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.7
+> wiki 版本：`0.0.0`.8
 
 ## 数据位置
 
@@ -19,12 +19,51 @@
 | 字段 | 类型 | 适用位置 | 说明 |
 | --- | --- | --- | --- |
 | `hidden` | boolean | 枪械数据 | 兼容 GunsmithLib 枪械隐藏标记；CGC 原生仍以索引 `hide_in_game` 控制创造标签页显示 |
+| `attribute_modifiers` | array | 枪械数据 / 配件数据 | 枪械与配件的属性修饰器，见下文 |
 | `raytrace_control` | object | 枪械数据 / 弹药索引 | 控制子弹忽略 / 阻挡的方块，见下文 |
 | `ricochet` | object | 枪械数据 / 弹药索引 | 控制子弹跳弹，见下文 |
 | `screen_shake` | object | 枪械数据 | 开火 / 命中 / 命中环境 / 爆炸触发的镜头震动，见下文 |
 | `descriptional_affixes` | object | 客户端枪械显示 | Tooltip 描述性词缀文本行，见下文 |
 
 扩展 JSON 类型错误会在资源加载阶段报错并在日志中定位到对应资源。
+
+## 枪械属性（`attribute_modifiers`）
+
+```json5
+"gunsmithlib_extension": {
+  "attribute_modifiers": [
+    {
+      "attribute": "gunsmithlib:headshot_multiplier",
+      "id": "928c3d3d-b850-4604-824b-b31a4dc01b38",
+      "name": "Scope",
+      "amount": 0.5,
+      "operation": "ADDITION"
+    }
+  ]
+}
+```
+
+- 适用位置：枪械数据 / 配件数据；`attribute` 支持原版与 `gunsmithlib:*` 属性，`id` 为 UUID 字符串，`name` 可选（默认 `Gun / Attachment`），`amount` 可为数字或数字字符串，`operation` 可选（`ADDITION` / `MULTIPLY_BASE` / `MULTIPLY_TOTAL`，默认 `ADDITION`，大小写不敏感）
+- 合并规则：枪械与已安装配件（含内置配件）的修饰器按 `(属性, 运算模式)` 合并后作为主手物品属性；`ADDITION` / `MULTIPLY_BASE` 数值相加，`MULTIPLY_TOTAL` 按 `(1 + a) × (1 + b) - 1` 合并；枪械物品 NBT 含 `AttributeModifiers` 列表时跳过枪械自身修饰器，仅叠加配件；未知属性在加载后跳过，非法条目在资源加载阶段报错
+- 属性（默认值 / 范围）：
+  - `gunsmithlib:bullet_damage`：0 / 任意实数，单个弹片射击伤害
+  - `gunsmithlib:armor_piercing_ratio`：0 / [0, 1]，穿甲率
+  - `gunsmithlib:headshot_multiplier`：1 / 任意实数，爆头倍率
+  - `gunsmithlib:bullet_speed`：0 / 任意实数，子弹速度（格/刻）
+  - `gunsmithlib:horz_recoil` / `gunsmithlib:vert_recoil`：1 / 任意实数，横向 / 纵向后坐力倍率
+  - `gunsmithlib:rpm`：300 / [1, 1200]，射速（发/分钟）
+  - `gunsmithlib:ammo_capacity`：30 / [0, 2147483647]，弹匣容量（仅物品属性生效，背包供弹时忽略）
+  - `gunsmithlib:reload_speed`：1 / [0, +∞)，换弹速度倍率
+  - `gunsmithlib:aim_lock_range`：0 / [0, 1024]；`gunsmithlib:aim_lock_angle`：0 / [0, 360]，火控锁定属性（仅注册，火控玩法接入前不生效）
+- 联动：`bullet_damage`、`headshot_multiplier`、`armor_piercing_ratio`、`bullet_speed`、`rpm`、`horz_recoil`、`vert_recoil`、`reload_speed` 与 `ammo_capacity` 分别接入 CGC 修饰器缓存、换弹进度与弹匣容量；COMMON 配置 `use_attack_damage`（默认 `true`，`config/cgcmgunlib-common.toml`）开启时，枪械基础伤害先按 `minecraft:generic.attack_damage` 求值，再作为 `gunsmithlib:bullet_damage` 基础值
+- 配件 Tooltip 追加 `作为配件安装时：` 及属性修饰器文本；枪械 Tooltip 的伤害 / 穿甲 / 爆头数值修正待 CGC 提供基础信息部件后实现（当前可能由原版属性行显示合并属性）
+
+## Crossfire 状态效果
+
+- 注册状态效果 `gunsmithlib:crossfire`（“交叉火力”，BENEFICIAL，浅灰）
+- 每级按 `crossfire_buff_power × (amplifier + 1)` 提升 `gunsmithlib:bullet_damage`（`MULTIPLY_TOTAL`），默认 `crossfire_buff_power = 0.3`，即 I 级 +30%、II 级 +60%
+- `crossfire_buff_power` 为 COMMON 配置（默认 `0.3`，范围 `Double.MIN_NORMAL` ~ `Double.MAX_VALUE`）；配置在属性修饰值计算时实时读取
+- 复用原版状态效果属性修饰器生命周期（施加、`forceAddEffect`、更新、到期 / 移除 / 清除）；效果图标与名称按原版同步，伤害在服务端按射手属性结算（`bullet_damage` 与上游一致不同步）
 
 ## 描述性词缀（`descriptional_affixes`）
 
@@ -112,7 +151,7 @@
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.7
+> wiki version: `0.0.0`.8
 
 ## Data locations
 
@@ -130,12 +169,51 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | Field | Type | Location | Description |
 | --- | --- | --- | --- |
 | `hidden` | boolean | Gun data | Compatible with GunsmithLib's gun hidden flag; CGC still uses index `hide_in_game` for creative tab visibility |
+| `attribute_modifiers` | array | Gun data / Attachment data | Attribute modifiers on guns and attachments, see below |
 | `raytrace_control` | object | Gun data / ammo index | Controls blocks ignored / obstructed by bullets, see below |
 | `ricochet` | object | Gun data / ammo index | Controls bullet ricochet, see below |
 | `screen_shake` | object | Gun data | Camera shake on shoot / hit / impact / explosion, see below |
 | `descriptional_affixes` | object | Client gun display | Tooltip descriptive affix text lines, see below |
 
 Invalid extension JSON types fail resource loading with the offending resource and field reported in the log.
+
+## Gun attributes (`attribute_modifiers`)
+
+```json5
+"gunsmithlib_extension": {
+  "attribute_modifiers": [
+    {
+      "attribute": "gunsmithlib:headshot_multiplier",
+      "id": "928c3d3d-b850-4604-824b-b31a4dc01b38",
+      "name": "Scope",
+      "amount": 0.5,
+      "operation": "ADDITION"
+    }
+  ]
+}
+```
+
+- Locations: gun data / attachment data; `attribute` accepts vanilla and `gunsmithlib:*` attributes, `id` is a UUID string, `name` is optional (default `Gun / Attachment`), `amount` accepts a number or numeric string, `operation` is optional (`ADDITION` / `MULTIPLY_BASE` / `MULTIPLY_TOTAL`, default `ADDITION`, case-insensitive)
+- Merge rules: gun and installed attachment (including built-in) modifiers are merged by `(attribute, operation)` into mainhand item attributes; `ADDITION` / `MULTIPLY_BASE` amounts are summed, `MULTIPLY_TOTAL` uses `(1 + a) × (1 + b) - 1`; if gun item NBT already has an `AttributeModifiers` list, gun modifiers are skipped and only attachments are added; unknown attributes are skipped after loading, invalid entries fail resource loading
+- Attributes (default / range):
+  - `gunsmithlib:bullet_damage`: 0 / any real number, gunshot damage per shrapnel
+  - `gunsmithlib:armor_piercing_ratio`: 0 / [0, 1], armor piercing ratio
+  - `gunsmithlib:headshot_multiplier`: 1 / any real number, headshot multiplier
+  - `gunsmithlib:bullet_speed`: 0 / any real number, bullet speed in blocks/tick
+  - `gunsmithlib:horz_recoil` / `gunsmithlib:vert_recoil`: 1 / any real number, horizontal / vertical recoil multiplier
+  - `gunsmithlib:rpm`: 300 / [1, 1200], rounds per minute
+  - `gunsmithlib:ammo_capacity`: 30 / [0, 2147483647], magazine capacity (item attribute only; ignored for inventory-fed guns)
+  - `gunsmithlib:reload_speed`: 1 / [0, +∞), reload speed multiplier
+  - `gunsmithlib:aim_lock_range`: 0 / [0, 1024]; `gunsmithlib:aim_lock_angle`: 0 / [0, 360], fire-control lock attributes (registered only; inactive until fire-control gameplay is implemented)
+- Integration: `bullet_damage`, `headshot_multiplier`, `armor_piercing_ratio`, `bullet_speed`, `rpm`, `horz_recoil`, `vert_recoil`, `reload_speed` and `ammo_capacity` feed the CGC modifier cache, reload progress and magazine capacity respectively; when the COMMON config `use_attack_damage` (default `true`, `config/cgcmgunlib-common.toml`) is enabled, base gun damage is evaluated through `minecraft:generic.attack_damage` before being used as the base for `gunsmithlib:bullet_damage`
+- Attachment tooltips append `When Installed:` and the attribute modifier lines; gun tooltip damage / armor piercing / headshot number adjustments are deferred until CGC provides a base info part (merged attributes may currently appear as vanilla attribute lines)
+
+## Crossfire effect
+
+- Registers status effect `gunsmithlib:crossfire` ("Crossfire", BENEFICIAL, light gray)
+- Each level scales `gunsmithlib:bullet_damage` by `crossfire_buff_power × (amplifier + 1)` (`MULTIPLY_TOTAL`); default `crossfire_buff_power = 0.3`, i.e. +30% at level I and +60% at level II
+- `crossfire_buff_power` is a COMMON config (default `0.3`, range `Double.MIN_NORMAL` ~ `Double.MAX_VALUE`); the value is read live when attribute modifier values are computed
+- Uses the vanilla effect attribute modifier lifecycle (apply, `forceAddEffect`, update, expiration / removal / clearing); effect icon and name sync via vanilla, damage is calculated server-side from shooter attributes (`bullet_damage` is not synced, matching upstream)
 
 ## Descriptive affixes (`descriptional_affixes`)
 

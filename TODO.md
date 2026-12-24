@@ -17,7 +17,7 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
 | F01 | [数据扩展与 Gunsmith API](docs/todo/F01-data-extension-api.md) | ✅ 已完成 | `gunsmithlib_extension` 数据挂载与同步、统一扩展容器、`Gunsmith` 物品信息查询 / 物品构造 / 即时装填 / 枪口近似位置 API |
-| F02 | [枪械属性系统与属性修饰器](docs/todo/F02-attributes.md) | ⚠️ 待办 | 注册 `gunsmithlib:*` 属性、数据内 attribute modifiers 与伤害/速度/弹容量联动（部分可接入） |
+| F02 | [枪械属性系统与属性修饰器](docs/todo/F02-attributes.md) | ✅ 已完成（部分延后） | 注册 11 个 `gunsmithlib:*` 属性（含火控）、`attribute_modifiers` 解析与枪械 + 配件合并、伤害 / 爆头 / 穿甲 / 子弹速度 / 射速 / 弹容量 / 换弹 / 后坐力联动、`use_attack_damage` 与配件属性 Tooltip；枪械 Tooltip 数值修正与配件 NBT 覆盖延后，详见 [分支记录](docs/branches/feat/attributes-and-crossfire.md) |
 | F03 | [从创造标签页隐藏](docs/todo/F03-hide-from-creative-tab.md) | ✅ CGC 已内置 | 枪械数据配置 `hidden` 后不出现在创造标签页；CGC 以 index `hide_in_game` 实现 |
 
 ## 玩法系统
@@ -27,7 +27,7 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 | F04 | [耐久度系统](docs/todo/F04-durability-system.md) | ⚠️ 待办 | 枪械 / 配件耐久、损坏事件、颜色与耐久条、断裂与变形、修理材料 |
 | F05 | [伤害来源控制](docs/todo/F05-damage-source-control.md) | ⚠️ 待办 | 覆盖子弹 / 穿甲 / 爆炸伤害类型并注入伤害类型标签（部分可接入） |
 | F06 | [药水效果与 3D 药水云](docs/todo/F06-potion-effects-area-cloud.md) | ⚠️ 待办 | 命中施加药水效果，爆炸生成可配置大小与持续时间的 3D 药水云 |
-| F07 | [Crossfire 状态效果](docs/todo/F07-effect-crossfire.md) | ⚠️ 待办 | 提升枪械伤害的状态效果与 `crossfire_buff_power` 配置 |
+| F07 | [Crossfire 状态效果](docs/todo/F07-effect-crossfire.md) | ✅ 已完成 | 注册 `gunsmithlib:crossfire` 状态效果与 `crossfire_buff_power` 配置，按等级乘算 `gunsmithlib:bullet_damage`，详见 [分支记录](docs/branches/feat/attributes-and-crossfire.md) |
 | F08 | [多弹种 / 枪械变体系统](docs/todo/F08-gun-ammo-variants.md) | ⚠️ 待办 | 变体集合数据包、多部位 / 开火模式变体切换、状态保存、轮盘与按键、JEI |
 | F09 | [能量武器 V1（旧版 battery）](docs/todo/F09-energy-weapon-v1.md) | ⚠️ 待办 | 旧版充电武器数据与过热换弹机制（上游自 6.2 弃用，仅旧包兼容） |
 | F10 | [能量武器 V2（battery_v2）](docs/todo/F10-energy-weapon-v2.md) | ⚠️ 待办 | 可充放电能力、动态容量 / 功率、充电进度、激光视觉与过热反馈 |
