@@ -85,6 +85,33 @@ public final class GunsmithLibExtensions {
     }
 
     /**
+     * F12 火控扩展：仅支持枪械 data，不回退弹药扩展
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable FireControlData getFireControl(@Nullable GunData gunData) {
+        return apply(get(gunData), GunsmithLibSharedDataExtension::getFireControlData);
+    }
+
+    /**
+     * F12 旧版 TaCZ Fire Control Extension 顶层数据（由 GunData 混入解析）
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable OldFireControlData getOldFireControl(@Nullable GunData gunData) {
+        if ((Object) gunData instanceof OldFireControlHolder holder) {
+            return holder.cgcm$getOldFireControlData();
+        }
+        return null;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable FireControlData getFireControl(IGunProjectile projectile, Entity gunProjectile) {
+        return getForProjectile(projectile, gunProjectile, GunsmithLibSharedDataExtension::getFireControlData);
+    }
+
+    /**
      * F13 爆炸弹药扩展仅支持枪械 data，不回退弹药扩展
      */
     @NeedHumanReview

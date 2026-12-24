@@ -31,6 +31,7 @@ public class GunsmithLibSharedDataExtension {
     private final @Nullable DurabilityData durabilityData;
     private final @Nullable ShieldData shieldData;
     private final @Nullable GunExplosiveData gunExplosiveData;
+    private final @Nullable FireControlData fireControlData;
     private final @Nullable EnergyWeaponData batteryData;
     private final @Nullable EnergyWeaponV2Data batteryV2Data;
     private final @Nullable HitParticleData[] hitParticles;
@@ -54,6 +55,7 @@ public class GunsmithLibSharedDataExtension {
         this.durabilityData = DurabilityData.fromJson(rawJson.get("durability"));
         this.shieldData = ShieldData.fromJson(rawJson.get("shield"));
         this.gunExplosiveData = GunExplosiveData.fromJson(rawJson.get("gun_explosive"));
+        this.fireControlData = FireControlData.fromJson(rawJson.get("fire_control"));
         this.batteryData = EnergyWeaponData.fromJson(rawJson.get("battery"));
         this.batteryV2Data = EnergyWeaponV2Data.fromJson(rawJson.get("battery_v2"));
         this.hitParticles = HitParticleData.fromJsonArray(rawJson.get("hit_particles"),
@@ -157,6 +159,12 @@ public class GunsmithLibSharedDataExtension {
     @PureAiGenerated
     public @Nullable GunExplosiveData getGunExplosiveData() {
         return this.gunExplosiveData;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable FireControlData getFireControlData() {
+        return this.fireControlData;
     }
 
     @NeedHumanReview

@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.15
+> wiki 版本：`0.0.0`.16
 
 ## 数据位置
 
@@ -30,6 +30,7 @@
 | `durability` | object | 枪械数据 / 配件数据 | 枪械与配件的耐久度配置，见下文 |
 | `shield` | object | 枪械数据 / 配件数据 | 枪盾格挡角度与条件，见下文 |
 | `gun_explosive` | object | 枪械数据 | 空爆 / 近炸 / 破片 / 安全距离，见下文 |
+| `fire_control` | object | 枪械数据 | 火控锁定角 / 距离、制导扭矩，见下文 |
 | `battery` | object | 枪械数据 | 旧版能量武器配置（与 `battery_v2` 互斥），见下文 |
 | `battery_v2` | object | 枪械数据 | 新版能量武器容量、充放电速率与动态属性开关，见下文 |
 | `descriptional_affixes` | object | 客户端枪械显示 | Tooltip 描述性词缀文本行，见下文 |
@@ -38,7 +39,7 @@
 | `variant_name` | string | 客户端枪械显示 | 弹种轮盘菜单显示名称（支持本地化键；F08 未实现，仅解析保存） |
 | `variant_icon` | string | 客户端枪械显示 | 弹种轮盘菜单显示图标（含 `textures/` 与 `.png`；F08 未实现，仅解析保存） |
 | `unlock_transparency` | boolean | 客户端枪械显示 | 解锁第一人称半透明渲染，默认 `false`，见下文 |
-| `fire_control_hud_version` | integer | 客户端枪械显示 | 火控 HUD 版本，默认 `2`（F12 未实现，仅解析保存） |
+| `fire_control_hud_version` | integer | 客户端枪械显示 | 火控 HUD 版本，默认 `2`（`0` 关闭、`1` `[+]`、`2` 默认），见下文 |
 | `enable_overheat_feedback` | boolean | 枪械数据 | 过热视听反馈（烟雾 + 音效），默认 `false`，见下文 |
 | `hit_particles` | array | 枪械数据 / 弹药索引 | 命中方块 / 实体的粒子列表（枪械优先，未配置回退弹药），见下文 |
 | `shoot_particles` | array | 枪械数据 / 弹药索引 | 客户端开火 AAA 粒子列表，见下文 |
@@ -74,7 +75,7 @@
   - `gunsmithlib:rpm`：300 / [1, 1200]，射速（发/分钟）
   - `gunsmithlib:ammo_capacity`：30 / [0, 2147483647]，弹匣容量（仅物品属性生效，背包供弹时忽略）
   - `gunsmithlib:reload_speed`：1 / [0, +∞)，换弹速度倍率
-  - `gunsmithlib:aim_lock_range`：0 / [0, 1024]；`gunsmithlib:aim_lock_angle`：0 / [0, 360]，火控锁定属性（仅注册，火控玩法接入前不生效）
+  - `gunsmithlib:aim_lock_range`：0 / [0, 1024]；`gunsmithlib:aim_lock_angle`：0 / [0, 360]，火控锁定距离与角度属性（以枪械配置值为基础求值，见下文「火控与制导」）
 - 联动：`bullet_damage`、`headshot_multiplier`、`armor_piercing_ratio`、`bullet_speed`、`rpm`、`horz_recoil`、`vert_recoil`、`reload_speed` 与 `ammo_capacity` 分别接入 CGC 修饰器缓存、换弹进度与弹匣容量；COMMON 配置 `use_attack_damage`（默认 `true`，`config/cgcmgunlib-common.toml`）开启时，枪械基础伤害先按 `minecraft:generic.attack_damage` 求值，再作为 `gunsmithlib:bullet_damage` 基础值
 - 配件 Tooltip 追加 `作为配件安装时：` 及属性修饰器文本；枪械 Tooltip 的伤害 / 穿甲 / 爆头数值修正待 CGC 提供基础信息部件后实现（当前可能由原版属性行显示合并属性）
 
@@ -316,6 +317,37 @@
 - 弹道计算机：瞄准时按鼠标中键测距，命中且不短于安全距离时写入自定义空爆距离并显示标记，播放 `gunsmithlib:ballistic_computer` 音效（原版 `block.note_block.bit` 事件别名，无新增音频资产）；未瞄准时清除已存距离；超出射程 / 过近分别显示 `gunsmithlib.message.airburst_rangefinder.too_far` / `too_close` 提示
 - 占位符 `rangefinder_result` 与 `airburst_distance` 复用上述测距与空爆查询结果，详见 [客户端 Tooltip 与占位符](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/Client-tooltip-and-placeholders)
 
+## 火控与制导（`fire_control`）
+
+```json
+"gunsmithlib_extension": {
+  "fire_control": {
+    "angular_range": 15,
+    "range_override": 100,
+    "torque": 5,
+    "torque_lerp_rate": 1
+  }
+}
+```
+
+- 适用位置：仅枪械数据；字段缺省时 `angular_range = 0`、`range_override = -1`（使用武器有效射程）、`torque` 留空、`torque_lerp_rate = 0`；字段类型错误在资源加载阶段报错并定位到字段
+- `angular_range`：目标锁定锥形半角对应的总角度（度），实际搜索使用 `angular_range / 2` 的半角；小于 `0.5` 度时不锁定
+- `range_override`：覆盖最大锁定距离（格）；留空或 `< 0` 时使用 CGC `ShooterGunModifierCache` 的有效射程（`AttachmentModifierType.EFFECTIVE_RANGE`）；最大不超过 `1024` 格
+- `torque`：制导每 tick 最大转向角度（度）；留空（或不存在）表示高速动能弹，发射时将速度矢量直接指向锁定目标，并在飞行中每 tick 朝目标实时命中点持续修正；配置数值表示低速制导弹，由 `HomingProjectileBehavior` 每 tick 按最大转向角追踪目标
+- `torque_lerp_rate`：按当前运动方向与目标方向的角度差提供额外扭矩的比率，实际每 tick 最大转角为 `radians(torque) + angle × torque_lerp_rate`
+- 属性联动：`gunsmithlib:aim_lock_range` 与 `gunsmithlib:aim_lock_angle` 以枪械配置值（有效射程 / `range_override` 与 `angular_range`）为 base，按射手上的属性修饰器动态求值，等价于属性最大值 / 叠加
+- 目标搜索：`TargetSearcher` 公共 API 提供 `search(LivingEntity, GunInfo, float)`、`search(LivingEntity, double range, double maxAngle, float)` 与 `SearchResult`（`entity` / `pos` / `relativePos` / `realtimeHitPosition(shooter)`）；候选为射手 `canAttack` 的存活生物，使用视线锥形过滤、LOS 射线检测（`COLLIDER` 方块）与离准星直线距离优先级，按实体 body yaw 保存目标局部偏移，命中时通过 CGC 延迟补偿碰撞箱还原实时命中点；结果按服务端 / 客户端 tick 缓存（`TargetSearcherCache`），供后续 F25 脚本接入
+- 弹丸同步与网络：制导弹丸创建时服务端向射手附近玩家发送 `S2CMessageSyncLockedTarget`（S2C ID `1106`，携带 `bulletId` / `targetId` / `torque` / `torqueLerpRate`）；客户端在子弹生成前暂存待处理目标，生成后本地执行相同转向预测，服务端以 2 tick 频率修正位置 / 速度（`ModEntities.GUN_PROJECTILE` 的 `updateInterval` 缩短为 `min(原值, 2)`，火控激活弹丸在 `ChunkMap` 中按 `trackDeltas = true` 同步，避让 F31 曳光稳定对移动包的丢弃）
+- 旧版数据兼容：读取 CGC `GunData` 顶层键 `tacz_fire_control_extension:fire_control_system` 的 `aim_cone_angle`（作为旧版锁定角）；未配置新版 `fire_control` 时回退到旧版锁定角；不检测 TaCZ 模组冲突，CGC 侧等价配置为 `gunsmithlib_extension.fire_control`
+- 火控 HUD：客户端读取主手枪械显示的 `fire_control_hud_version`，搜索并锁定准星附近目标后投影到屏幕绘制：
+  - `0`：关闭
+  - `1`：目标位置绘制红色 `[+]`
+  - `2`（默认）：程序化准星 + 选中目标时由 `3×` 过渡到 `1×` 的外环（无贴图资产，使用 `GuiGraphics.fill` 绘制），按敌我关系着色（敌对红、中立黄、友好 / 其他青），距离超过 16 格时在准星上方显示目标名
+  - 敌我判定递归追踪 `TraceableEntity` / `OwnableEntity` 的 owner 后判断 `isAlliedTo` / `Enemy` / `NeutralMob`
+- 方块目标：客户端配置 `official_fire_control_on_blocks`（默认 `true`）开启后，持带火控配置的枪械且开镜瞄准进度 ≥ 0.9 并瞄准方块时，按子弹速度（附件 `BULLET_SPEED` 修饰或基础速度 × `ProjectileSpeedMultiplier` / 20）、重力与摩擦模拟落点，并按 `official_fire_control_on_block_calibration_passes`（默认 `4`，范围 `0`–`2147483647`）次迭代用射线校准落点，以橙色十字标记显示；命中实体或未命中方块时不显示方块落点标记
+- 调试日志：`[cgcmgunlib-debug] fire control high-speed lock ...` / `fire control homing bullet created ...`（服务端开火锁定）、`fire control hud locked / lost ...` 与 `fire control block prediction ...`（客户端 HUD 与方块落点，约每 10 tick 一次）
+- 与 CGC 瞄具归零 / 视角 / 开火模式切换兼容：火控只修正弹丸运动，不改动玩家视角与归零状态；开火模式切换逻辑不变
+
 ## 能量武器（`battery` / `battery_v2`）
 
 ```json
@@ -356,7 +388,7 @@
   - CGC 未引入上游电池 HUD 贴图，电池 HUD 以原版 action bar 文本呈现：`百分比%`（`0%` 红色、`100%` 青色、其余白色）+ 备弹（能量武器为 `getBackupAmmoDisplay`，暗青色）+ 原开火模式括号；普通枪械强制 `battery` 时百分比按（弹匣 + 枪管 + 虚拟备弹）/ 总弹容量计算
 - `variant_name`（string，可选，支持本地化键）/ `variant_icon`（资源位置，需包含 `textures/` 与 `.png`）：弹种轮盘菜单显示名称 / 图标；变体系统（F08）未实现，当前仅解析保存
 - `unlock_transparency`（boolean，默认 `false`）：解锁第一人称半透明渲染，映射 CGC `enable_transparency`（`entityTranslucent`）；开启后渲染开销增加
-- `fire_control_hud_version`（integer，默认 `2`）：火控 HUD 版本（`0` 关闭、`1` `[+]`、`2` 默认）；火控 HUD（F12）未实现，当前仅解析保存
+- `fire_control_hud_version`（integer，默认 `2`）：火控 HUD 版本（`0` 关闭、`1` `[+]`、`2` 默认）；实际绘制由火控 HUD 视觉读取，见下文「火控与制导」
 
 弹药类型 HUD 在枪械 HUD 末尾追加当前弹药类型 `name_lang` 本地化名称，并在 action bar 文本左侧绘制 `×` + 弹药 `slot_texture_location` 图标；客户端配置 `hud_ammo_type_name_option` / `hud_ammo_type_icon_option`（`DISABLE` / `ENABLE` / `STYLED`，默认 `STYLED`）分别控制名称与图标，配置项见 [客户端 Tooltip 与占位符](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/Client-tooltip-and-placeholders#配置)：
 
@@ -450,7 +482,7 @@ CLIENT 配置位于 `config/cgcmgunlib-client.toml`：
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.15
+> wiki version: `0.0.0`.16
 
 ## Data locations
 
@@ -479,6 +511,7 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | `durability` | object | Gun data / Attachment data | Durability configuration for guns and attachments, see below |
 | `shield` | object | Gun data / Attachment data | Gun shield blocking angles and conditions, see below |
 | `gun_explosive` | object | Gun data | Airburst / proximity fuse / fragments / safety distance, see below |
+| `fire_control` | object | Gun data | Fire control lock angle / range and homing torque, see below |
 | `battery` | object | Gun data | Legacy energy weapon configuration (mutually exclusive with `battery_v2`), see below |
 | `battery_v2` | object | Gun data | New energy weapon capacity, charge / discharge speeds and dynamic flags, see below |
 | `descriptional_affixes` | object | Client gun display | Tooltip descriptive affix text lines, see below |
@@ -487,7 +520,7 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | `variant_name` | string | Client gun display | Display name in the ammo type wheel menu (supports localization keys; F08 not implemented, parsed and stored only) |
 | `variant_icon` | string | Client gun display | Display icon in the ammo type wheel menu (include `textures/` and `.png`; F08 not implemented, parsed and stored only) |
 | `unlock_transparency` | boolean | Client gun display | Unlocks first-person translucent rendering, default `false`, see below |
-| `fire_control_hud_version` | integer | Client gun display | Fire control HUD version, default `2` (F12 not implemented, parsed and stored only) |
+| `fire_control_hud_version` | integer | Client gun display | Fire control HUD version, default `2` (`0` off, `1` `[+]`, `2` default), see below |
 | `enable_overheat_feedback` | boolean | Gun data | Overheat audio-visual feedback (smoke + sound), default `false`, see below |
 | `hit_particles` | array | Gun data / ammo index | Particles spawned when hitting blocks / entities (gun overrides ammo), see below |
 | `shoot_particles` | array | Gun data / ammo index | Client-side AAA particles spawned on firing, see below |
@@ -523,7 +556,7 @@ Invalid extension JSON types fail resource loading with the offending resource a
   - `gunsmithlib:rpm`: 300 / [1, 1200], rounds per minute
   - `gunsmithlib:ammo_capacity`: 30 / [0, 2147483647], magazine capacity (item attribute only; ignored for inventory-fed guns)
   - `gunsmithlib:reload_speed`: 1 / [0, +∞), reload speed multiplier
-  - `gunsmithlib:aim_lock_range`: 0 / [0, 1024]; `gunsmithlib:aim_lock_angle`: 0 / [0, 360], fire-control lock attributes (registered only; inactive until fire-control gameplay is implemented)
+  - `gunsmithlib:aim_lock_range`: 0 / [0, 1024]; `gunsmithlib:aim_lock_angle`: 0 / [0, 360], fire-control lock range / angle attributes (evaluated on top of the gun's configured values, see "Fire control and homing" below)
 - Integration: `bullet_damage`, `headshot_multiplier`, `armor_piercing_ratio`, `bullet_speed`, `rpm`, `horz_recoil`, `vert_recoil`, `reload_speed` and `ammo_capacity` feed the CGC modifier cache, reload progress and magazine capacity respectively; when the COMMON config `use_attack_damage` (default `true`, `config/cgcmgunlib-common.toml`) is enabled, base gun damage is evaluated through `minecraft:generic.attack_damage` before being used as the base for `gunsmithlib:bullet_damage`
 - Attachment tooltips append `When Installed:` and the attribute modifier lines; gun tooltip damage / armor piercing / headshot number adjustments are deferred until CGC provides a base info part (merged attributes may currently appear as vanilla attribute lines)
 
@@ -765,6 +798,37 @@ Invalid extension JSON types fail resource loading with the offending resource a
 - Ballistic computer: while aiming, press middle mouse to range; a valid hit beyond the safety distance stores the custom airburst distance, spawns the marker and plays `gunsmithlib:ballistic_computer` (an event alias of vanilla `block.note_block.bit`, no new audio assets); pressing while not aiming clears the stored distance; out-of-range / too-close targets show `gunsmithlib.message.airburst_rangefinder.too_far` / `too_close`
 - The `rangefinder_result` and `airburst_distance` placeholders reuse these ranging and airburst queries; see [Client tooltip and placeholders](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/Client-tooltip-and-placeholders#English)
 
+## Fire control and homing (`fire_control`)
+
+```json
+"gunsmithlib_extension": {
+  "fire_control": {
+    "angular_range": 15,
+    "range_override": 100,
+    "torque": 5,
+    "torque_lerp_rate": 1
+  }
+}
+```
+
+- Location: gun data only; defaults when omitted: `angular_range = 0`, `range_override = -1` (use the gun's effective range), `torque` empty, `torque_lerp_rate = 0`; invalid field types fail resource loading with the offending field reported
+- `angular_range`: total lock cone angle in degrees; target search uses `angular_range / 2` as the half angle; values below `0.5` degrees never lock
+- `range_override`: overrides the maximum lock range in blocks; when omitted or `< 0`, the effective range from CGC `ShooterGunModifierCache` (`AttachmentModifierType.EFFECTIVE_RANGE`) is used; capped at `1024` blocks
+- `torque`: maximum homing turn angle per tick in degrees; when omitted (or absent), the gun is treated as high-speed kinetic ammo: the velocity vector is aimed directly at the locked target on firing and keeps correcting toward the target's real-time hit position every tick during flight; when set, the gun is treated as a slow homing projectile steered by `HomingProjectileBehavior` every tick
+- `torque_lerp_rate`: extra torque ratio proportional to the angle difference between the current velocity and the target direction; effective max turn per tick is `radians(torque) + angle × torque_lerp_rate`
+- Attribute integration: `gunsmithlib:aim_lock_range` and `gunsmithlib:aim_lock_angle` are evaluated on the shooter using the gun's configured values (effective range / `range_override` and `angular_range`) as base, equivalent to taking the attribute maximum / stacking
+- Target search: the public `TargetSearcher` API provides `search(LivingEntity, GunInfo, float)`, `search(LivingEntity, double range, double maxAngle, float)` and `SearchResult` (`entity` / `pos` / `relativePos` / `realtimeHitPosition(shooter)`); candidates are alive living entities the shooter `canAttack`, filtered by a visual cone, line-of-sight rays (`COLLIDER` blocks) and distance-to-aim-line priority, with the target-local offset rotated by the entity body yaw and the real-time hit position restored through CGC's lag-compensated hitbox; results are cached per server / client tick (`TargetSearcherCache`) for future F25 script integration
+- Projectile sync and networking: when a homing projectile is created, the server sends `S2CMessageSyncLockedTarget` (S2C ID `1106`, carrying `bulletId` / `targetId` / `torque` / `torqueLerpRate`) to players near the shooter; the client stores the pending target if the bullet entity does not exist yet, simulates the same steering locally once it spawns, and the server corrects position / velocity at a 2-tick interval (`ModEntities.GUN_PROJECTILE`'s `updateInterval` is shortened to `min(original, 2)`, and fire-control projectiles are synced with `trackDeltas = true` in `ChunkMap` so F31 tracer stabilization does not drop movement packets)
+- Legacy data compatibility: reads the top-level CGC `GunData` key `tacz_fire_control_extension:fire_control_system` field `aim_cone_angle` as the legacy lock angle; when the new `fire_control` is absent this legacy lock angle is used; no TaCZ mod conflict check is performed and the CGC-side equivalent configuration is `gunsmithlib_extension.fire_control`
+- Fire control HUD: the client reads `fire_control_hud_version` from the main-hand gun display, searches and locks the target near the crosshair, projects it to the screen and draws:
+  - `0`: off
+  - `1`: red `[+]` at the target position
+  - `2` (default): procedural crosshair + outer ring easing from `3×` to `1×` when a target is selected (no texture assets; drawn with `GuiGraphics.fill`), colored by faction (hostile red, neutral yellow, friendly / other cyan), with the target name above the crosshair beyond 16 blocks
+  - Faction check recursively resolves `TraceableEntity` / `OwnableEntity` owners, then checks `isAlliedTo` / `Enemy` / `NeutralMob`
+- Block targeting: with client option `official_fire_control_on_blocks` (default `true`) enabled, holding a gun with fire-control data while aiming (aim progress ≥ 0.9) at a block simulates the drop from bullet speed (attachment `BULLET_SPEED` modifier or base speed × `ProjectileSpeedMultiplier` / 20), gravity and friction, then recalibrates the impact point with `official_fire_control_on_block_calibration_passes` (default `4`, range `0`–`2147483647`) ray-trace iterations and shows an orange crosshair marker; hitting an entity or not hitting a block shows no block marker
+- Debug logs: `[cgcmgunlib-debug] fire control high-speed lock ...` / `fire control homing bullet created ...` (server-side lock on fire), `fire control hud locked / lost ...` and `fire control block prediction ...` (client HUD and block prediction, about once every 10 ticks)
+- Compatibility with CGC scope zeroing / view / fire-mode switching: fire control only adjusts projectile motion and does not change player view or zeroing state; fire-mode switching is unchanged
+
 ## Energy weapons (`battery` / `battery_v2`)
 
 ```json
@@ -805,7 +869,7 @@ The following fields live in `gunsmithlib_extension` of the client gun display J
   - Upstream battery HUD textures are not bundled; the battery HUD is rendered as vanilla action bar text: `percent%` (red at `0%`, aqua at `100%`, white otherwise) + reserve ammo (`getBackupAmmoDisplay` for energy weapons, dark aqua) + the original fire mode brackets; for non-energy guns forced to `battery`, the percentage is (magazine + barrel + virtual reserve) / total magazine size
 - `variant_name` (string, optional, supports localization keys) / `variant_icon` (resource location, must include `textures/` and `.png`): display name / icon in the ammo type wheel menu; the variant system (F08) is not implemented, currently parsed and stored only
 - `unlock_transparency` (boolean, default `false`): unlocks first-person translucent rendering, mapped to CGC `enable_transparency` (`entityTranslucent`); increases rendering cost
-- `fire_control_hud_version` (integer, default `2`): fire control HUD version (`0` off, `1` `[+]`, `2` default); the fire control HUD (F12) is not implemented, currently parsed and stored only
+- `fire_control_hud_version` (integer, default `2`): fire control HUD version (`0` off, `1` `[+]`, `2` default); the fire control HUD visuals read this value, see "Fire control and homing" below
 
 The ammo type HUD appends the current ammo type's localized `name_lang` to the gun HUD and draws a `×` + ammo `slot_texture_location` icon to the left of the action bar text; client options `hud_ammo_type_name_option` / `hud_ammo_type_icon_option` (`DISABLE` / `ENABLE` / `STYLED`, default `STYLED`) control the name and icon respectively, see [Client tooltip and placeholders](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/Client-tooltip-and-placeholders#configuration):
 

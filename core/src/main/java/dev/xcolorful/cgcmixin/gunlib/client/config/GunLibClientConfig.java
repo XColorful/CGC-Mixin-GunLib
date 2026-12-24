@@ -15,12 +15,16 @@ public final class GunLibClientConfig {
     public static final double DEFAULT_PAPI_RANGEFINDING_DISTANCE = 128.0D;
     public static final boolean DEFAULT_IMPROVE_TRACER_START_POSITION_WHEN_AIMING = true;
     public static final AmmoTypeHudMode DEFAULT_HUD_AMMO_TYPE_OPTION = AmmoTypeHudMode.STYLED;
+    public static final boolean DEFAULT_OFFICIAL_FIRE_CONTROL_ON_BLOCKS = true;
+    public static final int DEFAULT_OFFICIAL_FIRE_CONTROL_ON_BLOCK_CALIBRATION_PASSES = 4;
 
     public static IModConfigSpec<Boolean> HINT_ARCANA_INSTALLATION;
     public static IModConfigSpec<Double> PAPI_RANGEFINDING_DISTANCE;
     public static IModConfigSpec<Boolean> IMPROVE_TRACER_START_POSITION_WHEN_AIMING;
     public static IModConfigSpec<AmmoTypeHudMode> HUD_AMMO_TYPE_NAME_OPTION;
     public static IModConfigSpec<AmmoTypeHudMode> HUD_AMMO_TYPE_ICON_OPTION;
+    public static IModConfigSpec<Boolean> OFFICIAL_FIRE_CONTROL_ON_BLOCKS;
+    public static IModConfigSpec<Integer> OFFICIAL_FIRE_CONTROL_ON_BLOCK_CALIBRATION_PASSES;
 
     private GunLibClientConfig() {
     }
@@ -57,6 +61,18 @@ public final class GunLibClientConfig {
                 - STYLED:  Show the ammo type's slot texture with unified HUD tint""");
         HUD_AMMO_TYPE_ICON_OPTION = builder.addConfig("hud_ammo_type_icon_option",
                 DEFAULT_HUD_AMMO_TYPE_OPTION);
+
+        builder.addComment("""
+                If true, fire control from TaCZ 7.0.0 will take effect when aiming at blocks.""");
+        OFFICIAL_FIRE_CONTROL_ON_BLOCKS = builder.addConfig("official_fire_control_on_blocks",
+                DEFAULT_OFFICIAL_FIRE_CONTROL_ON_BLOCKS);
+
+        builder.addComment("""
+                Pass count for drop calculation calibration for official_fire_control_on_blocks.
+                Slightly affects client performance.""");
+        OFFICIAL_FIRE_CONTROL_ON_BLOCK_CALIBRATION_PASSES = builder.addConfig(
+                "official_fire_control_on_block_calibration_passes",
+                DEFAULT_OFFICIAL_FIRE_CONTROL_ON_BLOCK_CALIBRATION_PASSES, 0, Integer.MAX_VALUE);
     }
 
     @NeedHumanReview
@@ -95,5 +111,21 @@ public final class GunLibClientConfig {
         return HUD_AMMO_TYPE_ICON_OPTION == null
                 ? DEFAULT_HUD_AMMO_TYPE_OPTION
                 : HUD_AMMO_TYPE_ICON_OPTION.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean isOfficialFireControlOnBlocksEnabled() {
+        return OFFICIAL_FIRE_CONTROL_ON_BLOCKS == null
+                ? DEFAULT_OFFICIAL_FIRE_CONTROL_ON_BLOCKS
+                : OFFICIAL_FIRE_CONTROL_ON_BLOCKS.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static int getOfficialFireControlOnBlockCalibrationPasses() {
+        return OFFICIAL_FIRE_CONTROL_ON_BLOCK_CALIBRATION_PASSES == null
+                ? DEFAULT_OFFICIAL_FIRE_CONTROL_ON_BLOCK_CALIBRATION_PASSES
+                : OFFICIAL_FIRE_CONTROL_ON_BLOCK_CALIBRATION_PASSES.get();
     }
 }

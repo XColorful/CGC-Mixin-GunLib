@@ -13,6 +13,8 @@
     "GunProjectileRendererBulletTrailMixin",
     "InteractFilterDataInferenceMixin",
     "GunDisplayMixin",
+    "GunDisplayParsingMixin",
+    "GunDisplayReadCustomKeyInvoker",
     "GunDisplayInstanceMixin",
     "AssetsInstanceManagerMixin",
     "GunHudBuilderMixin",
