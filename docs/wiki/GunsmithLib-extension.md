@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.18
+> wiki 版本：`0.0.0`.19
 
 ## 数据位置
 
@@ -38,8 +38,8 @@
 | `descriptional_affixes` | object | 客户端枪械显示 | Tooltip 描述性词缀文本行，见下文 |
 | `hide_heat_bar_overlay` | boolean | 客户端枪械显示 | 隐藏热量条 HUD（CGC 无热量条 overlay，仅解析保存），见下文 |
 | `current_ammo_display_type` | string | 客户端枪械显示 | 弹药显示模式 `default` / `battery` / `counter`，默认 `default`，见下文 |
-| `variant_name` | string | 客户端枪械显示 | 弹种轮盘菜单显示名称（支持本地化键；F08 未实现，仅解析保存） |
-| `variant_icon` | string | 客户端枪械显示 | 弹种轮盘菜单显示图标（含 `textures/` 与 `.png`；F08 未实现，仅解析保存） |
+| `variant_name` | string | 客户端枪械显示 | 弹种轮盘菜单显示名称（支持本地化键；由变体轮盘读取，见下文「枪械变体系统」） |
+| `variant_icon` | string | 客户端枪械显示 | 弹种轮盘菜单显示图标（含 `textures/` 与 `.png`；由变体轮盘读取，见下文「枪械变体系统」） |
 | `unlock_transparency` | boolean | 客户端枪械显示 | 解锁第一人称半透明渲染，默认 `false`，见下文 |
 | `fire_control_hud_version` | integer | 客户端枪械显示 | 火控 HUD 版本，默认 `2`（`0` 关闭、`1` `[+]`、`2` 默认），见下文 |
 | `enable_overheat_feedback` | boolean | 枪械数据 | 过热视听反馈（烟雾 + 音效），默认 `false`，见下文 |
@@ -388,7 +388,7 @@
 - `hide_heat_bar_overlay`（boolean，默认 `false`）：隐藏热量条 HUD；CGC 1.20.1 无热量条 overlay，当前仅解析保存
 - `current_ammo_display_type`（`default` / `battery` / `counter`，默认 `default`）：`default` 能量武器显示电池 HUD，其余显示弹药计数；`battery` 强制所有枪械显示电池 HUD；`counter` 强制不显示电池 HUD；非法值在资源加载阶段报错
   - CGC 未引入上游电池 HUD 贴图，电池 HUD 以原版 action bar 文本呈现：`百分比%`（`0%` 红色、`100%` 青色、其余白色）+ 备弹（能量武器为 `getBackupAmmoDisplay`，暗青色）+ 原开火模式括号；普通枪械强制 `battery` 时百分比按（弹匣 + 枪管 + 虚拟备弹）/ 总弹容量计算
-- `variant_name`（string，可选，支持本地化键）/ `variant_icon`（资源位置，需包含 `textures/` 与 `.png`）：弹种轮盘菜单显示名称 / 图标；变体系统（F08）未实现，当前仅解析保存
+- `variant_name`（string，可选，支持本地化键）/ `variant_icon`（资源位置，需包含 `textures/` 与 `.png`）：弹种轮盘菜单显示名称 / 图标，由 F08 变体轮盘读取，见下文「枪械变体系统」
 - `unlock_transparency`（boolean，默认 `false`）：解锁第一人称半透明渲染，映射 CGC `enable_transparency`（`entityTranslucent`）；开启后渲染开销增加
 - `fire_control_hud_version`（integer，默认 `2`）：火控 HUD 版本（`0` 关闭、`1` `[+]`、`2` 默认）；实际绘制由火控 HUD 视觉读取，见下文「火控与制导」
 
@@ -396,7 +396,35 @@
 
 - 名称：`DISABLE` 保持 CGC 原样；`ENABLE` 保留 `§` 原色；`STYLED` 去除格式并使用统一 `#D0D0D0`
 - 图标：`DISABLE` 不显示；`ENABLE` 原样显示；`STYLED` 统一乘 `#D0D0D0` 着色（降级为颜色 tint，未使用上游 `gunsmithlib:ammo_type` 着色器）；图标仅在枪械 HUD 文本显示期间同步淡出，无槽位贴图或 `NULL_LOCATION` 时不绘制
-- 显示 redirection：`GunDisplayRedirection.setRedirectionData(map)` 可指定主枪械 ID → 变体枪械 ID 列表，让变体复用主枪械的模型与动画状态机，资源重载后自动重新应用（供 F08 变体系统使用）
+- 显示 redirection：`GunDisplayRedirection.setRedirectionData(map)` 指定主枪械 ID → 变体枪械 ID 列表，让变体复用主枪械的模型与动画状态机；F08 变体系统按集合 `master`（缺省取首部位首个变体枪械 ID）自动写入并随数据包同步，资源重载后自动重新应用
+
+## 枪械变体系统（`gun_ammo_variant_sets`）
+
+```json
+{
+  "master": "example:rifle_base",
+  "priority": "example:standard",
+  "parts": [
+    {
+      "name": "ammo_type",
+      "priority": "example:master",
+      "variants": [
+        "example:rifle_762",
+        {"auto": "example:rifle_762_auto", "semi": "example:rifle_762_semi", "burst": "example:rifle_762_burst"}
+      ]
+    }
+  ]
+}
+```
+
+- 数据包路径：`data/<namespace>/gunsmithlib/gun_ammo_variant_sets/<name>.json`；`parts` 为部位数组，每个部位含 `name`（必填）、`priority`（默认空）、`variants`（单项或数组）；`variants` 每项为枪械 ID 字符串（与开火模式无关）或 `auto` / `semi` / `burst` → 枪械 ID 映射（同一变体内枪械 ID 不得重复）；`master` 决定模型与动画状态机（缺省取首个变体的首个枪械 ID）
+- 合并与排序：同一枪械参与多个集合时按集合 `priority` 排序，同名部位按部位 `priority` 排序并合并去重；`priority` 为合法资源位置时按 `tacz` < `std` < 其他（namespace）与 `master` < `main` < 其他（path）排序，否则按 `master` < `main` < `tacz` < `std` < 其他排序；同一武器 / 部位出现重复优先级时抛出 `GunVariantSetPriorityConflictException`（日志报告对应武器），单文件解析失败会记录错误并跳过该文件
+- 运行时 NBT：当前部位存于 `gunsmithlib:selected_part`；各部位上次的变体序号、保存弹药量与开火模式存于 `gunsmithlib:ammo_variant_storage`；切换部位时保存当前状态并在返回时恢复弹药与所选变体；切换变体 / 开火模式变体按需要打断换弹、卸下弹匣与枪膛子弹并刷新修饰器缓存；切换通过 CGC 枪械位置接口改变枪械数据 ID，保留物品上的其他 NBT
+- 操作：控制设置「切换部位 / 弹种」（`key.gunsmithlib.switch_part_or_ammo_type`，默认 `X`，可重绑）短按切换到下一部位，长按 0.5 秒打开轮盘选择当前部位变体；换弹期间忽略；轮盘优先显示 F20 的 `variant_name`（本地化键）与 `variant_icon`，缺省回退为弹药名称 / 物品图标并向服务端查询背包可用弹药数（`0` 显示红色，无限显示 `∞`）；打开轮盘时隐藏准心
+- 同步与渲染：服务端重载后通过数据包同步（登录 / `/reload`）下发原始 JSON 与显示 redirection；同一集合的枪械复用 `master` 的模型与动画状态机，切换时不会触发 CGC 收枪 / 拔枪重置；不同弹药类型的变体切换会在客户端清零弹药并自动触发换弹；附近玩家客户端通过服务端消息刷新射手的枪械 ID 与修饰器缓存
+- 脚本：切换动画输入常量 `GUNSMITHLIB_INPUT_VARIANT_SWITCHED`（`gunsmithlib:variant_switched`）与 `GUNSMITHLIB_INPUT_CURRENT_PART_SWITCHED`（`gunsmithlib:current_part_switched`）在对应切换时触发；触发期间客户端动画脚本可读取切换前的 `previous_*`（`get_previous_gun_id` / `get_previous_ammo_amount` / `get_previous_total_ammo_amount` / `get_previous_has_bullet_in_barrel`），其余情况仍按同一物品栈枪械 ID 变化兜底
+- 公共 API：`AmmoVariantSystem` 提供切换部位 / 变体 / 开火模式变体与 `setGunId`（`ChangeGunIdOption` 支持 `INTERRUPTS_RELOADING`、`UNLOAD_BULLETS`、`PRESERVE_DISPLAY_LOCATION` 保留切换前显示位置）；`GunVariantRegistry` 提供按枪械 ID 查询生效集合与 redirection 映射
+- 未实现：JEI 变体组查询（F30 阻塞，CGC 尚未提供 JEI 兼容）；F22 Tooltip 无专门的变体显示接口，当前不在 Tooltip 中额外显示 `variant_name`
 
 ## 过热视听反馈（`enable_overheat_feedback`）
 
@@ -493,11 +521,11 @@ CLIENT 配置位于 `config/cgcmgunlib-client.toml`：
 - 事件：`BulletCreateEvent`、`AmmoHitEntityEvent`（可写 `baseDamage` / `headshotMultiplier` / `isHeadshot`，写回 CGC 命中上下文）、`AmmoHitAnythingEvent`（Pre 可取消 / Post）、`AmmoSelfExplodeEvent`（Pre 可取消 / Post）、`GunReloadFeedEvent`（Pre 可取消 / Post）；脚本回调名 `gunsmithlib_on_bullet_create`、`gunsmithlib_on_ammo_hit_anything_pre` / `_post`、`gunsmithlib_on_ammo_hit_entity_pre` / `_post`、`gunsmithlib_on_ammo_self_explode_pre` / `_post`、`gunsmithlib_on_gun_reload_feed_pre` / `_post`，以及枪械脚本表钩子 `gunsmithlib_on_draw(api)` / `gunsmithlib_on_put_away(api)`
 - 属性修改：爆炸与能量 V2 动态属性经枪械脚本 `update_modifier_cache(api, property, value)`（回退 `modify_property`）回调，失败 / 返回 `nil` 时回退原值；爆炸属性 id 带 `gunsmithlib_` 前缀
 - 弹药 / 配件脚本：枪械 / 弹药 / 配件数据的 `gunsmithlib_extension` 可配置 `script` 与 `script_param`，脚本位于 `data/<ns>/scripts/*.lua` 并通过 `ScriptBakery` 延迟烘焙；弹药属性修改调用弹药脚本 `gunsmithlib_ammo_modify_property`（通用名 `gunsmithlib_ammo_<method>`），命中前 / 命中完成 / 击杀分别调用 `gunsmithlib_ammo_pre_hit_entity` / `gunsmithlib_ammo_post_hit_entity`，传入 `AmmoScriptingAPI`（`ammo_id()` / `ammo_index()` / `script_params()` / `get_ammo_info()` / 射手状态等）与可写 `AmmoHitEntityEventLua`；配件按 MAGAZINE（EXTENDED_MAG）→ MUZZLE → LASER → GRIP → SCOPE → STOCK → 模组槽位顺序调用 `gunsmithlib_attachment_modify_property`（兼容回退 `gunsmithlib_modify_attachment_property`）链式修改枪械属性，`AttachmentScriptingAPI` 提供 `attachment_type()` / `attachment_id()` / `attachment_index()` / `attachment_stack()` / `script_params()` / `get_attachment_info()` / `synced_data()`（服务端可写、客户端只读）/ `damage_attachment(amount)`（F04 耐久）；配件自身属性通过 `gunsmithlib_modify_attachment_property` 调用；弹药 / 配件属性接入 CGC 修饰器缓存与运行时标量，部分复杂修饰器（伤害结算、爆炸、后坐力、近战、枪口、弹匣分类）未接入
-- 客户端动画 / HUD：客户端动画脚本除 v1 / v2 扩展外，`context:gunsmithlib_extension()` 提供 `has_previous_gun_id()` / `get_previous_gun_id()` / `get_previous_ammo_amount()` / `get_previous_has_bullet_in_barrel()` / `get_previous_total_ammo_amount()`（F08 变体系统接入前按同一枪械物品栈的 gun id 变化兜底）、`logic_script_params()`、`translate(langKey, ...)`、`get_camera_fov()` / `get_camera_v_fov()` / `get_camera_h_fov()`、`gui_graphics()`、`gui_graphics_in_world(world_pos[, scale[, distance_scaled]])`、`world_pos_to_screen_pos(world_pos)`；`GuiGraphicsAPI` 提供 pose / 文本样式栈、变换、裁剪、形状、渐变、文本、物品渲染与贴图 blit / 九宫格 / 平铺，`InWorldGuiGraphics` 将 HUD 锚定世界坐标并按距离 / FOV 缩放，`TextStyleBuilder` 构造 `Style`，不可动画上下文通过 `InanimatableContext` / `AnimStateContextInanimatableMixin` 禁止动画方法；动画脚本可实现 `gunsmithlib_render_hud(context, gui)`（原版 HUD 后绘制）与 `gunsmithlib_render_hud_before_hand(context, gui)`（世界渲染结束后、手部前绘制，期间关闭深度测试并在结束后恢复投影 / 模型视图 / 深度状态），仅主手持有带脚本枪械时触发；动画脚本可通过 `gunsmithlib_modify_display_property(context, id, original)` 覆写 `gunsmithlib_displayed_ammo_amount`（CGC HUD / Tooltip 显示弹药量）、`gunsmithlib_durability_bar_length`（0–1）与 `gunsmithlib_durability_bar_color`（`java.awt.Color`，接入 F04 耐久条），显示脚本仅客户端执行
-- 限制（1.20.1 / 当前 CGC 结构）：`RicochetEvent` 未实现（依赖 F15）；`GUNSMITHLIB_INPUT_*` 仅导出常量，枪盾输入由 F11 发送路径按需触发，变体 / 部位切换与旧版充能触发依赖 F08 / 旧版蓄力系统；`gunsmithlib_on_draw` / `on_put_away` 仅调用枪械脚本表函数；自爆事件覆盖 CGC 全部 `_TempExplode#explode` 路径，`GunReloadFeedEvent.Pre` 取消整个 `_defaultReloadFeed`；`get_root_gun_*` 回退当前枪械；`damage_weapon` / `damage_attachment` 仅服务端且需射手，F04 耐久消耗在无上下文时返回 `0`；客户端 `previous_*` 依赖主手同一物品栈 gun id 变化兜底，F08 变体切换尚未接入；F26 复杂修饰器与配件自身最大耐久脚本（`max_durability_modifiable`）未接入；F27 HUD 前后绘制时序、世界投影、FOV 捕获与显示属性耐久条缓存未做运行时验证
+- 客户端动画 / HUD：客户端动画脚本除 v1 / v2 扩展外，`context:gunsmithlib_extension()` 提供 `has_previous_gun_id()` / `get_previous_gun_id()` / `get_previous_ammo_amount()` / `get_previous_has_bullet_in_barrel()` / `get_previous_total_ammo_amount()`（F08 变体 / 部位切换动画触发期间由切换流程写入；其余情况仍按同一枪械物品栈的 gun id 变化兜底）、`logic_script_params()`、`translate(langKey, ...)`、`get_camera_fov()` / `get_camera_v_fov()` / `get_camera_h_fov()`、`gui_graphics()`、`gui_graphics_in_world(world_pos[, scale[, distance_scaled]])`、`world_pos_to_screen_pos(world_pos)`；`GuiGraphicsAPI` 提供 pose / 文本样式栈、变换、裁剪、形状、渐变、文本、物品渲染与贴图 blit / 九宫格 / 平铺，`InWorldGuiGraphics` 将 HUD 锚定世界坐标并按距离 / FOV 缩放，`TextStyleBuilder` 构造 `Style`，不可动画上下文通过 `InanimatableContext` / `AnimStateContextInanimatableMixin` 禁止动画方法；动画脚本可实现 `gunsmithlib_render_hud(context, gui)`（原版 HUD 后绘制）与 `gunsmithlib_render_hud_before_hand(context, gui)`（世界渲染结束后、手部前绘制，期间关闭深度测试并在结束后恢复投影 / 模型视图 / 深度状态），仅主手持有带脚本枪械时触发；动画脚本可通过 `gunsmithlib_modify_display_property(context, id, original)` 覆写 `gunsmithlib_displayed_ammo_amount`（CGC HUD / Tooltip 显示弹药量）、`gunsmithlib_durability_bar_length`（0–1）与 `gunsmithlib_durability_bar_color`（`java.awt.Color`，接入 F04 耐久条），显示脚本仅客户端执行
+- 限制（1.20.1 / 当前 CGC 结构）：`RicochetEvent` 未实现（依赖 F15）；`GUNSMITHLIB_INPUT_*` 常量已导出，枪盾输入由 F11 发送路径按需触发，变体 / 部位切换由 F08 触发（`gunsmithlib:variant_switched` / `gunsmithlib:current_part_switched` 与 `previous_*`），旧版充能触发仍依赖旧版蓄力系统；`gunsmithlib_on_draw` / `on_put_away` 仅调用枪械脚本表函数；自爆事件覆盖 CGC 全部 `_TempExplode#explode` 路径，`GunReloadFeedEvent.Pre` 取消整个 `_defaultReloadFeed`；`get_root_gun_*` 回退当前枪械；`damage_weapon` / `damage_attachment` 仅服务端且需射手，F04 耐久消耗在无上下文时返回 `0`；客户端 `previous_*` 在 F08 切换动画触发期间由切换流程写入，其余情况仍按主手同一物品栈 gun id 变化兜底；F26 复杂修饰器与配件自身最大耐久脚本（`max_durability_modifiable`）未接入；F27 HUD 前后绘制时序、世界投影、FOV 捕获与显示属性耐久条缓存未做运行时验证
 
 # English
-> wiki version: `0.0.0`.18
+> wiki version: `0.0.0`.19
 
 ## Data locations
 
@@ -534,8 +562,8 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | `descriptional_affixes` | object | Client gun display | Tooltip descriptive affix text lines, see below |
 | `hide_heat_bar_overlay` | boolean | Client gun display | Hides the heat bar HUD (CGC has no heat bar overlay, parsed and stored only), see below |
 | `current_ammo_display_type` | string | Client gun display | Ammo display mode `default` / `battery` / `counter`, default `default`, see below |
-| `variant_name` | string | Client gun display | Display name in the ammo type wheel menu (supports localization keys; F08 not implemented, parsed and stored only) |
-| `variant_icon` | string | Client gun display | Display icon in the ammo type wheel menu (include `textures/` and `.png`; F08 not implemented, parsed and stored only) |
+| `variant_name` | string | Client gun display | Display name in the ammo type wheel menu (supports localization keys; read by the variant wheel, see "Gun variant system" below) |
+| `variant_icon` | string | Client gun display | Display icon in the ammo type wheel menu (include `textures/` and `.png`; read by the variant wheel, see "Gun variant system" below) |
 | `unlock_transparency` | boolean | Client gun display | Unlocks first-person translucent rendering, default `false`, see below |
 | `fire_control_hud_version` | integer | Client gun display | Fire control HUD version, default `2` (`0` off, `1` `[+]`, `2` default), see below |
 | `enable_overheat_feedback` | boolean | Gun data | Overheat audio-visual feedback (smoke + sound), default `false`, see below |
@@ -884,7 +912,7 @@ The following fields live in `gunsmithlib_extension` of the client gun display J
 - `hide_heat_bar_overlay` (boolean, default `false`): hides the heat bar HUD; CGC 1.20.1 has no heat bar overlay, currently parsed and stored only
 - `current_ammo_display_type` (`default` / `battery` / `counter`, default `default`): `default` shows the battery HUD for energy weapons and ammo count otherwise; `battery` forces the battery HUD for all guns; `counter` forces ammo count; invalid values fail resource loading
   - Upstream battery HUD textures are not bundled; the battery HUD is rendered as vanilla action bar text: `percent%` (red at `0%`, aqua at `100%`, white otherwise) + reserve ammo (`getBackupAmmoDisplay` for energy weapons, dark aqua) + the original fire mode brackets; for non-energy guns forced to `battery`, the percentage is (magazine + barrel + virtual reserve) / total magazine size
-- `variant_name` (string, optional, supports localization keys) / `variant_icon` (resource location, must include `textures/` and `.png`): display name / icon in the ammo type wheel menu; the variant system (F08) is not implemented, currently parsed and stored only
+- `variant_name` (string, optional, supports localization keys) / `variant_icon` (resource location, must include `textures/` and `.png`): display name / icon in the ammo type wheel menu, read by the F08 variant wheel; see "Gun variant system" below
 - `unlock_transparency` (boolean, default `false`): unlocks first-person translucent rendering, mapped to CGC `enable_transparency` (`entityTranslucent`); increases rendering cost
 - `fire_control_hud_version` (integer, default `2`): fire control HUD version (`0` off, `1` `[+]`, `2` default); the fire control HUD visuals read this value, see "Fire control and homing" below
 
@@ -892,7 +920,35 @@ The ammo type HUD appends the current ammo type's localized `name_lang` to the g
 
 - Name: `DISABLE` keeps CGC's original HUD; `ENABLE` keeps original `§` colors; `STYLED` strips formatting and uses unified `#D0D0D0`
 - Icon: `DISABLE` hides it; `ENABLE` shows the texture as-is; `STYLED` multiplies it by `#D0D0D0` (degraded to a color tint; the upstream `gunsmithlib:ammo_type` shader is not used); the icon fades out together with the gun HUD text and is not drawn when there is no slot texture or it is `NULL_LOCATION`
-- Display redirection: `GunDisplayRedirection.setRedirectionData(map)` maps a master gun ID to a list of variant gun IDs so variants reuse the master gun's model and animation state machine; reapplied automatically after resource reload (for the F08 variant system)
+- Display redirection: `GunDisplayRedirection.setRedirectionData(map)` maps a master gun ID to a list of variant gun IDs so variants reuse the master gun's model and animation state machine; the F08 variant system fills it from each set's `master` (default: first gun ID of the first variant in the first part) and syncs it with datapacks, and it is reapplied automatically after resource reload
+
+## Gun variant system (`gun_ammo_variant_sets`)
+
+```json
+{
+  "master": "example:rifle_base",
+  "priority": "example:standard",
+  "parts": [
+    {
+      "name": "ammo_type",
+      "priority": "example:master",
+      "variants": [
+        "example:rifle_762",
+        {"auto": "example:rifle_762_auto", "semi": "example:rifle_762_semi", "burst": "example:rifle_762_burst"}
+      ]
+    }
+  ]
+}
+```
+
+- Datapack path: `data/<namespace>/gunsmithlib/gun_ammo_variant_sets/<name>.json`; `parts` is an array of parts, each with `name` (required), `priority` (default empty) and `variants` (single entry or array); each variant is either a gun ID string (fire-mode invariant) or an `auto` / `semi` / `burst` → gun ID map (gun IDs must not repeat within one fire-mode variant); `master` selects the model and animation state machine (default: first gun ID of the first variant)
+- Merging and sorting: when one gun appears in multiple sets, sets are ordered by set `priority`; same-named parts are ordered by part `priority`, merged and deduplicated; a resource-location-shaped `priority` sorts `tacz` < `std` < other (namespace) and `master` < `main` < other (path), otherwise `master` < `main` < `tacz` < `std` < other; duplicate priorities on the same weapon / part throw `GunVariantSetPriorityConflictException` (reported with the weapon in the log), and a malformed file logs an error and is skipped
+- Runtime NBT: the current part is stored in `gunsmithlib:selected_part`; each part's saved variant index, stored ammo and fire mode live in `gunsmithlib:ammo_variant_storage`; switching parts saves the current state and restores ammo / selected variant when returning; switching variants / fire-mode variants interrupts reloading, unloads magazine and barrel ammo and refreshes modifier caches as needed; switching changes the gun data ID through CGC's gun location API while preserving other item NBT
+- Controls: the "Switch Part / Ammo Type" key (`key.gunsmithlib.switch_part_or_ammo_type`, default `X`, rebindable) cycles to the next part on a short press and opens the variant wheel on a 0.5 s long press; ignored while reloading; the wheel prefers F20's `variant_name` (localization key) and `variant_icon`, falling back to the ammo name / item icon and querying available backpack ammo from the server (`0` shown in red, infinite shown as `∞`); the crosshair is hidden while the wheel is open
+- Sync and rendering: after server reload, raw JSON and display redirection are synced on login / `/reload`; guns in the same set reuse the `master` model and animation state machine, and switching does not trigger CGC's put-away / draw reset; switching to a different ammo type clears client ammo and triggers a reload; nearby clients refresh the shooter's gun ID and modifier cache through server messages
+- Scripting: the switch animation inputs `GUNSMITHLIB_INPUT_VARIANT_SWITCHED` (`gunsmithlib:variant_switched`) and `GUNSMITHLIB_INPUT_CURRENT_PART_SWITCHED` (`gunsmithlib:current_part_switched`) are triggered on the corresponding switches; while triggered, client animation scripts can read the previous state (`get_previous_gun_id` / `get_previous_ammo_amount` / `get_previous_total_ammo_amount` / `get_previous_has_bullet_in_barrel`); other cases still fall back to tracking gun ID changes on the same item stack
+- Public API: `AmmoVariantSystem` exposes part / variant / fire-mode variant switching and `setGunId` (`ChangeGunIdOption` supports `INTERRUPTS_RELOADING`, `UNLOAD_BULLETS` and `PRESERVE_DISPLAY_LOCATION` to keep the previous display location); `GunVariantRegistry` exposes the effective set by gun ID and the redirection map
+- Not implemented: JEI variant group query (blocked by F30; CGC has no JEI compatibility yet); F22 tooltips have no dedicated variant interface, so `variant_name` is not additionally shown in tooltips
 
 ## Overheat audio-visual feedback (`enable_overheat_feedback`)
 
@@ -989,5 +1045,5 @@ Always-on client behavior:
 - Events: `BulletCreateEvent`, `AmmoHitEntityEvent` (writable `baseDamage` / `headshotMultiplier` / `isHeadshot`, written back to the CGC hit context), `AmmoHitAnythingEvent` (cancelable Pre / Post), `AmmoSelfExplodeEvent` (cancelable Pre / Post), `GunReloadFeedEvent` (cancelable Pre / Post); Lua callback names: `gunsmithlib_on_bullet_create`, `gunsmithlib_on_ammo_hit_anything_pre` / `_post`, `gunsmithlib_on_ammo_hit_entity_pre` / `_post`, `gunsmithlib_on_ammo_self_explode_pre` / `_post`, `gunsmithlib_on_gun_reload_feed_pre` / `_post`, plus gun script table hooks `gunsmithlib_on_draw(api)` / `gunsmithlib_on_put_away(api)`
 - Property modification: explosive and dynamic energy V2 properties call the gun script `update_modifier_cache(api, property, value)` (fallback `modify_property`); failures / `nil` fall back to the original value; explosive property ids carry the `gunsmithlib_` prefix
 - Ammo / attachment scripts: gun / ammo / attachment data can configure `script` and `script_param` in `gunsmithlib_extension`; scripts live under `data/<ns>/scripts/*.lua` and are lazily baked through `ScriptBakery`; ammo property modification calls `gunsmithlib_ammo_modify_property` (generic `gunsmithlib_ammo_<method>`), and pre-hit / finish / kill call `gunsmithlib_ammo_pre_hit_entity` / `gunsmithlib_ammo_post_hit_entity` with `AmmoScriptingAPI` (`ammo_id()` / `ammo_index()` / `script_params()` / `get_ammo_info()` / shooter states, etc.) and a writable `AmmoHitEntityEventLua`; attachments run in fixed order MAGAZINE (EXTENDED_MAG) → MUZZLE → LASER → GRIP → SCOPE → STOCK → modded slots, calling `gunsmithlib_attachment_modify_property` (fallback `gunsmithlib_modify_attachment_property`) to chain-modify gun properties; `AttachmentScriptingAPI` provides `attachment_type()` / `attachment_id()` / `attachment_index()` / `attachment_stack()` / `script_params()` / `get_attachment_info()` / `synced_data()` (writable server-side, read-only client-side) / `damage_attachment(amount)` (F04 durability); attachment own properties are modified via `gunsmithlib_modify_attachment_property`; ammo / attachment properties are wired into CGC modifier cache and runtime scalars, while complex modifiers (damage calculation, explosion, recoil, melee, muzzle, magazine category) are not wired
-- Client animation / HUD: besides v1 / v2 extensions, `context:gunsmithlib_extension()` exposes `has_previous_gun_id()` / `get_previous_gun_id()` / `get_previous_ammo_amount()` / `get_previous_has_bullet_in_barrel()` / `get_previous_total_ammo_amount()` (fallback tracking same-ItemStack gun id changes until F08 variant switching is wired), `logic_script_params()`, `translate(langKey, ...)`, `get_camera_fov()` / `get_camera_v_fov()` / `get_camera_h_fov()`, `gui_graphics()`, `gui_graphics_in_world(world_pos[, scale[, distance_scaled]])`, `world_pos_to_screen_pos(world_pos)`; `GuiGraphicsAPI` provides pose / text style stacks, transforms, scissor, shapes, gradients, text, item rendering and texture blit / nine-slice / repeating, `InWorldGuiGraphics` anchors HUD to world coordinates with distance / FOV scaling, `TextStyleBuilder` builds `Style`, and non-animatable contexts reject animation methods through `InanimatableContext` / `AnimStateContextInanimatableMixin`; animation scripts may implement `gunsmithlib_render_hud(context, gui)` (after vanilla HUD) and `gunsmithlib_render_hud_before_hand(context, gui)` (after world render, before hand render, with depth test disabled during and projection / model-view / depth state restored afterwards), triggering only when the main hand holds a scripted gun; animation scripts can override `gunsmithlib_displayed_ammo_amount` (HUD / Tooltip displayed ammo), `gunsmithlib_durability_bar_length` (0–1) and `gunsmithlib_durability_bar_color` (`java.awt.Color`, wired into F04 durability bar) via `gunsmithlib_modify_display_property(context, id, original)`, and display scripts run client-side only
-- Limits (1.20.1 / current CGC structure): `RicochetEvent` is not implemented (depends on F15); `GUNSMITHLIB_INPUT_*` constants are exported, shield inputs are sent by the F11 path as needed, while variant / part switching and legacy charging triggers depend on F08 / the legacy charging system; `gunsmithlib_on_draw` / `on_put_away` only call gun script table functions; self-explode events cover every CGC `_TempExplode#explode` path, and canceling `GunReloadFeedEvent.Pre` cancels the whole `_defaultReloadFeed`; `get_root_gun_*` falls back to the current gun; `damage_weapon` / `damage_attachment` are server-side and require a shooter, returning `0` without a durability context; client `previous_*` relies on same-ItemStack gun id change tracking until F08 variant switching is wired; F26 complex modifiers and attachment max-durability scripting (`max_durability_modifiable`) are not wired; F27 HUD hook timing, world projection, FOV capture and display-property durability bar caching are not runtime-verified
+- Client animation / HUD: besides v1 / v2 extensions, `context:gunsmithlib_extension()` exposes `has_previous_gun_id()` / `get_previous_gun_id()` / `get_previous_ammo_amount()` / `get_previous_has_bullet_in_barrel()` / `get_previous_total_ammo_amount()` (written by the F08 variant / part switch before triggering the switch animation; other cases still fall back to tracking same-ItemStack gun id changes), `logic_script_params()`, `translate(langKey, ...)`, `get_camera_fov()` / `get_camera_v_fov()` / `get_camera_h_fov()`, `gui_graphics()`, `gui_graphics_in_world(world_pos[, scale[, distance_scaled]])`, `world_pos_to_screen_pos(world_pos)`; `GuiGraphicsAPI` provides pose / text style stacks, transforms, scissor, shapes, gradients, text, item rendering and texture blit / nine-slice / repeating, `InWorldGuiGraphics` anchors HUD to world coordinates with distance / FOV scaling, `TextStyleBuilder` builds `Style`, and non-animatable contexts reject animation methods through `InanimatableContext` / `AnimStateContextInanimatableMixin`; animation scripts may implement `gunsmithlib_render_hud(context, gui)` (after vanilla HUD) and `gunsmithlib_render_hud_before_hand(context, gui)` (after world render, before hand render, with depth test disabled during and projection / model-view / depth state restored afterwards), triggering only when the main hand holds a scripted gun; animation scripts can override `gunsmithlib_displayed_ammo_amount` (HUD / Tooltip displayed ammo), `gunsmithlib_durability_bar_length` (0–1) and `gunsmithlib_durability_bar_color` (`java.awt.Color`, wired into F04 durability bar) via `gunsmithlib_modify_display_property(context, id, original)`, and display scripts run client-side only
+- Limits (1.20.1 / current CGC structure): `RicochetEvent` is not implemented (depends on F15); `GUNSMITHLIB_INPUT_*` constants are exported, shield inputs are sent by the F11 path as needed, variant / part switching is triggered by F08 (`gunsmithlib:variant_switched` / `gunsmithlib:current_part_switched` and `previous_*`), while legacy charging triggers still depend on the legacy charging system; `gunsmithlib_on_draw` / `on_put_away` only call gun script table functions; self-explode events cover every CGC `_TempExplode#explode` path, and canceling `GunReloadFeedEvent.Pre` cancels the whole `_defaultReloadFeed`; `get_root_gun_*` falls back to the current gun; `damage_weapon` / `damage_attachment` are server-side and require a shooter, returning `0` without a durability context; client `previous_*` is written by the F08 switch flow while the switch animation is triggered, and otherwise still falls back to same-ItemStack gun id change tracking; F26 complex modifiers and attachment max-durability scripting (`max_durability_modifiable`) are not wired; F27 HUD hook timing, world projection, FOV capture and display-property durability bar caching are not runtime-verified

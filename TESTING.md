@@ -413,6 +413,33 @@
 - [ ] 显示属性耐久条：枪械或配件配置 F04 `durability` 后在动画脚本返回 `gunsmithlib_durability_bar_length=0.5` 与 `gunsmithlib_durability_bar_color= gunsmithlib.new_color(255, 0, 0)`；物品栏 / 手持耐久条显示（即使原版 `isBarVisible` 为 `false`）、宽度约为 `round(0.5 * 13)=7`、颜色为红色；长度返回 `-1` 或 `nil` 时保持原版 / F04 耐久条颜色与可见性；连续同一帧多次读取仅执行一次脚本（可在脚本内计数验证），F5 切换视角 / 物品栏刷新不残留旧缓存，脚本异常时回退原值并记录告警。
 - [ ] 动画脚本错误隔离与多玩家：在主手脚本的 `gunsmithlib_render_hud` / `before_hand` / `gunsmithlib_modify_display_property` 中故意抛 Lua 错误、返回错误类型或递归读取当前属性，客户端日志仅出现一次（或每次钩子一次）warn 且不崩溃、不破坏 HUD / 手部渲染；多人客户端下其他玩家发火 / 换弹不影响本地 HUD 脚本，本地脚本不向服务端发送错误数据。
 
+### F08 多弹种 / 枪械变体系统
+
+#### 当前可测（启动 / 资源加载 / 按键 / 无数据兼容）
+
+- [ ] 启动与 Mixin：使用 `:forge-compat:reobfJar` 产物分别启动专用服务端与客户端，日志无 Mixin 注入失败、`NoSuchMethodError`、`NoClassDefFoundError` 或 refmap 缺失警告；确认 `GunItemVariantMixin` / `GunActionManagerVariantMixin` 在服务端应用、`AnimStateContextVariantMixin` 在客户端应用，专用服务端不加载客户端轮盘 / 按键 / 客户端消息处理类且无 `NoClassDefFoundError`。
+- [ ] 按键注册：客户端「控制 → 按键绑定」的分类中出现「切换部位 / 弹药类型」（`key.gunsmithlib.switch_part_or_ammo_type`，默认 `X`），可重绑且不与弹道计算机（默认鼠标中键）或 CGC 自身按键冲突；进入世界按 F3 无按键注册异常 / 重复绑定日志。
+- [ ] 无变体数据回归：使用未安装 / 未配置 `data/<namespace>/gunsmithlib/gun_ammo_variant_sets/*.json` 的世界，持枪短按 / 长按默认 `X` 不发送切换包、不打开轮盘、无 NBT 变化、无报错；普通开枪 / 换弹 / 切枪 / 开火模式切换与未安装本模组一致；客户端连接与 `/reload` 无变体同步包解码错误。
+- [ ] 数据包解析错误隔离：在数据包放置非法变体集合文件（如缺少 `parts` / 部位缺少 `name` / `master` 非法资源位置 / `variants` 中出现未知开火模式 `"full_auto"` / 动态变体内重复枪械 ID / 非法 JSON），`/reload` 或启动时日志记录 `GunAmmoVariantSetLoader: failed to read/parse variant set <id>` 并仅跳过该文件，其余集合与其他数据包功能正常加载，不崩溃。
+- [ ] 优先级冲突：两个变体集合覆盖同一枪械 ID（或合并后同名部位）且 `priority` 相同，`/reload` 或启动时抛出 `GunVariantSetPriorityConflictException` 并在日志出现 `Variant set priority conflict found for weapon ... with ... duplicate entries`，不静默覆盖；修正为不同优先级后重载恢复正常。
+- [ ] 语言与本地化：客户端切换语言至简体中文 / English，按键名、轮盘标题（`gunsmithlib.screen.variant_select.title`）与空部位 / 空变体提示分别显示对应翻译，无 raw key 残留；`C2SMessageSwitchNextPart` / `C2SMessageSelectVariant` / `C2SMessageQueryVariantAmmo` 在空手、非枪械、无变体集合时发送均无服务端异常日志。
+
+#### 需要测试枪包数据（`gun_ammo_variant_sets` 数据包与枪械 / 弹药 data）
+
+- [ ] 基础部位切换与 NBT：构造同一集合 `parts` 包含 `part_a`（`variants: ["<ns>:gun_a1", "<ns>:gun_a2"]`，同弹药）与 `part_b`（另一弹药）；用 `:forge-compat:reobfJar` 产物进入世界，主手持 `gun_a1` 短按 `X`，枪械变为 `gun_b1` 且 `gunsmithlib:selected_part` 变为 `part_b`；执行 `/data get entity @s SelectedItem` 确认 `gunsmithlib:ammo_variant_storage` 已写入 `part_a` 的 `selected_variant` / `stored_ammo` / `fire_mode`；再次短按回到 `part_a` 时恢复之前保存的变体与弹药量。
+- [ ] 状态保存与切回：在 `part_a` 用 `gun_a1` 射击消耗部分弹药、切换开火模式后切换到 `part_b` 再切回，确认 `gun_a1` 的弹匣 / 枪膛弹药与开火模式按 `ammo_variant_storage` 恢复，而不是被新枪数据重置；切换过程中物品栏 / 手中枪械 NBT 的其他键（配件、脚本 `synced_*`、F04 耐久等）保留。
+- [ ] 轮盘基础交互：主手 `gun_a1` 长按 `X` 约 `0.5s` 打开轮盘，扇形显示 2 个槽位，鼠标悬停高亮并显示对应名称；松开 `X` 或鼠标确认后发送选择并关闭界面；鼠标在圆环外松开不选择且关闭；短按 `X` 仍执行切下一部位；空手 / 普通物品长按不打开界面。
+- [ ] `variant_name` / `variant_icon` 与弹药数：为变体枪械 display JSON 配置 F20 `variant_name`（本地化键）与 `variant_icon`（`textures/...png`），轮盘显示对应本地化名称与贴图；未配置时回退为对应弹药物品图标 / 名称并显示背包可用弹药数，背包弹药为 0 时数字红色，创造 / 无限供弹或超过上限显示 `∞`；删除对应枪械数据时槽位显示暗红色枪械 ID 与 `?`。
+- [ ] 换弹与准心：按 CGC 换弹键进入换弹状态时短按 / 长按 `X` 均被忽略，不切换部位也不打开轮盘；轮盘打开期间准心隐藏，关闭后恢复；F1 隐藏 HUD 后打开轮盘仍正常绘制并可关闭。
+- [ ] 同弹药变体切换与渲染连续：在轮盘选择同弹药的另一个变体（或配置动态开火模式变体后切换对应开火模式），枪械 ID 变为目标变体、弹匣与枪膛弹药保持不变；第一人称 / 第三人称模型不出现 CGC 收枪 / 拔枪重置动画，同一集合状态机与模型继续沿用 `master` 的显示 redirection（需客户端动画脚本 / 模型数据配合观察）。
+- [ ] 不同弹药变体切换：轮盘选择不同弹药的变体时，切换瞬间取消当前换弹、弹匣与枪膛内剩余子弹按 `unloadAmmo` 规则返还玩家背包，枪械 ID 变为目标变体，弹药清零后客户端自动触发普通换弹；等待换弹完成可正常发射新弹药；若切换时正在换弹，不会残留旧换弹流程或卡住换弹状态。
+- [ ] 开火模式变体：配置 `{"auto": "gun_auto", "semi": "gun_semi", "burst": "gun_burst"}` 的变体，按 CGC 开火模式切换键（非空爆挡位占用的路径）切换开火模式后，枪械 ID 自动替换为该模式下对应枪械；固定字符串变体（不区分开火模式）切换开火模式时枪械 ID 不变；开火模式切换被 F13 空爆挡位取消时不触发变体替换；切换后的枪械 ID 与开火模式写入 `ammo_variant_storage`。
+- [ ] 多集合合并与排序：同一组枪械放入两个 `priority` 不同的变体集合，验证集合、部位与变体按 TODO / Wiki 规定的优先级顺序排列，同名部位合并去重且出现重复变体时只保留一个；合并后的轮盘槽位顺序与 `getAvailableVariants` 一致；返回某部位时保存的变体序号 / 弹药正确恢复；调整优先级产生冲突时按上条报错。
+- [ ] 多人同步与 `/reload`：客户端 A 登录与执行 `/reload` 后能立即看到服务端新增 / 修改的变体集合，`/reload` 后轮盘与切换仍生效且无过期枪械 ID 缓存；客户端 B 观察 A 切换变体时，B 客户端 A 手中枪械模型 / 修饰器缓存随 `S2CMessageRefreshGunCache` 更新；A 切换后断开重连，物品栏中的 `gunsmithlib:selected_part` / `ammo_variant_storage` 与当前枪械 ID 保持；丢弃 / 拾取枪械后 NBT 状态仍保留。
+- [ ] 脚本切换输入与 `previous_*`：主手变体枪械的客户端动画脚本监听状态机输入 `GUNSMITHLIB_INPUT_VARIANT_SWITCHED` / `GUNSMITHLIB_INPUT_CURRENT_PART_SWITCHED`（常量分别在 Lua 中导出为 `gunsmithlib:variant_switched` / `gunsmithlib:current_part_switched`），切换时记录输入触发与 `get_previous_gun_id()` / `get_previous_ammo_amount()` / `get_previous_has_bullet_in_barrel()` / `get_previous_total_ammo_amount()` 返回值，应与切换前枪械状态一致；切换完成后的下一 tick 及后续普通切枪这些 `previous_*` 不再残留旧值（主手切换物品栈仍按原兜底逻辑清空）。
+- [ ] `PRESERVE_DISPLAY_LOCATION` 与扩展 API（需调试代码 / 测试扩展）：通过测试代码调用 `AmmoVariantSystem.setGunId(gun, targetId, player, ChangeGunIdOption.PRESERVE_DISPLAY_LOCATION)`，切换后枪械 ID 改变但 `getGunDisplayLocation` / 实际第一人称显示仍沿用切换前显示位置；不传该选项时按目标枪械自身显示；`AmmoVariantSystem.getAvailableVariants` / `GunVariantRegistry.getByGunId` / `buildDisplayRedirectionMap` 返回结果与轮盘 / 客户端 redirection 一致。
+- [ ] 无新资源资产检查：确认 jar 内未新增 `.png` / `.ogg` 等美术、音效文件与第三方依赖；`variant_icon` 缺失时轮盘不会出现缺贴图崩溃或资源包错误刷屏；F20 `GunDisplayRedirection` 在 `/reload` 后仍将变体显示覆盖到 `master`。
+
 ## 堆积测试
 
 ### F19 屏幕震动
