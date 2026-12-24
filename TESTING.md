@@ -168,6 +168,41 @@
 - [ ] 伤害倍率：I 级（amplifier 0，默认配置）射击伤害约为无效果时的 `1 + 0.3 = 1.3` 倍，II 级（amplifier 1）约为 `1.6` 倍；与 `bullet_damage` 修饰器同时存在时按 `MULTIPLY_TOTAL` 乘法叠加；修改 `crossfire_buff_power` 后效果数值随配置变化
 - [ ] 效果生命周期与同步：通过 `/effect`、`forceAddEffect`（其他模组 / 指令路径）、效果升级 / 降级、到期、手动移除与清除（如饮用牛奶）验证 `bullet_damage` 修饰器随效果正确添加与移除，无重复或残留；客户端效果图标 / 名称正常同步，服务端伤害结算正确
 
+### F09 能量武器 V1（旧版 battery）
+
+#### 当前可测（无枪包数据 / 基础加载）
+
+- [ ] 启动与注册检查：启动日志无 `gunsmithlib:energy_weapon_cap` 能力挂接、`DefaultGunStateMixin` 注入或 `EnergyWeaponSystem` / `ChargeableTriggerSystem` 事件注册相关错误 / 崩溃；未配置 `battery` 的枪械开火、换弹、过热表现与未安装本模组时一致
+- [ ] 数据校验（可使用最小测试枪包逐一验证）：`gunsmithlib_extension.battery` 中 `energy_per_shot` 缺失 / `0` / 负数 / 非整数或 `charge_power` 负数 / 非整数时，资源加载阶段日志明确报错并定位到对应资源与字段；`needs_reload_on_full_heat` 非布尔时同样报错；配置合法时无异常
+
+#### 需要测试枪包数据（枪械 `gunsmithlib_extension.battery` + CGC 热量 / 弹药配置）
+
+- [ ] 充放电能力：配置 `battery: {"energy_per_shot": 100, "charge_power": 50, "needs_reload_on_full_heat": true}` 的枪械，用外部 FE 充电源（如测试管道 / 电容）查询并充电，验证每次 `receiveEnergy` 最多接收 `charge_power`（50 FE），总能量上限 = `energy_per_shot × 总弹容量`（`/data get entity @s SelectedItem` 查看 NBT 含 `gunsmithlib:energy_stored` 余数键）；超上限后不再接收且无报错；`canExtract = false` 时外部设备无法从枪械抽取能量
+- [ ] 能量与弹药换算：充电至不同档位（不足以装 1 发、恰好整数发、弹药满 / 半满、含枪管弹药的闭膛枪械 / 开膛枪械）后检查弹匣 / 枪管 / 备弹数与 `gunsmithlib:energy_stored` 余数符合 `能量 = energy_per_shot × 弹药数 + 余数`；备弹归零时 `dummy_ammo` 键被移除，普通背包供弹枪械不被误判为虚拟备弹
+- [ ] 过热与换弹（`needs_reload_on_full_heat: true`）：射击直至过热锁出现后等待超过 `overheatLocktime`，验证过热锁不会像普通枪械那样自动解除（`DefaultGunStateMixin` 保持锁定）；过热期间尝试普通换弹（按换弹键）验证换弹被取消且无进度；换弹完成（换弹上弹事件 / 完成后）清除过热锁并将热量重置为 `0`，可再次射击；未过热时尝试换弹同样被取消（与上游 `EnergyWeaponBehavior` 一致）
+- [ ] 过热转移与备弹回填：过热锁期间弹匣内剩余弹药转移为 `dummy_ammo` 备弹（弹匣 / 枪管清零）；换弹解除过热后点击换弹 / 等待自动回填，验证 `Gunsmith.magicReload` 将 `dummy_ammo` 备弹逐步装回弹匣且客户端物品栏同步；背包供弹（INVENTORY / MANUAL / FUEL）枪械因 `magicReload` 仅支持 `MAGAZINE`，记录其实际行为（已知限制）；未锁定时总弹药超过当前弹容量（如 `ammo_capacity` 属性下调）被钳制到上限并清除多余备弹
+- [ ] 创建 / 无限供弹：创造模式玩家（`cgc$hasInfiniteAmmoFeed()`）换弹不被取消、过热锁按换弹事件正常清除，备弹不会无限堆积；服务端 `debug.log` 无异常
+- [ ] `battery_v2` 优先：同一枪械同时配置 `battery` 与 `battery_v2` 时，`battery` 的换弹取消 / 过热锁保持 / 能量换算 / Forge Energy V1 能力均不生效，仅 V2 能力（`gunsmithlib:energy_weapon_v2_cap`）存在
+- [ ] `ChargeableTriggerSystem` 兼容：若旧枪包带 `gunsmithlib:charging` / `gunsmithlib:charge_begin_time` NBT，查询 / 设置方法可读写，开火事件与玩家 tick 正常清理状态且不调用任何未实现脚本、不报错（F24 / F25 未实现，仅保留 NBT 状态兼容）
+- [ ] 客户端接口：`EnergyWeaponVisuals.HUD` 的 `isEnabledFor` / `getBatteryPercent` / `getBackupAmmoDisplay` / `isOverheated` / `getStoredEnergy` / `getMaxEnergyStored` 对 V1 枪械返回数值与 NBT 一致（F20 / F21 接入前无 HUD 绘制与过热视听反馈属预期）
+
+### F10 能量武器 V2（battery_v2）
+
+#### 当前可测（无枪包数据 / 基础加载）
+
+- [ ] 启动与注册检查：启动日志无 `gunsmithlib:energy_weapon_v2_cap` 能力挂接、`gunsmithlib:magic_laser` 实体注册或 `MagicLaserRenderer` 渲染器注册错误；`/summon gunsmithlib:magic_laser` 被拒绝（`noSummon` 属预期）；客户端无缺失材质 / 缺失模型告警；服务端独立启动不加载客户端渲染类
+- [ ] 数据校验（最小测试枪包）：`battery_v2` 字段类型错误、`capacity` / `max_input_speed` / `max_output_speed` 负数或非整数、动态开关非布尔时资源加载阶段报错并定位字段；缺省值按 `0` / `false`；同一枪械同时配置 `battery` 与 `battery_v2` 时日志无异常
+- [ ] 激光基础设施 API（需测试模组 / 调试代码）：调用 `LaserManager.spawnPulse(shooter, startPos, direction, range)` 验证客户端生成近似 1.4s 寿命的淡出线段激光（无贴图、无报错）；`MagicLaserUtils.clip` 返回与 `Rangefinder.clip` 一致的命中点 / 长度；`MagicLaser` 实体服务端 tick 自动移除、`noSave` 重进不残留；`EnergyWeaponVisuals.HUD` 对 V2 枪械返回电量百分比（0–100）及 long 能量值
+
+#### 需要测试枪包数据（枪械 `gunsmithlib_extension.battery_v2`）
+
+- [ ] 能力与 NBT：配置 `battery_v2: {"capacity": 100000, "max_input_speed": 500, "max_output_speed": 200}` 的枪械，外部 FE 设备经 `IEnergyStorage` 充电 / 放电，验证每次充放电不超过速率上限、容量上限正确、NBT `gunsmithlib:energy_v2_stored` 随充放电更新；卸下 / 切换枪械后能力随物品堆栈正常失效重建，不残留错误数据
+- [ ] 长整型精度与 Forge int 饱和：配置 `capacity` / 能量超过 `Integer.MAX_VALUE`（如 `3000000000`）的枪械，通过 `GunBattery` 或 `GunEnergyStorage#getEnergyStoredL` 读写 long 精度正确；Forge `IEnergyStorage#getEnergyStored` / `getMaxEnergyStored` 返回 `Integer.MAX_VALUE`（饱和），`receiveEnergy` / `extractEnergy` 的 int 返回不超过 int 上限、不出现负数溢出；`GunBattery#getConfigured*` 与数据文件一致
+- [ ] 动态属性钩子：配置 `dynamic_capacity: true` / `dynamic_max_input_speed: true` / `dynamic_max_output_speed: true` 后，未通过 `GunEnergyProperties.setModifier` 注册修改器时数值按数据文件基础值生效（恒等默认）；注册修改器（测试模组）后验证容量 / 输入 / 输出速率按回调结果变化；非动态字段修改器不参与计算
+- [ ] V2 优先与不重复扣能量：同时配置 `battery` 与 `battery_v2` 时 `battery` 旧版行为与 V1 能力全部不生效；V2 枪械开火不自动扣除能量（未实现 F25 脚本时能量保持充放电后的值），不触发 F09 换弹取消 / 过热锁保持 / 弹药换算
+- [ ] 激光视觉：通过测试代码 / 后续脚本调用 `LaserManager.spawnPulse` 验证第一人称与第三人称线段激光从近似枪口位置射出，命中方块 / 实体 / 未命中时端点与 `Rangefinder.clip` 结果一致，约 0.9s + 淡出后消失；多客户端同时触发各自独立渲染且不互相影响；与 Iris 光影、其它渲染 mod 同开时无崩溃（渲染矩阵 / 队列刷新兼容性未验证）
+- [ ] 已知未实现项复核（预期行为，非缺陷）：电池 HUD 绘制（F20）、充电进度 / 过热视听反馈（F21）、开火扣能量与脚本 API（F25）均未接入；`enable_overheat_feedback` 无效果；`battery_v2` 枪械无自动激光开火
+
 ## 堆积测试
 
 ### F19 屏幕震动
