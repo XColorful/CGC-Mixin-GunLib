@@ -31,6 +31,19 @@ final class ExtensionJson {
         return element.getAsString();
     }
 
+    @NeedHumanReview
+    @PureAiGenerated
+    static float getFloat(JsonObject object, String key, float defaultValue) {
+        if (!hasValue(object, key)) {
+            return defaultValue;
+        }
+        JsonElement element = object.get(key);
+        if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isNumber()) {
+            throw new IllegalArgumentException(key + " must be a number");
+        }
+        return element.getAsFloat();
+    }
+
     static boolean hasValue(JsonObject object, String key) {
         return object.has(key) && !object.get(key).isJsonNull();
     }

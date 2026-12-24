@@ -12,7 +12,10 @@
     "DefaultGunActionMixin",
     "DamageSourceMixin",
     "ExplosionDamageSourceAccessor",
-    "TempExplodeProjectileExplosionMixin"
+    "TempExplodeProjectileExplosionMixin",
+    "AreaEffectCloudMixin",
+    "GunProjectilePotionMixin",
+    "TempExplodePotionCloudMixin"
   ],
   "injectors": {
     "defaultRequire": 1

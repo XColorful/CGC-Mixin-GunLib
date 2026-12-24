@@ -63,6 +63,8 @@ public final class DamageSourceControlData {
                 parseTags(object, "inject_is_not"));
     }
 
+    @NeedHumanReview
+    @PureAiGenerated
     private static @Nullable ResourceLocation parseMasterType(JsonObject object, String key) {
         String raw = ExtensionJson.getString(object, key, null);
         if (raw == null) {
@@ -77,6 +79,8 @@ public final class DamageSourceControlData {
         return id;
     }
 
+    @NeedHumanReview
+    @PureAiGenerated
     private static List<TagKey<DamageType>> parseTags(JsonObject object, String key) {
         String[] entries = ExtensionJson.getStringArray(object, key, new String[0]);
         List<TagKey<DamageType>> result = new ArrayList<>(entries.length);
