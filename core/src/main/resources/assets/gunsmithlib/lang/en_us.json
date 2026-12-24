@@ -38,5 +38,6 @@
   "gunsmithlib.affix.fire_control": "Missile",
   "gunsmithlib.affix.chargeable": "Chargeable",
   "gunsmithlib.affix.heat": "Heat",
-  "gunsmithlib.affix.shield": "Shield"
+  "gunsmithlib.affix.shield": "Shield",
+  "subtitle.gunsmithlib.shield_blocks_bullet": "Bullet blocked by shield"
 }

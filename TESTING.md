@@ -2,7 +2,7 @@
 
 > 仅保留尚未在游戏中验证的项目；已通过项请勾选 `[x]` 或标记 `[!]` 并补充现象，回填后由维护者归档到分支记录。
 > 运行时验证前请使用 `:forge-compat:reobfJar` 产物（`forge-compat/build/libs/*.jar`）并复制到测试目录 `mods/`。
-> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/attributes-and-crossfire.md](docs/branches/feat/attributes-and-crossfire.md)、[docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)。
+> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/attributes-and-crossfire.md](docs/branches/feat/attributes-and-crossfire.md)、[docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)、[docs/branches/feat/durability-and-gun-shield.md](docs/branches/feat/durability-and-gun-shield.md)。
 
 ## 当前测试
 
@@ -45,6 +45,49 @@
 - [ ] 多扩展药水云参数合并：枪械 / 配件 / 弹药分别配置 `potion_effects` 与不同 `area_effect_cloud_duration` / `area_effect_cloud_min_size_rate` 时分别取最大值（未配置该字段的扩展默认 600 / 0 仍参与比较）。
 - [ ] 药水云内 `force` 行为：云内效果由原版云逻辑施加，`force` 不绕过目标免疫（如僵尸对中毒免疫）；确认与记录一致。
 - [ ] 子弹 NBT 缓存：通过调试 / 其他模组触发枪射物 `addAdditionalSaveData` / `readAdditionalSaveData` 后，`cgcmgunlib_potion_*` 中的效果列表与药水云参数保持一致，非法条目读取时跳过不崩溃。
+
+### F04 耐久度系统
+
+#### 当前可测（资源加载 / 未配置兼容）
+
+- [ ] 资源加载校验：在枪械 / 配件 data 的 `gunsmithlib_extension.durability` 写入非法值（非对象、`max_durability: 0` 或 `-1`、`max_durability` 类型错误、`bar_color_at_min` 非数组 / 元素非数字 / 长度不是 1、3、4、`damage_cases` 非对象 / 非整数值、`repair_material` 为自定义 Forge ingredient 类型）时资源加载阶段报错并定位到 `gunsmithlib_extension.durability.*`；`transform_to_on_durability_exhausted` 写入非法资源位置时记录 error 日志并忽略该字段，物品仍可正常加载
+- [ ] 未配置 `durability` 的存量枪械 / 配件：不能通过 `/item ... hurt` 或事件扣耐久，不显示耐久条，行为与未安装本模组一致；启动无 Mixin 注入失败日志（检查 `ItemDurabilityMixin` / `ItemStackDurabilityMixin` 已应用）
+- [ ] 配置 `durability` 但 `damage_cases` 省略时默认 `{"gunsmithlib:fire": 1}`；`damage_cases` 显式配置为 `{}` 或数值 ≤ 0 的 case 不扣耐久
+- [ ] 日志：服务端 debug 日志开启时，未配置耐久 / 配置耐久的枪械开火无异常报错；观察服务端日志无 `ClassCastException` / `NoSuchMethodError`
+
+#### 需要测试枪包数据（枪械 / 配件 `gunsmithlib_extension.durability`）
+
+- [ ] 基础耐久：枪械配置 `{"max_durability": 100}`，执行 `/item entity @s weapon.mainhand hurt 30` 或开火数次后，物品栏出现耐久条且剩余耐久为 `70 / 100`；`/give` 新枪耐久为满值；配置 `max_durability: 1` 时耐久条几乎为 0
+- [ ] 扣耐久触发点：配置 `{"damage_cases": {"gunsmithlib:fire": 1, "gunsmithlib:shoot": 2}}`，每次开火按 `gunsmithlib:fire` 扣 1，每次射击（`ShooterFireEvent`）按 `gunsmithlib:shoot` 扣 2；仅配置 `shoot` 时开火不扣、射击扣；仅配置 `fire` 时每次开火扣对应值；单人 / 多人服务端下其他客户端均能看到枪械耐久变化
+- [ ] 配件耐久：主手枪械安装带 `durability` 的配件，配置 `damage_cases`，开火后配件耐久随枪械 NBT 中配件数据扣减；重进世界 / 从枪械卸下再检查配件耐久保持；未配置 `durability` 的配件不扣耐久
+- [ ] 消耗行为：`breaks_on_durability_exhausted: false`（默认）时耐久归零后物品保留、伤害值夹在上限（`/item ... hurt 999` 后仍存在且不会破坏）；`true` 时耐久归零后枪械按原版破坏消失（创造模式不破坏）；配件归零且 `breaks_on_durability_exhausted: true` 时配件从枪械卸下 / 移除，枪械修饰器缓存刷新且 Tooltip 不再显示该配件；`false` 时配件保留并停在 0 耐久
+- [ ] 变换：`transform_to_on_durability_exhausted` 指向另一枪械 ID 时，耐久耗尽后枪械变为目标枪械（物品 NBT 内容 ID / 开火模式符合目标枪械）且不消失；配件指向另一配件 ID 时变为目标配件并保留在槽位，属性修饰器随之刷新；枪械指向配件 ID 或配件指向枪械 ID 时不执行变换（按破坏 / 保留规则处理）；目标未安装 / 非法时加载阶段记录错误并忽略，耗尽时按破坏规则处理
+- [ ] 耐久条颜色：同时配置 `bar_color_at_min` / `bar_color_at_max`（分别测试 1 / 3 / 4 元素格式，如 `[255, 0, 0]` 与 `[0, 255, 0]`、`[255, 0, 0, 128]`），耐久从满到零颜色按剩余百分比线性过渡；只配置一端时使用原版耐久条颜色；超过 0–255 的数值被夹取且不崩溃
+- [ ] 修理材料：`repair_material` 分别配置 `{"item": "minecraft:iron_ingot"}`、`{"tag": "forge:ingots/iron"}`、`["minecraft:iron_ingot", "#forge:ingots/iron"]` 或裸字符串 `"minecraft:iron_ingot"`；铁砧中放入受损枪械 / 配件与材料出现修理结果并恢复耐久，非材料不出现结果；每次修复消耗 1 个材料且不把物品修满溢出
+- [ ] 原版附魔与铁砧：带 `durability` 的枪械 / 配件可在附魔台 / 铁砧 / 命令获得 `minecraft:unbreaking` 与 `minecraft:mending`；经验修补在经验球拾取时恢复枪械 / 配件耐久；耐久附魔按原版概率避免扣耐久；铁砧改名消耗经验并保留耐久；物品上无耐久附魔时行为与普通枪械一致
+- [ ] 配件变换 / 写回：带变换的配件在开火后检查枪械 NBT，配件内容 ID 已更新且自定义数据保留；变换后继续开火仍正常扣耐久；多人下枪械持有者与旁观者物品栏同步正常
+
+### F11 枪盾
+
+#### 当前可测（资源加载 / 音效 / 未配置兼容）
+
+- [ ] 资源加载校验：在枪械 / 配件 data 的 `gunsmithlib_extension.shield` 写入非对象（如数组 / 字符串）、`condition` 写入未知值或 `custom`、角度字段类型错误时资源加载阶段报错并定位到 `gunsmithlib_extension.shield.*`；省略所有字段时默认 `block_vanilla_damage_angle = 0`、`block_bullet_damage_angle = 0`、`condition = when_aiming`、`disable_shield_when_reloading = true`、`undisableable_by_axes = false`
+- [ ] 音效注册：`/playsound gunsmithlib:shield_blocks_bullet master @s` 可播放原版盾牌格挡音效并显示字幕“Bullet blocked by shield”/“子弹被枪盾格挡”，客户端日志无缺失音效 / 资源包错误（`sounds.json` 仅引用原版 event，无新增音频文件）
+- [ ] 未配置 `shield` 的存量枪械 / 配件：持枪时格挡行为与未安装本模组一致；`/damage @s 1 minecraft:generic` 不触发枪盾动画 / 音效；手持普通盾牌仍可正常原版举盾格挡
+- [ ] 启动无 Mixin 注入失败日志（检查 `LivingEntityShieldMixin` / `PlayerShieldMixin` 与网络消息 1101 注册生效，多人客户端连接无 `Unknown message id` / 解码错误）
+
+#### 需要测试枪包数据（枪械 / 配件 `gunsmithlib_extension.shield`）
+
+- [ ] 枪械配置 `{"block_vanilla_damage_angle": 90, "condition": "always"}`：正面生物近战 / `/damage @s 1 minecraft:mob_attack`（或僵尸近战、骷髅箭矢）被格挡不掉血；从背后 / 侧面超出角度攻击掉血；角度边界附近（约 45°）符合预期（允许 1–2° 误差）
+- [ ] 子弹格挡：枪械配置 `{"block_bullet_damage_angle": 90, "condition": "always"}`，正面被其他玩家射击不掉血且子弹命中效果（药水效果 / 火控等）不触发、无命中音效 / 命中粒子；从背后射击正常受伤；`block_bullet_damage_angle: 0` 时不格挡
+- [ ] 条件切换：`condition: "when_aiming"` 仅右键瞄准期间格挡、松开瞄准立即失效；`when_not_aiming` 反之；`always` 始终生效；切换瞄准状态后下一发伤害 / 子弹立即按新状态判定
+- [ ] 换弹停用：`disable_shield_when_reloading: true`（默认）时按 R 换弹期间不格挡任何伤害（即使 `condition: "always"`），换弹结束自动恢复；设为 `false` 时换弹期间仍按 `condition` 正常格挡
+- [ ] 枪械 + 配件叠加：枪械配 `block_vanilla_damage_angle: 90`、配件配 `block_bullet_damage_angle: 120` 时两类角度各自取最大并分别生效；枪械 `condition: "always"`、配件 `condition: "when_aiming"` 时仅瞄准时配件角度生效、未瞄准仍按枪械角度；枪械与多个配件配置不同角度时取最大；内置配件同样计入
+- [ ] 冷却与近距：主手枪械处于使用冷却（如斧头破盾后或 `/item ... hurt` 触发冷却）时不能格挡；伤害源位于玩家眼睛 0.001 格以内不格挡；`#minecraft:bypasses_shield` 伤害类型（如 `/damage @s 1 minecraft:out_of_world` 或虚空 / 同类标签伤害）不被格挡
+- [ ] 原版格挡兼容：持枪盾正面受僵尸攻击时僵尸被击退（与原版举盾一致）；持枪盾被持斧玩家正面攻击时主手枪盾进入冷却且攻击者触发斧头破盾判定；配置 `undisableable_by_axes: true` 时被斧头攻击仍格挡且枪械不进入破盾冷却；`isBlocking` / `isDamageSourceBlocked` 等价举盾（可由其他模组 / 调试指令读取）
+- [ ] 动画与音效：格挡子弹时播放 `gunsmithlib:shield_blocks_bullet` 音效并触发客户端动画状态机动画 `gunsmithlib:shield_blocks_bullet`；格挡原版伤害时播放音效并触发 `gunsmithlib:shield_blocks_damage`；仅 `ServerPlayer` 持有者收到 S2C 动画包；未配置对应动画的枪械无报错（触发为 no-op）
+- [ ] 调试日志：服务端 debug 日志开启时格挡成功日志出现 `[cgcmgunlib-debug] gun shield blocked kind=BULLET entity=...` 或 `kind=VANILLA entity=...`；未格挡时不输出
+- [ ] 多人同步：服务端取消伤害 / 命中后，攻击者与受击者客户端表现正常（无假伤害、无生命值不同步）；格挡子弹时弹丸表现（消失 / 命中位置）正常且不产生额外伤害
 
 ### F22 客户端 Tooltip 扩展
 

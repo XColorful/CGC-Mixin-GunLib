@@ -15,7 +15,11 @@
     "TempExplodeProjectileExplosionMixin",
     "AreaEffectCloudMixin",
     "GunProjectilePotionMixin",
-    "TempExplodePotionCloudMixin"
+    "TempExplodePotionCloudMixin",
+    "ItemDurabilityMixin",
+    "ItemStackDurabilityMixin",
+    "LivingEntityShieldMixin",
+    "PlayerShieldMixin"
   ],
   "injectors": {
     "defaultRequire": 1
