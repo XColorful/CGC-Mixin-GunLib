@@ -1,5 +1,7 @@
 package dev.xcolorful.cgcmixin.gunlib.client.feature;
 
+import dev.xcolorful.cgcmixin.gunlib.client.feature.papi.ClientPlaceholders;
+import dev.xcolorful.cgcmixin.gunlib.client.feature.papi.PapiTargetCache;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.tooltip.AmmoTooltipNewLineFix;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.tooltip.DescriptionalGunAffix;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
@@ -26,5 +28,7 @@ public final class GunLibClientFeatures {
         initialized = true;
         AmmoTooltipNewLineFix.register();
         DescriptionalGunAffix.register();
+        PapiTargetCache.register();
+        ClientPlaceholders.register();
     }
 }
