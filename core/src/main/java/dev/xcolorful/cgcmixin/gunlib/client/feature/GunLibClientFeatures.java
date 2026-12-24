@@ -5,6 +5,7 @@ import dev.xcolorful.cgcmixin.gunlib.client.feature.behavior.CantAimWhenGunItemI
 import dev.xcolorful.cgcmixin.gunlib.client.feature.display.AmmoTypeHudClient;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.explosive.AirburstHudClient;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.explosive.AirburstSelectClientSystem;
+import dev.xcolorful.cgcmixin.gunlib.client.feature.firecontrol.FireControlVisuals;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.overheat.OverheatFeedbackClient;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.papi.ClientPlaceholders;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.particle.BulletTrailClientSystem;
@@ -48,5 +49,6 @@ public final class GunLibClientFeatures {
         BulletTrailClientSystem.register();
         AmmoTypeHudClient.register();
         OverheatFeedbackClient.register();
+        FireControlVisuals.register();
     }
 }

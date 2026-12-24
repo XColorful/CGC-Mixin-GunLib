@@ -35,6 +35,12 @@
     "EntityRemoveInterceptionMixin",
     "StairBlockAccessor",
     "ServerEntityTracerTrackingMixin",
+    "GunDataParsingMixin",
+    "GunDataReadCustomKeyInvoker",
+    "DefaultGunFireFireControlMixin",
+    "GunProjectileFireControlMixin",
+    "ModEntitiesUpdateIntervalMixin",
+    "ChunkMapHomingTrackDeltaMixin",
     "DefaultGunFireOverheatMixin"
   ],
   "injectors": {
