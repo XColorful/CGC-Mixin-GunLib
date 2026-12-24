@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.12
+> wiki 版本：`0.0.0`.13
 
 ## 数据位置
 
@@ -336,6 +336,30 @@
   - 激光：注册实体 `gunsmithlib:magic_laser`（客户端本地渲染载体，线段绘制、约 1.4s 淡出、无贴图）；`LaserManager.spawnPulse` 提供触发入口，与上游一致不自动接入开火；`MagicLaserUtils.clip` 使用 `Rangefinder.clip`
 - 未实现 / 延后（见分支记录）：电池 HUD（F20）、充电进度与过热视听反馈（F21）、开火扣能量与脚本 API（F25）、`enable_overheat_feedback`、旧版充能触发脚本回调；旧版 `charge_power` 无额外每 tick 自动充电
 
+## 行为修复与可选配置
+
+以下配置控制从 GunsmithLib 迁移的行为修复；除特别说明外默认开启。`use_attack_damage` 见「枪械属性」小节，`remove_explosion_iframe` 见「伤害来源控制」小节。
+
+COMMON 配置位于 `config/cgcmgunlib-common.toml`：
+
+| 配置项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `alt_ap_formula` | `true` | 枪械穿甲改为单次伤害：结算前临时按穿甲率降低目标护甲与韧性（`MULTIPLY_TOTAL = -穿甲率`），只造成一次全额伤害，不再执行两段式普通 / 穿甲伤害；开启时命中只使用 `damage_source_control` 的 `master_type` 伤害源，`master_type_ap` 不参与，关闭后恢复 CGC 原两段结算 |
+| `enable_special_hurt` | `true` | 实体类型标签 `gunsmithlib:use_special_hurt` 中的 Mob 受到 CGC 子弹 / 近战 / 爆炸伤害时通过 `super.hurt` / `actuallyHurt` / `setHealth` 绕过生物类自身重写；调用异常时记录 warn 并回退普通受伤调用，该实体类型后续自动禁用此机制。标签由数据包 `data/gunsmithlib/tags/entity_types/use_special_hurt.json` 提供 |
+| `enable_remove_interception` | `true` | 服务端拦截可疑 `Enemy` / `Goal` / `Behavior` 调用栈对飞行中 CGC 枪射物的 `KILLED` / `DISCARDED` 移除请求；原版 / Forge / CGC 及安全前缀内模组与 CGC 自身清理不受影响 |
+| `interact_key_inferencing` | `true` | CGC 交互键在未命中显式黑白名单 / 标签且默认不可交互时，按方块 `use`、实体 `interact`、`Mob.mobInteract` 是否重写自动推断可交互（楼梯按模型方块判断）；显式黑名单与黑名单标签优先于推断 |
+| `improve_tracer_rotation_stability` | `true` | 对客户端本地模拟的 CGC 枪射物丢弃服务端位置修正包（传送包；未安装 `taczexpands` / TaCZ Arcana 时也丢弃移动包），避免曳光随机倾斜与榴弹粒子轨迹下坠过快；若其它模组在飞行中由服务端修改弹丸位置，客户端可能不同步 |
+
+CLIENT 配置位于 `config/cgcmgunlib-client.toml`：
+
+| 配置项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `improve_tracer_start_position_when_aiming` | `true` | 第一人称近距离曳光按枪射物创建时的测距结果修正起点；装瞄具且瞄准开火时曳光从瞄具下方发出，而不是瞄准镜中心；关闭后恢复 CGC 原始表现 |
+
+客户端常开行为：
+
+- 瞄准时若主手物品处于原版物品冷却中，自动取消瞄准并阻止冷却期间进入瞄准（无配置项）
+
 ## Gunsmith API
 
 - `Gunsmith.getGunInfo` / `getAmmoInfo` / `getAttachmentInfo`：通过物品查询 CGC 索引实例
@@ -345,7 +369,7 @@
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.12
+> wiki version: `0.0.0`.13
 
 ## Data locations
 
@@ -679,6 +703,30 @@ Invalid extension JSON types fail resource loading with the offending resource a
   - Dynamic properties: `dynamic_capacity` / `dynamic_max_input_speed` / `dynamic_max_output_speed` query the property names `gunsmithlib_energy_capacity` / `gunsmithlib_max_energy_input_speed` / `gunsmithlib_max_energy_output_speed`; the default modifier is identity and is wired by F25 scripts through `GunEnergyProperties`
   - Laser: registers entity `gunsmithlib:magic_laser` (client-local render carrier, line rendering, fades out in about 1.4s, no texture); `LaserManager.spawnPulse` is the trigger entry and, matching upstream, is not attached to firing automatically; `MagicLaserUtils.clip` uses `Rangefinder.clip`
 - Deferred / not implemented (see branch record): battery HUD (F20), charge progress and overheat audio-visual feedback (F21), firing energy deduction and script API (F25), `enable_overheat_feedback`, legacy charge-trigger script callback; legacy `charge_power` has no per-tick auto-charging
+
+## Behavior fixes and optional configs
+
+The following options control behavior fixes migrated from GunsmithLib; all are enabled by default unless noted. See the Gun attributes section for `use_attack_damage` and the Damage source control section for `remove_explosion_iframe`.
+
+COMMON options in `config/cgcmgunlib-common.toml`:
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `alt_ap_formula` | `true` | Gun armor piercing deals a single hit: before damage, the target's armor and toughness are temporarily reduced by the armor-piercing ratio (`MULTIPLY_TOTAL = -ratio`) and full damage is applied once instead of the two normal / armor-piercing hits. When enabled, hits use the `master_type` damage source from `damage_source_control` and ignore `master_type_ap`; disable to restore CGC's two-hit behavior |
+| `enable_special_hurt` | `true` | Mobs in the entity type tag `gunsmithlib:use_special_hurt` take CGC bullet / melee / explosion damage through `super.hurt` / `actuallyHurt` / `setHealth`, bypassing overrides on the mob class. On exception a warning is logged and the normal hurt call is used as fallback, and the entity type is excluded afterwards. Provide the tag via datapack `data/gunsmithlib/tags/entity_types/use_special_hurt.json` |
+| `enable_remove_interception` | `true` | On the server, cancels `KILLED` / `DISCARDED` removal requests for flying CGC gun projectiles when the call stack contains suspicious `Enemy` / `Goal` / `Behavior` classes; vanilla, Forge, CGC, allowlisted mod classes and CGC's own cleanup are unaffected |
+| `interact_key_inferencing` | `true` | When CGC's interact key falls through explicit lists / tags to the default false result, infers interactability from whether block `use`, entity `interact` or `Mob.mobInteract` is overridden (stairs delegate to their model block). Explicit blacklists and blacklist tags still take priority |
+| `improve_tracer_rotation_stability` | `true` | Drops server position correction packets for locally simulated CGC gun projectiles (teleport packets; also movement packets unless `taczexpands` / TaCZ Arcana is installed), preventing randomly tilted tracers and grenade particles falling faster than the actual trajectory. If another mod moves projectiles server-side mid-flight, clients may not receive that correction |
+
+CLIENT options in `config/cgcmgunlib-client.toml`:
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `improve_tracer_start_position_when_aiming` | `true` | Corrects the first-person tracer start using the rangefinder result cached when the projectile is created; when aiming with a scope, the tracer starts below the scope instead of at the scope center. Disable to restore the original CGC behavior |
+
+Always-on client behavior:
+
+- While aiming, if the main-hand item is on vanilla item cooldown, aiming is cancelled and prevented until the cooldown ends (no config option)
 
 ## Gunsmith API
 

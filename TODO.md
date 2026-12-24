@@ -34,7 +34,7 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 | F11 | [枪盾](docs/todo/F11-gun-shield.md) | ✅ 已完成（部分延后） | 解析 `shield` 配置，按枪械与已安装配件最大角度与状态格挡原版 / 子弹伤害，触发格挡音效与枪械动画，兼容 `isBlocking` / `isDamageSourceBlocked`、击退与斧头破盾（`undisableable_by_axes`）；`custom` 脚本条件（F24/F25）未实现，详见 [分支记录](docs/branches/feat/durability-and-gun-shield.md) |
 | F12 | [火控与制导](docs/todo/F12-fire-control-homing.md) | ⚠️ 待办 | 锁定角 / 距离、子弹发射截获或制导弹道、火控 HUD 与方块目标支持 |
 | F13 | [爆炸弹药扩展](docs/todo/F13-explosive-extensions.md) | ✅ 已完成（部分延后） | 解析枪械 `gun_explosive`，实现空爆挡位 / 随机误差、近炸引信、破片、保护掉落物、安全距离、空爆 HUD 与 Shift 切换挡位、弹道计算机装表；脚本属性修改（F25）仅留 `GunExplosiveProperties` 接口，破片不携带射手修饰缓存且不触发脚本，详见 [分支记录](docs/branches/feat/explosive-and-rangefinder.md) |
-| F14 | [测距仪与弹道计算机](docs/todo/F14-rangefinder-ballistic-computer.md) | ✅ 已完成（部分延后） | `Rangefinder.clip` / `RangefinderAPI` / `RangefinderSupport`、`gunsmithlib:rangefinder_marker` 同步与线段渲染、弹道计算机中键测距与反馈音效、F23 占位符贯通；无 TaCZ 火控 HUD（`MixinRangefinderManager` 以 `RangefinderClientState` 缓存替代），曳光起点修正依赖 F31，详见 [分支记录](docs/branches/feat/explosive-and-rangefinder.md) |
+| F14 | [测距仪与弹道计算机](docs/todo/F14-rangefinder-ballistic-computer.md) | ✅ 已完成（部分延后） | `Rangefinder.clip` / `RangefinderAPI` / `RangefinderSupport`、`gunsmithlib:rangefinder_marker` 同步与线段渲染、弹道计算机中键测距与反馈音效、F23 占位符贯通；无 TaCZ 火控 HUD（`MixinRangefinderManager` 以 `RangefinderClientState` 缓存替代），曳光起点修正已由 F31 接入，详见 [分支记录](docs/branches/feat/explosive-and-rangefinder.md) |
 | F15 | [跳弹系统](docs/todo/F15-ricochet.md) | ✅ 已完成 | 按入射角与方块弹性反弹子弹并控制反弹次数 / 重力，提供 `RicochetEvent` 与 CGC 同步 |
 | F16 | [射线检测控制](docs/todo/F16-raytrace-control.md) | ✅ 已完成 | 按枪械 / 弹药扩展数据配置忽略 / 阻挡方块（标签或方块 ID），未匹配时回退 CGC 全局穿透规则 |
 | F17 | [命中 / 开火粒子与 AAA Particles 兼容](docs/todo/F17-hit-shoot-particles.md) | ⚠️ 待办 | 命中 / 开火粒子、自定义爆炸粒子隐藏与可选 AAA Particles 反射兼容 |
@@ -71,5 +71,5 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F31 | [行为修复与可选配置](docs/todo/F31-behavior-fixes-config.md) | ⚠️ 待办 | 备用穿甲公式、爆炸无敌帧、特殊受伤、删除拦截、交互推断、追踪起点 / 稳定、冷却禁瞄等（部分可接入） |
+| F31 | [行为修复与可选配置](docs/todo/F31-behavior-fixes-config.md) | ✅ 已完成（部分限制） | `alt_ap_formula` 单次护甲削减伤害（`armorIgnorePercent == 1` 兼容）、`enable_special_hurt` 标签 `gunsmithlib:use_special_hurt` 的 Mob `super` 受伤（覆盖子弹 / 近战 / 爆炸）、`enable_remove_interception` 可疑行为栈拦截删除、`interact_key_inferencing` 交互键推断、`improve_tracer_rotation_stability` 丢弃枪射物位置修正包、`improve_tracer_start_position_when_aiming`（F14 测距缓存 + 开镜起点下移）、`CantAimWhenGunItemIsInCooldown` 冷却禁瞄；`remove_explosion_iframe` / `use_attack_damage` 沿用 F05 / F02；详见 [分支记录](docs/branches/feat/behavior-fixes-config.md) |
 | F32 | [1.20.1 弹丸生成事件 / 归属修复](docs/todo/F32-fix-projectile-join-world-owner.md) | ❌ 不适用 | TaCZ 1.20.1 生成包与子弹创建事件 / owner 修复；CGC 弹丸同步与事件体系不同 |

@@ -25,7 +25,14 @@
     "TempExplodeSafetyMixin",
     "TempExplodeFragMixin",
     "TempExplodeMercyLootMixin",
-    "DefaultGunStateMixin"
+    "DefaultGunStateMixin",
+    "ProjectileHitAltArmorPierceMixin",
+    "LivingEntitySpecialHurtMixin",
+    "MobSpecialHurtMixin",
+    "EntityUtilsSpecialHurtMixin",
+    "EntityRemoveInterceptionMixin",
+    "StairBlockAccessor",
+    "ServerEntityTracerTrackingMixin"
   ],
   "injectors": {
     "defaultRequire": 1
