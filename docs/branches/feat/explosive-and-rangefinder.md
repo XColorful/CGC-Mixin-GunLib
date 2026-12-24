@@ -3,9 +3,9 @@
 - 范围：TODO「玩法系统」F13 爆炸弹药扩展、F14 测距仪与弹道计算机
 - 基线：CGC `core1.20.1`（提交 `2271054`），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
 - 功能提交：`c6ef997 feat: implement F13 explosive ammo extensions`、`f90afe1 feat: implement F14 rangefinder and ballistic computer`
-- 文档 / 测试 / Wiki：本分支后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md`、`docs/wiki/Client-tooltip-and-placeholders.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 提交 `7856f01 docs: document explosive ammo and rangefinder extensions`（`GunsmithLib-extension.md` wiki 版本 `.10` → `.11`，`Client-tooltip-and-placeholders.md` `.8` → `.9`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；分支与本地 wiki 均未推送
+- 文档 / 测试 / Wiki：本分支后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md`、`docs/wiki/Client-tooltip-and-placeholders.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 提交 `7856f01 docs: document explosive ammo and rangefinder extensions`（`GunsmithLib-extension.md` wiki 版本 `.10` → `.11`，`Client-tooltip-and-placeholders.md` `.8` → `.9`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；分支与本地 wiki 均已推送
 - 运行时测试状态：**尚未进行运行时 / 游戏内验证**；未启动游戏、未创建测试服务器 / 测试枪包。待测项见 [TESTING.md](../../TESTING.md) 的「当前测试」F13 / F14 小节
-- PR：暂无
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/8（待审查）
 
 ## 功能清单
 
