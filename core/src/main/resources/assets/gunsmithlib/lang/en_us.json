@@ -26,6 +26,7 @@
   "attribute.name.gunsmithlib.aim_lock_angle": "Angular Lock Range",
   "attribute.name.gunsmithlib.aim_lock_angle.desc": "Angular lock range for weapons with fire control system. Useless on ordinary weapons without fire control capability",
   "gunsmithlib.item.modifiers.attachment": "When Installed:",
+  "effect.gunsmithlib.crossfire": "Crossfire",
   "gunsmithlib.affix.prefix": "| ",
   "gunsmithlib.affix.arcana_hint": "§e⚠ §cTaCZ: Arcana is required to switch ammo types",
   "gunsmithlib.affix.explosive": "Explosive",

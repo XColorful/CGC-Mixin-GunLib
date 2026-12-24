@@ -26,6 +26,7 @@ public class CgcmGunLibForge {
         ForgeScreenShakeRegistration.register(modEventBus);
         ForgeClientFeatureRegistration.register(modEventBus);
         ForgeAttributeRegistration.register(modEventBus);
+        ForgeEffectRegistration.register(modEventBus);
 
         if (mcSide == McSide.CLIENT) {
             _CgcmGunLibForgeClient.init();
