@@ -2,7 +2,8 @@
 
 - 范围：TODO「基础与数据扩展 / 玩法系统」类别
 - 基线：CGC `core1.20.1`（提交 `f0991ebbb`），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
-- 运行时测试状态：**尚未进行运行时/游戏内验证**；待测项见 [TESTING.md](../../TESTING.md)
+- 运行时测试状态：**尚未进行运行时/游戏内验证**；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；待测项见 [TESTING.md](../../TESTING.md)
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/1（待审查）
 
 ## 功能提交
 
@@ -33,4 +34,4 @@
 
 ## 测试状态
 
-- 尚未进行运行时验证；未创建测试服务器。日志解析、Mixin 注入与游戏内行为均待用户按 `TESTING.md` 验证。
+- 尚未进行运行时验证；未创建测试服务器。多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后按 `TESTING.md` 验证。
