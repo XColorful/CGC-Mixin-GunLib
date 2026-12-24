@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.gunlib.client.feature.papi;
 
 import dev.xcolorful.cgcmixin.gunlib.client.api.papi.Papi;
 import dev.xcolorful.cgcmixin.gunlib.client.config.GunLibClientConfig;
+import dev.xcolorful.cgcmixin.gunlib.client.feature.rangefinder.RangefinderClientState;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.GunInfo;
@@ -9,11 +10,6 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.Gunsmith;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.explosive.AirburstSystem;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.client.api.entity.shooter.ILocalShooterGetter;
-import dev.xcolorful.customgun.core.config.SyncConfig;
-import dev.xcolorful.customgun.core.api.entity.shooter.ILivingShooterGetter;
-import dev.xcolorful.customgun.core.api.entity.shooter.modifier.ShooterGunModifierCache;
-import dev.xcolorful.customgun.core.api.item.attachment.modifier.AttachmentModifierType;
-import dev.xcolorful.customgun.core.api.item.gun.modifier.IBulletSpeedModifier;
 import dev.xcolorful.customgun.core.api.text.placeholder.IPlaceholderManager;
 import dev.xcolorful.customgun.core.api.text.placeholder.IPlaceholderParser;
 import dev.xcolorful.customgun.core.resource.data.data.gun._ChargingData;
@@ -42,17 +38,14 @@ import java.util.OptionalDouble;
 @PureAiGenerated(comments = {
         "CGC 没有 TaCZ 的 PapiManager，统一注册到 CGC PlaceholderManager（IPlaceholderParser）",
         "与上游差异：heat_percent / charge_progress 修复了上游漏乘 100 的问题；ammo_stock 改为客户端 tick 缓存",
-        "airburst_distance 复用 F13 AirburstSystem#getSelectedDistance（含弹道计算机写入的自定义距离）"
+        "airburst_distance 复用 F13 AirburstSystem#getSelectedDistance（含弹道计算机写入的自定义距离）",
+        "rangefinder_result 复用 F14 Rangefinder#clip 与 RangefinderSupport#getEstimatedMaxRange，缓存状态由 RangefinderClientState 维护"
 })
 public final class ClientPlaceholders {
 
     private static final String NAMESPACE = "gunsmithlib:";
 
     private static boolean registered;
-
-    private static long rangefinderLastTick = -1L;
-    private static float rangefinderLastPartialTick;
-    private static String rangefinderLastResult = "0";
 
     private ClientPlaceholders() {
     }
@@ -100,32 +93,7 @@ public final class ClientPlaceholders {
         if (gun == null) {
             return "0";
         }
-        long now = shooter.level().getGameTime();
-        float partial = minecraft.getFrameTime();
-        if (rangefinderLastTick == now && rangefinderLastPartialTick == partial) {
-            return rangefinderLastResult;
-        }
-        double maxRange = estimatedMaxRange(shooter, gun);
-        TargetRaycast.Result result = TargetRaycast.clip(shooter,
-                shooter.getEyePosition(), shooter.getLookAngle(), maxRange);
-        rangefinderLastTick = now;
-        rangefinderLastPartialTick = partial;
-        rangefinderLastResult = String.format(Locale.ROOT, "%.2f", result.length());
-        return rangefinderLastResult;
-    }
-
-    @NeedHumanReview
-    @PureAiGenerated
-    private static double estimatedMaxRange(LocalPlayer shooter, GunInfo gun) {
-        ShooterGunModifierCache cache = ILivingShooterGetter.cgc$fromLivingEntity(shooter).cgc$getGunModifierCache();
-        Float modifiedSpeed = cache != null
-                ? IBulletSpeedModifier.getValue(cache, AttachmentModifierType.BULLET_SPEED)
-                : null;
-        float speed = modifiedSpeed != null
-                ? modifiedSpeed
-                : gun.index().getGunData().getBulletData().getBulletSpeed();
-        double speedWithMultiplier = speed * SyncConfig.getProjectileSpeedMultiplier();
-        return speedWithMultiplier * gun.index().getGunData().getBulletData().getLifetimeSeconds();
+        return RangefinderClientState.getResultString(shooter, gun);
     }
 
     @NeedHumanReview

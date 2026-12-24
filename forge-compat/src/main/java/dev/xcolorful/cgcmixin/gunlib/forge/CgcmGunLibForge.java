@@ -32,6 +32,7 @@ public class CgcmGunLibForge {
         ForgeDurabilityRegistration.register(modEventBus);
         ForgeShieldRegistration.register(modEventBus);
         ForgeExplosiveRegistration.register(modEventBus);
+        ForgeRangefinderRegistration.register(modEventBus);
 
         if (mcSide == McSide.CLIENT) {
             _CgcmGunLibForgeClient.init();
