@@ -28,3 +28,20 @@
 - [ ] 首次反弹后重力按 `gravity_scale` 缩放（后续反弹不再重复缩放）且客户端表现一致；弹药索引中的 `ricochet` 可在未配置枪械扩展时生效
 - [ ] 通过 CGC 事件注册监听 `RicochetEvent` 可读取命中方块结果 / 法线并修改材质弹力或取消事件；取消后不反弹、按默认方块命中处理
 - [ ] 未配置 `ricochet` 的枪械 / 弹药行为与 CGC 原版一致；开启 F16 `raytrace_control` 时可穿透的方块不会触发跳弹
+
+## F28 内容注册（存储方块 / 音符盒 / 粒子回退）
+
+- [ ] 启动后 `/give @s gunsmithlib:gun_steel_block` 与 `/give @s gunsmithlib:giga_ammo_block` 可获得物品（使用 `:forge-compat:reobfJar` 产物）；两物品出现在创造模式“建筑方块”标签页，且 `forge:storage_blocks` 方块 / 物品标签、`minecraft:mineable/pickaxe`、`minecraft:needs_stone_tool` 标签包含两者
+- [ ] `gunsmithlib:giga_ammo_block` 放置时默认朝上，按放置朝向显示对应朝向模型，旋转 / 镜像结构时朝向正确；两个方块破坏时掉落自身
+- [ ] 两个方块物品在高级 Tooltip（F3+H 开启）且无自定义 Lore 时显示“为 CGC 枪械内容物品提供回退粒子材质的技术性方块”提示；带自定义 Lore 时不显示
+- [ ] 将 `gun_steel_block` 或 `giga_ammo_block` 放在音符盒下方（上方为空气）并敲击 / 红石触发音符盒时播放对应 `note_block_instrument.gun_steel_block` / `note_block_instrument.giga_ammo_block` 声音（需自备贴图与音频资源包；无资源时日志仅提示缺失资源，不应导致崩溃）
+- [ ] 使用 CGC 枪械 / 配件 / 弹药物品破坏物品实体时，物品粒子图标取自 `gun_steel_block` / `giga_ammo_block` 的粒子模型（配合资源包贴图后不再显示黑紫缺失贴图）；普通物品粒子行为不变
+- [ ] 合成配方：8 铁块 + 煤炭合成 24 个 `gun_steel_block`、8 铜块 + 火药合成 24 个 `giga_ammo_block`，且反向无序合成分别返回 3 个铁锭 / 铜锭
+
+## F29 数据驱动配方与战利品函数
+
+- [ ] 在数据包 `data/<namespace>/recipes/` 添加 `type: "gunsmithlib:smithing_transform_tacz_content_id"` 的配方（`template` / `base` / `addition` / `tacz_content_type` / `result_id`），`tacz_content_type` 分别测试 `gun` / `ammo` / `attachment`（含大写形式）；配方加载无报错，锻造台中用对应类型物品可产出改写内容 ID 的产物，枪械同时把开火模式设为目标枪械默认模式
+- [ ] 转换空枪或弹尽的枪械始终允许；枪内有弹时，弹药种类一致且总弹药量不超过目标枪械总容量才允许，弹尽不匹配或超容量时锻造台匹配失败；转换前后弹药种类不同且枪内有弹时不允许
+- [ ] 非法 `tacz_content_type` 或非法 `result_id` 的配方 JSON 导致明确的配方解析错误日志（不静默忽略、不崩溃）
+- [ ] 数据包战利品表使用 `gunsmithlib:init_gun_info`（带 / 不带 `ammo`）、`gunsmithlib:init_ammo_info`、`gunsmithlib:init_attachment_info` 后，掉落的枪械带正确内容 ID、开火模式与总弹药量（有热量数据的枪械热量为 0），弹药 / 配件带正确内容 ID
+- [ ] 战利品表条件 `gunsmithlib:is_gun_installed`、`gunsmithlib:is_ammo_installed`、`gunsmithlib:is_gun_installed_in_database`（字段 `attachment_id`）分别对已安装 / 未安装内容 ID 返回 true / false，并可用于条件掉落

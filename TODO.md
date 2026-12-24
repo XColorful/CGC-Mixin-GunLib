@@ -63,8 +63,8 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F28 | [内容注册（存储方块 / 音符盒 / 粒子回退）](docs/todo/F28-content-registration.md) | ⚠️ 待办 | 枪钢块 / 巨型弹药块、音符盒乐器与粒子纹理回退物品 |
-| F29 | [数据驱动配方与战利品函数](docs/todo/F29-recipes-loot-functions.md) | ⚠️ 待办 | `smithing_transform_tacz_content_id` 配方与枪械 / 配件 / 弹药战利品函数（部分可接入） |
+| F28 | [内容注册（存储方块 / 音符盒 / 粒子回退）](docs/todo/F28-content-registration.md) | ✅ 已完成 | 枪钢块 / 巨型弹药块、音符盒乐器与粒子纹理回退物品 |
+| F29 | [数据驱动配方与战利品函数](docs/todo/F29-recipes-loot-functions.md) | ✅ 已完成 | `smithing_transform_tacz_content_id` 配方与枪械 / 配件 / 弹药战利品函数（部分可接入） |
 | F30 | [JEI 兼容](docs/todo/F30-jei-compat.md) | ❌ 阻塞 | 耐久修理铁砧配方与弹种组查询界面；CGC 尚未提供 JEI 兼容 |
 
 ## 修复与可选配置

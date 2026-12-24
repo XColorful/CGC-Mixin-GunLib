@@ -1,0 +1,5 @@
+{
+  "block.gunsmithlib.gun_steel_block": "枪械金属块",
+  "block.gunsmithlib.giga_ammo_block": "巨大弹壳块",
+  "gunsmithlib.message.particle_block_hint": "为 CGC 枪械内容物品提供回退粒子材质的技术性方块"
+}

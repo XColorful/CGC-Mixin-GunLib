@@ -4,7 +4,9 @@ import dev.xcolorful.cgcmixin.gunlib.CgcmGunLib;
 import dev.xcolorful.cgcmixin.gunlib.forgeclient.CgcmGunLibForgeClient;
 import dev.xcolorful.customgun.core.api.common.McSide;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLLoader;
 
 @Mod(CgcmGunLib.MOD_ID)
@@ -15,6 +17,10 @@ public class CgcmGunLibForge {
         McSide mcSide = dist.isClient() ? McSide.CLIENT : McSide.DEDICATED_SERVER;
 
         CgcmGunLib.init();
+
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        ForgeContentRegistration.register(modEventBus);
+        ForgeRecipeLootRegistration.register(modEventBus);
 
         if (mcSide == McSide.CLIENT) {
             _CgcmGunLibForgeClient.init();
