@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.gunlib.client.feature;
 
+import dev.xcolorful.cgcmixin.gunlib.client.feature.energy.laser.LaserManager;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.explosive.AirburstHudClient;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.explosive.AirburstSelectClientSystem;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.papi.ClientPlaceholders;
@@ -34,5 +35,6 @@ public final class GunLibClientFeatures {
         ClientPlaceholders.register();
         AirburstHudClient.register();
         AirburstSelectClientSystem.register();
+        LaserManager.register();
     }
 }

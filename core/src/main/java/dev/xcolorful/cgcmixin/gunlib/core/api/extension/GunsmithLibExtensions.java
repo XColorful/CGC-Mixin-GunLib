@@ -93,6 +93,15 @@ public final class GunsmithLibExtensions {
     }
 
     /**
+     * F10 新版电池扩展仅支持枪械 data，不回退弹药扩展
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable EnergyWeaponV2Data getBatteryV2(GunData gunData) {
+        return apply(get(gunData), GunsmithLibSharedDataExtension::getBatteryV2Data);
+    }
+
+    /**
      * 从枪射物缓存的枪械数据读取爆炸弹药扩展，不回退弹药扩展
      */
     @NeedHumanReview

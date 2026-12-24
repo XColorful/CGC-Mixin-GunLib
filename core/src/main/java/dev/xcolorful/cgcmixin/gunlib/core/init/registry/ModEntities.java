@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.gunlib.core.init.registry;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.entity.AreaEffectCloud3D;
+import dev.xcolorful.cgcmixin.gunlib.core.entity.MagicLaser;
 import dev.xcolorful.cgcmixin.gunlib.core.entity.RangefinderMarker;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.core.api.init.registry.IRegistrar;
@@ -39,6 +40,15 @@ public final class ModEntities {
                     .clientTrackingRange(32)
                     .updateInterval(20)
                     .build("rangefinder_marker"));
+
+    public static final IRegistryObject<EntityType<MagicLaser>> MAGIC_LASER =
+            ENTITY_TYPES.register("magic_laser", () -> EntityType.Builder
+                    .<MagicLaser>of(MagicLaser::new, MobCategory.MISC)
+                    .noSummon()
+                    .noSave()
+                    .clientTrackingRange(0)
+                    .updateInterval(20)
+                    .build("magic_laser"));
 
     private ModEntities() {
     }

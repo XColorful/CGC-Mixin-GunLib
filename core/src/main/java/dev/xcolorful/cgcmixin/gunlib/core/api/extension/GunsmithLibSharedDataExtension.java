@@ -31,6 +31,7 @@ public class GunsmithLibSharedDataExtension {
     private final @Nullable ShieldData shieldData;
     private final @Nullable GunExplosiveData gunExplosiveData;
     private final @Nullable EnergyWeaponData batteryData;
+    private final @Nullable EnergyWeaponV2Data batteryV2Data;
 
     protected GunsmithLibSharedDataExtension(JsonObject rawJson) {
         this.rawJson = rawJson;
@@ -47,6 +48,7 @@ public class GunsmithLibSharedDataExtension {
         this.shieldData = ShieldData.fromJson(rawJson.get("shield"));
         this.gunExplosiveData = GunExplosiveData.fromJson(rawJson.get("gun_explosive"));
         this.batteryData = EnergyWeaponData.fromJson(rawJson.get("battery"));
+        this.batteryV2Data = EnergyWeaponV2Data.fromJson(rawJson.get("battery_v2"));
     }
 
     @NeedHumanReview
@@ -140,12 +142,18 @@ public class GunsmithLibSharedDataExtension {
     }
 
     /**
-     * 是否存在 {@code battery_v2} 扩展（F10 实现前通过原始 JSON 判定，用于让旧版 {@code battery} 让路）
+     * 是否存在 {@code battery_v2} 扩展（用于让旧版 {@code battery} 让路）
      */
     @NeedHumanReview
     @PureAiGenerated
     public boolean hasBatteryV2() {
-        return ExtensionJson.hasValue(this.rawJson, "battery_v2");
+        return this.batteryV2Data != null || ExtensionJson.hasValue(this.rawJson, "battery_v2");
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable EnergyWeaponV2Data getBatteryV2Data() {
+        return this.batteryV2Data;
     }
 
     /**

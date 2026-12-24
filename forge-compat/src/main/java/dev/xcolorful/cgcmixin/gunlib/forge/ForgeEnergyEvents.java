@@ -2,7 +2,10 @@ package dev.xcolorful.cgcmixin.gunlib.forge;
 
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.gunlib.core.api.energy.GunEnergyStorage;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.energy.EnergyWeaponSystem;
+import dev.xcolorful.cgcmixin.gunlib.core.feature.energy.EnergyWeaponV2Storage;
+import dev.xcolorful.cgcmixin.gunlib.core.feature.energy.EnergyWeaponV2System;
 import dev.xcolorful.customgun.CustomGun;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -33,6 +36,9 @@ public final class ForgeEnergyEvents {
     public static final ResourceLocation ENERGY_WEAPON_CAP_ID = Objects.requireNonNull(
             CustomGun.getMcRegistry().createResourceLocation("gunsmithlib:energy_weapon_cap"),
             "Invalid capability id");
+    public static final ResourceLocation ENERGY_WEAPON_V2_CAP_ID = Objects.requireNonNull(
+            CustomGun.getMcRegistry().createResourceLocation("gunsmithlib:energy_weapon_v2_cap"),
+            "Invalid capability id");
 
     public ForgeEnergyEvents() {
     }
@@ -42,12 +48,148 @@ public final class ForgeEnergyEvents {
     @SubscribeEvent
     public void onAttachCapabilities(AttachCapabilitiesEvent<ItemStack> event) {
         ItemStack stack = event.getObject();
+        EnergyWeaponV2Storage v2Storage = EnergyWeaponV2System.createStorage(stack);
+        if (v2Storage != null) {
+            EnergyWeaponV2CapabilityProvider provider = new EnergyWeaponV2CapabilityProvider(v2Storage);
+            event.addCapability(ENERGY_WEAPON_V2_CAP_ID, provider);
+            event.addListener(provider::invalidate);
+            return;
+        }
         if (!EnergyWeaponSystem.isEnergyWeapon(stack)) {
             return;
         }
         EnergyWeaponCapabilityProvider provider = new EnergyWeaponCapabilityProvider(stack);
         event.addCapability(ENERGY_WEAPON_CAP_ID, provider);
         event.addListener(provider::invalidate);
+    }
+
+    /**
+     * 新版 battery_v2 的 Forge Energy 能力包装：实现 {@link GunEnergyStorage} 与 Forge {@link IEnergyStorage}
+     * <p>
+     * Forge 的 int 接口在超出 {@link Integer#MAX_VALUE} 时饱和截断；long 精度请通过 {@link GunEnergyStorage}
+     * 的 {@code *L} 方法读取。{@code receiveEnergy}/{@code extractEnergy} 的 int 入参本身不会超过 int 上限。
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static final class EnergyWeaponV2CapabilityProvider implements ICapabilityProvider, GunEnergyStorage, IEnergyStorage {
+
+        private final EnergyWeaponV2Storage storage;
+        private final LazyOptional<IEnergyStorage> lazyStorage = LazyOptional.of(() -> this);
+
+        public EnergyWeaponV2CapabilityProvider(EnergyWeaponV2Storage storage) {
+            this.storage = storage;
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        public void invalidate() {
+            this.lazyStorage.invalidate();
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
+            if (cap != ForgeCapabilities.ENERGY) {
+                return LazyOptional.empty();
+            }
+            return this.lazyStorage.cast();
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public long receiveEnergyL(long maxReceive, boolean simulate) {
+            return this.storage.receiveEnergyL(maxReceive, simulate);
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public long extractEnergyL(long maxExtract, boolean simulate) {
+            return this.storage.extractEnergyL(maxExtract, simulate);
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public long getEnergyStoredL() {
+            return this.storage.getEnergyStoredL();
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public long getMaxEnergyStoredL() {
+            return this.storage.getMaxEnergyStoredL();
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public void setEnergyStoredL(long value) {
+            this.storage.setEnergyStoredL(value);
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public long privilegedReceiveEnergyL(long maxReceive, boolean simulate) {
+            return this.storage.privilegedReceiveEnergyL(maxReceive, simulate);
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public long privilegedExtractEnergyL(long maxExtract, boolean simulate) {
+            return this.storage.privilegedExtractEnergyL(maxExtract, simulate);
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public int receiveEnergy(int maxReceive, boolean simulate) {
+            return saturate(this.storage.receiveEnergyL(Math.max(0, maxReceive), simulate));
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public int extractEnergy(int maxExtract, boolean simulate) {
+            return saturate(this.storage.extractEnergyL(Math.max(0, maxExtract), simulate));
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public int getEnergyStored() {
+            return saturate(this.storage.getEnergyStoredL());
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public int getMaxEnergyStored() {
+            return saturate(this.storage.getMaxEnergyStoredL());
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public boolean canExtract() {
+            return this.storage.canExtract();
+        }
+
+        @NeedHumanReview
+        @PureAiGenerated
+        @Override
+        public boolean canReceive() {
+            return this.storage.canReceive();
+        }
+
+        private static int saturate(long value) {
+            return (int) Math.max(0L, Math.min(Integer.MAX_VALUE, value));
+        }
     }
 
     /**
