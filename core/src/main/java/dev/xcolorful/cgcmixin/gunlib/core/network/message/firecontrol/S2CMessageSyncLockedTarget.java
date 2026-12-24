@@ -24,8 +24,6 @@ public record S2CMessageSyncLockedTarget(
         double torqueLerpRate
 ) implements IMessage<S2CMessageSyncLockedTarget> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.bulletId);
@@ -34,8 +32,6 @@ public record S2CMessageSyncLockedTarget(
         buffer.writeDouble(this.torqueLerpRate);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageSyncLockedTarget decode(FriendlyByteBuf buffer) {
         int bulletId = buffer.readVarInt();
         int targetId = buffer.readVarInt();
@@ -44,8 +40,6 @@ public record S2CMessageSyncLockedTarget(
         return new S2CMessageSyncLockedTarget(bulletId, targetId, torque, torqueLerpRate);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         S2CMessageSyncLockedTarget message = this;

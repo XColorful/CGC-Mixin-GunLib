@@ -26,75 +26,53 @@ public final class EnergyWeaponV2Storage implements GunEnergyStorage {
         this.config = config;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long getEnergyStoredL() {
         CompoundTag tag = this.stack.getTag();
         return tag != null ? Math.max(0L, tag.getLong(EnergyWeaponV2Data.NBT_ENERGY_V2_STORED)) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void setEnergyStoredL(long value) {
         this.stack.getOrCreateTag().putLong(EnergyWeaponV2Data.NBT_ENERGY_V2_STORED, Math.max(0L, value));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long getMaxEnergyStoredL() {
         return safeCapacity();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public long getMaxReceive() {
         return Math.max(0L, this.config.getMaxInputSpeed(this.stack, null));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public long getMaxExtract() {
         return Math.max(0L, this.config.getMaxOutputSpeed(this.stack, null));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean canReceive() {
         return this.getMaxReceive() > 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean canExtract() {
         return this.getMaxExtract() > 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long extractEnergyL(long maxExtract, boolean simulate) {
         return extractEnergyL(maxExtract, simulate, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long receiveEnergyL(long maxReceive, boolean simulate) {
         return receiveEnergyL(maxReceive, simulate, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long privilegedExtractEnergyL(long maxExtract, boolean simulate) {
         return extractEnergyL(maxExtract, simulate, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long privilegedReceiveEnergyL(long maxReceive, boolean simulate) {
         return receiveEnergyL(maxReceive, simulate, true);

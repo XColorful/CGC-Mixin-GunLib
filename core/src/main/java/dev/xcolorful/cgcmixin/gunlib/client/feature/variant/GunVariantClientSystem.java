@@ -64,8 +64,6 @@ public final class GunVariantClientSystem implements IEventHandler {
     private GunVariantClientSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -75,15 +73,11 @@ public final class GunVariantClientSystem implements IEventHandler {
         register.register(INSTANCE, EventType.CLIENT_TICK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":gun_variant_client";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
@@ -95,8 +89,6 @@ public final class GunVariantClientSystem implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onVariantSetsSync(Map<ResourceLocation, String> rawSets,
                                          Map<ResourceLocation, List<ResourceLocation>> redirections) {
         Map<ResourceLocation, GunAmmoVariantSet> parsed = GunAmmoVariantSetLoader.parseRawMap(rawSets);
@@ -108,8 +100,6 @@ public final class GunVariantClientSystem implements IEventHandler {
         GunDisplayRedirection.setRedirectionData(redirections);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onVariantSwitched(S2CMessageVariantSwitched message) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
@@ -147,8 +137,6 @@ public final class GunVariantClientSystem implements IEventHandler {
         ShooterGunModifierManager.postChangeEvent(player, stack);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void updateStateMachineContext(ItemStack stack) {
         GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(stack);
         if (display == null) {
@@ -160,8 +148,6 @@ public final class GunVariantClientSystem implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void triggerStateMachineInput(ItemStack stack, String animationKey) {
         GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(stack);
         if (display == null) {
@@ -175,8 +161,6 @@ public final class GunVariantClientSystem implements IEventHandler {
         stateMachine.trigger(animationKey);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void cancelLocalReload(LocalPlayer player) {
         if (LOCAL_RELOAD_FIELD == null) {
             return;
@@ -191,8 +175,6 @@ public final class GunVariantClientSystem implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Field findLocalReloadField() {
         try {
             Field field = LocalPlayer.class.getDeclaredField("cgc$localReload");
@@ -204,30 +186,22 @@ public final class GunVariantClientSystem implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void receiveBackpackAmmoCount(int slot, int count) {
         if (Minecraft.getInstance().screen instanceof GunVariantSelectWheelScreen screen) {
             screen.receiveBackpackAmmoCount(slot, count);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void queueClientReload(ResourceLocation newGunLocation) {
         pendingReloadGunLocation = newGunLocation;
         pendingReloadTicks = PENDING_RELOAD_TIMEOUT_TICKS;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void clearPendingReload() {
         pendingReloadGunLocation = null;
         pendingReloadTicks = 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void tryPendingClientReload() {
         if (pendingReloadGunLocation == null || pendingReloadTicks <= 0) {
             clearPendingReload();

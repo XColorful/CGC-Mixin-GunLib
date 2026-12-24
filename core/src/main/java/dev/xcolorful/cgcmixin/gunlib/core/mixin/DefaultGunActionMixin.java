@@ -24,8 +24,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value = _DefaultGunAction.class, remap = false)
 public abstract class DefaultGunActionMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(method = "tickReload", at = @At(value = "INVOKE", target = "Ljava/lang/System;currentTimeMillis()J"))
     private static long cgcmgunlib$scaledCurrentTimeMillis(ShooterProperty shooterProperty,
                                                            IGun iGun, ItemStack gunItem,

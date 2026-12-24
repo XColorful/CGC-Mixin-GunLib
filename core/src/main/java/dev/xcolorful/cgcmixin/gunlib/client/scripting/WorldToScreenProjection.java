@@ -37,8 +37,6 @@ public final class WorldToScreenProjection {
     /**
      * 缓存关卡渲染实际使用的视图投影矩阵与相机位置
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void capture(IRenderLevelStageEvent event) {
         if (event == null || event.getStage() != RenderLevelStage.AFTER_ENTITIES) {
             return;
@@ -55,8 +53,6 @@ public final class WorldToScreenProjection {
      * @param worldPos 世界坐标
      * @return 屏幕坐标；相机尚未初始化，或该坐标位于相机背后时返回 {@code null}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Vector2f worldToScreen(Vec3 worldPos) {
         if (!available || worldPos == null) {
             return null;
@@ -92,8 +88,6 @@ public final class WorldToScreenProjection {
      * @param worldPos 世界坐标
      * @return 1 个方块对应的屏幕像素数；相机尚未初始化，或该坐标位于相机背后时返回 {@code 0}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static float screenPixelsPerBlock(Vec3 worldPos) {
         var origin = worldToScreen(worldPos);
         if (origin == null) {

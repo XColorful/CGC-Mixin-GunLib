@@ -18,8 +18,6 @@ import java.util.Optional;
 @PureAiGenerated(comments = {"CGC 适配版：持有 CGC ClientGunTooltip 实例与 GunLib GunInfo", "事件上下文只读，不复制 TaCZ Tooltip 内部状态"})
 public record GunTooltipContext(ClientGunTooltip instance, @Nullable GunInfo gunInfo) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<GunInfo> getGunInfo() {
         return Optional.ofNullable(this.gunInfo);
     }

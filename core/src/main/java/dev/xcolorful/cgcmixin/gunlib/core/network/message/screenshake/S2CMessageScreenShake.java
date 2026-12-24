@@ -24,8 +24,6 @@ public record S2CMessageScreenShake(
         ScreenShakeType trigger
 ) implements IMessage<S2CMessageScreenShake> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeDouble(this.x);
@@ -44,8 +42,6 @@ public record S2CMessageScreenShake(
         buffer.writeByte(this.trigger.ordinal());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageScreenShake decode(FriendlyByteBuf buffer) {
         return new S2CMessageScreenShake(
                 buffer.readDouble(),
@@ -64,8 +60,6 @@ public record S2CMessageScreenShake(
                 ScreenShakeType.fromNetworkId(buffer.readUnsignedByte()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         S2CMessageScreenShake message = this;

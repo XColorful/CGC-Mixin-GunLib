@@ -42,16 +42,12 @@ public final class EnergyWeaponVisuals {
         private HUD() {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static boolean isEnabled() {
             Minecraft minecraft = Minecraft.getInstance();
             LivingEntity player = minecraft.player;
             return player != null && isEnabledFor(player.getMainHandItem());
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static boolean isEnabledFor(ItemStack gun) {
             if (gun == null || gun.isEmpty()) {
                 return false;
@@ -67,8 +63,6 @@ public final class EnergyWeaponVisuals {
         /**
          * 电池 HUD 显示百分比（0~100）：能量武器取能量百分比，强制电池模式的普通枪械按弹药占比计算
          */
-        @NeedHumanReview
-        @PureAiGenerated
         public static int getDisplayBatteryPercent(ItemStack gun) {
             if (gun == null || gun.isEmpty()) {
                 return 0;
@@ -91,8 +85,6 @@ public final class EnergyWeaponVisuals {
         /**
          * 当前电池百分比（0~100），无电池数据或上限 <= 0 时返回 0
          */
-        @NeedHumanReview
-        @PureAiGenerated
         public static int getBatteryPercent(ItemStack gun) {
             if (gun == null || gun.isEmpty()) {
                 return 0;
@@ -121,8 +113,6 @@ public final class EnergyWeaponVisuals {
         /**
          * 旧版 battery 的备弹显示换算（能量 / energy_per_shot）；非旧版电池返回 0
          */
-        @NeedHumanReview
-        @PureAiGenerated
         public static int getBackupAmmoDisplay(ItemStack gun) {
             EnergyWeaponData data = EnergyWeaponSystem.dataOf(gun);
             if (data == null) {
@@ -134,8 +124,6 @@ public final class EnergyWeaponVisuals {
         /**
          * 主手枪械是否处于过热锁（F21 过热反馈字段接口）
          */
-        @NeedHumanReview
-        @PureAiGenerated
         public static boolean isOverheated(ItemStack gun) {
             if (gun == null || gun.isEmpty()) {
                 return false;
@@ -144,8 +132,6 @@ public final class EnergyWeaponVisuals {
             return iGun != null && iGun.hasOverheatLock(gun);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static long getStoredEnergy(ItemStack gun) {
             EnergyWeaponData v1 = EnergyWeaponSystem.dataOf(gun);
             if (v1 != null) {
@@ -154,8 +140,6 @@ public final class EnergyWeaponVisuals {
             return GunBattery.getEnergyStored(gun);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static long getMaxEnergyStored(ItemStack gun) {
             EnergyWeaponData v1 = EnergyWeaponSystem.dataOf(gun);
             if (v1 != null) {

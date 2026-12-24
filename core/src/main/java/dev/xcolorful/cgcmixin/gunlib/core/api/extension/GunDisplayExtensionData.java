@@ -43,8 +43,6 @@ public final class GunDisplayExtensionData {
         this.fireControlHudVersion = fireControlHudVersion;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunDisplayExtensionData fromJson(JsonObject rawJson) {
         if (!hasAnyDisplayKey(rawJson)) {
             return null;
@@ -86,38 +84,26 @@ public final class GunDisplayExtensionData {
                 || ExtensionJson.hasValue(rawJson, "descriptional_affixes");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean hideHeatBarOverlay() {
         return this.hideHeatBarOverlay;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public CurrentAmmoDisplayType getCurrentAmmoDisplayType() {
         return this.currentAmmoDisplayType;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable String getVariantName() {
         return this.variantName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getVariantIcon() {
         return this.variantIconLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean unlocksTransparency() {
         return this.unlockTransparency;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getFireControlHudVersion() {
         return this.fireControlHudVersion;
     }

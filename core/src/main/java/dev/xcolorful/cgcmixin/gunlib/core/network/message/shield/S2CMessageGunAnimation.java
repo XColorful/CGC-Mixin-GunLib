@@ -17,21 +17,15 @@ import java.util.function.Consumer;
 @PureAiGenerated(comments = {"复用 CGC IMessage / SendUtils 通道，仅发送给触发格挡的玩家客户端"})
 public record S2CMessageGunAnimation(String animation) implements IMessage<S2CMessageGunAnimation> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         NetworkUtils.writeUtf(buffer, this.animation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageGunAnimation decode(FriendlyByteBuf buffer) {
         return new S2CMessageGunAnimation(NetworkUtils.readUtf(buffer));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         S2CMessageGunAnimation message = this;

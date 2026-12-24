@@ -32,8 +32,6 @@ public class RangefinderMarkerRenderer extends EntityRenderer<RangefinderMarker>
         super(context);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void render(RangefinderMarker entity, float entityYaw, float partialTicks,
                        PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
@@ -45,8 +43,6 @@ public class RangefinderMarkerRenderer extends EntityRenderer<RangefinderMarker>
         line(consumer, pose, normal, 0.0F, 0.0F, -SIZE, 0.0F, 0.0F, SIZE, 1.0F, 0.0F, 0.0F);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void line(VertexConsumer consumer, Matrix4f pose, Matrix3f normal,
                              float x1, float y1, float z1, float x2, float y2, float z2,
                              float nx, float ny, float nz) {
@@ -54,8 +50,6 @@ public class RangefinderMarkerRenderer extends EntityRenderer<RangefinderMarker>
         consumer.vertex(pose, x2, y2, z2).color(255, 64, 64, 255).normal(normal, nx, ny, nz).endVertex();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean shouldRender(RangefinderMarker entity, Frustum frustum, double camX, double camY, double camZ) {
         AABB box = entity.getBoundingBox().inflate(0.5D);
@@ -66,8 +60,6 @@ public class RangefinderMarkerRenderer extends EntityRenderer<RangefinderMarker>
         return frustum.isVisible(box);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ResourceLocation getTextureLocation(RangefinderMarker entity) {
         return InventoryMenu.BLOCK_ATLAS;

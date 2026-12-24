@@ -23,8 +23,6 @@ public record AttachmentInfo(
         AttachmentIndexInstance index
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<AttachmentInfo> of(ItemStack attachment) {
         return Gunsmith.getAttachmentInfo(attachment);
     }

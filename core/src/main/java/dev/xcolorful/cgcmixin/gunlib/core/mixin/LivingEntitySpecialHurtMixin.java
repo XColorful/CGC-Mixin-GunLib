@@ -35,8 +35,6 @@ public abstract class LivingEntitySpecialHurtMixin implements SpecialHurtable {
     @Unique
     private boolean cgcm$isDoingSpecialHurtProcedure;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "hurt",
             at = @At(
@@ -49,8 +47,6 @@ public abstract class LivingEntitySpecialHurtMixin implements SpecialHurtable {
         cgcm$redirectActuallyHurt(entity, source, amount);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "hurt",
             at = @At(
@@ -63,8 +59,6 @@ public abstract class LivingEntitySpecialHurtMixin implements SpecialHurtable {
         cgcm$redirectActuallyHurt(entity, source, amount);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Unique
     private void cgcm$redirectActuallyHurt(LivingEntity entity, DamageSource source, float amount) {
         if (this.cgcm$isDoingSpecialHurtProcedure) {
@@ -74,8 +68,6 @@ public abstract class LivingEntitySpecialHurtMixin implements SpecialHurtable {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "actuallyHurt",
             at = @At(
@@ -91,43 +83,31 @@ public abstract class LivingEntitySpecialHurtMixin implements SpecialHurtable {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean cgcm$usingSpecialHurt() {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public SpecialHurtable.HurtFunction1 getSpecialHurtFunction1() {
         return this::hurt;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public SpecialHurtable.HurtFunction2 getSpecialHurtFunction2() {
         return this::actuallyHurt;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public SpecialHurtable.FloatConsumer getSpecialSetHealthFunction() {
         return this::setHealth;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void cgcm$beginSpecialHurt() {
         this.cgcm$isDoingSpecialHurtProcedure = true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void cgcm$endSpecialHurt() {
         this.cgcm$isDoingSpecialHurtProcedure = false;

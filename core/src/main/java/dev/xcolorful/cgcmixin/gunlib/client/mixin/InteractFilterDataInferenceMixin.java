@@ -36,8 +36,6 @@ public abstract class InteractFilterDataInferenceMixin {
     @Shadow
     private static volatile Map<ResourceLocation, Boolean> ENTITY_FILTER;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "canInteract(Lnet/minecraft/world/level/block/state/BlockState;)Z", at = @At("RETURN"), cancellable = true)
     private static void cgcm$inferBlockInteractable(BlockState blockState, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValueZ() || !GunLibConfig.isInteractKeyInferencingEnabled()) {
@@ -55,8 +53,6 @@ public abstract class InteractFilterDataInferenceMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "canInteract(Lnet/minecraft/world/entity/Entity;)Z", at = @At("RETURN"), cancellable = true)
     private static void cgcm$inferEntityInteractable(Entity entity, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValueZ() || !GunLibConfig.isInteractKeyInferencingEnabled()) {

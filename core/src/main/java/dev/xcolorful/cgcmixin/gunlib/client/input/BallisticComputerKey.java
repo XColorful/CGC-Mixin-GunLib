@@ -49,49 +49,35 @@ public final class BallisticComputerKey extends InputKey {
                 ClientInputCategory.SHOOTER);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static BallisticComputerKey get() {
         return Holder.INSTANCE;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getManagerName() {
         return "cgcmgunlib:ballistic_computer";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean registerEventHandler() {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean unregisterEventHandler() {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void onKeyInput(IInputKeyManager inputKeyManager, IInputKeyEvent event) {
         this.onPress(event.getAction());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void onMouseInput(IInputKeyManager inputKeyManager, IMouseButtonEvent event) {
         this.onPress(event.getAction());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void onPress(int action) {
         if (InputAction.of(action) != InputAction.PRESS) {
             return;

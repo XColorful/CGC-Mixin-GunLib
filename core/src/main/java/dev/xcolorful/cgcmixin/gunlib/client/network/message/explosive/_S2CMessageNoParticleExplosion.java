@@ -16,8 +16,6 @@ public final class _S2CMessageNoParticleExplosion {
     private _S2CMessageNoParticleExplosion() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onReceive(S2CMessageNoParticleExplosion message) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.player == null) {

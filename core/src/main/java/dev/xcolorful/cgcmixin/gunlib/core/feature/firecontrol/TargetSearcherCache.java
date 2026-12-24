@@ -49,14 +49,10 @@ public final class TargetSearcherCache implements IEventHandler {
         this.handlerName = handlerName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void installClientThreadSupplier(Supplier<@Nullable Thread> supplier) {
         clientThreadSupplier = supplier != null ? supplier : () -> null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isThreadSupported(@Nullable Thread thread) {
         if (thread == null) {
             return false;
@@ -69,14 +65,10 @@ public final class TargetSearcherCache implements IEventHandler {
         return server != null && server.getRunningThread() == thread;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearCurrentThreadCache() {
         CACHE_MAP.get().clear();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerServer() {
         if (serverRegistered) {
             return;
@@ -86,8 +78,6 @@ public final class TargetSearcherCache implements IEventHandler {
         register.register(SERVER_HANDLER, EventType.SERVER_TICK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerClient() {
         if (clientRegistered) {
             return;
@@ -97,15 +87,11 @@ public final class TargetSearcherCache implements IEventHandler {
         register.register(CLIENT_HANDLER, EventType.CLIENT_TICK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":" + this.handlerName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.SERVER_TICK_EVENT || eventType == EventType.CLIENT_TICK_EVENT) {

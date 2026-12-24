@@ -1,4 +1,4 @@
-package dev.xcolorful.cgcmixin.gunlib.forge.event.events;
+package dev.xcolorful.cgcmixin.gunlib.forge.init;
 
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
@@ -52,8 +52,6 @@ public final class ForgeNetworkRegistry {
     private ForgeNetworkRegistry() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;

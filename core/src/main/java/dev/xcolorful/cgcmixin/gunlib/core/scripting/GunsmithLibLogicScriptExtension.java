@@ -43,35 +43,25 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
         this.api = api;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String get_root_gun_id() {
         return this.get_gun_id();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Object get_root_gun_api() {
         return this.api;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @Nullable ServerShootStates shooter_states() {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
         return shooter != null ? new ServerShooterStatesImpl(shooter) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public SyncedData synced_data() {
         return this.createSyncedData(false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void unload_all_ammo() {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
         ItemStack stack = this.v1.gunsmithlib$getCurrentItem();
@@ -82,8 +72,6 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
         gun.unloadAmmo(shooter, stack);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void unload_all_attachments() {
         LivingEntity living = this.v1.gunsmithlib$getShooter().orElse(null);
         ItemStack stack = this.v1.gunsmithlib$getCurrentItem();
@@ -109,8 +97,6 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void discard_weapon() {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
         if (shooter instanceof Player player && player.isCreative()) {
@@ -122,8 +108,6 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Vector3d get_shooter_position() {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
         if (shooter == null) {
@@ -132,8 +116,6 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
         return toJoml(shooter.position());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Vector3d get_muzzle_position() {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
         if (shooter == null) {
@@ -142,8 +124,6 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
         return toJoml(Gunsmith.getProximityMuzzlePos(shooter));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Vector3d get_front_vector() {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
         if (shooter == null) {
@@ -152,46 +132,32 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
         return toJoml(shooter.getLookAngle());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vector3d toJoml(Vec3 vec) {
         return new Vector3d(vec.x, vec.y, vec.z);
     }
 
     // -------- 复用 v1 逻辑 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void play_overheat_sound() {
         this.api.gunsmith_playOverheatSound();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void trigger_animation_state_transition(String input) {
         this.api.gunsmith_triggerAnimationStateTransition(input);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void add_potion_effect(LuaValue effect) {
         this.api.gunsmith_addEffect(effect);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void add_potion_effect_to(LivingEntity target, LuaValue effect) {
         this.api.gunsmith_addEffectTo(target, effect);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void spawn_particle(Vector3d position, LuaValue[] effect) {
         this.api.gunsmith_spawnParticle(position, effect);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int damage_weapon(int amount) {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
         if (shooter == null || shooter.level().isClientSide) {
@@ -204,8 +170,6 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
         return DurabilitySystem.damageGun(item, amount, shooter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int damage_attachment(String slot, int amount) {
         LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
         if (shooter == null || shooter.level().isClientSide || amount <= 0) {
@@ -225,8 +189,6 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
 
     // -------- 服务端电池 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void set_energy_stored(long value) {
         ItemStack item = this.v1.gunsmithlib$getCurrentItem();
@@ -235,24 +197,18 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long extract_energy(long wantedAmount, boolean simulate) {
         ItemStack item = this.v1.gunsmithlib$getCurrentItem();
         return item != null && !item.isEmpty() ? GunBattery.extractEnergy(item, wantedAmount, simulate) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long receive_energy(long givenAmount, boolean simulate) {
         ItemStack item = this.v1.gunsmithlib$getCurrentItem();
         return item != null && !item.isEmpty() ? GunBattery.receiveEnergy(item, givenAmount, simulate) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long privileged_extract_energy(long wantedAmount, boolean simulate) {
         ItemStack item = this.v1.gunsmithlib$getCurrentItem();
@@ -260,8 +216,6 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
                 ? GunBattery.privilegedExtractEnergy(item, wantedAmount, simulate) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public long privileged_receive_energy(long givenAmount, boolean simulate) {
         ItemStack item = this.v1.gunsmithlib$getCurrentItem();
@@ -269,8 +223,6 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
                 ? GunBattery.privilegedReceiveEnergy(item, givenAmount, simulate) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected java.util.Optional<GunInfo> gunInfo() {
         return super.gunInfo();

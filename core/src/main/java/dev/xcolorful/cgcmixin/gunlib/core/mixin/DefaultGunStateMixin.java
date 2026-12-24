@@ -27,8 +27,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = _DefaultGunState.class, remap = false)
 public abstract class DefaultGunStateMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tickHeatCooldown", at = @At("HEAD"), cancellable = true, remap = false)
     private static void cgcmgunlib$holdOverheatLockForLegacyBattery(ShooterProperty shooterProperty,
                                                                    IGun iGun,

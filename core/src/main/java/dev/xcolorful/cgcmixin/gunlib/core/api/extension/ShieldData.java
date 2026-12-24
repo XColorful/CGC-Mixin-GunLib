@@ -44,8 +44,6 @@ public final class ShieldData {
         this.undisableableByAxes = undisableableByAxes;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ShieldData fromJson(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -62,8 +60,6 @@ public final class ShieldData {
         return new ShieldData(vanillaAngle, bulletAngle, condition, disableWhenReloading, undisableableByAxes);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Condition parseCondition(@Nullable String raw) {
         if (raw == null) {
             return Condition.WHEN_AIMING;
@@ -80,8 +76,6 @@ public final class ShieldData {
     /**
      * @return 格挡原版伤害的单侧范围（半角），单位为弧度
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public double blockVanillaDamageAngle() {
         return Math.toRadians(this.blockVanillaDamageAngle / 2.0D);
     }
@@ -89,39 +83,27 @@ public final class ShieldData {
     /**
      * @return 格挡子弹伤害的单侧范围（半角），单位为弧度
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public double blockBulletDamageAngle() {
         return Math.toRadians(this.blockBulletDamageAngle / 2.0D);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Condition getCondition() {
         return this.condition;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean disableShieldWhenReloading() {
         return this.disableShieldWhenReloading;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean canBeDisabledByAxes() {
         return !this.undisableableByAxes;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ShieldData fromGun(GunInfo gun) {
         GunsmithLibSharedDataExtension extension = GunsmithLibExtensions.get(gun.index().getGunData());
         return extension != null ? extension.getShieldData() : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ShieldData fromAttachment(AttachmentInfo attachment) {
         GunsmithLibSharedDataExtension extension = GunsmithLibExtensions.get(attachment.index().getAttachmentData());
         return extension != null ? extension.getShieldData() : null;

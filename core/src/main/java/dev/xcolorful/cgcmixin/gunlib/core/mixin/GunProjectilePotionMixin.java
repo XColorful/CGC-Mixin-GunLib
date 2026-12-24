@@ -43,8 +43,6 @@ public abstract class GunProjectilePotionMixin implements PotionEffectHolder {
     @Unique
     private float cgcm$potionCloudMinSizeRate;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(
             method = "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;)V",
             at = @At("TAIL"),
@@ -68,8 +66,6 @@ public abstract class GunProjectilePotionMixin implements PotionEffectHolder {
         this.cgcm$potionCloudMinSizeRate = result.areaEffectCloudMinSizeRate();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void cgcm$savePotionEffects(CompoundTag tag, CallbackInfo ci) {
         if (this.cgcm$potionEffects.isEmpty()) {
@@ -84,8 +80,6 @@ public abstract class GunProjectilePotionMixin implements PotionEffectHolder {
         tag.putFloat("cgcmgunlib_potion_cloud_min_size_rate", this.cgcm$potionCloudMinSizeRate);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void cgcm$loadPotionEffects(CompoundTag tag, CallbackInfo ci) {
         if (!tag.contains("cgcmgunlib_potion_effects", Tag.TAG_LIST)) {
@@ -104,43 +98,31 @@ public abstract class GunProjectilePotionMixin implements PotionEffectHolder {
         this.cgcm$potionCloudMinSizeRate = tag.getFloat("cgcmgunlib_potion_cloud_min_size_rate");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public List<PotionEffectData> cgcm$getPotionEffects() {
         return this.cgcm$potionEffects;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void cgcm$setPotionEffects(List<PotionEffectData> effects) {
         this.cgcm$potionEffects = effects;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public int cgcm$getPotionCloudDuration() {
         return this.cgcm$potionCloudDuration;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void cgcm$setPotionCloudDuration(int duration) {
         this.cgcm$potionCloudDuration = duration;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public float cgcm$getPotionCloudMinSizeRate() {
         return this.cgcm$potionCloudMinSizeRate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void cgcm$setPotionCloudMinSizeRate(float rate) {
         this.cgcm$potionCloudMinSizeRate = rate;

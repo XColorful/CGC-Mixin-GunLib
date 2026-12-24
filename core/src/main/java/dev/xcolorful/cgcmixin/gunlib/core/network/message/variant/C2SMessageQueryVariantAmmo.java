@@ -20,22 +20,16 @@ import java.util.function.Consumer;
 public record C2SMessageQueryVariantAmmo(ResourceLocation gunLocation, int slot)
         implements IMessage<C2SMessageQueryVariantAmmo> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         NetworkUtils.writeResourceLocation(buffer, this.gunLocation);
         buffer.writeVarInt(this.slot);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageQueryVariantAmmo decode(FriendlyByteBuf buffer) {
         return new C2SMessageQueryVariantAmmo(NetworkUtils.readResourceLocation(buffer), buffer.readVarInt());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         C2SMessageQueryVariantAmmo message = this;

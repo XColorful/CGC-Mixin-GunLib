@@ -48,14 +48,10 @@ public final class RicochetSyncKey {
     private RicochetSyncKey() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         SyncedEntityData.instance().registerDataKey(RICOCHET_SYNC_KEY);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void sync(GunProjectile projectile, Vec3 position, Vec3 velocity, float gravity) {
         CompoundTag tag = new CompoundTag();
         tag.putInt(TAG_REVISION, NEXT_REVISION.incrementAndGet());
@@ -69,8 +65,6 @@ public final class RicochetSyncKey {
         RICOCHET_SYNC_KEY.setValue(projectile, tag);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Data read(GunProjectile projectile) {
         CompoundTag tag = RICOCHET_SYNC_KEY.getValue(projectile);
         if (tag == null || !tag.contains(TAG_REVISION)) {

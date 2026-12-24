@@ -55,18 +55,12 @@ public final class Rangefinder {
     @PureAiGenerated
     public interface Result {
 
-        @NeedHumanReview
-        @PureAiGenerated
         double getLength();
 
-        @NeedHumanReview
-        @PureAiGenerated
         default double getLengthOrDefault(double fallback) {
             return this.getLength();
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         default HitResult asHitResult() {
             return Objects.requireNonNull((HitResult) this);
         }
@@ -83,8 +77,6 @@ public final class Rangefinder {
             this.length = length;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public double getLength() {
             return this.length;
@@ -102,8 +94,6 @@ public final class Rangefinder {
             this.length = length;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public double getLength() {
             return this.length;
@@ -121,22 +111,16 @@ public final class Rangefinder {
             this.length = length;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public Type getType() {
             return Type.MISS;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public double getLength() {
             return this.length;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public double getLengthOrDefault(double fallback) {
             return this.length == 0.0D ? fallback : this.length;
@@ -146,8 +130,6 @@ public final class Rangefinder {
     /**
      * 沿视线做测距，考虑子弹可穿透实体数量 {@code pierce} 与最大距离 {@code maxRange}。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Result clip(Entity shooter, Vec3 start, Vec3 direction, int pierce, double maxRange) {
         Level level = shooter.level();
         Vec3 end = start.add(direction.scale(maxRange));
@@ -206,8 +188,6 @@ public final class Rangefinder {
         return new MissResult(0.0D, start);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static BlockHitResult traceBlocks(Level level, ClipContext clipContext, Entity shooter) {
         Predicate<BlockState> fallback = ProjectilePhysicsManager.PROJECTILE_TARGET_BLOCK_FILTER;
         @Nullable RaytraceControlData controlData = getRaytraceControl(shooter);
@@ -226,8 +206,6 @@ public final class Rangefinder {
                 ignorePredicate);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable RaytraceControlData getRaytraceControl(Entity shooter) {
         if (!(shooter instanceof LivingEntity living)) {
             return null;

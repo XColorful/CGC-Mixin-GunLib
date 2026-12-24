@@ -33,8 +33,6 @@ public final class GunExplosiveFragData {
         this.distribution = distribution;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunExplosiveFragData fromJson(com.google.gson.JsonObject object, String path) {
         String rawConfigId = ExtensionJson.getString(object, "config_id", null);
         @Nullable ResourceLocation configLocation = null;
@@ -59,38 +57,26 @@ public final class GunExplosiveFragData {
     /**
      * @return 破片发射使用的完整枪械 ID（未配置时为 null）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getConfigId() {
         return this.configLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getCount() {
         return this.count;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getMinFragVelocity() {
         return this.minFragVelocity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getMaxFragVelocity() {
         return this.maxFragVelocity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public FragDistribution getDistribution() {
         return this.distribution;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double sampleFragVelocity(RandomSource rng) {
         return Mth.lerp(rng.nextDouble(), this.minFragVelocity, this.maxFragVelocity);
     }

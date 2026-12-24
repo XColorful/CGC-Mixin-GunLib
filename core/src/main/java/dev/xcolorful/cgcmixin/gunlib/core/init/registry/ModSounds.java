@@ -38,8 +38,6 @@ public final class ModSounds {
     private ModSounds() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static SoundEvent create(String path) {
         var location = Objects.requireNonNull(
                 CustomGun.getMcRegistry().createResourceLocation(LEGACY_NAMESPACE + ":" + path),
@@ -47,8 +45,6 @@ public final class ModSounds {
         return SoundEvent.createVariableRangeEvent(location);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(Object registrarHook) {
         SOUNDS.registerAll(registrarHook);
     }

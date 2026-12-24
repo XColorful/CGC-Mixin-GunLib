@@ -17,21 +17,15 @@ import java.util.function.Consumer;
 @PureAiGenerated(comments = {"复用 CGC IMessage / SendUtils 通道；网络 ID 1109（C2S）"})
 public record C2SMessageSelectVariant(int index) implements IMessage<C2SMessageSelectVariant> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.index);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageSelectVariant decode(FriendlyByteBuf buffer) {
         return new C2SMessageSelectVariant(buffer.readVarInt());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         C2SMessageSelectVariant message = this;

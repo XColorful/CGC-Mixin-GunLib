@@ -39,8 +39,6 @@ public final class GunEffects {
     private GunEffects() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(Object registrarHook) {
         EFFECTS.registerAll(registrarHook);
     }

@@ -12,11 +12,7 @@ import org.luaj.vm2.LuaValue;
 @SuppressWarnings("unused")
 public interface BetterAsyncExtension {
 
-    @NeedHumanReview
-    @PureAiGenerated
     void async_run_delayed(LuaValue callback, int delayTicks, Object... params);
 
-    @NeedHumanReview
-    @PureAiGenerated
     void async_run_cycled(LuaValue callback, int period, int count, Object... params);
 }

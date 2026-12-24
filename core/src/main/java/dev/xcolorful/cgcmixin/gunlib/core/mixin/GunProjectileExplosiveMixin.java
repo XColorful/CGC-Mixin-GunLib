@@ -34,8 +34,6 @@ public abstract class GunProjectileExplosiveMixin implements ExplosiveProjectile
     @Unique
     private final ExplosiveBulletData cgcm$explosiveBulletData = new ExplosiveBulletData();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(
             method = "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceLocation;)V",
             at = @At("TAIL"),
@@ -56,23 +54,17 @@ public abstract class GunProjectileExplosiveMixin implements ExplosiveProjectile
         ExplosiveProjectileSystem.init(self, livingShooter, gunLocation, this.cgcm$explosiveBulletData);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void cgcm$saveExplosiveData(CompoundTag tag, CallbackInfo ci) {
         ExplosiveProjectileSystem.saveNbt(tag, this.cgcm$explosiveBulletData);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void cgcm$loadExplosiveData(CompoundTag tag, CallbackInfo ci) {
         GunProjectile self = (GunProjectile) (Object) this;
         ExplosiveProjectileSystem.loadNbt(self, tag, this.cgcm$explosiveBulletData);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ExplosiveBulletData cgcm$getExplosiveBulletData() {
         return this.cgcm$explosiveBulletData;

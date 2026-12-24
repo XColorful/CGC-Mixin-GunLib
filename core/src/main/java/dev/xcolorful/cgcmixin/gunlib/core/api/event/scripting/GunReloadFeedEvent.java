@@ -39,47 +39,33 @@ public class GunReloadFeedEvent extends CustomEvent {
         this.willLoadBarrel = willLoadBarrel;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public LivingEntity getEntity() {
         return this.entity;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public GunInfo getGunInfo() {
         return this.gunInfo;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean willLoadBarrel() {
         return this.willLoadBarrel;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public CustomEventType getEventType() {
         return CustomEventType.CUSTOM_EVENT;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @Nullable CommandSourceStack createCommandSourceStack(@Nullable CommandSource source) {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getTextName() {
         return this.getClass().getSimpleName();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Component getDisplayName() {
         return Component.literal(this.getTextName());
@@ -88,8 +74,6 @@ public class GunReloadFeedEvent extends CustomEvent {
     private static final EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> _EVENT_DISPATCHER =
             CustomGun.getEventPoster().getEventDispatcher(GunReloadFeedEvent.class);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @NotNull EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> getEventDispatcher() {
         return _EVENT_DISPATCHER;
@@ -105,8 +89,6 @@ public class GunReloadFeedEvent extends CustomEvent {
             super(entity, gunInfo, willLoadBarrel);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public boolean isCancelable() {
             return true;
@@ -115,8 +97,6 @@ public class GunReloadFeedEvent extends CustomEvent {
         private static final EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> _EVENT_DISPATCHER =
                 CustomGun.getEventPoster().getEventDispatcher(GunReloadFeedEvent.Pre.class);
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public @NotNull EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> getEventDispatcher() {
             return _EVENT_DISPATCHER;
@@ -133,8 +113,6 @@ public class GunReloadFeedEvent extends CustomEvent {
             super(entity, gunInfo, willLoadBarrel);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public boolean isCancelable() {
             return false;
@@ -143,8 +121,6 @@ public class GunReloadFeedEvent extends CustomEvent {
         private static final EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> _EVENT_DISPATCHER =
                 CustomGun.getEventPoster().getEventDispatcher(GunReloadFeedEvent.Post.class);
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public @NotNull EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> getEventDispatcher() {
             return _EVENT_DISPATCHER;

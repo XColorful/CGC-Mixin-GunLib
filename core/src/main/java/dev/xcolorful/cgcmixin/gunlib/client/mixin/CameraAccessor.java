@@ -14,8 +14,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(Camera.class)
 public interface CameraAccessor {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Invoker("move")
     void cgcm$move(double forward, double up, double left);
 }

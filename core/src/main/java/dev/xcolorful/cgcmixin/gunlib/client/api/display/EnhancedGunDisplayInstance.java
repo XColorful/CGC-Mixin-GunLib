@@ -15,7 +15,5 @@ import org.jetbrains.annotations.Nullable;
 @PureAiGenerated(comments = {"对应上游 EnhancedGunDisplayInstance 的 gunsmith$acceptOverride"})
 public interface EnhancedGunDisplayInstance extends EnhancedGunDisplay {
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcm$acceptOverride(@Nullable GunDisplayInstance override);
 }

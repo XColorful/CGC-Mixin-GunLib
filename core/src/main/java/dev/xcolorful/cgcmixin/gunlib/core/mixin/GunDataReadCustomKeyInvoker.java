@@ -16,8 +16,6 @@ import java.io.IOException;
 @Mixin(value = GunData.class, remap = false)
 public interface GunDataReadCustomKeyInvoker {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Invoker(value = "readCustomKey", remap = false)
     boolean cgcm$invokeReadCustomKey(com.google.gson.stream.JsonReader reader, String key) throws IOException;
 }

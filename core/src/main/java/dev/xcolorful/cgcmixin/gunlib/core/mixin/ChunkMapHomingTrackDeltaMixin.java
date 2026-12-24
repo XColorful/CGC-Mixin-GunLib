@@ -25,8 +25,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(ChunkMap.class)
 public abstract class ChunkMapHomingTrackDeltaMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "addEntity",
             at = @At(

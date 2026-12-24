@@ -11,12 +11,8 @@ import org.jetbrains.annotations.Nullable;
 @PureAiGenerated
 public interface OldFireControlHolder {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable
     OldFireControlData cgcm$getOldFireControlData();
 
-    @NeedHumanReview
-    @PureAiGenerated
     void cgcm$setOldFireControlData(@Nullable OldFireControlData data);
 }

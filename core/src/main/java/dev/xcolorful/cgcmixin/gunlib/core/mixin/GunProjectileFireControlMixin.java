@@ -50,8 +50,6 @@ public abstract class GunProjectileFireControlMixin implements FireControlProjec
     @Unique
     private final FireControlBulletData cgcm$fireControlData = new FireControlBulletData();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tick", at = @At("HEAD"))
     private void cgcm$beforeFireControlTick(CallbackInfo ci) {
         GunProjectile self = (GunProjectile) (Object) this;
@@ -68,8 +66,6 @@ public abstract class GunProjectileFireControlMixin implements FireControlProjec
         FireControlBehavior.beforeTick(self);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "tick", at = @At("TAIL"))
     private void cgcm$afterFireControlTick(CallbackInfo ci) {
         GunProjectile self = (GunProjectile) (Object) this;
@@ -78,8 +74,6 @@ public abstract class GunProjectileFireControlMixin implements FireControlProjec
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void cgcm$saveFireControlData(CompoundTag tag, CallbackInfo ci) {
         FireControlBulletData data = this.cgcm$fireControlData;
@@ -97,8 +91,6 @@ public abstract class GunProjectileFireControlMixin implements FireControlProjec
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void cgcm$loadFireControlData(CompoundTag tag, CallbackInfo ci) {
         FireControlBulletData data = this.cgcm$fireControlData;
@@ -120,8 +112,6 @@ public abstract class GunProjectileFireControlMixin implements FireControlProjec
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public FireControlBulletData cgcm$getFireControlData() {
         return this.cgcm$fireControlData;

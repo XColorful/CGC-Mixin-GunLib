@@ -23,8 +23,6 @@ public final class ColorParser {
     private ColorParser() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Color newColor(Varargs args) {
         boolean sepChannel = args.narg() >= 3;
         if (sepChannel) {
@@ -50,8 +48,6 @@ public final class ColorParser {
         return new Color(rgb[0], rgb[1], rgb[2], (float) alpha);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isInt(double number) {
         if (!Double.isFinite(number)) {
             return false;
@@ -59,8 +55,6 @@ public final class ColorParser {
         return (number - Math.round(number)) <= 1e-8;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int roundColor(double color) {
         return (int) Math.round(color);
     }

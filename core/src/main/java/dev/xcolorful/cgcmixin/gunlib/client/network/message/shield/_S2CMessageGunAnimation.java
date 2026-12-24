@@ -15,8 +15,6 @@ public final class _S2CMessageGunAnimation {
     private _S2CMessageGunAnimation() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onReceive(S2CMessageGunAnimation message) {
         GunAnimationTriggerClient.trigger(message.animation());
     }

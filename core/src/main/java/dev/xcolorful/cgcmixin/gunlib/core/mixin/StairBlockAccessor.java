@@ -15,8 +15,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(StairBlock.class)
 public interface StairBlockAccessor {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Invoker(value = "getModelBlock", remap = false)
     Block cgcm$getModelBlock();
 }

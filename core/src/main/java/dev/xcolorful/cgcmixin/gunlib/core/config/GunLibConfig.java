@@ -9,7 +9,7 @@ import dev.xcolorful.customgun.core.api.config.IModConfigSpecBuilder;
  * GunLib 通用配置（沿用 CGC 配置构建器）
  */
 @NeedHumanReview
-@PureAiGenerated(comments = {"COMMON 配置，位于 config/cgcmgunlib-common.toml；在模组构造阶段由 ForgeConfigRegistration 注册"})
+@PureAiGenerated(comments = {"COMMON 配置，位于 config/cgcmgunlib-common.toml；在模组构造阶段由 CgcmGunLib.init 传入平台配置构建器注册"})
 public final class GunLibConfig {
 
     public static final boolean DEFAULT_USE_ATTACK_DAMAGE = true;
@@ -33,8 +33,6 @@ public final class GunLibConfig {
     private GunLibConfig() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init(IModConfigSpecBuilder builder) {
         builder.addComment("If true, gun damage will be affected by `minecraft:generic.attack_damage` attribute, then use the result as base value for `gunsmithlib:bullet_damage` attribute");
         USE_ATTACK_DAMAGE = builder.addConfig("use_attack_damage", DEFAULT_USE_ATTACK_DAMAGE);
@@ -78,54 +76,38 @@ public final class GunLibConfig {
                 DEFAULT_IMPROVE_TRACER_ROTATION_STABILITY);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isUseAttackDamageEnabled() {
         return USE_ATTACK_DAMAGE == null || USE_ATTACK_DAMAGE.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getCrossfireBuffPower() {
         return CROSSFIRE_BUFF_POWER == null ? DEFAULT_CROSSFIRE_BUFF_POWER : CROSSFIRE_BUFF_POWER.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isRemoveExplosionIframeEnabled() {
         return REMOVE_EXPLOSION_IFRAME == null ? DEFAULT_REMOVE_EXPLOSION_IFRAME : REMOVE_EXPLOSION_IFRAME.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isAltApFormulaEnabled() {
         return ALT_AP_FORMULA == null ? DEFAULT_ALT_AP_FORMULA : ALT_AP_FORMULA.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isSpecialHurtEnabled() {
         return ENABLE_SPECIAL_HURT == null ? DEFAULT_ENABLE_SPECIAL_HURT : ENABLE_SPECIAL_HURT.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isRemoveInterceptionEnabled() {
         return ENABLE_REMOVE_INTERCEPTION == null
                 ? DEFAULT_ENABLE_REMOVE_INTERCEPTION
                 : ENABLE_REMOVE_INTERCEPTION.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isInteractKeyInferencingEnabled() {
         return INTERACT_KEY_INFERENCING == null
                 ? DEFAULT_INTERACT_KEY_INFERENCING
                 : INTERACT_KEY_INFERENCING.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isImproveTracerRotationStabilityEnabled() {
         return IMPROVE_TRACER_ROTATION_STABILITY == null
                 ? DEFAULT_IMPROVE_TRACER_ROTATION_STABILITY

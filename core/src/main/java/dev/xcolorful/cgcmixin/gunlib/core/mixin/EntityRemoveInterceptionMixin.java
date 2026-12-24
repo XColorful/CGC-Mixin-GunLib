@@ -22,8 +22,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Entity.class)
 public abstract class EntityRemoveInterceptionMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "setRemoved", at = @At("HEAD"), cancellable = true)
     private void cgcm$preventSuspiciousRemove(Entity.RemovalReason reason, CallbackInfo ci) {
         if (!GunLibConfig.isRemoveInterceptionEnabled()) {

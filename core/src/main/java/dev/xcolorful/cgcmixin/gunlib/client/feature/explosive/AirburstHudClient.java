@@ -35,8 +35,6 @@ public final class AirburstHudClient implements IEventHandler {
     private AirburstHudClient() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -46,15 +44,11 @@ public final class AirburstHudClient implements IEventHandler {
         register.register(INSTANCE, EventType.RENDER_GUI_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":airburst_hud";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.RENDER_GUI_EVENT && event instanceof IRenderGuiEvent renderEvent) {
@@ -62,8 +56,6 @@ public final class AirburstHudClient implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void render(GuiGraphics graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;

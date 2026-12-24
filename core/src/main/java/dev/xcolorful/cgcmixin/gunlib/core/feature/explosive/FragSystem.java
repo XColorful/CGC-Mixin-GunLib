@@ -40,8 +40,6 @@ public final class FragSystem {
     private FragSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onExplosion(Vec3 hitPos, IGunProjectile iGunProjectile, Entity gunProjectile) {
         GunExplosiveData data = GunsmithLibExtensions.getGunExplosive(iGunProjectile, gunProjectile);
         GunExplosiveFragData fragData = data != null ? data.getFragData() : null;
@@ -57,8 +55,6 @@ public final class FragSystem {
      * @param explicitData               显式破片配置；为 null 时读取枪械配置的破片数据
      * @param triggersScriptModification 是否允许脚本 modify_property 修改 frag_count
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void createFragile(Entity gunProjectile, Vec3 center,
                                      @Nullable GunExplosiveFragData explicitData,
                                      boolean triggersScriptModification) {
@@ -76,8 +72,6 @@ public final class FragSystem {
         spawnFromData(gunProjectile, center, fragData, triggersScriptModification);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void spawnFromData(Entity gunProjectile, Vec3 hitPos,
                                       GunExplosiveFragData fragData,
                                       boolean triggersScriptModification) {
@@ -148,8 +142,6 @@ public final class FragSystem {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void spawnFragment(ServerLevel level, @Nullable LivingEntity shooter, Vec3 spawnPos,
                                       ResourceLocation launcherLocation, ResourceLocation displayLocation,
                                       ResourceLocation ammoLocation, Vec3 direction, float velocity) {
@@ -162,8 +154,6 @@ public final class FragSystem {
         level.addFreshEntity(frag);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec3 randomDirection(RandomSource rng) {
         double x = rng.nextGaussian();
         double y = rng.nextGaussian();
@@ -175,8 +165,6 @@ public final class FragSystem {
         return new Vec3(x / length, y / length, z / length);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec3 rot2fwd(double pitch, double yaw) {
         double cosPitch = Math.cos(pitch);
         return new Vec3(Math.sin(yaw) * cosPitch, Math.sin(pitch), Math.cos(yaw) * cosPitch);

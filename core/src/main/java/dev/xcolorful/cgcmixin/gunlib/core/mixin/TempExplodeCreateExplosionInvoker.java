@@ -19,8 +19,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(value = _TempExplode.class, remap = false)
 public interface TempExplodeCreateExplosionInvoker {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Invoker(value = "createExplosion", remap = false)
     static boolean cgcm$invokeCreateExplosion(Entity gunProjectile, Vec3 hitPos, _ExplosionData explosionData) {
         throw new AssertionError();

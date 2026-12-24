@@ -25,8 +25,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "dev.xcolorful.customgun.core.projectile.impact._TempExplode$ProjectileExplosion", remap = false)
 public abstract class TempExplodeProjectileExplosionMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "<init>", at = @At("TAIL"))
     private void cgcm$controlExplosionDamageSource(
             Level level, @Nullable Entity owner, Entity exploder, Vec3 hitPos,

@@ -28,8 +28,6 @@ public final class AAAParticleData {
         this.triggers = triggers;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable AAAParticleData fromJson(@Nullable JsonElement element, String path) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -44,8 +42,6 @@ public final class AAAParticleData {
         return new AAAParticleData(scale, parameters, triggers);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float[] parseFloatArray(JsonObject object, String key, String path) {
         if (!ExtensionJson.hasValue(object, key)) {
             return new float[0];
@@ -66,8 +62,6 @@ public final class AAAParticleData {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int[] parseIntArray(JsonObject object, String key, String path) {
         if (!ExtensionJson.hasValue(object, key)) {
             return new int[0];
@@ -92,20 +86,14 @@ public final class AAAParticleData {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getScale() {
         return this.scale;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float[] getParameters() {
         return this.parameters.clone();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int[] getTriggers() {
         return this.triggers.clone();
     }

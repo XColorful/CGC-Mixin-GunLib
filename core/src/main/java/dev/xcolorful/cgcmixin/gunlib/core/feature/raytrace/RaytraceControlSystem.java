@@ -20,8 +20,6 @@ public final class RaytraceControlSystem {
     private RaytraceControlSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Predicate<BlockState> makePredicate(IGunProjectile projectile, Entity gunProjectile,
                                                       Predicate<BlockState> fallback) {
         RaytraceControlData data = GunsmithLibExtensions.getRaytraceControl(projectile, gunProjectile);

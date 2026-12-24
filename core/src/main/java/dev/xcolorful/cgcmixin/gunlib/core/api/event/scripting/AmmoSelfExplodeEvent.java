@@ -37,8 +37,6 @@ public final class AmmoSelfExplodeEvent {
         private static final EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> _EVENT_DISPATCHER =
                 CustomGun.getEventPoster().getEventDispatcher(AmmoSelfExplodeEvent.Pre.class);
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public @NotNull EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> getEventDispatcher() {
             return _EVENT_DISPATCHER;
@@ -55,8 +53,6 @@ public final class AmmoSelfExplodeEvent {
         private static final EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> _EVENT_DISPATCHER =
                 CustomGun.getEventPoster().getEventDispatcher(AmmoSelfExplodeEvent.Post.class);
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public @NotNull EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> getEventDispatcher() {
             return _EVENT_DISPATCHER;

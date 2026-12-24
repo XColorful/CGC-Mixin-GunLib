@@ -38,8 +38,6 @@ import org.jetbrains.annotations.Nullable;
 @Mixin(GunProjectileRenderer.class)
 public abstract class GunProjectileRendererTracerMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "_renderTracer",
             at = @At(
@@ -84,8 +82,6 @@ public abstract class GunProjectileRendererTracerMixin {
         translateStack.translate(outX, outY, outZ);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasScope(LocalPlayer player) {
         ItemStack gunItem = player.getMainHandItem();
         @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);

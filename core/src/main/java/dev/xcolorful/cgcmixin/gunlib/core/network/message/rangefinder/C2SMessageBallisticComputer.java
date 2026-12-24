@@ -17,20 +17,14 @@ import java.util.function.Consumer;
 @PureAiGenerated(comments = {"复用 CGC IMessage 通道；消息 ID 1103（1102 已被 F13 空爆挡位选择占用）"})
 public record C2SMessageBallisticComputer() implements IMessage<C2SMessageBallisticComputer> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageBallisticComputer decode(FriendlyByteBuf buffer) {
         return new C2SMessageBallisticComputer();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.CLIENT_TO_SERVER) {

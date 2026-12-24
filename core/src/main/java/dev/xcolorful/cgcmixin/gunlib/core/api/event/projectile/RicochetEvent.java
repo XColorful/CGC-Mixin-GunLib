@@ -42,59 +42,41 @@ public final class RicochetEvent extends GunProjectileEvent {
         this.materialBouncinessOfHitTarget = initialMaterialBounciness;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @NotNull BlockHitResult getHitResult() {
         return this.blockHitResult;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @NotNull Vec3 getNormal() {
         return this.normal;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getMaterialBouncinessOfHitTarget() {
         return this.materialBouncinessOfHitTarget;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setMaterialBouncinessOfHitTarget(float materialBouncinessOfHitTarget) {
         this.materialBouncinessOfHitTarget = materialBouncinessOfHitTarget;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Entity getBulletEntity() {
         return this.getGunProjectile();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public CustomEventType getEventType() {
         return CustomEventType.CUSTOM_EVENT;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @Nullable CommandSourceStack createCommandSourceStack(@Nullable CommandSource source) {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getTextName() {
         return "RicochetEvent";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Component getDisplayName() {
         return Component.literal(this.getTextName());
@@ -103,8 +85,6 @@ public final class RicochetEvent extends GunProjectileEvent {
     private static final EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> _EVENT_DISPATCHER =
             CustomGun.getEventPoster().getEventDispatcher(RicochetEvent.class);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @NotNull EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> getEventDispatcher() {
         return _EVENT_DISPATCHER;

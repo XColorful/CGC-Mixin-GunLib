@@ -32,8 +32,6 @@ public abstract class ResourcePojoMixin implements GunsmithLibExtensionHolder {
     @Unique
     private @Nullable GunsmithLibSharedDataExtension cgcm$gunsmithLibExtension;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "readCustomKey", at = @At("HEAD"), cancellable = true, remap = false)
     private void cgcm$readGunsmithLibExtension(JsonReader reader, String key, CallbackInfoReturnable<Boolean> cir) throws IOException {
         if (!GunsmithLibExtensions.EXTENSION_KEY.equals(key)) {
@@ -49,8 +47,6 @@ public abstract class ResourcePojoMixin implements GunsmithLibExtensionHolder {
         cir.cancel();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "writeCustomValue", at = @At("TAIL"), remap = false)
     private void cgcm$writeGunsmithLibExtension(JsonWriter writer, CallbackInfo ci) {
         GunsmithLibSharedDataExtension extension = this.cgcm$gunsmithLibExtension;
@@ -65,15 +61,11 @@ public abstract class ResourcePojoMixin implements GunsmithLibExtensionHolder {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @Nullable GunsmithLibSharedDataExtension getGunsmithLibExtension() {
         return this.cgcm$gunsmithLibExtension;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void setGunsmithLibExtension(@Nullable GunsmithLibSharedDataExtension extension) {
         this.cgcm$gunsmithLibExtension = extension;

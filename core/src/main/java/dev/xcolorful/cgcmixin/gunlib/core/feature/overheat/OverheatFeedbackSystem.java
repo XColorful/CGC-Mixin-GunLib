@@ -30,8 +30,6 @@ public final class OverheatFeedbackSystem {
     private OverheatFeedbackSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isEnabled(GunInfo gunInfo) {
         return gunInfo != null && GunsmithLibExtensions.enableOverheatFeedback(gunInfo.index().getGunData());
     }
@@ -39,8 +37,6 @@ public final class OverheatFeedbackSystem {
     /**
      * 若该枪械开启过热视听反馈且当前在服务端，则播放冷却音效
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void tryPlayCooldownSound(@Nullable LivingEntity shooter, ItemStack gun) {
         if (shooter == null || shooter.level().isClientSide()) {
             return;
@@ -55,8 +51,6 @@ public final class OverheatFeedbackSystem {
     /**
      * 在服务端为指定实体播放 {@code SoundEvents.FIRE_EXTINGUISH}（音量 1、音调 0.8）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void playCooldownSound(LivingEntity shooter) {
         if (shooter.level().isClientSide()) {
             return;

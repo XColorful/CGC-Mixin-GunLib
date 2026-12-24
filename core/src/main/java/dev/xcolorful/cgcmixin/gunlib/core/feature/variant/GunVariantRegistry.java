@@ -39,20 +39,14 @@ public final class GunVariantRegistry {
     private GunVariantRegistry() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<ResourceLocation, GunAmmoVariantSet> all() {
         return Collections.unmodifiableMap(byGunLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunAmmoVariantSet getByGunLocation(@Nullable ResourceLocation gunLocation) {
         return gunLocation == null ? null : byGunLocation.get(gunLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isEnabledFor(ItemStack gun) {
         Map<ResourceLocation, GunAmmoVariantSet> current = byGunLocation;
         return Gunsmith.getGunInfo(gun)
@@ -64,8 +58,6 @@ public final class GunVariantRegistry {
     /**
      * 用完整的变体集合重新生成「枪械 ID -> 生效集合」映射（对应上游 mergeByGunLocation）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void mergeByGunLocation(Collection<GunAmmoVariantSet> data) {
         Map<ResourceLocation, List<GunAmmoVariantSet>> unmergedByGunLocationPass0 = new HashMap<>();
         for (GunAmmoVariantSet entry : data) {
@@ -153,8 +145,6 @@ public final class GunVariantRegistry {
      * <p>
      * 对应上游 {@code injectGunDisplayInstanceRedirectingDataToClient} 构造的映射。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<ResourceLocation, List<ResourceLocation>> buildDisplayRedirectionMap() {
         Map<ResourceLocation, List<ResourceLocation>> result = new LinkedHashMap<>();
         byGunLocation.forEach((gunLocation, set) -> {

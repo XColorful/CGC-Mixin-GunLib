@@ -25,20 +25,14 @@ public final class EnergyWeaponV2System {
     private EnergyWeaponV2System() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isEnergyWeapon(ItemStack stack) {
         return dataOf(stack) != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isEnergyWeapon(@Nullable GunInfo gun) {
         return gun != null && dataOf(gun) != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable EnergyWeaponV2Data dataOf(@Nullable ItemStack stack) {
         if (stack == null || stack.isEmpty()) {
             return null;
@@ -46,8 +40,6 @@ public final class EnergyWeaponV2System {
         return Gunsmith.getGunInfo(stack).map(EnergyWeaponV2System::dataOf).orElse(null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable EnergyWeaponV2Data dataOf(@Nullable GunInfo gun) {
         if (gun == null) {
             return null;
@@ -58,8 +50,6 @@ public final class EnergyWeaponV2System {
     /**
      * 为带 {@code battery_v2} 配置的枪械创建 NBT 能量存储；无配置时返回 {@code null}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable EnergyWeaponV2Storage createStorage(@Nullable ItemStack stack) {
         if (stack == null || stack.isEmpty()) {
             return null;

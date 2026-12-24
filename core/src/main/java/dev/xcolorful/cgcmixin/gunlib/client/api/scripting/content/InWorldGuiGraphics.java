@@ -39,8 +39,6 @@ public interface InWorldGuiGraphics extends GuiGraphicsAPI {
      *
      * @return 锚点当前是否可见
      */
-    @NeedHumanReview
-    @PureAiGenerated
     boolean visible();
 
     /**
@@ -50,7 +48,5 @@ public interface InWorldGuiGraphics extends GuiGraphicsAPI {
      *
      * @return 锚点到相机的距离
      */
-    @NeedHumanReview
-    @PureAiGenerated
     double distance();
 }

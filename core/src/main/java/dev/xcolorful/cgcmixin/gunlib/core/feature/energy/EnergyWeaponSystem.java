@@ -54,8 +54,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
     private EnergyWeaponSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(INSTANCE, ShooterReloadEvent.class);
@@ -64,15 +62,11 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         register.register(TICK_HANDLER, EventType.SERVER_PLAYER_TICK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":energy_weapon";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof ShooterReloadFeedEvent feedEvent) {
@@ -93,15 +87,11 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         private TickHandler() {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public String getEventHandlerName() {
             return CgcmGunLib.MOD_ID + ":energy_weapon_tick";
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void handleEvent(EventType eventType, IEvent event) {
             if (eventType == EventType.SERVER_PLAYER_TICK_EVENT && event instanceof IServerPlayerTickEvent tickEvent) {
@@ -112,14 +102,10 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isEnergyWeapon(ItemStack stack) {
         return dataOf(stack) != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isEnergyWeapon(@Nullable GunInfo gun) {
         return gun != null && dataOf(gun) != null;
     }
@@ -127,8 +113,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
     /**
      * 读取枪械的旧版电池数据；存在 {@code battery_v2} 时返回 {@code null}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable EnergyWeaponData dataOf(@Nullable ItemStack stack) {
         if (stack == null || stack.isEmpty()) {
             return null;
@@ -137,8 +121,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         return gun != null ? dataOf(gun) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable EnergyWeaponData dataOf(@Nullable GunInfo gun) {
         if (gun == null) {
             return null;
@@ -150,8 +132,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         return extension.getBatteryData();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean canEnergyWeaponReload(EnergyWeaponData data, IGun gun, ItemStack stack) {
         return data.needsReloadOnFullHeat() && gun.hasOverheatLock(stack);
     }
@@ -159,8 +139,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
     /**
      * {@code needs_reload_on_full_heat} 枪械过热锁定期间是否阻止 CGC 自动降温解锁（由 DefaultGunStateMixin 调用）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean shouldHoldOverheatLock(ItemStack stack, @Nullable IGun gun) {
         if (gun == null) {
             return false;
@@ -169,8 +147,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         return data != null && data.needsReloadOnFullHeat() && gun.hasOverheatLock(stack);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onReload(ShooterReloadEvent event) {
         if (!isServer(event.getLogicalSide())) {
             return;
@@ -196,8 +172,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onReloadFinished(ShooterReloadEvent event) {
         if (!isServer(event.getLogicalSide())) {
             return;
@@ -227,8 +201,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void tickPlayer(Player player) {
         if (player == null || player.level().isClientSide) {
             return;
@@ -279,8 +251,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void setDummyAmmo(IGun gun, ItemStack stack, int amount) {
         if (amount <= 0) {
             NBTUtils.removeKey(stack, GunProperty.DUMMY_AMMO.getTagName());
@@ -289,8 +259,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         gun.setDummyAmmoCount(stack, amount);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void removeDummyKeyIfEmpty(ItemStack stack) {
         if (stack.hasTag() && stack.getTag().contains(GunProperty.DUMMY_AMMO.getTagName())
                 && stack.getTag().getInt(GunProperty.DUMMY_AMMO.getTagName()) <= 0) {
@@ -298,24 +266,18 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void syncInventory(Player player) {
         if (player instanceof ServerPlayer serverPlayer) {
             serverPlayer.inventoryMenu.broadcastChanges();
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isServer(@Nullable McLogicalSide side) {
         return side == null || side.isServer();
     }
 
     // --------Forge Energy 能力使用的数据换算 --------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getEnergyStored(ItemStack stack) {
         GunInfo gun = Gunsmith.getGunInfo(stack).orElse(null);
         EnergyWeaponData data = dataOf(gun);
@@ -333,8 +295,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         return (int) Math.max(0L, Math.min(Integer.MAX_VALUE, total));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getMaxEnergyStored(ItemStack stack) {
         GunInfo gun = Gunsmith.getGunInfo(stack).orElse(null);
         EnergyWeaponData data = dataOf(gun);
@@ -345,8 +305,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         return (int) Math.max(0L, Math.min(Integer.MAX_VALUE, total));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int receiveEnergy(ItemStack stack, int maxReceive, boolean simulate) {
         if (maxReceive <= 0) {
             return 0;
@@ -372,8 +330,6 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         return (int) Math.min(Integer.MAX_VALUE, received);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setEnergyStored(GunInfo gun, EnergyWeaponData data, int value) {
         ItemStack stack = gun.gunItem();
         int clamped = Math.max(0, value);

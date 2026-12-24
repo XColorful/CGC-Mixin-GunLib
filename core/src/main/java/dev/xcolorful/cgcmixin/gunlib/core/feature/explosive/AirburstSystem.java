@@ -38,36 +38,26 @@ public final class AirburstSystem {
     private AirburstSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Component msgTooClose(double distance) {
         return Component
                 .translatable(MSG_TOO_CLOSE_KEY, String.format(Locale.ROOT, "%.1f", distance))
                 .withStyle(ChatFormatting.RED);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getSelectedDistanceIndex(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         return tag != null ? tag.getInt(NBT_AIRBURST_INDEX) : 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setSelectedDistanceIndex(ItemStack stack, int value) {
         stack.getOrCreateTag().putInt(NBT_AIRBURST_INDEX, value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Double getSelectedDistance(GunInfo gun) {
         GunExplosiveData data = GunExplosiveData.fromGun(gun).orElse(null);
         return getSelectedDistance(data, gun.gunItem());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Double getSelectedDistance(@Nullable GunExplosiveData data, @Nullable ItemStack stack) {
         if (data == null || stack == null) {
             return null;
@@ -84,43 +74,31 @@ public final class AirburstSystem {
         return distances[index];
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double[] getAirburstDistances(GunInfo gun) {
         GunExplosiveData data = GunExplosiveData.fromGun(gun).orElse(null);
         return data != null ? data.getAirburstDistances() : new double[0];
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getAirburstDistanceCount(GunInfo gun) {
         GunExplosiveData data = GunExplosiveData.fromGun(gun).orElse(null);
         return data != null ? data.getAirburstDistanceCount() : 0;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Double getAirburstRangefinderMaxDistance(GunInfo gun) {
         GunExplosiveData data = GunExplosiveData.fromGun(gun).orElse(null);
         return data != null ? data.getAirburstRangefinderMaxDistance() : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isAirburstRangefinderSupported(GunInfo gun) {
         Double maxDistance = getAirburstRangefinderMaxDistance(gun);
         return maxDistance != null && maxDistance > 0.0D;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getAirburstRangefinderStoredDistance(ItemStack stack) {
         GunExplosiveData data = GunExplosiveData.fromGun(stack).orElse(null);
         return getAirburstRangefinderStoredDistance(data, stack);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double getAirburstRangefinderStoredDistance(@Nullable GunExplosiveData data, ItemStack stack) {
         if (data == null) {
             return 0.0D;
@@ -133,14 +111,10 @@ public final class AirburstSystem {
         return tag != null ? tag.getDouble(NBT_STORED_DISTANCE) : 0.0D;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setAirburstRangefinderStoredDistance(ItemStack stack, double value) {
         stack.getOrCreateTag().putDouble(NBT_STORED_DISTANCE, value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean clearAirburstRangefinderStoredDistance(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         if (tag == null || !tag.contains(NBT_STORED_DISTANCE)) {
@@ -150,8 +124,6 @@ public final class AirburstSystem {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getAirburstDistanceDistribution(GunInfo gun) {
         return GunExplosiveData.fromGun(gun)
                 .map(GunExplosiveData::getAirburstDistancesDistribution)
@@ -161,8 +133,6 @@ public final class AirburstSystem {
     /**
      * 服务端选中挡位自增并回绕（对应上游 onSelectAirburstIndex）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void cycleSelectedDistanceIndex(ServerPlayer player) {
         ItemStack gunItem = player.getMainHandItem();
         GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);

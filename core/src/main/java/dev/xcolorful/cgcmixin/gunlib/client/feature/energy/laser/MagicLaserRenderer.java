@@ -38,8 +38,6 @@ public class MagicLaserRenderer extends EntityRenderer<MagicLaser> {
         super(context);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void render(MagicLaser entity, float entityYaw, float partialTicks,
                        PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
@@ -73,8 +71,6 @@ public class MagicLaserRenderer extends EntityRenderer<MagicLaser> {
         poseStack.popPose();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void line(VertexConsumer consumer, Matrix4f pose, Matrix3f normal,
                              float x1, float y1, float z1, float x2, float y2, float z2,
                              int alpha, float nx, float ny, float nz) {
@@ -82,8 +78,6 @@ public class MagicLaserRenderer extends EntityRenderer<MagicLaser> {
         consumer.vertex(pose, x2, y2, z2).color(RED, GREEN, BLUE, alpha).normal(normal, nx, ny, nz).endVertex();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ResourceLocation getTextureLocation(MagicLaser entity) {
         return InventoryMenu.BLOCK_ATLAS;

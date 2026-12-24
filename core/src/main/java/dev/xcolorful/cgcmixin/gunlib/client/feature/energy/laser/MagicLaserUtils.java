@@ -40,8 +40,6 @@ public final class MagicLaserUtils {
     private MagicLaserUtils() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<MagicLaser> getInstance() {
         var localLevel = MC.level;
         if (localLevel == null) {
@@ -52,8 +50,6 @@ public final class MagicLaserUtils {
         return Optional.ofNullable(theChosenOne);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<LaserInstance> clip(LaserType type, Entity shooter, Vec3 pos, Vec3 direction, double range) {
         if (shooter == null || direction.lengthSqr() <= 1.0E-8D) {
             return Optional.empty();
@@ -62,8 +58,6 @@ public final class MagicLaserUtils {
         return Optional.of(new LaserInstance(type, result.asHitResult().getLocation(), result.getLength(), pos, shooter));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void render(LaserInstance instance, Vec3 cameraPosition, float partial, PoseStack pose) {
         MagicLaser marker = getInstance().orElse(null);
         if (marker == null) {
@@ -82,8 +76,6 @@ public final class MagicLaserUtils {
         marker.endRendering();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void stickLaserToMuzzle(LaserInstance instance, float partialTicks, PoseStack poseStack) {
         Entity shooter = instance.getShooter().orElse(null);
         if (shooter instanceof LivingEntity living) {

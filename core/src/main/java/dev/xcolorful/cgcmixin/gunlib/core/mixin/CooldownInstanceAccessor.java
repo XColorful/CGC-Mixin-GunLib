@@ -13,13 +13,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(targets = "net.minecraft.world.item.ItemCooldowns$CooldownInstance")
 public interface CooldownInstanceAccessor {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Accessor("startTime")
     int cgcm$getStartTime();
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Accessor("endTime")
     int cgcm$getEndTime();
 }

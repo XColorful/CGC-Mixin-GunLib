@@ -35,39 +35,29 @@ public class SimpleCustomInstrumentDirectionalBlock extends DirectionalBlock imp
         this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.UP));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(FACING);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     @SuppressWarnings("deprecation")
     public BlockState rotate(BlockState state, Rotation rot) {
         return state.setValue(FACING, rot.rotate(state.getValue(FACING)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     @SuppressWarnings("deprecation")
     public BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return this.defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Optional<Holder<SoundEvent>> getNoteBlockSound(Level level, BlockPos noteBlockPos, BlockState noteBlock) {
         return Optional.ofNullable(this.instrument.get());

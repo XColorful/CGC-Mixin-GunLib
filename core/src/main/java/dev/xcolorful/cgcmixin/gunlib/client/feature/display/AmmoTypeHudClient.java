@@ -64,8 +64,6 @@ public final class AmmoTypeHudClient implements IEventHandler {
     private AmmoTypeHudClient() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -75,15 +73,11 @@ public final class AmmoTypeHudClient implements IEventHandler {
         register.register(INSTANCE, EventType.RENDER_GUI_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":ammo_type_hud";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.RENDER_GUI_EVENT && event instanceof IRenderGuiEvent renderEvent) {
@@ -94,8 +88,6 @@ public final class AmmoTypeHudClient implements IEventHandler {
     /**
      * 在 CGC 枪械 HUD 消息后追加弹药类型名称，并记录消息用于图标显示判定
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Component decorateMessage(ItemStack gunItem, Component original) {
         String rawName = getAmmoName(gunItem);
         if (rawName == null || rawName.isEmpty()) {
@@ -122,8 +114,6 @@ public final class AmmoTypeHudClient implements IEventHandler {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String getAmmoName(ItemStack gunItem) {
         AmmoIndex ammoIndex = getAmmoIndex(gunItem);
         if (ammoIndex == null || ammoIndex.getNameLang() == null) {
@@ -132,8 +122,6 @@ public final class AmmoTypeHudClient implements IEventHandler {
         return I18n.get(ammoIndex.getNameLang());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ResourceLocation getSlotTexture(ItemStack gunItem) {
         AmmoIndex ammoIndex = getAmmoIndex(gunItem);
         if (ammoIndex == null) {
@@ -171,8 +159,6 @@ public final class AmmoTypeHudClient implements IEventHandler {
         return gun == null ? null : gun.index().getGunData().getAmmoLocation();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void render(IRenderGuiEvent event) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;

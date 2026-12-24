@@ -15,8 +15,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(GuiGraphics.class)
 public interface GuiGraphicsAccessor {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Invoker("innerBlit")
     void invokeInnerBlit(ResourceLocation pAtlasLocation, int pX1, int pX2, int pY1, int pY2,
                          int pBlitOffset, float pMinU, float pMaxU, float pMinV, float pMaxV);

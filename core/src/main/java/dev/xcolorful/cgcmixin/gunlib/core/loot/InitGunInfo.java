@@ -36,32 +36,22 @@ public class InitGunInfo extends LootItemConditionalFunction {
         this.ammo = ammoCount;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LootItemConditionalFunction.Builder<?> initGunInfo(ResourceLocation gunLocation) {
         return initGunInfo(gunLocation, ConstantValue.exactly(0));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LootItemConditionalFunction.Builder<?> initGunInfo(ResourceLocation gunLocation, NumberProvider ammo) {
         return simpleBuilder(conditions -> new InitGunInfo(conditions, gunLocation, ammo));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getGunLocation() {
         return this.gunLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public NumberProvider getInitialAmmoCount() {
         return this.ammo;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ItemStack run(ItemStack stack, LootContext context) {
         if (IGunGetter.fromItemStack(stack) != null) {
@@ -83,8 +73,6 @@ public class InitGunInfo extends LootItemConditionalFunction {
         return stack;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public LootItemFunctionType getType() {
         return GunLootFunctions.INIT_GUN_INFO.get();
@@ -93,8 +81,6 @@ public class InitGunInfo extends LootItemConditionalFunction {
     @NeedHumanReview
     @PureAiGenerated
     public static class Serializer extends LootItemConditionalFunction.Serializer<InitGunInfo> {
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void serialize(JsonObject json, InitGunInfo instance, JsonSerializationContext serializationContext) {
             super.serialize(json, instance, serializationContext);
@@ -102,8 +88,6 @@ public class InitGunInfo extends LootItemConditionalFunction {
             json.add("ammo", serializationContext.serialize(instance.ammo));
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public InitGunInfo deserialize(JsonObject json, JsonDeserializationContext deserializationContext, LootItemCondition[] conditions) {
             String gunLocationStr = GsonHelper.getAsString(json, "gun_id");

@@ -33,8 +33,6 @@ public final class AirburstSelectClientSystem implements ICustomEventHandler {
     private AirburstSelectClientSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -43,15 +41,11 @@ public final class AirburstSelectClientSystem implements ICustomEventHandler {
         CustomGun.getEventRegister().register(INSTANCE, ShooterSwitchFireModeEvent.class);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":airburst_select_client";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof ShooterSwitchFireModeEvent switchEvent && switchEvent.getLogicalSide().isClient()) {
@@ -59,8 +53,6 @@ public final class AirburstSelectClientSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onClientSwitchFireMode(ShooterSwitchFireModeEvent event) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || player.isSpectator()) {

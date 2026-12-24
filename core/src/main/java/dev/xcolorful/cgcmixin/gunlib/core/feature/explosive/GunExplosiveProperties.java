@@ -50,14 +50,10 @@ public final class GunExplosiveProperties {
     /**
      * 替换脚本属性修改回调；传入 null 恢复恒等实现
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setModifier(@Nullable Modifier newModifier) {
         modifier = newModifier != null ? newModifier : (bullet, shooter, property, base) -> base;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double resolve(@Nullable Entity bullet, @Nullable LivingEntity shooter, String property, double base) {
         Modifier current = modifier;
         return current != null ? current.modify(bullet, shooter, property, base) : base;

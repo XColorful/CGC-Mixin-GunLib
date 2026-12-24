@@ -11,11 +11,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 @SuppressWarnings("unused")
 public interface ServerShootStates extends ShooterStates {
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean shoot_needs_ammo();
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean shoot_consumes_ammo();
 }

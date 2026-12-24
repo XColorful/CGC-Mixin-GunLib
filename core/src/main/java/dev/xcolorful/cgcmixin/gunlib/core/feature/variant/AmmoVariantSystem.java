@@ -68,8 +68,6 @@ public final class AmmoVariantSystem {
 
     // --------部位查询与保存--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunAmmoVariantSet.Part> getCurrentPart(ItemStack gun) {
         CompoundTag tag = gun.getTag();
         if (tag != null && tag.contains(PDK_SELECTED_PART)) {
@@ -93,31 +91,23 @@ public final class AmmoVariantSystem {
                 .or(() -> getDefaultPart(gunInfo));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunAmmoVariantSet.Part> getDefaultPart(GunInfo gun) {
         return GunAmmoVariantSet.of(gun)
                 .filter(set -> !set.parts().isEmpty())
                 .map(set -> set.parts().get(0));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setCurrentPart(ItemStack gun, GunAmmoVariantSet.Part part) {
         gun.getOrCreateTag().putString(PDK_SELECTED_PART, part.name());
     }
 
     // --------切换部位--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void handleSwitchNextPart(ServerPlayer player) {
         Gunsmith.getGunInfo(player.getMainHandItem())
                 .ifPresent(gun -> switchToNextPart(gun, player));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void switchToNextPart(GunInfo gunBefore, @Nullable LivingEntity user) {
         Objects.requireNonNull(gunBefore);
         ItemStack gunItem = gunBefore.gunItem();
@@ -172,8 +162,6 @@ public final class AmmoVariantSystem {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable GunAmmoVariantSet.Part nextPart(GunAmmoVariantSet set,
                                                              GunAmmoVariantSet.Part current) {
         List<GunAmmoVariantSet.Part> parts = set.parts();
@@ -184,8 +172,6 @@ public final class AmmoVariantSystem {
         return parts.get(Math.floorMod(currentIndex + 1, parts.size()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static FireModeType getDefaultFireMode(GunAmmoVariantSet.Part part) {
         List<GunAmmoVariantSet.Variant> variants = part.variants();
         if (variants.isEmpty()) {
@@ -202,8 +188,6 @@ public final class AmmoVariantSystem {
         return index.getGunData().getFireModeTypes().stream().findFirst().orElse(FireModeType.DEFAULT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static AmmoVariantStorage storeAndUpdateAmmoVariantData(GunInfo gun,
                                                                       GunAmmoVariantSet.Part currentPart) {
         int currentVariantIndex = Math.max(0,
@@ -219,8 +203,6 @@ public final class AmmoVariantSystem {
         return newStorage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void restoreGunStateFromStorage(GunInfo gun,
                                                    @Nullable AmmoVariantStorage.OfSinglePart partData) {
         gun.setTotalAmmo(partData == null ? 0 : partData.storedAmmo());
@@ -228,8 +210,6 @@ public final class AmmoVariantSystem {
 
     // --------切换弹种 / 模式变体--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<ResourceLocation> getAvailableVariants(ItemStack gunItem) {
         GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);
         if (gun == null) {
@@ -248,15 +228,11 @@ public final class AmmoVariantSystem {
         return Collections.unmodifiableList(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void handleSelectVariant(ServerPlayer player, int index) {
         Gunsmith.getGunInfo(player.getMainHandItem())
                 .ifPresent(gun -> switchToVariant(gun, index, player));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void switchToVariant(GunInfo gunBefore, int index, @Nullable LivingEntity user) {
         Objects.requireNonNull(gunBefore);
         ItemStack gunItem = gunBefore.gunItem();
@@ -300,8 +276,6 @@ public final class AmmoVariantSystem {
 
     // --------开火模式变体替换--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onFireModeSelect(ItemStack gunItem, IGun gunInterface, @Nullable LivingEntity user) {
         if (user != null && user.level().isClientSide()) {
             return;
@@ -320,8 +294,6 @@ public final class AmmoVariantSystem {
         refreshVariant(gun, user);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void refreshVariant(GunInfo gunBefore, @Nullable LivingEntity user) {
         GunAmmoVariantSet.Part curPart = getCurrentPart(gunBefore.gunItem()).orElse(null);
         if (curPart == null || curPart.variants().isEmpty()) {
@@ -335,8 +307,6 @@ public final class AmmoVariantSystem {
 
     // --------修改枪械 ID--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean setGunLocation(GunInfo gunBefore, ResourceLocation targetGunLocation,
                                    @Nullable LivingEntity user, ChangeGunLocationOption... options) {
         Objects.requireNonNull(gunBefore);
@@ -388,8 +358,6 @@ public final class AmmoVariantSystem {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void interruptReload(LivingEntity user) {
         ILivingShooter shooter = ILivingShooterGetter.cgc$fromLivingEntity(user);
         shooter.cgc$cancelReload();
@@ -402,8 +370,6 @@ public final class AmmoVariantSystem {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void dropAllAmmoIncludingBarrel(GunInfo gunBefore, Player player) {
         ItemStack stack = gunBefore.gunItem();
         if (gunBefore.iGun().hasBarrelAmmo(stack)) {
@@ -417,8 +383,6 @@ public final class AmmoVariantSystem {
 
     // --------客户端轮盘辅助：背包弹药查询--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void handleAmmoQuery(ServerPlayer player, ResourceLocation gunLocation, int slot) {
         if (gunLocation == null || slot < 0) {
             return;
@@ -434,8 +398,6 @@ public final class AmmoVariantSystem {
     /**
      * 扫描玩家当前背包可用的匹配弹药数；无限供弹或达到显示上限时返回 {@link Integer#MAX_VALUE}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int scanBackpackAmmo(Player player, GunInfo gun) {
         ILivingShooter shooter = ILivingShooterGetter.cgc$fromLivingEntity(player);
         if (shooter.cgc$hasInfiniteAmmoFeed()) {
@@ -451,8 +413,6 @@ public final class AmmoVariantSystem {
 
     // --------渲染连续性判定--------
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasVariantConnection(ItemStack a, ItemStack b) {
         GunInfo gunA = Gunsmith.getGunInfo(a).orElse(null);
         GunInfo gunB = Gunsmith.getGunInfo(b).orElse(null);
@@ -468,8 +428,6 @@ public final class AmmoVariantSystem {
      * 复刻 CGC {@code IAnimationItem#switchItemNeedReset} 的默认实现；
      * 用于 {@code GunItemMixin} 在变体同集合时跳过重置、其余情况保持原逻辑
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean defaultSwitchItemNeedReset(ItemStack oldItem, ItemStack newItem) {
         if (oldItem.isEmpty() || newItem.isEmpty()) {
             return oldItem.isEmpty() != newItem.isEmpty();

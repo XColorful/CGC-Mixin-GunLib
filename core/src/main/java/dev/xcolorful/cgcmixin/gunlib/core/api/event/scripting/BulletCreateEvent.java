@@ -38,60 +38,42 @@ public final class BulletCreateEvent extends CustomEvent {
         this.gun = gun;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean isCancelable() {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @NotNull Projectile getBullet() {
         return this.bullet;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @NotNull LivingEntity getShooter() {
         return this.shooter;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @NotNull GunInfo getGunInfo() {
         return this.gun;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @NotNull ItemStack getGun() {
         return this.gun.gunItem();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public CustomEventType getEventType() {
         return CustomEventType.CUSTOM_EVENT;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @Nullable CommandSourceStack createCommandSourceStack(@Nullable CommandSource source) {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getTextName() {
         return "BulletCreateEvent";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Component getDisplayName() {
         return Component.literal(this.getTextName());
@@ -100,8 +82,6 @@ public final class BulletCreateEvent extends CustomEvent {
     private static final EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> _EVENT_DISPATCHER =
             CustomGun.getEventPoster().getEventDispatcher(BulletCreateEvent.class);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @NotNull EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> getEventDispatcher() {
         return _EVENT_DISPATCHER;

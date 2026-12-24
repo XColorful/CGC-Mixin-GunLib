@@ -15,8 +15,6 @@ public final class _S2CMessageSyncVariantSets {
     private _S2CMessageSyncVariantSets() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onReceive(S2CMessageSyncVariantSets message) {
         GunVariantClientSystem.onVariantSetsSync(message.rawSets(), message.redirections());
     }

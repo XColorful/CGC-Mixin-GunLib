@@ -23,8 +23,6 @@ public record AmmoInfo(
         AmmoIndexInstance index
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<AmmoInfo> of(ItemStack ammo) {
         return Gunsmith.getAmmoInfo(ammo);
     }

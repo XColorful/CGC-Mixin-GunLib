@@ -41,8 +41,6 @@ public final class RaytraceControlData {
         this.obstructMatchers = compile(obstructs);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable RaytraceControlData fromJson(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -56,14 +54,10 @@ public final class RaytraceControlData {
         return new RaytraceControlData(ignores, obstructs);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<String> getIgnoreList() {
         return List.of(this.ignores);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<String> getObstructList() {
         return List.of(this.obstructs);
     }
@@ -71,8 +65,6 @@ public final class RaytraceControlData {
     /**
      * 按 obstructs > ignores > CGC 默认过滤 的顺序判定方块是否应被射线忽略
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean shouldIgnore(BlockState state, Predicate<BlockState> fallback) {
         for (Matcher matcher : this.obstructMatchers) {
             if (matcher.matches(state)) {

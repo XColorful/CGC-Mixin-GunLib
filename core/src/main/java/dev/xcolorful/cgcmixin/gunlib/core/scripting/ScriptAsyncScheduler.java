@@ -44,8 +44,6 @@ public final class ScriptAsyncScheduler {
     private ScriptAsyncScheduler() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerServer() {
         if (serverRegistered) {
             return;
@@ -55,8 +53,6 @@ public final class ScriptAsyncScheduler {
         register.register(SERVER_HANDLER, EventType.SERVER_TICK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerClient() {
         if (clientRegistered) {
             return;
@@ -66,8 +62,6 @@ public final class ScriptAsyncScheduler {
         register.register(CLIENT_HANDLER, EventType.CLIENT_TICK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void scheduleDelayed(AbstractCommonScriptingExtension host, String gunLocation,
                                        LuaValue callback, int delayTicks, Object... params) {
         LuaFunction function = ScriptLuaUtil.checkFunction(callback);
@@ -79,8 +73,6 @@ public final class ScriptAsyncScheduler {
         addTask(host.gunsmithlib$isClientSide(), task);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void scheduleCycled(AbstractCommonScriptingExtension host, String gunLocation,
                                       LuaValue callback, int period, int count, Object... params) {
         LuaFunction function = ScriptLuaUtil.checkFunction(callback);

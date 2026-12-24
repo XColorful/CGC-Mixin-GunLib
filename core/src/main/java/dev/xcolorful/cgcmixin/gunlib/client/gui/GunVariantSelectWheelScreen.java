@@ -66,8 +66,6 @@ public class GunVariantSelectWheelScreen extends Screen {
         fetchBackpackAmmoCounts();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void initNamesAndIcons() {
         LocalPlayer player = Minecraft.getInstance().player;
         for (var gunLocation : this.gunLocations) {
@@ -101,8 +99,6 @@ public class GunVariantSelectWheelScreen extends Screen {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int scanLocalAmmoCount(@Nullable LocalPlayer player, GunInfo gun) {
         if (player == null) {
             return 0;
@@ -120,8 +116,6 @@ public class GunVariantSelectWheelScreen extends Screen {
         return count >= AmmoVariantSystem.MAX_DISPLAYED_AMMO_SCANNED ? Integer.MAX_VALUE : count;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void fetchBackpackAmmoCounts() {
         for (int i = 0; i < this.gunLocations.size(); i++) {
             if (!this.itemIcons.get(i).isEmpty()) {
@@ -130,16 +124,12 @@ public class GunVariantSelectWheelScreen extends Screen {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void receiveBackpackAmmoCount(int slot, int count) {
         if (slot >= 0 && slot < this.backpackAmmoCounts.size()) {
             this.backpackAmmoCounts.set(slot, count);
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isMouseOverSlot(
             double mouseX, double mouseY, double centerX, double centerY,
             double innerR, double outerR, double startAngle, double endAngle) {
@@ -164,8 +154,6 @@ public class GunVariantSelectWheelScreen extends Screen {
                 : (angle >= startAngle && angle <= endAngle);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
@@ -240,8 +228,6 @@ public class GunVariantSelectWheelScreen extends Screen {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void drawSector(PoseStack pose, int centerX, int centerY,
                                    double innerR, double outerR,
                                    double startRad, double endRad,
@@ -272,8 +258,6 @@ public class GunVariantSelectWheelScreen extends Screen {
         RenderSystem.disableBlend();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean keyReleased(int keyCode, int scanCode, int modifiers) {
         if (SwitchPartOrAmmoTypeKey.matchesKey(keyCode, scanCode)) {
@@ -283,8 +267,6 @@ public class GunVariantSelectWheelScreen extends Screen {
         return super.keyReleased(keyCode, scanCode, modifiers);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (SwitchPartOrAmmoTypeKey.matchesMouse(button)) {
@@ -294,8 +276,6 @@ public class GunVariantSelectWheelScreen extends Screen {
         return super.mouseReleased(mouseX, mouseY, button);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void switchVariant() {
         if (this.selectedIndex >= 0) {
             SendUtils.sendMessageToServer(new C2SMessageSelectVariant(this.selectedIndex));
@@ -303,8 +283,6 @@ public class GunVariantSelectWheelScreen extends Screen {
         onClose();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean isPauseScreen() {
         return false;

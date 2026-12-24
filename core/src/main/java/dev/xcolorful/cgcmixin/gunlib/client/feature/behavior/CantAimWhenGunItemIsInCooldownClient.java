@@ -39,8 +39,6 @@ public final class CantAimWhenGunItemIsInCooldownClient implements ICustomEventH
     private CantAimWhenGunItemIsInCooldownClient() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -51,15 +49,11 @@ public final class CantAimWhenGunItemIsInCooldownClient implements ICustomEventH
         register.register(TICK_HANDLER, EventType.CLIENT_PLAYER_TICK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":cant_aim_when_gun_item_is_in_cooldown";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof ShooterSwitchAimEvent aimEvent && aimEvent.getLogicalSide().isClient()) {
@@ -67,8 +61,6 @@ public final class CantAimWhenGunItemIsInCooldownClient implements ICustomEventH
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void cancelAimingIfCoolingDown() {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || player.isSpectator()) {
@@ -82,8 +74,6 @@ public final class CantAimWhenGunItemIsInCooldownClient implements ICustomEventH
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onAimSwitch(ShooterSwitchAimEvent event) {
         if (!event.getIsAiming()) {
             return;
@@ -104,15 +94,11 @@ public final class CantAimWhenGunItemIsInCooldownClient implements ICustomEventH
         private TickHandler() {
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public String getEventHandlerName() {
             return CgcmGunLib.MOD_ID + ":cant_aim_when_gun_item_is_in_cooldown_tick";
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void handleEvent(EventType eventType, IEvent event) {
             if (eventType == EventType.CLIENT_PLAYER_TICK_EVENT && event instanceof IClientPlayerTickEvent) {

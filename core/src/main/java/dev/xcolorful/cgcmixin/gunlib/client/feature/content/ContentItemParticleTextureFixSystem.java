@@ -19,8 +19,6 @@ public final class ContentItemParticleTextureFixSystem {
     private ContentItemParticleTextureFixSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ItemStack getParticleStack(ItemStack itemStack) {
         if (Gunsmith.getGunInfo(itemStack).isPresent() || Gunsmith.getAttachmentInfo(itemStack).isPresent()) {
             return ModItems.GUN_STEEL_BLOCK.get().getDefaultInstance();

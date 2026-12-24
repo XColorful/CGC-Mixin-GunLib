@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.gunlib.forge.event.events;
 
+import dev.xcolorful.cgcmixin.gunlib.CgcmGunLib;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.api.energy.GunEnergyStorage;
@@ -17,6 +18,7 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -29,29 +31,31 @@ import java.util.Objects;
 @PureAiGenerated(comments = {
         "仅对 EnergyWeaponSystem#isEnergyWeapon 的枪械挂接（存在 battery_v2 时不挂接旧版能力）",
         "能力键沿用上游 gunsmithlib:energy_weapon_cap；能量值存于枪械 NBT gunsmithlib:energy_stored 与弹药数换算",
-        "平台 API 新增：AttachCapabilitiesEvent<ItemStack>、ForgeCapabilities.ENERGY、IEnergyStorage、LazyOptional、ICapabilityProvider"
+        "平台 API 新增：AttachCapabilitiesEvent<ItemStack>、ForgeCapabilities.ENERGY、IEnergyStorage、LazyOptional、ICapabilityProvider",
+        "监听器通过 @Mod.EventBusSubscriber(FORGE) 装饰器注册；能量与充能触发器由 core CommonSetup#onCommonSetup 统一注册"
 })
+@Mod.EventBusSubscriber(modid = CgcmGunLib.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ForgeEnergyEvents {
 
-    public static final ResourceLocation ENERGY_WEAPON_CAP_LOCATION = Objects.requireNonNull(
-            CustomGun.getMcRegistry().createResourceLocation("gunsmithlib:energy_weapon_cap"),
-            "Invalid capability id");
-    public static final ResourceLocation ENERGY_WEAPON_V2_CAP_LOCATION = Objects.requireNonNull(
-            CustomGun.getMcRegistry().createResourceLocation("gunsmithlib:energy_weapon_v2_cap"),
-            "Invalid capability id");
-
-    public ForgeEnergyEvents() {
+    private static ResourceLocation energyWeaponCapLocation() {
+        return Objects.requireNonNull(
+                CustomGun.getMcRegistry().createResourceLocation("gunsmithlib:energy_weapon_cap"),
+                "Invalid capability id");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
+    private static ResourceLocation energyWeaponV2CapLocation() {
+        return Objects.requireNonNull(
+                CustomGun.getMcRegistry().createResourceLocation("gunsmithlib:energy_weapon_v2_cap"),
+                "Invalid capability id");
+    }
+
     @SubscribeEvent
-    public void onAttachCapabilities(AttachCapabilitiesEvent<ItemStack> event) {
+    public static void onAttachCapabilities(AttachCapabilitiesEvent<ItemStack> event) {
         ItemStack stack = event.getObject();
         EnergyWeaponV2Storage v2Storage = EnergyWeaponV2System.createStorage(stack);
         if (v2Storage != null) {
             EnergyWeaponV2CapabilityProvider provider = new EnergyWeaponV2CapabilityProvider(v2Storage);
-            event.addCapability(ENERGY_WEAPON_V2_CAP_LOCATION, provider);
+            event.addCapability(energyWeaponV2CapLocation(), provider);
             event.addListener(provider::invalidate);
             return;
         }
@@ -59,7 +63,7 @@ public final class ForgeEnergyEvents {
             return;
         }
         EnergyWeaponCapabilityProvider provider = new EnergyWeaponCapabilityProvider(stack);
-        event.addCapability(ENERGY_WEAPON_CAP_LOCATION, provider);
+        event.addCapability(energyWeaponCapLocation(), provider);
         event.addListener(provider::invalidate);
     }
 
@@ -80,14 +84,10 @@ public final class ForgeEnergyEvents {
             this.storage = storage;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public void invalidate() {
             this.lazyStorage.invalidate();
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
             if (cap != ForgeCapabilities.ENERGY) {
@@ -96,92 +96,66 @@ public final class ForgeEnergyEvents {
             return this.lazyStorage.cast();
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public long receiveEnergyL(long maxReceive, boolean simulate) {
             return this.storage.receiveEnergyL(maxReceive, simulate);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public long extractEnergyL(long maxExtract, boolean simulate) {
             return this.storage.extractEnergyL(maxExtract, simulate);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public long getEnergyStoredL() {
             return this.storage.getEnergyStoredL();
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public long getMaxEnergyStoredL() {
             return this.storage.getMaxEnergyStoredL();
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void setEnergyStoredL(long value) {
             this.storage.setEnergyStoredL(value);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public long privilegedReceiveEnergyL(long maxReceive, boolean simulate) {
             return this.storage.privilegedReceiveEnergyL(maxReceive, simulate);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public long privilegedExtractEnergyL(long maxExtract, boolean simulate) {
             return this.storage.privilegedExtractEnergyL(maxExtract, simulate);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public int receiveEnergy(int maxReceive, boolean simulate) {
             return saturate(this.storage.receiveEnergyL(Math.max(0, maxReceive), simulate));
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public int extractEnergy(int maxExtract, boolean simulate) {
             return saturate(this.storage.extractEnergyL(Math.max(0, maxExtract), simulate));
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public int getEnergyStored() {
             return saturate(this.storage.getEnergyStoredL());
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public int getMaxEnergyStored() {
             return saturate(this.storage.getMaxEnergyStoredL());
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public boolean canExtract() {
             return this.storage.canExtract();
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public boolean canReceive() {
             return this.storage.canReceive();
@@ -206,14 +180,10 @@ public final class ForgeEnergyEvents {
             this.stack = stack;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         public void invalidate() {
             this.lazyStorage.invalidate();
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
             if (cap != ForgeCapabilities.ENERGY) {
@@ -222,43 +192,31 @@ public final class ForgeEnergyEvents {
             return this.lazyStorage.cast();
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public int receiveEnergy(int maxReceive, boolean simulate) {
             return EnergyWeaponSystem.receiveEnergy(this.stack, maxReceive, simulate);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public int extractEnergy(int maxExtract, boolean simulate) {
             return 0;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public int getEnergyStored() {
             return EnergyWeaponSystem.getEnergyStored(this.stack);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public int getMaxEnergyStored() {
             return EnergyWeaponSystem.getMaxEnergyStored(this.stack);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public boolean canExtract() {
             return false;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public boolean canReceive() {
             return true;

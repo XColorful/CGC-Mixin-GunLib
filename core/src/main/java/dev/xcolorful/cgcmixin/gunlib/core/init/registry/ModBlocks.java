@@ -43,8 +43,6 @@ public final class ModBlocks {
     private ModBlocks() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(Object registrarHook) {
         BLOCKS.registerAll(registrarHook);
     }

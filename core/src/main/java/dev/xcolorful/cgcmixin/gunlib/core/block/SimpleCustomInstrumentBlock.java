@@ -28,8 +28,6 @@ public class SimpleCustomInstrumentBlock extends Block implements CustomInstrume
         this.instrument = () -> BuiltInRegistries.SOUND_EVENT.wrapAsHolder(instrument.get());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Optional<Holder<SoundEvent>> getNoteBlockSound(Level level, BlockPos noteBlockPos, BlockState noteBlock) {
         return Optional.ofNullable(this.instrument.get());

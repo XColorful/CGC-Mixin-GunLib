@@ -24,15 +24,11 @@ public abstract class LuaAnimStateMachineBuilderMixin {
     @Unique
     private LuaTable cgcm$script;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "setLuaScripts", at = @At("HEAD"), remap = false)
     private void cgcm$captureScript(LuaTable table, CallbackInfoReturnable<LuaAnimStateMachine.Builder<?>> cir) {
         this.cgcm$script = table;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "build", at = @At("RETURN"), remap = false)
     private void cgcm$attachScript(CallbackInfoReturnable<LuaAnimStateMachine<?>> cir) {
         if (cir.getReturnValue() instanceof EnhancedLuaStateMachine enhanced) {

@@ -17,8 +17,6 @@ public final class CooldownHelper {
     private CooldownHelper() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float getCooldownDuration(ItemCooldowns cooldowns, Item item) {
         if (cooldowns == null || item == null) {
             return 0.0F;
@@ -30,8 +28,6 @@ public final class CooldownHelper {
         return accessor.cgcm$getEndTime() - accessor.cgcm$getStartTime();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float getCooldownSeconds(ItemCooldowns cooldowns, Item item, float partialTick) {
         if (cooldowns == null || item == null) {
             return 0.0F;

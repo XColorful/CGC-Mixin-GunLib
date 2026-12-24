@@ -24,8 +24,6 @@ public final class ScriptBulletContext {
     private ScriptBulletContext() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setHitPos(Entity bullet, @Nullable Vec3 pos) {
         if (bullet == null || pos == null) {
             return;
@@ -33,8 +31,6 @@ public final class ScriptBulletContext {
         HIT_POS.put(bullet, pos);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Vec3 getHitPos(Entity bullet) {
         if (bullet == null) {
             return null;
@@ -42,15 +38,11 @@ public final class ScriptBulletContext {
         return HIT_POS.get(bullet);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Vec3 getHitPosOrDefault(Entity bullet) {
         Vec3 pos = getHitPos(bullet);
         return pos != null ? pos : bullet.position();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clear(Entity bullet) {
         if (bullet != null) {
             HIT_POS.remove(bullet);

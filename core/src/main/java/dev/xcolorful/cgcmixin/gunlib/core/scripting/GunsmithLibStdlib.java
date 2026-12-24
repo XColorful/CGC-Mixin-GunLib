@@ -31,8 +31,6 @@ public final class GunsmithLibStdlib {
     private GunsmithLibStdlib() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LuaTable createTable() {
         LuaTable table = new LuaTable();
         table.set("new_identifier", function(args -> newResourceLocation(args)));
@@ -48,8 +46,6 @@ public final class GunsmithLibStdlib {
         return table;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void install(LuaValue env) {
         if (env == null) {
             return;
@@ -65,8 +61,6 @@ public final class GunsmithLibStdlib {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Object newResourceLocation(Varargs args) {
         if (args.narg() >= 2) {
             String namespace = args.checkjstring(1);
@@ -84,8 +78,6 @@ public final class GunsmithLibStdlib {
         return parsedLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Object newVector3d(Varargs args) {
         if (args.narg() == 1) {
             double scalar = args.arg(1).checkdouble();
@@ -98,8 +90,6 @@ public final class GunsmithLibStdlib {
         Object invoke(Varargs args);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static VarArgFunction function(Body body) {
         return new VarArgFunction() {
             @Override

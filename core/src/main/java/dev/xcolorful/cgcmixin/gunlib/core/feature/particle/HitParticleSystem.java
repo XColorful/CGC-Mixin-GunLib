@@ -57,23 +57,17 @@ public final class HitParticleSystem implements ICustomEventHandler {
     private HitParticleSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(INSTANCE, ProjectileHitBlockEvent.class);
         register.register(INSTANCE, ProjectileHitEntityEvent.class, EventPriority.LOWEST, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":hit_particle";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof ProjectileHitBlockEvent hitBlockEvent) {
@@ -83,8 +77,6 @@ public final class HitParticleSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onHitBlock(ProjectileHitBlockEvent event) {
         Entity bullet = event.getGunProjectile();
         IGunProjectile projectile = event.getIGunProjectile();
@@ -102,8 +94,6 @@ public final class HitParticleSystem implements ICustomEventHandler {
         spawnParticles(serverLevel, bullet, projectile, data, blockHit.getLocation(), normal, blockHit, explosionEvent);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onHitEntity(ProjectileHitEntityEvent event) {
         if (event.getLogicalSide().isClient()) {
             return;
@@ -132,8 +122,6 @@ public final class HitParticleSystem implements ICustomEventHandler {
     /**
      * 由 {@code _TempExplode#explode} 成功爆炸后调用（自爆 / 空爆 / 引信）；直接命中已在命中事件中生成过粒子
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onExplosion(Vec3 hitPos, @Nullable IGunProjectile projectile, Entity bullet) {
         if (consumeHitHandled(bullet)) {
             return;
@@ -156,14 +144,10 @@ public final class HitParticleSystem implements ICustomEventHandler {
     /**
      * 爆炸被安全距离阻止或未成功时清除直接命中标记，避免影响后续自爆
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearHitHandled(Entity bullet) {
         HIT_HANDLED.remove(bullet);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isHidingExplodeParticle(@Nullable Entity gunProjectile) {
         if (!(gunProjectile instanceof IGunProjectile projectile)) {
             return false;
@@ -184,8 +168,6 @@ public final class HitParticleSystem implements ICustomEventHandler {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void spawnParticles(ServerLevel serverLevel, Entity bullet, IGunProjectile projectile,
                                        HitParticleData[] entries, Vec3 hitLocation, Vec3 normal,
                                        @Nullable BlockHitResult blockHit, boolean explosionEvent) {
@@ -237,8 +219,6 @@ public final class HitParticleSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isExploding(IGunProjectile projectile, Entity bullet) {
         _ExplosionData explosionData = projectile.getExplosionData(bullet);
         return explosionData != null && explosionData.getEnableExplode();
@@ -247,8 +227,6 @@ public final class HitParticleSystem implements ICustomEventHandler {
     /**
      * 对应上游 getExplodeScale：实际爆炸半径 / 数据文件基础爆炸半径（由配件修饰器覆盖爆炸数据时可能不为 1）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static float getExplodeScale(Entity bullet, IGunProjectile projectile) {
         _ExplosionData current = projectile.getExplosionData(bullet);
         if (current == null || !current.getEnableExplode()) {
@@ -268,14 +246,10 @@ public final class HitParticleSystem implements ICustomEventHandler {
         return current.getExplodeScale() / base.getExplodeScale();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void markHitHandled(Entity bullet) {
         HIT_HANDLED.put(bullet, Boolean.TRUE);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean consumeHitHandled(Entity bullet) {
         return HIT_HANDLED.remove(bullet) != null;
     }
@@ -283,8 +257,7 @@ public final class HitParticleSystem implements ICustomEventHandler {
     /**
      * 在指定位置生成单条数据配置的粒子（对应上游 {@code HitParticleSystem#spawnAt}），供脚本 spawn_particle 使用
      */
-    @NeedHumanReview
-    @PureAiGenerated(comments = {"仅服务端广播原版粒子；AAA 粒子按其代理可用性生成；normal 取数据 dx/dy/dz 归一化"})
+    // 仅服务端广播原版粒子；AAA 粒子按其代理可用性生成；normal 取数据 dx/dy/dz 归一化
     public static void spawnAt(Level level, Vector3d pos, HitParticleData data) {
         if (level == null || pos == null || data == null) {
             return;

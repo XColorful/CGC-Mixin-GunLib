@@ -34,8 +34,6 @@ public final class RicochetSystem {
     /**
      * @return 是否已处理为跳弹；true 时调用方应跳过默认方块命中流程
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean tryRicochet(IProjectileProcessRuntime.TickContext tickContext,
                                       IGunProjectile iGunProjectile, Entity gunProjectile) {
         if (gunProjectile.level().isClientSide()) {

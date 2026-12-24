@@ -32,8 +32,6 @@ public final class GunLibClientFeatures {
     private GunLibClientFeatures() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void init() {
         if (initialized) {
             return;

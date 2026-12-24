@@ -25,22 +25,16 @@ public final class GunBattery {
     private GunBattery() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunEnergyStorage> getStorage(ItemStack gun) {
         EnergyWeaponV2Storage storage = EnergyWeaponV2System.createStorage(gun);
         return Optional.ofNullable(storage);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long getEnergyStored(ItemStack gun) {
         EnergyWeaponV2Storage storage = EnergyWeaponV2System.createStorage(gun);
         return storage != null ? storage.getEnergyStoredL() : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setEnergyStored(ItemStack gun, long value) {
         EnergyWeaponV2Storage storage = EnergyWeaponV2System.createStorage(gun);
         if (storage != null) {
@@ -48,78 +42,54 @@ public final class GunBattery {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long extractEnergy(ItemStack gun, long wantedAmount) {
         return extractEnergy(gun, wantedAmount, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long extractEnergy(ItemStack gun, long wantedAmount, boolean simulate) {
         EnergyWeaponV2Storage storage = EnergyWeaponV2System.createStorage(gun);
         return storage != null ? storage.extractEnergyL(wantedAmount, simulate) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long privilegedExtractEnergy(ItemStack gun, long wantedAmount) {
         return privilegedExtractEnergy(gun, wantedAmount, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long privilegedExtractEnergy(ItemStack gun, long wantedAmount, boolean simulate) {
         EnergyWeaponV2Storage storage = EnergyWeaponV2System.createStorage(gun);
         return storage != null ? storage.privilegedExtractEnergyL(wantedAmount, simulate) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long receiveEnergy(ItemStack gun, long givenAmount) {
         return receiveEnergy(gun, givenAmount, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long receiveEnergy(ItemStack gun, long givenAmount, boolean simulate) {
         EnergyWeaponV2Storage storage = EnergyWeaponV2System.createStorage(gun);
         return storage != null ? storage.receiveEnergyL(givenAmount, simulate) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long privilegedReceiveEnergy(ItemStack gun, long givenAmount) {
         return privilegedReceiveEnergy(gun, givenAmount, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long privilegedReceiveEnergy(ItemStack gun, long givenAmount, boolean simulate) {
         EnergyWeaponV2Storage storage = EnergyWeaponV2System.createStorage(gun);
         return storage != null ? storage.privilegedReceiveEnergyL(givenAmount, simulate) : 0L;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long getConfiguredCapacity(ItemStack gun) {
         return configured(gun, ConfigField.CAPACITY);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long getConfiguredMaxInputSpeed(ItemStack gun) {
         return configured(gun, ConfigField.INPUT_SPEED);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long getConfiguredMaxOutputSpeed(ItemStack gun) {
         return configured(gun, ConfigField.OUTPUT_SPEED);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable EnergyWeaponV2Data getData(ItemStack gun) {
         return EnergyWeaponV2Data.of(gun).orElse(null);
     }

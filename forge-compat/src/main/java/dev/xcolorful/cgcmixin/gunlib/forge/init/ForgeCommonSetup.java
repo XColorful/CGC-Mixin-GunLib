@@ -17,6 +17,9 @@ public class ForgeCommonSetup {
 
     @SubscribeEvent
     public static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(COMMON_SETUP::onCommonSetup);
+        event.enqueueWork(() -> {
+            COMMON_SETUP.onCommonSetup();
+            ForgeNetworkRegistry.register();
+        });
     }
 }

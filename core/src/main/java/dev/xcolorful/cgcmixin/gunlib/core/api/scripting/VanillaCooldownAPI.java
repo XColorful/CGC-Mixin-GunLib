@@ -12,11 +12,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 @PureAiGenerated
 public interface VanillaCooldownAPI {
 
-    @NeedHumanReview
-    @PureAiGenerated
     float gunsmith_getCooldownSeconds();
 
-    @NeedHumanReview
-    @PureAiGenerated
     float gunsmith_getCooldownPercent();
 }

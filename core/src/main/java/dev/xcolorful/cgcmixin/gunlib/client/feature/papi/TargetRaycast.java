@@ -37,8 +37,6 @@ public final class TargetRaycast {
     public record Result(HitResult hit, double length) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Result clip(Entity shooter, Vec3 start, Vec3 direction, double range) {
         Vec3 end = start.add(direction.scale(range));
         ClipContext clipContext = new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, shooter);

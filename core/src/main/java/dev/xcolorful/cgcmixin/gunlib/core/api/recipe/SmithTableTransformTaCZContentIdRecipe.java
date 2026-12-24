@@ -50,8 +50,6 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
         this.resultLocation = resultLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public RecipeSerializer<?> getSerializer() {
         return GunRecipeSerializers.SMITHING_TRANSFORM_TACZ_CONTENT_ID.get();
@@ -60,8 +58,6 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
     /**
      * 对于转换枪械的配方来说，必须把子弹卸干净才能锻造，或转换前后弹药种类一致且不超过目标枪械总容量
      */
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean matches(Container container, Level level) {
         if (!super.matches(container, level)) {
@@ -71,8 +67,6 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
         return base == null || isAmmoFitForTransform(base, level.registryAccess());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean isAmmoFitForTransform(GunInfo src, RegistryAccess registryAccess) {
         // 待转换武器内没有子弹时，永远可以转换
         if (src.getTotalAmmo() == 0) {
@@ -89,8 +83,6 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
         return Objects.equals(srcAmmoLocation, dstAmmoLocation) && src.getTotalAmmo() <= dst.getTotalMagazineSize();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ItemStack assemble(Container container, RegistryAccess registryAccess) {
         ItemStack src = container.getItem(1);
@@ -107,8 +99,6 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
     @NeedHumanReview
     @PureAiGenerated
     public static class Serializer implements RecipeSerializer<SmithTableTransformTaCZContentIdRecipe> {
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public SmithTableTransformTaCZContentIdRecipe fromJson(ResourceLocation location, JsonObject data) {
             Ingredient template = Ingredient.fromJson(GsonHelper.getNonNull(data, "template"));
@@ -128,8 +118,6 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
             return new SmithTableTransformTaCZContentIdRecipe(location, template, base, addition, type, resultLocation);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public SmithTableTransformTaCZContentIdRecipe fromNetwork(ResourceLocation location, FriendlyByteBuf buf) {
             Ingredient template = Ingredient.fromNetwork(buf);
@@ -145,8 +133,6 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
             return new SmithTableTransformTaCZContentIdRecipe(location, template, base, addition, type, resultLocation);
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void toNetwork(FriendlyByteBuf buf, SmithTableTransformTaCZContentIdRecipe instance) {
             instance.templateIngredient.toNetwork(buf);

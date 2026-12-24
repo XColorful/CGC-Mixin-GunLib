@@ -11,11 +11,7 @@ import org.jetbrains.annotations.Nullable;
 @PureAiGenerated
 public interface GunsmithLibExtensionHolder {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Nullable GunsmithLibSharedDataExtension getGunsmithLibExtension();
 
-    @NeedHumanReview
-    @PureAiGenerated
     void setGunsmithLibExtension(@Nullable GunsmithLibSharedDataExtension extension);
 }

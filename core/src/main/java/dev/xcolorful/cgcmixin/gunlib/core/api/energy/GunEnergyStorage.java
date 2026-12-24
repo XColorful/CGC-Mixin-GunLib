@@ -15,14 +15,10 @@ public interface GunEnergyStorage extends MutableLongEnergyStorage {
     /**
      * 无视充电速度上限存入能量
      */
-    @NeedHumanReview
-    @PureAiGenerated
     long privilegedReceiveEnergyL(long maxReceive, boolean simulate);
 
     /**
      * 无视放电速度上限抽取能量
      */
-    @NeedHumanReview
-    @PureAiGenerated
     long privilegedExtractEnergyL(long maxExtract, boolean simulate);
 }

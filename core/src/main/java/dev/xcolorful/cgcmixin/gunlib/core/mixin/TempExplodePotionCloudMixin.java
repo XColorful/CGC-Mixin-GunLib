@@ -20,8 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = _TempExplode.class, remap = false)
 public abstract class TempExplodePotionCloudMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "explode", at = @At("RETURN"))
     private static void cgcm$spawnPotionCloud(Vec3 hitPos, IGunProjectile iGunProjectile, Entity gunProjectile,
                                               CallbackInfoReturnable<Boolean> cir) {

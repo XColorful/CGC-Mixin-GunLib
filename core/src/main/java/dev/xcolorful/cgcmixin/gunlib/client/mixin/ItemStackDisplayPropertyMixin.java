@@ -25,24 +25,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ItemStack.class)
 public abstract class ItemStackDisplayPropertyMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "isBarVisible", at = @At("RETURN"), cancellable = true)
     private void cgcm$scriptBarVisible(CallbackInfoReturnable<Boolean> cir) {
         ItemStack self = (ItemStack) (Object) this;
         cir.setReturnValue(ModifyDisplayPropertyHook.modifyIsBarVisible(cir.getReturnValueZ(), self));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getBarWidth", at = @At("RETURN"), cancellable = true)
     private void cgcm$scriptBarWidth(CallbackInfoReturnable<Integer> cir) {
         ItemStack self = (ItemStack) (Object) this;
         cir.setReturnValue(ModifyDisplayPropertyHook.modifyBarWidth(cir.getReturnValueI(), self));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getBarColor", at = @At("RETURN"), cancellable = true)
     private void cgcm$scriptBarColor(CallbackInfoReturnable<Integer> cir) {
         ItemStack self = (ItemStack) (Object) this;

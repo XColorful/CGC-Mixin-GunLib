@@ -51,21 +51,15 @@ final class InheritanceChecker<T> {
         this.declaringClass = baseMethod.getDeclaringClass();
     }
 
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     static <T> InheritanceChecker<T> create(Class<T> baseType, Class<?> returnType,
                                             IntPredicate modifierPredicate, Class<?>... paramTypes) {
         return new InheritanceChecker<>(baseType, returnType, modifierPredicate, paramTypes);
     }
 
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     boolean isInherited(Class<? extends T> type) {
         return type != null && this.cache.get(type);
     }
 
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     private boolean isOverridden(Class<?> type) {
         if (type == null || type == this.baseType || type == this.declaringClass) {
             return false;
@@ -81,8 +75,6 @@ final class InheritanceChecker<T> {
         return isOverridden(type.getSuperclass());
     }
 
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     private static @Nullable Method findBaseMethod(Class<?> type, Class<?> returnType,
                                                    IntPredicate modifierPredicate, Class<?>... paramTypes) {
         Class<?> current = type;

@@ -53,8 +53,6 @@ public final class AttachmentScripting {
     private AttachmentScripting() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<AttachmentCategory> buildScriptOrder() {
         List<AttachmentCategory> order = new ArrayList<>(Arrays.asList(
                 AttachmentCategory.MAGAZINE,
@@ -74,8 +72,6 @@ public final class AttachmentScripting {
     /**
      * 修改配件自身属性（方法名 {@code gunsmithlib_modify_attachment_property}）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> T modifyAttachmentProperty(GunInfo gun, AttachmentInfo attachment,
                                                  @Nullable LivingEntity shooter,
                                                  String id, Class<T> type, T original) {
@@ -119,8 +115,6 @@ public final class AttachmentScripting {
     /**
      * 按固定顺序调用所有已安装配件脚本，链式修改枪械属性
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> T modifyGunProperty(T original,
                                           @Nullable IGun gunInterface,
                                           @Nullable ILivingShooter iLivingShooter,

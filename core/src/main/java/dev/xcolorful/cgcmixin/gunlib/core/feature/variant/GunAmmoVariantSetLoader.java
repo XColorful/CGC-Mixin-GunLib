@@ -43,14 +43,10 @@ public final class GunAmmoVariantSetLoader
     private GunAmmoVariantSetLoader() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Map<ResourceLocation, String> getRawJsonMap() {
         return this.rawJsonMap;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected @NotNull Map<ResourceLocation, String> prepare(@NotNull ResourceManager resourceManager,
                                                                @NotNull ProfilerFiller profiler) {
@@ -76,8 +72,6 @@ public final class GunAmmoVariantSetLoader
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected void apply(@NotNull Map<ResourceLocation, String> data,
                          @NotNull ResourceManager resourceManager,
@@ -95,8 +89,6 @@ public final class GunAmmoVariantSetLoader
     /**
      * 解析「资源位置 -> 原始 JSON 字符串」映射；单条记录失败记录错误并跳过
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Map<ResourceLocation, GunAmmoVariantSet> parseRawMap(
             Map<ResourceLocation, String> rawJsonMap) {
         Map<ResourceLocation, GunAmmoVariantSet> parsed = new HashMap<>();

@@ -35,46 +35,32 @@ public class MagicLaser extends Projectile {
         super(entityType, level);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void beginRendering(LaserInstance instance) {
         this.instance = instance;
         this.setPos(instance.startPos.x, instance.startPos.y, instance.startPos.z);
         this.lookAt(Anchor.FEET, this.getHitLocation());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void endRendering() {
         this.instance = null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Vec3 getHitLocation() {
         return this.instance == null ? Vec3.ZERO : this.instance.hitLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getRoll() {
         return this.instance == null ? 0.0F : this.instance.roll;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getLength() {
         return this.instance == null ? 0.0F : this.instance.length;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public long getLocalSpawnTime() {
         return this.instance == null ? 0L : this.instance.localSpawnTime;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void tick() {
         if (!this.level().isClientSide) {
@@ -82,14 +68,10 @@ public class MagicLaser extends Projectile {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected void defineSynchedData() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable LivingEntity getShooter() {
         if (this.instance == null) {
             return null;

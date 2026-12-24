@@ -48,16 +48,12 @@ public final class SuspiciousBehaviorFirewall {
     private SuspiciousBehaviorFirewall() {
     }
 
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     public static boolean isUnderSuspiciousContext() {
         return STACK_WALKER.walk(stack -> stack
                 .map(StackWalker.StackFrame::getDeclaringClass)
                 .anyMatch(SCAN_CACHE::get));
     }
 
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     private static boolean isSuspiciousClass(Class<?> clazz) {
         if (clazz.getModule().getLayer() != Entity.class.getModule().getLayer()) {
             return false;

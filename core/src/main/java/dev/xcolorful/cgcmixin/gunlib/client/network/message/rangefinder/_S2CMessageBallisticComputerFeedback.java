@@ -15,8 +15,6 @@ public final class _S2CMessageBallisticComputerFeedback {
     private _S2CMessageBallisticComputerFeedback() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onReceive(S2CMessageBallisticComputerFeedback message) {
         ExplosiveSoundClient.playComputerButtonSound();
     }

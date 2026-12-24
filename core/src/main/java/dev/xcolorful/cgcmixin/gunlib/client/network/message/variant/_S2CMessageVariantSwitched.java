@@ -15,8 +15,6 @@ public final class _S2CMessageVariantSwitched {
     private _S2CMessageVariantSwitched() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onReceive(S2CMessageVariantSwitched message) {
         GunVariantClientSystem.onVariantSwitched(message);
     }

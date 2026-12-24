@@ -39,8 +39,6 @@ public interface GuiGraphicsAPI {
      *
      * @return 当前 GUI 的缩放后宽度
      */
-    @NeedHumanReview
-    @PureAiGenerated
     int width();
 
     /**
@@ -48,8 +46,6 @@ public interface GuiGraphicsAPI {
      *
      * @return 当前 GUI 的缩放后高度
      */
-    @NeedHumanReview
-    @PureAiGenerated
     int height();
 
     // 变换
@@ -59,8 +55,6 @@ public interface GuiGraphicsAPI {
      * <p>
      * 必须和 {@link #pop_pose()} 成对使用，否则会影响后续的 HUD 渲染。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void push_pose();
 
     /**
@@ -68,8 +62,6 @@ public interface GuiGraphicsAPI {
      *
      * @see #push_pose()
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void pop_pose();
 
     /**
@@ -79,8 +71,6 @@ public interface GuiGraphicsAPI {
      *
      * @see net.minecraft.ChatFormatting
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void push_format(String chat_formatting);
 
     /**
@@ -92,8 +82,6 @@ public interface GuiGraphicsAPI {
      *
      * @see TextStyleBuilder
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void push_style(Style style);
 
     /**
@@ -102,8 +90,6 @@ public interface GuiGraphicsAPI {
      * @see #push_format
      * @see #push_style
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void pop_style();
 
     /**
@@ -113,8 +99,6 @@ public interface GuiGraphicsAPI {
      * @param y y 轴平移量
      * @param z z 轴平移量，HUD 渲染中通常填 {@code 0}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void translate(float x, float y, float z);
 
     /**
@@ -123,8 +107,6 @@ public interface GuiGraphicsAPI {
      * @param axis    旋转轴，可选 {@code "x"}、{@code "y"}、{@code "z"}
      * @param degrees 旋转角度，单位为角度
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void rotate(String axis, float degrees);
 
     /**
@@ -134,8 +116,6 @@ public interface GuiGraphicsAPI {
      * @param y y 轴缩放比例
      * @param z z 轴缩放比例，HUD 渲染中通常填 {@code 1}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void scale(float x, float y, float z);
 
     // 矩形
@@ -149,8 +129,6 @@ public interface GuiGraphicsAPI {
      * @param max_y 右下角 y 坐标
      * @param color 颜色，{@link Color} 对象
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void fill(int min_x, int min_y, int max_x, int max_y, Color color);
 
     /**
@@ -163,8 +141,6 @@ public interface GuiGraphicsAPI {
      * @param color_from 起始颜色，{@link Color} 对象
      * @param color_to   结束颜色，{@link Color} 对象
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void fill_gradient(int x1, int y1, int x2, int y2, Color color_from, Color color_to);
 
     /**
@@ -175,8 +151,6 @@ public interface GuiGraphicsAPI {
      * @param y     线的 y 坐标
      * @param color 颜色，{@link Color} 对象
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void h_line(int min_x, int max_x, int y, Color color);
 
     /**
@@ -187,8 +161,6 @@ public interface GuiGraphicsAPI {
      * @param max_y 终点 y 坐标
      * @param color 颜色，{@link Color} 对象
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void v_line(int x, int min_y, int max_y, Color color);
 
     /**
@@ -200,8 +172,6 @@ public interface GuiGraphicsAPI {
      * @param height 高度
      * @param color 颜色，{@link Color} 对象
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void render_outline(int x, int y, int width, int height, Color color);
 
     // 颜色
@@ -213,8 +183,6 @@ public interface GuiGraphicsAPI {
      *
      * @param color 颜色，{@link Color} 对象
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void set_color(Color color);
 
     // 文本
@@ -232,8 +200,6 @@ public interface GuiGraphicsAPI {
      * @param drop_shadow 是否绘制阴影
      * @return 绘制出的文本宽度
      */
-    @NeedHumanReview
-    @PureAiGenerated
     int draw_string(String text, float x, float y, Color color, boolean drop_shadow);
 
     /**
@@ -246,8 +212,6 @@ public interface GuiGraphicsAPI {
      * @param y     文本顶端 y 坐标
      * @param color 文本颜色，{@link Color} 对象
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void draw_string_centered(String text, int x, int y, Color color);
 
     /**
@@ -261,8 +225,6 @@ public interface GuiGraphicsAPI {
      * @param line_width 每行的最大宽度
      * @param color      文本颜色，{@link Color} 对象
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void draw_string_wrapped(String text, int x, int y, int line_width, Color color);
 
     // 贴图与物品
@@ -281,8 +243,6 @@ public interface GuiGraphicsAPI {
      * @param width   绘制宽度（同时也是取样宽度）
      * @param height  绘制高度（同时也是取样高度）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void blit(String texture, int x, int y, int u, int v, int width, int height);
 
     /**
@@ -302,8 +262,6 @@ public interface GuiGraphicsAPI {
      * @param u_width  UV 宽度，范围为 0-1
      * @param v_height UV 高度，范围为 0-1
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void blit(String texture, int x, int y, int width, int height, int z, float u, float v, float u_width, float v_height);
 
     /**
@@ -321,8 +279,6 @@ public interface GuiGraphicsAPI {
      * @param source_width  源区域宽度，单位为像素
      * @param source_height 源区域高度，单位为像素
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void blit_nine_sliced(
             String texture, int x, int y, int width, int height,
             int slice_size, int u, int v, int source_width, int source_height
@@ -346,8 +302,6 @@ public interface GuiGraphicsAPI {
      * @param source_width  源区域宽度，单位为像素
      * @param source_height 源区域高度，单位为像素
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void blit_nine_sliced(
             String texture, int x, int y, int width, int height,
             int left_slice, int top_slice, int right_slice, int bottom_slice,
@@ -368,8 +322,6 @@ public interface GuiGraphicsAPI {
      * @param source_width  源区域宽度，单位为像素
      * @param source_height 源区域高度，单位为像素
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void blit_repeating(
             String texture, int x, int y, int width, int height,
             int u, int v, int source_width, int source_height
@@ -390,8 +342,6 @@ public interface GuiGraphicsAPI {
      * @param texture_width 贴图总宽度，单位为像素
      * @param texture_height 贴图总高度，单位为像素
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void blit_repeating(
             String texture, int x, int y, int width, int height,
             int u, int v, int source_width, int source_height,
@@ -405,8 +355,6 @@ public interface GuiGraphicsAPI {
      * @param x     左上角 x 坐标
      * @param y     左上角 y 坐标
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void render_item(ItemStack stack, int x, int y);
 
     /**
@@ -416,8 +364,6 @@ public interface GuiGraphicsAPI {
      * @param x     左上角 x 坐标
      * @param y     左上角 y 坐标
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void render_item_decorations(ItemStack stack, int x, int y);
 
     // 裁剪
@@ -432,8 +378,6 @@ public interface GuiGraphicsAPI {
      * @param max_x 裁剪区域右下角 x 坐标
      * @param max_y 裁剪区域右下角 y 坐标
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void enable_scissor(int min_x, int min_y, int max_x, int max_y);
 
     /**
@@ -441,7 +385,5 @@ public interface GuiGraphicsAPI {
      *
      * @see #enable_scissor(int, int, int, int)
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void disable_scissor();
 }

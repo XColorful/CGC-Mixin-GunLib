@@ -30,20 +30,14 @@ public class InitAttachmentInfo extends LootItemConditionalFunction {
         this.attachmentLocation = attachmentLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LootItemConditionalFunction.Builder<?> initAttachmentInfo(ResourceLocation attachmentLocation) {
         return simpleBuilder(conditions -> new InitAttachmentInfo(conditions, attachmentLocation));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getAttachmentLocation() {
         return this.attachmentLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ItemStack run(ItemStack stack, LootContext context) {
         if (IAttachmentGetter.fromItemStack(stack) != null) {
@@ -52,8 +46,6 @@ public class InitAttachmentInfo extends LootItemConditionalFunction {
         return stack;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public LootItemFunctionType getType() {
         return GunLootFunctions.INIT_ATTACHMENT_INFO.get();
@@ -62,16 +54,12 @@ public class InitAttachmentInfo extends LootItemConditionalFunction {
     @NeedHumanReview
     @PureAiGenerated
     public static class Serializer extends LootItemConditionalFunction.Serializer<InitAttachmentInfo> {
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void serialize(JsonObject json, InitAttachmentInfo instance, JsonSerializationContext serializationContext) {
             super.serialize(json, instance, serializationContext);
             json.addProperty("attachment_id", instance.attachmentLocation.toString());
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public InitAttachmentInfo deserialize(JsonObject json, JsonDeserializationContext deserializationContext, LootItemCondition[] conditions) {
             String attachmentLocationStr = GsonHelper.getAsString(json, "attachment_id");

@@ -45,36 +45,26 @@ public final class TooltipEventHooks {
     public record StageResult(int extraHeight, boolean canceled) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunTooltipMask maskOf(GunTooltipPart part) {
         return PART_TO_MASK.get(part);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static GunTooltipContext createContext(ClientGunTooltip tooltip, ClientGunTooltip.Context context) {
         return new GunTooltipContext(tooltip,
                 Gunsmith.getGunInfo(context.gunTooltip.gunItem()).orElse(null));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void fireInitialize(ClientGunTooltip tooltip, ClientGunTooltip.Context context) {
         CustomGun.getEventPoster().postCustomEvent(
                 new GunTooltipEvent.Initialize(createContext(tooltip, context)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int fireComputeWidth(ClientGunTooltip tooltip, ClientGunTooltip.Context context, int originalWidth) {
         GunTooltipEvent.ComputeWidth event = new GunTooltipEvent.ComputeWidth(createContext(tooltip, context), originalWidth);
         CustomGun.getEventPoster().postCustomEvent(event);
         return event.getWidth();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int fireComputeHeight(ClientGunTooltip tooltip, ClientGunTooltip.Context context, int originalHeight) {
         GunTooltipEvent.ComputeHeight event = new GunTooltipEvent.ComputeHeight(createContext(tooltip, context), originalHeight);
         CustomGun.getEventPoster().postCustomEvent(event);
@@ -86,8 +76,6 @@ public final class TooltipEventHooks {
      *
      * @return 额外渲染高度与是否取消该部件渲染
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static StageResult fireTextStage(GunTooltipMask mask,
                                             ClientGunTooltip tooltip,
                                             ClientGunTooltip.Context context,
@@ -114,8 +102,6 @@ public final class TooltipEventHooks {
     /**
      * 所有可见部件渲染完成后触发 AfterPackInfo
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void fireAfterPackInfo(ClientGunTooltip tooltip, ClientGunTooltip.Context context, int x, int y) {
         Font font = context.textFont != null ? context.textFont : Minecraft.getInstance().font;
         Matrix4f matrix = context.textMatrix4f != null ? context.textMatrix4f : new Matrix4f();
@@ -132,8 +118,6 @@ public final class TooltipEventHooks {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static RenderGunTooltipTextEvent createStageEvent(GunTooltipMask mask,
                                                               GunTooltipContext context,
                                                               RenderGunTooltipTextEvent.RenderContext renderContext) {

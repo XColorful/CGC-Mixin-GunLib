@@ -29,8 +29,6 @@ import java.util.function.Supplier;
 @Mixin(value = _DefaultGunFire.class, remap = false)
 public abstract class DefaultGunFireOverheatMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "doGunFire",
             at = @At(

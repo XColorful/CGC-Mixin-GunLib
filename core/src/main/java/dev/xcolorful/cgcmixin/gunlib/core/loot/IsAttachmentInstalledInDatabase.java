@@ -28,27 +28,19 @@ public class IsAttachmentInstalledInDatabase implements LootItemCondition {
         this.attachmentLocation = attachmentLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Builder isAttachmentInstalledInDatabase(ResourceLocation attachmentLocation) {
         return new Builder().attachmentLocation(attachmentLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getAttachmentLocation() {
         return this.attachmentLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean test(LootContext context) {
         return ResourceApi.getAttachmentIndexInstance(this.attachmentLocation) != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public LootItemConditionType getType() {
         return Objects.requireNonNull(GunLootFunctions.IS_ATTACHMENT_INSTALLED_IN_DATABASE.get());
@@ -59,15 +51,11 @@ public class IsAttachmentInstalledInDatabase implements LootItemCondition {
     public static class Builder implements LootItemCondition.Builder {
         private ResourceLocation attachmentLocation;
 
-        @NeedHumanReview
-        @PureAiGenerated
         public Builder attachmentLocation(ResourceLocation attachmentLocation) {
             this.attachmentLocation = attachmentLocation;
             return this;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public IsAttachmentInstalledInDatabase build() {
             return new IsAttachmentInstalledInDatabase(this.attachmentLocation);
@@ -77,15 +65,11 @@ public class IsAttachmentInstalledInDatabase implements LootItemCondition {
     @NeedHumanReview
     @PureAiGenerated
     public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<IsAttachmentInstalledInDatabase> {
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void serialize(JsonObject json, IsAttachmentInstalledInDatabase instance, JsonSerializationContext serializationContext) {
             json.addProperty("attachment_id", instance.attachmentLocation.toString());
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public IsAttachmentInstalledInDatabase deserialize(JsonObject json, JsonDeserializationContext deserializationContext) {
             String attachmentLocationStr = GsonHelper.getAsString(json, "attachment_id");

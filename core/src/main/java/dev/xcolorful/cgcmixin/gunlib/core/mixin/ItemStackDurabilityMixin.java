@@ -25,8 +25,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ItemStack.class)
 public abstract class ItemStackDurabilityMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "hurt", at = @At("RETURN"), cancellable = true)
     private void cgcm$handleDurabilityExhausted(int amount, RandomSource random, @Nullable ServerPlayer player,
                                                 CallbackInfoReturnable<Boolean> cir) {

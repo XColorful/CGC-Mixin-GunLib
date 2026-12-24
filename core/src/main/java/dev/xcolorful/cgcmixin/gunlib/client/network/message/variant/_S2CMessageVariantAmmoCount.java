@@ -15,8 +15,6 @@ public final class _S2CMessageVariantAmmoCount {
     private _S2CMessageVariantAmmoCount() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onReceive(S2CMessageVariantAmmoCount message) {
         GunVariantClientSystem.receiveBackpackAmmoCount(message.slot(), message.count());
     }

@@ -43,22 +43,16 @@ public final class PapiTargetCache implements IEventHandler {
     public record Target(HitResult hit, double length) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(INSTANCE, EventType.PREPARE_CLIENT_TICK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return "cgcmgunlib:papi_target_cache";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.PREPARE_CLIENT_TICK_EVENT) {
@@ -66,8 +60,6 @@ public final class PapiTargetCache implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onPrepareClientTick() {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
@@ -102,8 +94,6 @@ public final class PapiTargetCache implements IEventHandler {
                 : new Target(result.hit(), result.length());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static int computeAmmoStock(LocalPlayer player, IGun iGun, ItemStack gunItem) {
         if (iGun.useDummyAmmo(gunItem)) {
             return iGun.getDummyAmmoCount(gunItem);
@@ -111,14 +101,10 @@ public final class PapiTargetCache implements IEventHandler {
         return iGun.getInventoryAmmoCount(player, gunItem);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<Target> current() {
         return Optional.ofNullable(currentTarget);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int ammoStock() {
         return ammoStock;
     }

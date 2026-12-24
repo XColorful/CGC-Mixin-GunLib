@@ -42,14 +42,10 @@ public final class ScriptBakery {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static BakedScript createDefault() {
         return new BakedScript(null, new LuaTable());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<BakedScript> bake(@Nullable ResourceLocation scriptLocation,
                                              @Nullable Map<String, Object> parameters) {
         if (scriptLocation == null) {
@@ -73,8 +69,6 @@ public final class ScriptBakery {
         return Optional.of(new BakedScript(clazz, luaParams));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static LuaTable bakeParameters(@Nullable Map<String, Object> javaParams) {
         LuaTable luaParams = new LuaTable();
         if (javaParams == null || javaParams.isEmpty()) {

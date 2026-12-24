@@ -33,8 +33,6 @@ public final class BallisticComputerSystem {
     private BallisticComputerSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onPressed(ServerPlayer user) {
         if (user == null || user.level().isClientSide || !user.isAlive()) {
             return;
@@ -78,8 +76,6 @@ public final class BallisticComputerSystem {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void spawnMarker(ServerPlayer user, Vec3 hitPos) {
         if (!(user.level() instanceof ServerLevel serverLevel)) {
             return;

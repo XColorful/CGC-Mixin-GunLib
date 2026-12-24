@@ -47,8 +47,6 @@ public final class AttributeModifierData {
         this.operation = operation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<AttributeModifierData> fromJsonArray(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return List.of();
@@ -69,8 +67,6 @@ public final class AttributeModifierData {
         return List.copyOf(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static AttributeModifierData fromJsonObject(JsonObject object, String path) {
         var attributeLocation = parseResourceLocation(requireString(object, "attribute", path), path + ".attribute");
         UUID modifierId = parseUuid(requireString(object, "id", path), path + ".id");
@@ -80,8 +76,6 @@ public final class AttributeModifierData {
         return new AttributeModifierData(attributeLocation, modifierId, modifierName, amount, operation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String requireString(JsonObject object, String key, String path) {
         if (!ExtensionJson.hasValue(object, key)) {
             throw new IllegalArgumentException(path + "." + key + " is required");
@@ -93,8 +87,6 @@ public final class AttributeModifierData {
         return element.getAsString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String optionalString(JsonObject object, String key, String defaultValue, String path) {
         if (!ExtensionJson.hasValue(object, key)) {
             return defaultValue;
@@ -106,8 +98,6 @@ public final class AttributeModifierData {
         return element.getAsString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double readAmount(JsonObject object, String path) {
         if (!ExtensionJson.hasValue(object, "amount")) {
             throw new IllegalArgumentException(path + " is required");
@@ -128,8 +118,6 @@ public final class AttributeModifierData {
         throw new IllegalArgumentException(path + " must be a number");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static AttributeModifier.Operation readOperation(JsonObject object, String path) {
         if (!ExtensionJson.hasValue(object, "operation")) {
             return AttributeModifier.Operation.ADDITION;
@@ -145,8 +133,6 @@ public final class AttributeModifierData {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ResourceLocation parseResourceLocation(String value, String path) {
         var location = ResourceLocation.tryParse(value);
         if (location == null) {
@@ -155,8 +141,6 @@ public final class AttributeModifierData {
         return location;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static UUID parseUuid(String value, String path) {
         try {
             return UUID.fromString(value);
@@ -165,32 +149,22 @@ public final class AttributeModifierData {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getAttributeId() {
         return this.attributeLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public UUID getModifierId() {
         return this.modifierId;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public String getModifierName() {
         return this.modifierName;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public double getAmount() {
         return this.amount;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public AttributeModifier.Operation getOperation() {
         return this.operation;
     }
@@ -198,14 +172,10 @@ public final class AttributeModifierData {
     /**
      * 解析目标属性，未知属性返回 {@code null}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Attribute resolveAttribute() {
         return EntityUtils._Attribute.resolveAttributeLocation(this.attributeLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public AttributeModifier createModifier() {
         return new AttributeModifier(this.modifierId, this.modifierName, this.amount, this.operation);
     }

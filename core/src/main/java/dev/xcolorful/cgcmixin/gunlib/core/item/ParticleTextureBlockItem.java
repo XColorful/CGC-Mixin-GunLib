@@ -30,8 +30,6 @@ public class ParticleTextureBlockItem extends BlockItem {
         super(block.get(), properties);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
         super.appendHoverText(stack, level, lines, flag);
@@ -40,8 +38,6 @@ public class ParticleTextureBlockItem extends BlockItem {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean hasLore(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         if (tag == null || !tag.contains(ItemStack.TAG_DISPLAY, Tag.TAG_COMPOUND)) {

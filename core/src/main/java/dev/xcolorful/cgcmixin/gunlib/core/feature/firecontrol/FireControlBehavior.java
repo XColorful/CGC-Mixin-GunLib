@@ -38,8 +38,6 @@ public final class FireControlBehavior {
     private FireControlBehavior() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onBulletCreate(@Nullable LivingEntity shooter, @Nullable GunData gunData, Projectile bullet) {
         if (shooter == null || gunData == null) {
             return;
@@ -89,8 +87,6 @@ public final class FireControlBehavior {
     /**
      * 高速弹每 tick 在物理移动前朝目标实时命中点修正速度矢量（仅服务端执行）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void beforeTick(Projectile bullet) {
         if (!(bullet instanceof FireControlProjectileState holder)) {
             return;
@@ -116,8 +112,6 @@ public final class FireControlBehavior {
         updateBulletMotion(bullet, direction.normalize().scale(speed));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void updateBulletMotion(Entity bullet, Vec3 motion) {
         bullet.setDeltaMovement(motion);
         double xz = motion.with(Direction.Axis.Y, 0.0D).length();

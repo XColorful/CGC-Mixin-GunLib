@@ -22,8 +22,6 @@ import java.util.List;
 @Mixin(value = GunDescriptionPart.class, remap = false)
 public abstract class GunDescriptionPartMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "build", at = @At("TAIL"), remap = false)
     private void cgcm$expandDescription(ClientGunTooltip.Context context, Font font, CallbackInfo ci) {
         List<FormattedCharSequence> raw = context.view.desc;

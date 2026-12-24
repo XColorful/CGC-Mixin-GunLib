@@ -16,22 +16,16 @@ import java.util.function.Consumer;
 @PureAiGenerated(comments = {"复用 CGC IMessage / SendUtils 通道；网络 ID 1111（S2C）"})
 public record S2CMessageVariantAmmoCount(int slot, int count) implements IMessage<S2CMessageVariantAmmoCount> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.slot);
         buffer.writeInt(this.count);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageVariantAmmoCount decode(FriendlyByteBuf buffer) {
         return new S2CMessageVariantAmmoCount(buffer.readVarInt(), buffer.readInt());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         S2CMessageVariantAmmoCount message = this;

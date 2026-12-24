@@ -27,8 +27,6 @@ import java.lang.reflect.Proxy;
 @Mixin(ItemOverrides.class)
 public abstract class ItemOverridesMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "resolve", at = @At("RETURN"), cancellable = true)
     private void cgcm$useContentParticleTexture(
             BakedModel model, ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed,

@@ -13,7 +13,5 @@ public interface MutableLongEnergyStorage extends LongEnergyStorage {
     /**
      * 覆盖当前存储能量
      */
-    @NeedHumanReview
-    @PureAiGenerated
     void setEnergyStoredL(long value);
 }

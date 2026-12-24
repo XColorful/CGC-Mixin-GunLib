@@ -16,8 +16,6 @@ public final class _S2CMessageCancelReload {
     private _S2CMessageCancelReload() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onReceive() {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player != null) {

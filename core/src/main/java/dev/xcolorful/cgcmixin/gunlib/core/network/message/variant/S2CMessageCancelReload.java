@@ -16,20 +16,14 @@ import java.util.function.Consumer;
 @PureAiGenerated(comments = {"复用 CGC IMessage / SendUtils 通道；网络 ID 1113（S2C）"})
 public record S2CMessageCancelReload() implements IMessage<S2CMessageCancelReload> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageCancelReload decode(FriendlyByteBuf buffer) {
         return new S2CMessageCancelReload();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {

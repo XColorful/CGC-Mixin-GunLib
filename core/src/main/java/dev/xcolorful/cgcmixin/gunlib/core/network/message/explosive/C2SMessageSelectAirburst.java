@@ -17,21 +17,15 @@ import java.util.function.Consumer;
 @PureAiGenerated(comments = {"复用 CGC IMessage 通道；消息 ID 1102（1100 / 1101 已被震屏 / 枪械动画占用）"})
 public record C2SMessageSelectAirburst(int index) implements IMessage<C2SMessageSelectAirburst> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.index);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageSelectAirburst decode(FriendlyByteBuf buffer) {
         return new C2SMessageSelectAirburst(buffer.readVarInt());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         C2SMessageSelectAirburst message = this;

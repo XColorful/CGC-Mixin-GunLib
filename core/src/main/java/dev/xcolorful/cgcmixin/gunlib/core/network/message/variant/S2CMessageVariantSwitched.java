@@ -35,8 +35,6 @@ public record S2CMessageVariantSwitched(
         boolean prevBarrel
 ) implements IMessage<S2CMessageVariantSwitched> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeBoolean(this.isVariant);
@@ -47,8 +45,6 @@ public record S2CMessageVariantSwitched(
         buffer.writeBoolean(this.prevBarrel);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageVariantSwitched decode(FriendlyByteBuf buffer) {
         return new S2CMessageVariantSwitched(
                 buffer.readBoolean(),
@@ -59,8 +55,6 @@ public record S2CMessageVariantSwitched(
                 buffer.readBoolean());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         S2CMessageVariantSwitched message = this;

@@ -38,8 +38,6 @@ public final class GunAttributeMath {
     /**
      * 使用指定基础值与实体属性修饰器（装备、药水效果等）计算属性值
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static double evaluateWithBase(LivingEntity entity, Attribute attribute, double base) {
         @Nullable AttributeInstance instance = entity.getAttribute(attribute);
         if (instance == null) {
@@ -51,15 +49,11 @@ public final class GunAttributeMath {
     /**
      * 使用指定基础值与物品自身的属性修饰器（枪械 + 配件合并后的 MainHand 修饰器）计算属性值
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static double evaluateItemAttribute(ItemStack item, Attribute attribute, double base) {
         Collection<AttributeModifier> modifiers = item.getAttributeModifiers(EquipmentSlot.MAINHAND).get(attribute);
         return evaluate(attribute, base, modifiers);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static double evaluate(Attribute attribute, double base, Collection<AttributeModifier> modifiers) {
         double addition = base;
         double multiplyBase = 0.0D;
@@ -76,8 +70,6 @@ public final class GunAttributeMath {
         return attribute.sanitizeValue(value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getReloadSpeedMultiplier(LivingEntity shooter) {
         return evaluateWithBase(shooter, GunAttributes.RELOAD_SPEED.get(), 1.0D);
     }
@@ -85,8 +77,6 @@ public final class GunAttributeMath {
     /**
      * {@code GunDataAccessor#getMagAmmoLimit} 的属性版本：先取 CGC 原版弹匣容量，再应用 {@code gunsmithlib:ammo_capacity}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static int computeMagAmmoLimit(IGun gun, ItemStack gunItem) {
         int base = computeBaseMagAmmoLimit(gun, gunItem);
         if (gunItem.getItem() instanceof GunDataAccessor accessor && accessor.useInventoryAmmo(gunItem)) {
@@ -103,8 +93,7 @@ public final class GunAttributeMath {
     /**
      * 与 CGC 7.3.0 之前 {@code GunDataAccessor#getMagAmmoLimit} 相同的原版容量计算（保持版本耦合点集中）
      */
-    @NeedHumanReview
-    @PureAiGenerated(comments = {"复制自 CGC core GunDataAccessor#getMagAmmoLimit，CGC 调整弹匣容量来源时需同步"})
+    // 复制自 CGC core GunDataAccessor#getMagAmmoLimit，CGC 调整弹匣容量来源时需同步
     private static int computeBaseMagAmmoLimit(IGun gun, ItemStack gunItem) {
         var gunLocation = gun.getGunLocation(gunItem);
         @Nullable GunIndexInstance gunIndexInstance = ResourceApi.getGunIndexInstance(gunLocation);

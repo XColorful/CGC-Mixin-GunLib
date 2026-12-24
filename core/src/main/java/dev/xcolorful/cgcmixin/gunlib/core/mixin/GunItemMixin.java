@@ -19,8 +19,6 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(value = GunItem.class, remap = false)
 public abstract class GunItemMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getMagAmmoLimit(ItemStack gunItem) {
         return GunAttributeMath.computeMagAmmoLimit((IGun) (Object) this, gunItem);
     }

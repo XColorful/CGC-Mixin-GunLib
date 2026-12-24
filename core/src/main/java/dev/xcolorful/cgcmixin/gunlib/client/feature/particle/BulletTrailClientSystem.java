@@ -52,8 +52,6 @@ public final class BulletTrailClientSystem implements IEventHandler {
     private BulletTrailClientSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -64,15 +62,11 @@ public final class BulletTrailClientSystem implements IEventHandler {
         register.register(INSTANCE, EventType.CLIENT_TICK_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":bullet_trail_client";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.ENTITY_JOIN_LEVEL_EVENT && event instanceof IEntityJoinLevelEvent joinEvent) {
@@ -82,8 +76,6 @@ public final class BulletTrailClientSystem implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onEntityJoinLevel(IEntityJoinLevelEvent event) {
         if (!event.getLevel().isClientSide() || !AaaParticleProxy.isInstalled()) {
             return;
@@ -113,8 +105,6 @@ public final class BulletTrailClientSystem implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void processPendingBinds() {
         if (!AaaParticleProxy.isInstalled()) {
             PENDING_BINDS.clear();
@@ -137,8 +127,6 @@ public final class BulletTrailClientSystem implements IEventHandler {
     /**
      * 由 {@code GunProjectileRenderer} Mixin 在渲染曳光前调用：按枪射物缓存是否隐藏 CGC 原版曳光
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hideVanillaTrailCached(Entity gunProjectile) {
         if (!AaaParticleProxy.isInstalled()) {
             return false;
@@ -152,8 +140,6 @@ public final class BulletTrailClientSystem implements IEventHandler {
         return hide;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean computeHideVanillaTrail(Entity entity) {
         if (!(entity instanceof IGunProjectile projectile)) {
             return false;

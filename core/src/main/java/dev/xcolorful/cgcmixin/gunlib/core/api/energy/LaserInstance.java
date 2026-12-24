@@ -37,14 +37,10 @@ public final class LaserInstance {
         this.shooter = new WeakReference<>(shooter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<Entity> getShooter() {
         return Optional.ofNullable(this.shooter.get());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void updateEndpoints(Vec3 hitLocation, float length, Vec3 startPos) {
         this.hitLocation = hitLocation;
         this.length = length;

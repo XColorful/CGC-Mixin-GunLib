@@ -35,8 +35,6 @@ public final class EnergyWeaponData {
         this.needsReloadOnFullHeat = needsReloadOnFullHeat;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable EnergyWeaponData fromJson(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -59,32 +57,22 @@ public final class EnergyWeaponData {
         return new EnergyWeaponData(energyPerShot, chargePower, needsReload);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getEnergyPerShot() {
         return this.energyPerShot;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getChargePower() {
         return this.chargePower;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean needsReloadOnFullHeat() {
         return this.needsReloadOnFullHeat;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<EnergyWeaponData> fromGun(GunInfo gun) {
         return Optional.ofNullable(GunsmithLibExtensions.getBattery(gun.index().getGunData()));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<EnergyWeaponData> fromGun(ItemStack stack) {
         return Gunsmith.getGunInfo(stack).flatMap(EnergyWeaponData::fromGun);
     }

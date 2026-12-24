@@ -22,28 +22,16 @@ public interface TargetSearcherExtension {
     @PureAiGenerated
     interface Result {
 
-        @NeedHumanReview
-        @PureAiGenerated
         EntityStates target();
 
-        @NeedHumanReview
-        @PureAiGenerated
         Entity target_entity();
 
-        @NeedHumanReview
-        @PureAiGenerated
         Vector3d pos();
 
-        @NeedHumanReview
-        @PureAiGenerated
         Vector3d relative_pos();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     Result search();
 
-    @NeedHumanReview
-    @PureAiGenerated
     Result search(double range, double angularRadius);
 }

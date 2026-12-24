@@ -71,8 +71,6 @@ public final class PotionEffectData {
         this.areaCloudChance = areaCloudChance;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<PotionEffectData> fromJsonArray(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return List.of();
@@ -93,8 +91,6 @@ public final class PotionEffectData {
         return List.copyOf(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static PotionEffectData fromJsonObject(JsonObject object, String path) {
         String effectIdRaw = ExtensionJson.getString(object, "effect_id", null);
         if (effectIdRaw == null) {
@@ -122,8 +118,6 @@ public final class PotionEffectData {
                 maxStackLevel, force, areaCloudLevel, areaCloudChance);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable PotionEffectData load(CompoundTag tag) {
         if (!tag.contains("effect_id", Tag.TAG_STRING)) {
             return null;
@@ -146,8 +140,6 @@ public final class PotionEffectData {
                 tag.contains("area_cloud_chance") ? tag.getFloat("area_cloud_chance") : null);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         tag.putString("effect_id", this.effectLocation.toString());
@@ -168,80 +160,54 @@ public final class PotionEffectData {
         return tag;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getEffectId() {
         return this.effectLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable MobEffect getEffect() {
         return CustomGun.getMcRegistry().getMobEffect(this.effectLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getDuration() {
         return this.duration;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getLevel() {
         return this.level;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isAmbient() {
         return this.ambient;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isVisible() {
         return this.visible;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean willShowIcon() {
         return this.showIcon;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getChance() {
         return this.chance;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getMaxStackLevel() {
         return this.maxStackLevel;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isUsingForceApplyMethod() {
         return this.force;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getAreaCloudLevel() {
         return Objects.requireNonNullElse(this.areaCloudLevel, this.level);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getAreaCloudChance() {
         return Objects.requireNonNullElse(this.areaCloudChance, this.chance);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void applyTo(LivingEntity target, @Nullable Entity owner) {
         applyTo(target.getRandom(), target::getEffect, target::addEffect,
                 (instance, cause) -> {
@@ -254,15 +220,11 @@ public final class PotionEffectData {
                 owner, false);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean applyTo(AreaEffectCloud3D cloud) {
         BiConsumer<MobEffectInstance, @Nullable Entity> applyMethod = (instance, entity) -> cloud.addEffect(instance);
         return applyTo(cloud.getRandom(), effect -> null, applyMethod, applyMethod, null, true);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private boolean applyTo(RandomSource random,
                             Function<MobEffect, @Nullable MobEffectInstance> current,
                             BiConsumer<MobEffectInstance, @Nullable Entity> applyMethod,
@@ -300,8 +262,6 @@ public final class PotionEffectData {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private MobEffectInstance createInstance(MobEffect effect, int level) {
         return new MobEffectInstance(effect, this.duration, Math.max(0, level - 1),
                 this.ambient, this.visible, this.showIcon);

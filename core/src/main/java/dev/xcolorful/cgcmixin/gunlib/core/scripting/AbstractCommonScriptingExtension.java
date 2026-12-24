@@ -31,32 +31,18 @@ import java.util.Optional;
 })
 public interface AbstractCommonScriptingExtension extends CommonScriptingExtension {
 
-    @NeedHumanReview
-    @PureAiGenerated
     ItemStack gunsmithlib$getCurrentItem();
 
-    @NeedHumanReview
-    @PureAiGenerated
     IGun gunsmithlib$getGunItemInterface();
 
-    @NeedHumanReview
-    @PureAiGenerated
     Optional<LivingEntity> gunsmithlib$getShooter();
 
-    @NeedHumanReview
-    @PureAiGenerated
     boolean gunsmithlib$isClientSide();
 
-    @NeedHumanReview
-    @PureAiGenerated
     float gunsmithlib$getPartialTick();
 
-    @NeedHumanReview
-    @PureAiGenerated
     LuaTable gunsmithlib$getScriptParams();
 
-    @NeedHumanReview
-    @PureAiGenerated
     default String gunsmith_getGunIdHelper() {
         IGun gun = this.gunsmithlib$getGunItemInterface();
         ItemStack item = this.gunsmithlib$getCurrentItem();
@@ -66,15 +52,11 @@ public interface AbstractCommonScriptingExtension extends CommonScriptingExtensi
         return gun.getGunLocation(item).toString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     default String gunsmith_getGunId() {
         return this.gunsmith_getGunIdHelper();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     default float gunsmith_getCooldownPercent() {
         ItemStack item = this.gunsmithlib$getCurrentItem();
@@ -85,8 +67,6 @@ public interface AbstractCommonScriptingExtension extends CommonScriptingExtensi
         return player.getCooldowns().getCooldownPercent(item.getItem(), this.gunsmithlib$getPartialTick());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     default float gunsmith_getCooldownSeconds() {
         ItemStack item = this.gunsmithlib$getCurrentItem();
@@ -99,8 +79,6 @@ public interface AbstractCommonScriptingExtension extends CommonScriptingExtensi
         return CooldownHelper.getCooldownSeconds(cooldowns, cooldownItem, this.gunsmithlib$getPartialTick());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     default double gunsmith_getEstimatedRange() {
         LivingEntity shooter = this.gunsmithlib$getShooter().orElse(null);
@@ -117,8 +95,6 @@ public interface AbstractCommonScriptingExtension extends CommonScriptingExtensi
         return this.gunsmith_getEstimatedRange(pierce);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     default double gunsmith_getEstimatedRange(int pierce) {
         LivingEntity shooter = this.gunsmithlib$getShooter().orElse(null);
@@ -130,16 +106,12 @@ public interface AbstractCommonScriptingExtension extends CommonScriptingExtensi
         return dev.xcolorful.cgcmixin.gunlib.core.api.util.RangefinderSupport.getEstimatedRange(shooter, item, pierce);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     default void gunsmith_asyncRunDelayed(LuaValue callback, int delayTicks, Object... params) {
         String gunLocation = this.gunsmith_getGunId();
         ScriptAsyncScheduler.scheduleDelayed(this, gunLocation, callback, delayTicks, params);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     default void gunsmith_asyncRunCycled(LuaValue callback, int period, int count, Object... params) {
         String gunLocation = this.gunsmith_getGunId();

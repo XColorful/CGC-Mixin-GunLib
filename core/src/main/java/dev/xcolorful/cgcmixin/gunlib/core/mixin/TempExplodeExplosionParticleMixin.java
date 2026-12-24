@@ -38,24 +38,18 @@ public abstract class TempExplodeExplosionParticleMixin {
     @Unique
     private static final ThreadLocal<Boolean> cgcm$hidingExplosionParticles = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "createExplosion", at = @At("HEAD"))
     private static void cgcm$detectHideExplosionParticle(Entity gunProjectile, Vec3 hitPos, _ExplosionData explosionData,
                                                          CallbackInfoReturnable<Boolean> cir) {
         cgcm$hidingExplosionParticles.set(HitParticleSystem.isHidingExplodeParticle(gunProjectile));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "createExplosion", at = @At("RETURN"))
     private static void cgcm$clearHideExplosionParticle(Entity gunProjectile, Vec3 hitPos, _ExplosionData explosionData,
                                                         CallbackInfoReturnable<Boolean> cir) {
         cgcm$hidingExplosionParticles.set(Boolean.FALSE);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "createExplosion",
             at = @At(

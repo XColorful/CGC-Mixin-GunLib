@@ -19,8 +19,6 @@ public final class _S2CMessageSyncLockedTarget {
     private _S2CMessageSyncLockedTarget() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onReceive(S2CMessageSyncLockedTarget message) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null) {

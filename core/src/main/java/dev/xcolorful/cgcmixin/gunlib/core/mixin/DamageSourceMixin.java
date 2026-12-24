@@ -30,8 +30,6 @@ public abstract class DamageSourceMixin implements InjectedDamageSource {
     @Unique
     private Set<TagKey<DamageType>> cgcm$injectedIsNot;
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "is(Lnet/minecraft/tags/TagKey;)Z", at = @At("HEAD"), cancellable = true)
     private void cgcm$checkInjectedTag(TagKey<DamageType> tag, CallbackInfoReturnable<Boolean> cir) {
         if (this.cgcm$injectedIsNot != null && this.cgcm$injectedIsNot.contains(tag)) {
@@ -43,8 +41,6 @@ public abstract class DamageSourceMixin implements InjectedDamageSource {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void cgcm$injectIs(TagKey<DamageType> tag) {
         if (this.cgcm$injectedIs == null) {
@@ -53,8 +49,6 @@ public abstract class DamageSourceMixin implements InjectedDamageSource {
         this.cgcm$injectedIs.add(tag);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void cgcm$injectIsNot(TagKey<DamageType> tag) {
         if (this.cgcm$injectedIsNot == null) {

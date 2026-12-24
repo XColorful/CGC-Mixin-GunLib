@@ -47,15 +47,11 @@ public final class GunVariantSorting {
     private GunVariantSorting() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static void sortChecked(java.util.List<? extends Prioritized> collection, Supplier<String> debugLabel) {
         collection.sort(SORTER);
         checkPriorityConflict(collection, debugLabel);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static Object variantEq(GunAmmoVariantSet.Variant variant) {
         if (variant instanceof GunAmmoVariantSet.FireModeInvariantVariant fixed) {
             return fixed.gunLocation();
@@ -66,8 +62,6 @@ public final class GunVariantSorting {
         throw new IllegalArgumentException("Unknown variant type: " + variant.getClass().getCanonicalName());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String transformPriorityStrings(String masterPriorityString) {
         var priorityLocation = ResourceLocation.tryParse(masterPriorityString);
         if (priorityLocation == null) {
@@ -80,8 +74,6 @@ public final class GunVariantSorting {
         return "%s:%s".formatted(ns, path);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void checkPriorityConflict(Collection<? extends Prioritized> collection,
                                                Supplier<String> debugLabel) {
         int unsortedCount = collection.size();

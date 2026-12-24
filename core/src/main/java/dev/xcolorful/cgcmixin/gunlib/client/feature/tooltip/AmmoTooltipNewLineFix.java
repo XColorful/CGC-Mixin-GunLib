@@ -32,22 +32,16 @@ public final class AmmoTooltipNewLineFix implements IEventHandler {
     private AmmoTooltipNewLineFix() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(INSTANCE, EventType.ITEM_TOOLTIP_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return "cgcmgunlib:ammo_tooltip_newline_fix";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (event instanceof IItemTooltipEvent tooltipEvent) {
@@ -55,8 +49,6 @@ public final class AmmoTooltipNewLineFix implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onTooltip(IItemTooltipEvent event) {
         Player player = event.getPlayer();
         if (player != null && !player.level().isClientSide()) {

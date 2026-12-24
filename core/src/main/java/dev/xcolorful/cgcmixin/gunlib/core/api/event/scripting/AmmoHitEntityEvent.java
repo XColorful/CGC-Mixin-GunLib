@@ -46,96 +46,66 @@ public final class AmmoHitEntityEvent extends CustomEvent {
         this.isHeadshot = isHeadshot;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean isCancelable() {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Level getLevel() {
         return this.level;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public EntityHitResult getHitResult() {
         return this.hitResult;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Entity getHitTarget() {
         return this.hitTarget;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Entity getAmmo() {
         return this.ammo;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isHeadshot() {
         return this.isHeadshot;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getBaseDamage() {
         return this.baseDamage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getHeadshotMultiplier() {
         return this.headshotMultiplier;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setBaseDamage(float baseDamage) {
         this.baseDamage = baseDamage;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setHeadshotMultiplier(float headshotMultiplier) {
         this.headshotMultiplier = headshotMultiplier;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setHeadshot(boolean headshot) {
         this.isHeadshot = headshot;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public CustomEventType getEventType() {
         return CustomEventType.CUSTOM_EVENT;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @Nullable CommandSourceStack createCommandSourceStack(@Nullable CommandSource source) {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getTextName() {
         return "AmmoHitEntityEvent";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public Component getDisplayName() {
         return Component.literal(this.getTextName());
@@ -144,8 +114,6 @@ public final class AmmoHitEntityEvent extends CustomEvent {
     private static final EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> _EVENT_DISPATCHER =
             CustomGun.getEventPoster().getEventDispatcher(AmmoHitEntityEvent.class);
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public @NotNull EventDispatcher<ICustomEventHandler, ICustomEvent, CustomEventType> getEventDispatcher() {
         return _EVENT_DISPATCHER;

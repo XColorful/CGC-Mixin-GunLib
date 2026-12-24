@@ -68,61 +68,43 @@ public final class SwitchPartOrAmmoTypeKey extends InputKey {
                 ClientInputCategory.SHOOTER);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static SwitchPartOrAmmoTypeKey get() {
         return Holder.INSTANCE;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean matchesKey(int keyCode, int scanCode) {
         return get().getKeyMapping().get().matches(keyCode, scanCode);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean matchesMouse(int button) {
         return get().getKeyMapping().get().matchesMouse(button);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getManagerName() {
         return "cgcmgunlib:switch_part_or_ammo_type";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean registerEventHandler() {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean unregisterEventHandler() {
         return true;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void onKeyInput(IInputKeyManager inputKeyManager, IInputKeyEvent event) {
         this.onSignal(event.getAction());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void onMouseInput(IInputKeyManager inputKeyManager, IMouseButtonEvent event) {
         this.onSignal(event.getAction());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void onSignal(int actionCode) {
         if (this.pressingCount == 0 && !ClientInputUtils.isGameplayFocused()) {
             return;
@@ -146,8 +128,6 @@ public final class SwitchPartOrAmmoTypeKey extends InputKey {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onShortPress() {
         if (isReloading()) {
             return;
@@ -161,8 +141,6 @@ public final class SwitchPartOrAmmoTypeKey extends InputKey {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onClientTick() {
         SwitchPartOrAmmoTypeKey key = get();
         if (key.pressingCount == 0) {
@@ -174,8 +152,6 @@ public final class SwitchPartOrAmmoTypeKey extends InputKey {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onLongPress() {
         SwitchPartOrAmmoTypeKey key = get();
         if (isReloading()) {
@@ -198,8 +174,6 @@ public final class SwitchPartOrAmmoTypeKey extends InputKey {
         minecraft.setScreen(new GunVariantSelectWheelScreen(ids));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static boolean isReloading() {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {

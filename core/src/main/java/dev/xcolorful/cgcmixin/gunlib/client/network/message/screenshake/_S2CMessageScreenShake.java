@@ -15,8 +15,6 @@ public final class _S2CMessageScreenShake {
     private _S2CMessageScreenShake() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onReceive(S2CMessageScreenShake message) {
         ScreenShakeSystemClient.receiveShake(message);
     }

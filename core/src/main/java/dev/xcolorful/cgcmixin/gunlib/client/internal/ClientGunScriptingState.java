@@ -40,46 +40,32 @@ public final class ClientGunScriptingState {
     private ClientGunScriptingState() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getCapturedFov() {
         return capturedFov;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setCapturedFov(double fov) {
         if (Double.isFinite(fov) && fov > 0) {
             capturedFov = fov;
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable String getPreviousGunLocation() {
         return previousGunLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int getPreviousAmmoAmount() {
         return previousAmmoAmount;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean previousHasAmmoInBarrel() {
         return previousHasBulletInBarrel;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setPreviousGunLocation(@Nullable ResourceLocation gunLocation) {
         previousGunLocation = gunLocation == null ? null : gunLocation.toString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setPreviousAmmoInfo(int ammoAmount, boolean hasBulletInBarrel) {
         previousAmmoAmount = ammoAmount;
         previousHasBulletInBarrel = hasBulletInBarrel;
@@ -89,8 +75,6 @@ public final class ClientGunScriptingState {
      * 客户端 tick 驱动：主手物品栈不变而枪械 ID 变化时记录切换前状态。
      * 主手离开枪械或切换物品栈时清除 lastObserved，避免把普通切枪误判为变体切换。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onClientTick() {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -130,14 +114,11 @@ public final class ClientGunScriptingState {
      * F08 变体切换流程结束时调用：清空 previous_* 并重置主手跟踪基线，
      * 避免下一 tick 的兜底检测把刚完成的切换再次记录为 gun id 变化
      */
-    @NeedHumanReview
-    @PureAiGenerated(comments = {"供 F08 AmmoVariantSystem 客户端切换流程调用；原先仅由客户端 tick 兜底跟踪"})
+    // 供 F08 AmmoVariantSystem 客户端切换流程调用；原先仅由客户端 tick 兜底跟踪
     public static void onVariantSwitchFinished() {
         resetObserved();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void resetObserved() {
         lastObservedStack = null;
         lastObservedGunLocation = null;

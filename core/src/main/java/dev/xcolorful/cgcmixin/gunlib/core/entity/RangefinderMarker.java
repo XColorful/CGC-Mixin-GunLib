@@ -33,14 +33,10 @@ public class RangefinderMarker extends Projectile {
         this(ModEntities.RANGEFINDER_MARKER.get(), level);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     protected void defineSynchedData() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void tick() {
         super.tick();

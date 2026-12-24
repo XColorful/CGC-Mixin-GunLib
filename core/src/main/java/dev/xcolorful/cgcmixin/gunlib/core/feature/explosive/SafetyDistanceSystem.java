@@ -28,15 +28,11 @@ public final class SafetyDistanceSystem {
     /**
      * @return 给定的测距结果是否处于安全距离外（未被安全距离阻止）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isOutSafeDistance(GunInfo gun, double distance, SafetyDistanceFlag flag,
                                             @Nullable LivingEntity shooter) {
         return !isInSafeDistance(gun, distance, flag, shooter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isInSafeDistance(GunInfo gun, double distance, SafetyDistanceFlag flag,
                                            @Nullable LivingEntity shooter) {
         return checkSafetyDistance(gun, distance, flag, shooter) > 0.0D;
@@ -47,8 +43,6 @@ public final class SafetyDistanceSystem {
      *
      * @return 被阻止时返回安全距离（> 0），否则返回 0
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static double checkSafetyDistance(GunInfo gun, double distance, SafetyDistanceFlag flag,
                                              @Nullable LivingEntity shooter) {
         GunExplosiveData data = GunExplosiveData.fromGun(gun).orElse(null);
@@ -60,8 +54,6 @@ public final class SafetyDistanceSystem {
         return distance < safetyDistance ? safetyDistance : 0.0D;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getSafetyDistance(GunInfo gun, @Nullable LivingEntity shooter) {
         GunExplosiveData data = GunExplosiveData.fromGun(gun).orElse(null);
         if (data == null) {
@@ -74,8 +66,6 @@ public final class SafetyDistanceSystem {
     /**
      * 依据枪射物状态判断在 {@code hitPos} 爆炸是否仍在安全距离内
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isExplosionBlockedBySafety(ExplosiveBulletData state, Entity bullet, Vec3 hitPos) {
         if (!state.safetyPreventsExplosion) {
             return false;
@@ -85,8 +75,6 @@ public final class SafetyDistanceSystem {
         return bullet.position().distanceToSqr(hitPos) < safetyBudgetSqr;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isExplosionBlockedBySafety(Entity bullet, Vec3 hitPos) {
         if (!(bullet instanceof ExplosiveProjectileState holder)) {
             return false;

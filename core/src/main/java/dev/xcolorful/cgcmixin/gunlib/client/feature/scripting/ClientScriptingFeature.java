@@ -32,8 +32,6 @@ public final class ClientScriptingFeature implements IEventHandler {
     private ClientScriptingFeature() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -45,15 +43,11 @@ public final class ClientScriptingFeature implements IEventHandler {
         register.register(INSTANCE, EventType.RENDER_LEVEL_STAGE_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":client_scripting";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         if (eventType == EventType.CLIENT_TICK_EVENT) {

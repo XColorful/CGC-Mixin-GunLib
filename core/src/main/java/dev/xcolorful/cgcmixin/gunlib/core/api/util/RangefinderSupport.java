@@ -41,8 +41,6 @@ public final class RangefinderSupport {
     /**
      * 获取（或创建）用于实体射线检测的临时 {@link RangefinderMarker}；该实体不加入世界。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static Projectile getMarkerForEntityClipping(Entity shooter) {
         Level level = shooter.level();
         Map<Level, WeakReference<Projectile>> table = level.isClientSide ? CLIENT_TEST_MARKERS : SERVER_TEST_MARKERS;
@@ -64,8 +62,6 @@ public final class RangefinderSupport {
     /**
      * 清空指定 Level 的临时标记缓存（可选调用，正常依赖弱引用回收）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void clearMarkerCache(Level level) {
         Map<Level, WeakReference<Projectile>> table = level.isClientSide ? CLIENT_TEST_MARKERS : SERVER_TEST_MARKERS;
         synchronized (table) {
@@ -73,8 +69,6 @@ public final class RangefinderSupport {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getEstimatedMaxRange(@Nullable Entity shooter, ItemStack gunItem) {
         if (!(shooter instanceof LivingEntity living)) {
             return 0.0D;
@@ -83,8 +77,6 @@ public final class RangefinderSupport {
         return gun != null ? getEstimatedMaxRange(living, gun) : 0.0D;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getEstimatedMaxRange(LivingEntity shooter, GunInfo gun) {
         ShooterGunModifierCache cache = ILivingShooterGetter.cgc$fromLivingEntity(shooter).cgc$getGunModifierCache();
         Float modifiedSpeed = cache != null
@@ -100,8 +92,6 @@ public final class RangefinderSupport {
     /**
      * 按最大射程与实际射线命中计算测距结果长度（对应上游 AbstractCommonScriptingExtension 的预估射程实现）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static double getEstimatedRange(@Nullable Entity shooter, ItemStack gunItem, int pierce) {
         if (!(shooter instanceof LivingEntity living)) {
             return 0.0D;

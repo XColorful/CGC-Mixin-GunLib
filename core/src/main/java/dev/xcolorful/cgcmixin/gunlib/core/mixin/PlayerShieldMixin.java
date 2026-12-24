@@ -21,8 +21,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(Player.class)
 public abstract class PlayerShieldMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Redirect(
             method = "disableShield",
             at = @At(

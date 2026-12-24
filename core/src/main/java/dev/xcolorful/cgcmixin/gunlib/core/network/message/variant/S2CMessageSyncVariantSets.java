@@ -28,8 +28,6 @@ public record S2CMessageSyncVariantSets(
         Map<ResourceLocation, List<ResourceLocation>> redirections
 ) implements IMessage<S2CMessageSyncVariantSets> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.rawSets.size());
@@ -48,8 +46,6 @@ public record S2CMessageSyncVariantSets(
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageSyncVariantSets decode(FriendlyByteBuf buffer) {
         int rawSize = buffer.readVarInt();
         Map<ResourceLocation, String> rawSets = new LinkedHashMap<>();
@@ -72,8 +68,6 @@ public record S2CMessageSyncVariantSets(
         return new S2CMessageSyncVariantSets(rawSets, redirections);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         S2CMessageSyncVariantSets message = this;

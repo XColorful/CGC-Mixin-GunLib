@@ -39,8 +39,6 @@ public final class GunVariantSyncSystem implements IEventHandler {
     private GunVariantSyncSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -51,15 +49,11 @@ public final class GunVariantSyncSystem implements IEventHandler {
         register.register(INSTANCE, EventType.DATAPACK_SYNC_EVENT);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":gun_variant_sync";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(EventType eventType, IEvent event) {
         switch (eventType) {
@@ -79,8 +73,6 @@ public final class GunVariantSyncSystem implements IEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void syncToPlayers(IDatapackSyncEvent event) {
         S2CMessageSyncVariantSets message = new S2CMessageSyncVariantSets(
                 GunAmmoVariantSetLoader.INSTANCE.getRawJsonMap(),

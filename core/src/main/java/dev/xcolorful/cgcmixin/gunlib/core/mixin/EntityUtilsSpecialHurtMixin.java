@@ -26,8 +26,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = EntityUtils.class, remap = false)
 public abstract class EntityUtilsSpecialHurtMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "hurt", at = @At("HEAD"), cancellable = true)
     private static void cgcm$useSpecialHurt(Entity entity, DamageSource damageSource, float amount,
                                             CallbackInfoReturnable<Boolean> cir) {

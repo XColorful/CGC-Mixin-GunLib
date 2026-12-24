@@ -33,8 +33,6 @@ public class ClientShooterStatesImpl extends BaseShooterStatesImpl implements Cl
         this.gunItem = gunItem;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String get_scope_type() {
         if (this.gunItem == null || this.gunItem.isEmpty()) {
@@ -85,8 +83,6 @@ public class ClientShooterStatesImpl extends BaseShooterStatesImpl implements Cl
         return SCOPE_TYPE_IRON_ZOOM;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static ShooterStates of(LivingEntity shooter, ItemStack gunItem) {
         return new ClientShooterStatesImpl(shooter, gunItem);
     }

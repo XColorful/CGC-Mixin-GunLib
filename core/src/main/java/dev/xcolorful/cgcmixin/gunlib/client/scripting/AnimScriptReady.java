@@ -32,8 +32,6 @@ public record AnimScriptReady(
         @Nonnull GunAnimStateContext context
 ) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<AnimScriptReady> of(ItemStack stack) {
         if (stack == null || stack.isEmpty()) {
             return Optional.empty();
@@ -60,8 +58,6 @@ public record AnimScriptReady(
         return Optional.of(new AnimScriptReady(stack, script, context));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void runWithContext(Runnable code) {
         supplyWithContext(() -> {
             code.run();
@@ -69,8 +65,6 @@ public record AnimScriptReady(
         });
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public <T> T supplyWithContext(Supplier<T> code) {
         GunAnimStateContext ctx = this.context;
         ItemStack before = ctx.getGunItem();

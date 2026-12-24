@@ -30,8 +30,6 @@ public final class AirburstSelectSystem implements ICustomEventHandler {
     private AirburstSelectSystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -40,15 +38,11 @@ public final class AirburstSelectSystem implements ICustomEventHandler {
         CustomGun.getEventRegister().register(INSTANCE, ShooterSwitchFireModeEvent.class);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":airburst_select";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof ShooterSwitchFireModeEvent switchEvent && switchEvent.getLogicalSide().isServer()) {
@@ -56,8 +50,6 @@ public final class AirburstSelectSystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void onServerSwitchFireMode(ShooterSwitchFireModeEvent event) {
         LivingEntity shooter = event.getLivingShooter();
         if (shooter == null || !shooter.isShiftKeyDown()) {
@@ -79,8 +71,6 @@ public final class AirburstSelectSystem implements ICustomEventHandler {
     /**
      * 处理客户端 {@code C2SMessageSelectAirburst}：校验挡位后写入主手枪械 NBT
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onSelectRequest(ServerPlayer player, int requestedIndex) {
         ItemStack gunItem = player.getMainHandItem();
         GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);

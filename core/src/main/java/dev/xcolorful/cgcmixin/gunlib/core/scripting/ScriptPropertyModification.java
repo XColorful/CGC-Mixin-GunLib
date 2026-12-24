@@ -47,8 +47,6 @@ public final class ScriptPropertyModification {
     private ScriptPropertyModification() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -58,8 +56,6 @@ public final class ScriptPropertyModification {
         GunEnergyProperties.setModifier(ScriptPropertyModification::modifyEnergyValue);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static long modifyEnergyValue(ItemStack stack, @Nullable LivingEntity shooter,
                                          String property, long base) {
         if (stack == null || stack.isEmpty()) {
@@ -76,8 +72,6 @@ public final class ScriptPropertyModification {
         return Math.round(value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static double modifyExplosiveValue(@Nullable Entity bullet, @Nullable LivingEntity shooter,
                                               String property, double base) {
         LivingEntity effectiveShooter = shooter;
@@ -97,8 +91,6 @@ public final class ScriptPropertyModification {
     /**
      * 供子弹控制面板的 {@code triggers_script_modification} 使用
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static double modifyGunDouble(@Nullable Entity bullet, @Nullable LivingEntity shooter,
                                          String scriptPropertyId, double base) {
         GunInfo gun = resolveGun(bullet, shooter);
@@ -109,8 +101,6 @@ public final class ScriptPropertyModification {
         return value != null && Double.isFinite(value) ? value : base;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable GunInfo resolveGun(@Nullable Entity bullet, @Nullable LivingEntity shooter) {
         if (bullet != null) {
             GunInfo fromBullet = ScriptEventBridge.gunInfoFromBullet(bullet).orElse(null);
@@ -124,8 +114,6 @@ public final class ScriptPropertyModification {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Double invokeModifier(GunInfo gun, @Nullable LivingEntity shooter,
                                                    String propertyId, double original, Class<?> resultType) {
         if (IN_MODIFIER.get()) {

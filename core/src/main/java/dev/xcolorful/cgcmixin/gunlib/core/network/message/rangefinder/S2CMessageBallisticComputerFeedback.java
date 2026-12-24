@@ -16,20 +16,14 @@ import java.util.function.Consumer;
 @PureAiGenerated(comments = {"复用 CGC IMessage 通道；消息 ID 1104；对应上游 AirburstSystem#rangefinderFeedback 的 S2C RPC"})
 public record S2CMessageBallisticComputerFeedback() implements IMessage<S2CMessageBallisticComputerFeedback> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageBallisticComputerFeedback decode(FriendlyByteBuf buffer) {
         return new S2CMessageBallisticComputerFeedback();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.SERVER_TO_CLIENT) {

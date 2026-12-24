@@ -45,8 +45,6 @@ public final class DamageSourceControlData {
         this.isNotTags = isNotTags;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable DamageSourceControlData fromJson(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -63,8 +61,6 @@ public final class DamageSourceControlData {
                 parseTags(object, "inject_is_not"));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable ResourceLocation parseMasterType(JsonObject object, String key) {
         String raw = ExtensionJson.getString(object, key, null);
         if (raw == null) {
@@ -79,8 +75,6 @@ public final class DamageSourceControlData {
         return location;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static List<TagKey<DamageType>> parseTags(JsonObject object, String key) {
         String[] entries = ExtensionJson.getStringArray(object, key, new String[0]);
         List<TagKey<DamageType>> result = new ArrayList<>(entries.length);
@@ -102,32 +96,22 @@ public final class DamageSourceControlData {
         return List.copyOf(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getMasterType() {
         return this.masterTypeLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getMasterApType() {
         return this.masterApTypeLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getExplosionMasterType() {
         return this.explosionMasterTypeLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<TagKey<DamageType>> getIsTags() {
         return this.isTags;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<TagKey<DamageType>> getIsNotTags() {
         return this.isNotTags;
     }

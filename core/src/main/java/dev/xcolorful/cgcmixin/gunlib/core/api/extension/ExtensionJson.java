@@ -18,8 +18,6 @@ final class ExtensionJson {
     private ExtensionJson() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static @Nullable String getString(JsonObject object, String key, @Nullable String defaultValue) {
         if (!hasValue(object, key)) {
             return defaultValue;
@@ -31,8 +29,6 @@ final class ExtensionJson {
         return element.getAsString();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static float getFloat(JsonObject object, String key, float defaultValue) {
         if (!hasValue(object, key)) {
             return defaultValue;
@@ -95,8 +91,6 @@ final class ExtensionJson {
         return (int) value;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     static long getLong(JsonObject object, String key, long defaultValue) {
         if (!hasValue(object, key)) {
             return defaultValue;

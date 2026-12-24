@@ -22,20 +22,14 @@ public final class ScriptExecutionContext {
     private ScriptExecutionContext() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Entity getBullet() {
         return CURRENT_BULLET.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable AmmoHitEntityEvent getHitEvent() {
         return CURRENT_HIT_EVENT.get();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void set(@Nullable Entity bullet, @Nullable AmmoHitEntityEvent event) {
         if (bullet == null) {
             CURRENT_BULLET.remove();
@@ -49,16 +43,12 @@ public final class ScriptExecutionContext {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Entity swapBullet(@Nullable Entity bullet) {
         Entity previous = CURRENT_BULLET.get();
         set(bullet, CURRENT_HIT_EVENT.get());
         return previous;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable AmmoHitEntityEvent swapHitEvent(@Nullable AmmoHitEntityEvent event) {
         AmmoHitEntityEvent previous = CURRENT_HIT_EVENT.get();
         set(CURRENT_BULLET.get(), event);

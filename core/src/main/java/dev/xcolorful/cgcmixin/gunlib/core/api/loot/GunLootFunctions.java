@@ -74,50 +74,34 @@ public final class GunLootFunctions {
     private GunLootFunctions() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LootItemConditionalFunction.Builder<?> initGunInfo(ResourceLocation gunLocation) {
         return InitGunInfo.initGunInfo(gunLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LootItemConditionalFunction.Builder<?> initGunInfo(ResourceLocation gunLocation, NumberProvider ammo) {
         return InitGunInfo.initGunInfo(gunLocation, ammo);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LootItemConditionalFunction.Builder<?> initAmmoInfo(ResourceLocation ammoLocation) {
         return InitAmmoInfo.initAmmoInfo(ammoLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LootItemConditionalFunction.Builder<?> initAttachmentInfo(ResourceLocation attachmentLocation) {
         return InitAttachmentInfo.initAttachmentInfo(attachmentLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LootItemCondition.Builder isGunInstalled(ResourceLocation gunLocation) {
         return IsGunInstalled.isGunInstalled(gunLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LootItemCondition.Builder isAmmoInstalled(ResourceLocation ammoLocation) {
         return IsAmmoInstalled.isAmmoInstalled(ammoLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LootItemCondition.Builder isAttachmentInstalledInDatabase(ResourceLocation attachmentLocation) {
         return IsAttachmentInstalledInDatabase.isAttachmentInstalledInDatabase(attachmentLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(Object registrarHook) {
         FUNCTIONS.registerAll(registrarHook);
         CONDITIONS.registerAll(registrarHook);

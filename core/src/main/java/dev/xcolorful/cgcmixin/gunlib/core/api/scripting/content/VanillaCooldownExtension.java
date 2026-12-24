@@ -11,11 +11,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 @SuppressWarnings("unused")
 public interface VanillaCooldownExtension {
 
-    @NeedHumanReview
-    @PureAiGenerated
     float get_cooldown_seconds();
 
-    @NeedHumanReview
-    @PureAiGenerated
     float get_cooldown_percent();
 }

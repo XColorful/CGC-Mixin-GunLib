@@ -23,8 +23,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = AnimStateContext.class, remap = false)
 public abstract class AnimStateContextVariantMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "shouldHideCrossHair", at = @At("RETURN"), cancellable = true, remap = false)
     private void cgcm$hideCrosshairOnVariantWheel(CallbackInfoReturnable<Boolean> cir) {
         if (Minecraft.getInstance().screen instanceof GunVariantSelectWheelScreen) {

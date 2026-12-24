@@ -15,8 +15,6 @@ public interface RangefinderAPI {
     /**
      * 获取这把武器预估的射程（按当前子弹穿透数量）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     double gunsmith_getEstimatedRange();
 
     /**
@@ -24,7 +22,5 @@ public interface RangefinderAPI {
      *
      * @param pierce 能穿透多少个敌人，1 = 能穿透一个或击中两个敌人
      */
-    @NeedHumanReview
-    @PureAiGenerated
     double gunsmith_getEstimatedRange(int pierce);
 }

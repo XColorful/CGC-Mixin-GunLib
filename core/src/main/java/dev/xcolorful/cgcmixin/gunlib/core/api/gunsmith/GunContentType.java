@@ -29,8 +29,6 @@ public enum GunContentType {
     AMMO,
     ATTACHMENT;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getId(ItemStack stack) {
         var location = switch (this) {
             case GUN -> {
@@ -49,8 +47,6 @@ public enum GunContentType {
         return location == null || ResourceTag.NULL_LOCATION.equals(location) ? null : location;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public void setId(ItemStack stack, ResourceLocation contentLocation) {
         switch (this) {
             case GUN -> {
@@ -74,8 +70,6 @@ public enum GunContentType {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ItemStack createWithId(ResourceLocation contentLocation) {
         return switch (this) {
             case GUN -> createGunItem(contentLocation);
@@ -87,8 +81,6 @@ public enum GunContentType {
     /**
      * 枪械设置内容 ID 后按目标枪械数据初始化默认开火模式；非枪械类型无操作
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public void initDefaultFireMode(ItemStack stack, ResourceLocation contentLocation) {
         if (this != GUN) {
             return;
@@ -104,8 +96,6 @@ public enum GunContentType {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunContentType> of(ItemStack stack) {
         for (GunContentType type : values()) {
             if (type.getId(stack) != null) {
@@ -115,8 +105,6 @@ public enum GunContentType {
         return Optional.empty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static ItemStack createGunItem(ResourceLocation contentLocation) {
         ItemStack stack = Gunsmith.createGunItemFromId(contentLocation);
         GUN.initDefaultFireMode(stack, contentLocation);

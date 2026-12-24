@@ -41,8 +41,6 @@ public final class GunAttributeModifierAggregator {
     /**
      * 收集主手枪械与全部已安装 / 内置配件合并后的属性修饰器
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static List<BakedModifier> collectForGun(ItemStack gunItem) {
         if (gunItem == null || gunItem.isEmpty()) {
             return List.of();
@@ -87,8 +85,6 @@ public final class GunAttributeModifierAggregator {
         return List.copyOf(result);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void addModifiers(GunsmithLibSharedDataExtension extension,
                                      Map<ModifierKey, AttributeModifier> merged) {
         for (AttributeModifierData data : extension.getAttributeModifiers()) {
@@ -100,8 +96,6 @@ public final class GunAttributeModifierAggregator {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void putMerge(Map<ModifierKey, AttributeModifier> merged,
                                  Attribute attribute, AttributeModifier modifier) {
         AttributeModifier.Operation operation = modifier.getOperation();

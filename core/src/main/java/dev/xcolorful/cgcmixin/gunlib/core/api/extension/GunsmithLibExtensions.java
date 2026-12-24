@@ -27,8 +27,6 @@ public final class GunsmithLibExtensions {
     private GunsmithLibExtensions() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunsmithLibSharedDataExtension get(@Nullable ResourcePojo<?> pojo) {
         if (pojo instanceof GunsmithLibExtensionHolder holder) {
             return holder.getGunsmithLibExtension();
@@ -36,8 +34,6 @@ public final class GunsmithLibExtensions {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunsmithLibSharedDataExtension> getOptional(@Nullable ResourcePojo<?> pojo) {
         return Optional.ofNullable(get(pojo));
     }
@@ -45,15 +41,11 @@ public final class GunsmithLibExtensions {
     /**
      * F20 客户端显示扩展字段（仅客户端枪械显示 JSON 使用）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunDisplayExtensionData getGunDisplayExtensionData(@Nullable ResourcePojo<?> pojo) {
         GunsmithLibSharedDataExtension extension = get(pojo);
         return extension != null ? extension.getGunDisplayExtensionData() : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> @Nullable T getGunOrAmmo(GunData gunData, Function<GunsmithLibSharedDataExtension, T> getter) {
         if (gunData == null) {
             return null;
@@ -66,20 +58,14 @@ public final class GunsmithLibExtensions {
         return apply(get(ammoIndex), getter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable RaytraceControlData getRaytraceControl(GunData gunData) {
         return getGunOrAmmo(gunData, GunsmithLibSharedDataExtension::getRaytraceControlData);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable RicochetData getRicochet(GunData gunData) {
         return getGunOrAmmo(gunData, GunsmithLibSharedDataExtension::getRicochetData);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ScreenShakeData getScreenShake(GunData gunData) {
         return apply(get(gunData), GunsmithLibSharedDataExtension::getScreenShakeData);
     }
@@ -87,8 +73,6 @@ public final class GunsmithLibExtensions {
     /**
      * F12 火控扩展：仅支持枪械 data，不回退弹药扩展
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable FireControlData getFireControl(@Nullable GunData gunData) {
         return apply(get(gunData), GunsmithLibSharedDataExtension::getFireControlData);
     }
@@ -96,8 +80,6 @@ public final class GunsmithLibExtensions {
     /**
      * F12 旧版 TaCZ Fire Control Extension 顶层数据（由 GunData 混入解析）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable OldFireControlData getOldFireControl(@Nullable GunData gunData) {
         if ((Object) gunData instanceof OldFireControlHolder holder) {
             return holder.cgcm$getOldFireControlData();
@@ -105,8 +87,6 @@ public final class GunsmithLibExtensions {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable FireControlData getFireControl(IGunProjectile projectile, Entity gunProjectile) {
         return getForProjectile(projectile, gunProjectile, GunsmithLibSharedDataExtension::getFireControlData);
     }
@@ -114,8 +94,6 @@ public final class GunsmithLibExtensions {
     /**
      * F13 爆炸弹药扩展仅支持枪械 data，不回退弹药扩展
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunExplosiveData getGunExplosive(GunData gunData) {
         return apply(get(gunData), GunsmithLibSharedDataExtension::getGunExplosiveData);
     }
@@ -123,8 +101,6 @@ public final class GunsmithLibExtensions {
     /**
      * F09 旧版电池扩展仅支持枪械 data，不回退弹药扩展
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable EnergyWeaponData getBattery(GunData gunData) {
         return apply(get(gunData), GunsmithLibSharedDataExtension::getBatteryData);
     }
@@ -132,8 +108,6 @@ public final class GunsmithLibExtensions {
     /**
      * F21 是否开启过热视听反馈：仅支持枪械 data，不回退弹药扩展，默认 false
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean enableOverheatFeedback(GunData gunData) {
         Boolean value = apply(get(gunData), GunsmithLibSharedDataExtension::enableOverheatFeedback);
         return Boolean.TRUE.equals(value);
@@ -142,8 +116,6 @@ public final class GunsmithLibExtensions {
     /**
      * F10 新版电池扩展仅支持枪械 data，不回退弹药扩展
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable EnergyWeaponV2Data getBatteryV2(GunData gunData) {
         return apply(get(gunData), GunsmithLibSharedDataExtension::getBatteryV2Data);
     }
@@ -151,8 +123,6 @@ public final class GunsmithLibExtensions {
     /**
      * 从枪射物缓存的枪械数据读取爆炸弹药扩展，不回退弹药扩展
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunExplosiveData getGunExplosive(IGunProjectile projectile, Entity gunProjectile) {
         GunIndexInstance gunIndex = projectile.getGunIndexInstanceCache();
         if (gunIndex == null) {
@@ -161,8 +131,6 @@ public final class GunsmithLibExtensions {
         return gunIndex != null ? getGunExplosive(gunIndex.getGunData()) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable ScreenShakeData getScreenShake(IGunProjectile projectile, Entity gunProjectile) {
         GunIndexInstance gunIndex = projectile.getGunIndexInstanceCache();
         if (gunIndex == null) {
@@ -171,8 +139,6 @@ public final class GunsmithLibExtensions {
         return gunIndex != null ? getScreenShake(gunIndex.getGunData()) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static <T> @Nullable T getForProjectile(IGunProjectile projectile, Entity gunProjectile,
                                                    Function<GunsmithLibSharedDataExtension, T> getter) {
         GunIndexInstance gunIndex = projectile.getGunIndexInstanceCache();
@@ -192,8 +158,6 @@ public final class GunsmithLibExtensions {
         return ammoIndex != null ? apply(get(ammoIndex.getPojo()), getter) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable RaytraceControlData getRaytraceControl(IGunProjectile projectile, Entity gunProjectile) {
         return getForProjectile(projectile, gunProjectile, GunsmithLibSharedDataExtension::getRaytraceControlData);
     }
@@ -201,14 +165,10 @@ public final class GunsmithLibExtensions {
     /**
      * F17 命中粒子：枪械 data 优先，未配置时回退弹药索引扩展
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable HitParticleData[] getHitParticles(GunData gunData) {
         return getGunOrAmmo(gunData, GunsmithLibSharedDataExtension::getHitParticles);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable HitParticleData[] getHitParticles(IGunProjectile projectile, Entity gunProjectile) {
         return getForProjectile(projectile, gunProjectile, GunsmithLibSharedDataExtension::getHitParticles);
     }
@@ -216,8 +176,6 @@ public final class GunsmithLibExtensions {
     /**
      * F17 开火粒子：枪械 data 优先，未配置时回退弹药索引扩展
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable HitParticleData[] getShootParticles(GunData gunData) {
         return getGunOrAmmo(gunData, GunsmithLibSharedDataExtension::getShootParticles);
     }
@@ -225,8 +183,6 @@ public final class GunsmithLibExtensions {
     /**
      * F18 弹道轨迹：枪械 data 优先，未配置时回退弹药索引扩展
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable HitParticleData[] getBulletTrails(IGunProjectile projectile, Entity gunProjectile) {
         return getForProjectile(projectile, gunProjectile, GunsmithLibSharedDataExtension::getBulletTrails);
     }
@@ -235,16 +191,12 @@ public final class GunsmithLibExtensions {
      * F18 是否隐藏原版弹道曳光：仅当该枪械 / 弹药扩展配置了 {@code bullet_trails} 时读取对应扩展的
      * {@code hide_vanilla_bullet_trails}（默认 true）；未配置轨迹时返回 false
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hideVanillaBulletTrails(IGunProjectile projectile, Entity gunProjectile) {
         Boolean value = getForProjectile(projectile, gunProjectile,
                 extension -> extension.getBulletTrails() != null ? extension.hideVanillaBulletTrails() : null);
         return Boolean.TRUE.equals(value);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable RicochetData getRicochet(IGunProjectile projectile, Entity gunProjectile) {
         return getForProjectile(projectile, gunProjectile, GunsmithLibSharedDataExtension::getRicochetData);
     }

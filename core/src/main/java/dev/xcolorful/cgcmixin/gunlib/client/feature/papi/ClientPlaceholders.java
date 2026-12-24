@@ -49,8 +49,6 @@ public final class ClientPlaceholders {
     private ClientPlaceholders() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         if (registered) {
             return;
@@ -72,16 +70,12 @@ public final class ClientPlaceholders {
         registerOne("charge_progress", ClientPlaceholders::chargeProgress);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void registerOne(String name, Papi papi) {
         IPlaceholderManager manager = CustomGun.getPlaceholderManager();
         manager.register(new AliasParser(NAMESPACE + name, papi));
         manager.register(new AliasParser(name, papi));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String rangefinderResult(ItemStack stack) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer shooter = minecraft.player;
@@ -95,8 +89,6 @@ public final class ClientPlaceholders {
         return RangefinderClientState.getResultString(shooter, gun);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String airburstDistance(ItemStack stack) {
         GunInfo gun = Gunsmith.getGunInfo(stack).orElse(null);
         if (gun == null) {
@@ -106,21 +98,15 @@ public final class ClientPlaceholders {
         return distance != null ? String.format(Locale.ROOT, "%.1f", distance) : "0.0";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String ammoStock(ItemStack stack) {
         return String.valueOf(PapiTargetCache.ammoStock());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String playerPos(ItemStack stack) {
         LocalPlayer player = Minecraft.getInstance().player;
         return player == null ? "-" : formatPosition(player.position());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String targetPos(ItemStack stack) {
         HitResult hit = PapiTargetCache.current().map(PapiTargetCache.Target::hit).orElse(null);
         if (hit == null || hit.getType() == HitResult.Type.MISS) {
@@ -129,14 +115,10 @@ public final class ClientPlaceholders {
         return formatPosition(hit.getLocation());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String formatPosition(Vec3 position) {
         return String.format(Locale.ROOT, "%.1f, %.1f, %.1f", position.x, position.y, position.z);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String heatPercent(ItemStack stack) {
         GunInfo gun = Gunsmith.getGunInfo(stack).orElse(null);
         if (gun == null || !gun.iGun().hasHeat(gun.gunItem())) {
@@ -155,38 +137,26 @@ public final class ClientPlaceholders {
         return String.valueOf(percent);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String blockLight(ItemStack stack) {
         return LightSampler.format(Minecraft.getInstance().player, LightSampler.LightKind.BLOCK);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String skyLight(ItemStack stack) {
         return LightSampler.format(Minecraft.getInstance().player, LightSampler.LightKind.SKY);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String realtimeLight(ItemStack stack) {
         return LightSampler.format(Minecraft.getInstance().player, LightSampler.LightKind.REALTIME);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String theoreticalLight(ItemStack stack) {
         return LightSampler.format(Minecraft.getInstance().player, LightSampler.LightKind.THEORETICAL);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String realtimeSkyLight(ItemStack stack) {
         return LightSampler.format(Minecraft.getInstance().player, LightSampler.LightKind.REALTIME_SKY);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String targetName(ItemStack stack) {
         EntityHitResult hit = entityHit();
         if (hit == null) {
@@ -199,8 +169,6 @@ public final class ClientPlaceholders {
         return ChatFormatting.stripFormatting(entity.getDisplayName().getString());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String targetSize(ItemStack stack) {
         EntityHitResult hit = entityHit();
         if (hit == null || hit.getEntity() == null) {
@@ -209,15 +177,11 @@ public final class ClientPlaceholders {
         return String.format(Locale.ROOT, "%.1f", hit.getEntity().getBoundingBox().getSize());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable EntityHitResult entityHit() {
         HitResult hit = PapiTargetCache.current().map(PapiTargetCache.Target::hit).orElse(null);
         return hit instanceof EntityHitResult entityHit ? entityHit : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static String chargeProgress(ItemStack stack) {
         GunInfo gun = Gunsmith.getGunInfo(stack).orElse(null);
         if (gun == null) {
@@ -252,15 +216,11 @@ public final class ClientPlaceholders {
             this.papi = papi;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public String getPlaceholderKey() {
             return this.placeholderKey;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public @NotNull String parsePlaceholderKey(ItemStack itemStack) {
             return this.papi.apply(itemStack);

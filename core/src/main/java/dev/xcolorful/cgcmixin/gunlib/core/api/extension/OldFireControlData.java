@@ -15,8 +15,6 @@ import org.jetbrains.annotations.Nullable;
 @PureAiGenerated(comments = {"兼容旧数据格式：只读取 aim_cone_angle，未知字段忽略；缺失时按 0 处理"})
 public record OldFireControlData(float aimConeAngle) {
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable OldFireControlData fromJson(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;

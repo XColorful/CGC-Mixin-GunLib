@@ -56,8 +56,6 @@ public final class BuiltinMaterialBounciness {
     private BuiltinMaterialBounciness() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static float getMaterialBounciness(Level level, BlockHitResult hitResult) {
         BlockState state = level.getBlockState(hitResult.getBlockPos());
         if (state.is(GOLD_STORAGE_BLOCKS)) {

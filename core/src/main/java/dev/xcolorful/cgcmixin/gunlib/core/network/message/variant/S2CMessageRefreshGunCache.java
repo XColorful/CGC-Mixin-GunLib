@@ -19,22 +19,16 @@ import java.util.function.Consumer;
 public record S2CMessageRefreshGunCache(int entityId, ResourceLocation gunLocation)
         implements IMessage<S2CMessageRefreshGunCache> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeVarInt(this.entityId);
         NetworkUtils.writeResourceLocation(buffer, this.gunLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageRefreshGunCache decode(FriendlyByteBuf buffer) {
         return new S2CMessageRefreshGunCache(buffer.readVarInt(), NetworkUtils.readResourceLocation(buffer));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         S2CMessageRefreshGunCache message = this;

@@ -27,8 +27,6 @@ public abstract class ItemDurabilityMixin {
     /**
      * 覆写 Forge {@code IForgeItem#getMaxDamage(ItemStack)} 默认实现
      */
-    @NeedHumanReview
-    @PureAiGenerated
     @SuppressWarnings("deprecation")
     public int getMaxDamage(ItemStack stack) {
         Item self = (Item) (Object) this;
@@ -44,8 +42,6 @@ public abstract class ItemDurabilityMixin {
     /**
      * 覆写 Forge {@code IForgeItem#isDamageable(ItemStack)} 默认实现
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isDamageable(ItemStack stack) {
         Item self = (Item) (Object) this;
         if (DurabilitySystem.hasDurabilityCapability(self)) {
@@ -54,8 +50,6 @@ public abstract class ItemDurabilityMixin {
         return self.canBeDepleted();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "canBeDepleted", at = @At("HEAD"), cancellable = true)
     private void cgcm$durabilityCapabilityCanBeDepleted(CallbackInfoReturnable<Boolean> cir) {
         if (DurabilitySystem.hasDurabilityCapability((Item) (Object) this)) {
@@ -63,8 +57,6 @@ public abstract class ItemDurabilityMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "getBarColor", at = @At("HEAD"), cancellable = true)
     private void cgcm$durabilityBarColor(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
         if (!DurabilitySystem.hasDurabilityCapability((Item) (Object) this)) {
@@ -85,8 +77,6 @@ public abstract class ItemDurabilityMixin {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "isValidRepairItem", at = @At("HEAD"), cancellable = true)
     private void cgcm$durabilityRepairMaterial(ItemStack weapon, ItemStack material,
                                                CallbackInfoReturnable<Boolean> cir) {

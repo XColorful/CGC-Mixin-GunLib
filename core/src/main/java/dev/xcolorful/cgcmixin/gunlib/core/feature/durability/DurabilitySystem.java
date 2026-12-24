@@ -52,23 +52,17 @@ public final class DurabilitySystem implements ICustomEventHandler {
     private DurabilitySystem() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void register() {
         ICustomEventRegister register = CustomGun.getEventRegister();
         register.register(INSTANCE, ShooterFireEvent.class);
         register.register(INSTANCE, GunFireEvent.class);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public String getEventHandlerName() {
         return CgcmGunLib.MOD_ID + ":durability";
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handleEvent(CustomEventType eventType, ICustomEvent event) {
         if (event instanceof ShooterFireEvent shootEvent) {
@@ -87,20 +81,14 @@ public final class DurabilitySystem implements ICustomEventHandler {
     /**
      * 判断一种物品是否属于可承载耐久度系统的 CGC 内容物品
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasDurabilityCapability(Item item) {
         return item instanceof IGun || item instanceof IAttachment;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean hasDurabilityCapability(ItemStack stack) {
         return !stack.isEmpty() && hasDurabilityCapability(stack.getItem());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable DurabilityData of(@Nullable ItemStack stack) {
         if (stack == null || stack.isEmpty()) {
             return null;
@@ -113,27 +101,19 @@ public final class DurabilitySystem implements ICustomEventHandler {
         return attachmentInfo != null ? of(attachmentInfo) : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable DurabilityData of(GunInfo gun) {
         return of(gun.index().getGunData());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable DurabilityData of(AttachmentInfo attachment) {
         return of(attachment.index().getAttachmentData());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable DurabilityData of(@Nullable GunData gunData) {
         GunsmithLibSharedDataExtension extension = GunsmithLibExtensions.get(gunData);
         return extension != null ? extension.getDurabilityData() : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable DurabilityData of(@Nullable AttachmentData attachmentData) {
         GunsmithLibSharedDataExtension extension = GunsmithLibExtensions.get(attachmentData);
         return extension != null ? extension.getDurabilityData() : null;
@@ -144,8 +124,6 @@ public final class DurabilitySystem implements ICustomEventHandler {
      *
      * @return 是否执行了变换
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean transformOnExhausted(ItemStack stack, ResourceLocation targetLocation) {
         if (IGunGetter.fromItemStack(stack) != null) {
             GunContentType.GUN.setId(stack, targetLocation);
@@ -159,8 +137,6 @@ public final class DurabilitySystem implements ICustomEventHandler {
         return false;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int damageGun(ItemStack gunItem, int amount, LivingEntity owner) {        if (amount <= 0 || DurabilitySystem.of(gunItem) == null) {
             return 0;
         }
@@ -171,8 +147,6 @@ public final class DurabilitySystem implements ICustomEventHandler {
         return gunItem.isEmpty() ? Math.max(0, amount) : gunItem.getDamageValue() - damageBefore;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static int damageAttachment(GunInfo gun, AttachmentCategory slot, int amount, LivingEntity owner) {
         if (amount <= 0) {
             return 0;
@@ -209,8 +183,6 @@ public final class DurabilitySystem implements ICustomEventHandler {
     /**
      * 将发生变化的配件物品栈写回枪械 NBT；优先走 CGC 安装 API，校验不通过（例如变换后的配件）时直接写入配件数据标签
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static void persistAttachment(GunInfo gun, AttachmentCategory slot, ItemStack attachment) {
         if (gun.iGun().installAttachment(gun.gunItem(), attachment)) {
             return;
@@ -221,16 +193,12 @@ public final class DurabilitySystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void syncInventory(LivingEntity owner) {
         if (owner instanceof ServerPlayer serverPlayer) {
             serverPlayer.inventoryMenu.broadcastChanges();
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void builtinDamageGunOrAttachment(ItemStack gunItem, String damageCase,
                                                      @Nullable LivingEntity shooter) {
         if (shooter == null) {
@@ -249,8 +217,6 @@ public final class DurabilitySystem implements ICustomEventHandler {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void builtinDamageGun(GunInfo gun, String damageCase, LivingEntity shooter) {
         @Nullable DurabilityData data = DurabilitySystem.of(gun);
         if (data == null) {
@@ -263,8 +229,6 @@ public final class DurabilitySystem implements ICustomEventHandler {
         damageGun(gun.gunItem(), cost, shooter);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void builtinDamageAttachment(GunInfo gun, AttachmentCategory slot, String damageCase,
                                                 LivingEntity shooter) {
         ItemStack attachment = gun.iGun().getAttachment(gun.gunItem(), slot);

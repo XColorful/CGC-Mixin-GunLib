@@ -32,8 +32,6 @@ public record S2CMessageNoParticleExplosion(
         float knockbackZ
 ) implements IMessage<S2CMessageNoParticleExplosion> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeDouble(this.x);
@@ -49,8 +47,6 @@ public record S2CMessageNoParticleExplosion(
         buffer.writeFloat(this.knockbackZ);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static S2CMessageNoParticleExplosion decode(FriendlyByteBuf buffer) {
         double x = buffer.readDouble();
         double y = buffer.readDouble();
@@ -68,8 +64,6 @@ public record S2CMessageNoParticleExplosion(
                 knockbackX, knockbackY, knockbackZ);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         S2CMessageNoParticleExplosion message = this;

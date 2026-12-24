@@ -27,8 +27,7 @@ public interface SpecialHurtable {
 
     TagKey<EntityType<?>> USE_SPECIAL_HURT = SpecialHurtTag.USE_SPECIAL_HURT;
 
-    @NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated(comments = {"异常时记录不支持的类型并输出 warn 日志，与上游一致"})
+    // 异常时记录不支持的类型并输出 warn 日志，与上游一致
     default void cgcm$addUnsupportedTypeForSpecialHurt(EntityType<?> type, Throwable cause) {
         UNSUPPORTED_TYPES.add(type);
         CgcmGunLib.LOGGER.warn("Tag {} is unsupported on entity type {} because of {}",
@@ -36,28 +35,16 @@ public interface SpecialHurtable {
                 cause.getClass().getSimpleName(), cause);
     }
 
-    @NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     boolean cgcm$usingSpecialHurt();
 
-    @NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     void cgcm$beginSpecialHurt();
 
-    @NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     void cgcm$endSpecialHurt();
 
-    @NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     HurtFunction1 getSpecialHurtFunction1();
 
-    @NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     HurtFunction2 getSpecialHurtFunction2();
 
-    @NeedHumanReview
-    @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
     FloatConsumer getSpecialSetHealthFunction();
 
     @NeedHumanReview
@@ -65,8 +52,6 @@ public interface SpecialHurtable {
     @FunctionalInterface
     interface HurtFunction1 {
 
-        @NeedHumanReview
-        @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
         boolean invoke(DamageSource source, float amount);
     }
 
@@ -75,8 +60,6 @@ public interface SpecialHurtable {
     @FunctionalInterface
     interface HurtFunction2 {
 
-        @NeedHumanReview
-        @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
         void invoke(DamageSource source, float amount);
     }
 
@@ -85,8 +68,6 @@ public interface SpecialHurtable {
     @FunctionalInterface
     interface FloatConsumer {
 
-        @NeedHumanReview
-        @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated
         void accept(float value);
     }
 }

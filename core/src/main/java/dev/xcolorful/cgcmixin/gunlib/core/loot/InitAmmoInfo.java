@@ -30,20 +30,14 @@ public class InitAmmoInfo extends LootItemConditionalFunction {
         this.ammoLocation = ammoLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static LootItemConditionalFunction.Builder<?> initAmmoInfo(ResourceLocation ammoLocation) {
         return simpleBuilder(conditions -> new InitAmmoInfo(conditions, ammoLocation));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getAmmoId() {
         return this.ammoLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public ItemStack run(ItemStack stack, LootContext context) {
         if (IAmmoGetter.fromItemStack(stack) != null) {
@@ -52,8 +46,6 @@ public class InitAmmoInfo extends LootItemConditionalFunction {
         return stack;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public LootItemFunctionType getType() {
         return GunLootFunctions.INIT_AMMO_INFO.get();
@@ -62,16 +54,12 @@ public class InitAmmoInfo extends LootItemConditionalFunction {
     @NeedHumanReview
     @PureAiGenerated
     public static class Serializer extends LootItemConditionalFunction.Serializer<InitAmmoInfo> {
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void serialize(JsonObject json, InitAmmoInfo instance, JsonSerializationContext serializationContext) {
             super.serialize(json, instance, serializationContext);
             json.addProperty("ammo_id", instance.ammoLocation.toString());
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public InitAmmoInfo deserialize(JsonObject json, JsonDeserializationContext deserializationContext, LootItemCondition[] conditions) {
             String ammoLocationStr = GsonHelper.getAsString(json, "ammo_id");

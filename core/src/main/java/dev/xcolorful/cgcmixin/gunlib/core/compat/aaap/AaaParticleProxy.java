@@ -43,8 +43,6 @@ public final class AaaParticleProxy {
     private AaaParticleProxy() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static boolean isInstalled() {
         Boolean cached = resolvedInstalled;
         if (cached != null) {
@@ -76,8 +74,6 @@ public final class AaaParticleProxy {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Api resolveApi() throws ReflectiveOperationException {
         Class<?> emitterClass = Class.forName(EMITTER_INFO_CLASS);
         Class<?> levelClass = Class.forName(AAA_LEVEL_CLASS);
@@ -98,8 +94,6 @@ public final class AaaParticleProxy {
     /**
      * 生成粒子；法线方向约定为 Effekseer 编辑器内的 Y 轴正上方（与上游 addParticle 一致）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void addParticle(Level level, boolean force, ResourceLocation particleLocation, Vec3 pos, Vec3 normal,
                                    float scale, @Nullable AAAParticleData aaaParticleData) {
         Api current = currentApi();
@@ -121,8 +115,6 @@ public final class AaaParticleProxy {
     /**
      * 生成粒子；法线方向约定为 Effekseer 编辑器内的 +Z 正方向（与上游 addParticleZP 一致）。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void addParticleZP(Level level, boolean force, ResourceLocation particleLocation, Vec3 pos, Vec3 normal,
                                      float scale, @Nullable AAAParticleData aaaParticleData) {
         Api current = currentApi();
@@ -144,8 +136,6 @@ public final class AaaParticleProxy {
     /**
      * 把粒子绑定到实体（随实体移动，使用实体速度作为朝向）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void bindParticleZP(Entity entity, ResourceLocation particleLocation, Vec3 pos, float scale,
                                       @Nullable AAAParticleData aaaParticleData) {
         Api current = currentApi();
@@ -164,8 +154,6 @@ public final class AaaParticleProxy {
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Api currentApi() {
         if (!isInstalled()) {
             return null;
@@ -173,15 +161,11 @@ public final class AaaParticleProxy {
         return api;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Object invokeChain(Object target, Method method, Object... args) throws ReflectiveOperationException {
         Object result = method.invoke(target, args);
         return result != null ? result : target;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Object applyScaleAndData(Api current, Object emitter, float scale,
                                             @Nullable AAAParticleData data) throws ReflectiveOperationException {
         if (data != null) {
@@ -203,8 +187,6 @@ public final class AaaParticleProxy {
     /**
      * 法线约定为 Effekseer Y 轴正上方（上游 addParticle 的换算）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec2 rotationFromYUp(@Nullable Vec3 normal) {
         Vec3 n = normalizeOrUp(normal);
         double xz = Math.sqrt(n.x * n.x + n.z * n.z);
@@ -216,15 +198,11 @@ public final class AaaParticleProxy {
     /**
      * 法线约定为 Effekseer +Z 正方向（上游 addParticleZP 的换算）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec2 rotationFromForward(@Nullable Vec3 forward) {
         Vec2 rot = forward2rot(normalizeOrUp(forward));
         return new Vec2(wrapRadians(-Math.PI / 2 - rot.x), wrapRadians(rot.y + Math.PI));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec2 forward2rot(Vec3 forward) {
         double xz = Math.sqrt(forward.x * forward.x + forward.z * forward.z);
         double rx = -wrapRadians(Mth.atan2(forward.y, xz) - Math.PI / 2);
@@ -232,8 +210,6 @@ public final class AaaParticleProxy {
         return new Vec2((float) rx, (float) ry);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Vec3 normalizeOrUp(@Nullable Vec3 vector) {
         if (vector == null || vector.lengthSqr() <= 1.0E-12D) {
             return new Vec3(0.0D, 1.0D, 0.0D);
@@ -241,14 +217,10 @@ public final class AaaParticleProxy {
         return vector.normalize();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static float wrapRadians(double radians) {
         return (float) Math.toRadians(Mth.wrapDegrees(Math.toDegrees(radians)));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static void logInvocationFailure(String action, @Nullable ResourceLocation particleLocation, Throwable throwable) {
         if (INVOCATION_ERROR_LOGGED.compareAndSet(false, true)) {
             CgcmGunLib.LOGGER.warn("AAA Particles call {} failed for id {}; further failures are suppressed",

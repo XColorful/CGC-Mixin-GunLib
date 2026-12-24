@@ -28,8 +28,6 @@ import java.util.List;
 @PureAiGenerated
 public interface AbstractGunScriptAPIExtension extends AbstractCommonScriptingExtension, GunScriptAPIExtension {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     default void gunsmith_playOverheatSound() {
         LivingEntity shooter = this.gunsmithlib$getShooter().orElse(null);
@@ -38,8 +36,6 @@ public interface AbstractGunScriptAPIExtension extends AbstractCommonScriptingEx
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     default void gunsmith_triggerAnimationStateTransition(String input) {
         LivingEntity shooter = this.gunsmithlib$getShooter().orElse(null);
@@ -48,8 +44,6 @@ public interface AbstractGunScriptAPIExtension extends AbstractCommonScriptingEx
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     default void gunsmith_addEffect(LuaValue effect) {
         LivingEntity shooter = this.gunsmithlib$getShooter().orElse(null);
@@ -58,8 +52,6 @@ public interface AbstractGunScriptAPIExtension extends AbstractCommonScriptingEx
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     default void gunsmith_addEffectTo(LivingEntity target, LuaValue effect) {
         if (target == null || effect == null || effect.isnil()) {
@@ -77,8 +69,6 @@ public interface AbstractGunScriptAPIExtension extends AbstractCommonScriptingEx
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     default void gunsmith_spawnParticle(Vector3d position, LuaValue[] effect) {
         if (position == null || effect == null || effect.length == 0) {

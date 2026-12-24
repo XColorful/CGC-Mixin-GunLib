@@ -23,8 +23,6 @@ public final class _S2CMessageRefreshGunCache {
     private _S2CMessageRefreshGunCache() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void onReceive(S2CMessageRefreshGunCache message) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null) {

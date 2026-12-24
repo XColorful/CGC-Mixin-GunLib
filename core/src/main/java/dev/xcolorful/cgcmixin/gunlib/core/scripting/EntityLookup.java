@@ -20,8 +20,6 @@ public final class EntityLookup {
     private EntityLookup() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable Entity find(Level level, UUID uuid) {
         if (level == null || uuid == null) {
             return null;

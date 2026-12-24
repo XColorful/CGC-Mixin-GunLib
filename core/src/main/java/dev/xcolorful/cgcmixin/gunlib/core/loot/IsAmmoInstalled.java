@@ -28,27 +28,19 @@ public class IsAmmoInstalled implements LootItemCondition {
         this.ammoLocation = ammoLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Builder isAmmoInstalled(ResourceLocation ammoLocation) {
         return new Builder().ammoLocation(ammoLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getAmmoId() {
         return this.ammoLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean test(LootContext context) {
         return ResourceApi.getAmmoIndexInstance(this.ammoLocation) != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public LootItemConditionType getType() {
         return Objects.requireNonNull(GunLootFunctions.IS_AMMO_INSTALLED.get());
@@ -59,15 +51,11 @@ public class IsAmmoInstalled implements LootItemCondition {
     public static class Builder implements LootItemCondition.Builder {
         private ResourceLocation ammoLocation;
 
-        @NeedHumanReview
-        @PureAiGenerated
         public Builder ammoLocation(ResourceLocation ammoLocation) {
             this.ammoLocation = ammoLocation;
             return this;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public IsAmmoInstalled build() {
             return new IsAmmoInstalled(this.ammoLocation);
@@ -77,15 +65,11 @@ public class IsAmmoInstalled implements LootItemCondition {
     @NeedHumanReview
     @PureAiGenerated
     public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<IsAmmoInstalled> {
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void serialize(JsonObject json, IsAmmoInstalled instance, JsonSerializationContext serializationContext) {
             json.addProperty("ammo_id", instance.ammoLocation.toString());
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public IsAmmoInstalled deserialize(JsonObject json, JsonDeserializationContext deserializationContext) {
             String ammoLocationStr = GsonHelper.getAsString(json, "ammo_id");

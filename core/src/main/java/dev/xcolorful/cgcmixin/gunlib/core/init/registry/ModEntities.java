@@ -53,8 +53,6 @@ public final class ModEntities {
     private ModEntities() {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static void registerAll(Object registrarHook) {
         ENTITY_TYPES.registerAll(registrarHook);
     }

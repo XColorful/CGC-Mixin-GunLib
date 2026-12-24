@@ -20,7 +20,5 @@ import java.util.Optional;
 @PureAiGenerated(comments = {"供平台层音符盒发声逻辑调用的跨平台乐器声音接口"})
 public interface CustomInstrumentBlock {
 
-    @NeedHumanReview
-    @PureAiGenerated
     Optional<Holder<SoundEvent>> getNoteBlockSound(Level level, BlockPos noteBlockPos, BlockState noteBlock);
 }

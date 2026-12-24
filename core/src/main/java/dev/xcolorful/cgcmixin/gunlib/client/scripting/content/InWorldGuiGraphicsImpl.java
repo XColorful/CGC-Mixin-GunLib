@@ -93,8 +93,6 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
      *                       为 {@code false} 时 HUD 在屏幕上保持恒定尺寸，适合锁定准星这类 HUD
      * @return 锚定在世界坐标上的 HUD 绘制对象，锚点不可见时 {@link #visible()} 为 {@code false}
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static InWorldGuiGraphicsImpl at(GuiGraphics impl, Vec3 worldPos, float scale, boolean distanceScaled) {
         var screen = WorldToScreenProjection.worldToScreen(worldPos);
         if (screen == null) {
@@ -119,8 +117,6 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
      * @param distance 锚点到相机的距离，取不到投影信息时用它近似
      * @return 每个 HUD 单位对应的 GUI 像素数
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private static float getWorldScaledScale(Vec3 worldPos, double distance) {
         var pixelsPerBlock = WorldToScreenProjection.screenPixelsPerBlock(worldPos);
         if (!(pixelsPerBlock > 0)) {
@@ -137,29 +133,21 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean visible() {
         return anchor != null;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public double distance() {
         return anchor == null ? 0 : distance;
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public int width() {
         return Math.round(impl.guiWidth() / scale);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public int height() {
         return Math.round(impl.guiHeight() / scale);
     }
@@ -167,15 +155,11 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     // 变换
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void push_pose() {
         transforms.push(new Matrix4f(currentTransform()));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void pop_pose() {
         // 锚点变换不属于用户变换，不允许被弹出
         if (transforms.size() > 1) {
@@ -184,15 +168,11 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void translate(float x, float y, float z) {
         currentTransform().translate(x, y, z);
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void rotate(String axis, float degrees) {
         var quaternion = switch (axis.toLowerCase(Locale.ROOT)) {
             case "x" -> Axis.XP.rotationDegrees(degrees);
@@ -204,8 +184,6 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void scale(float x, float y, float z) {
         currentTransform().scale(x, y, z);
     }
@@ -213,36 +191,26 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     // 矩形
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void fill(int min_x, int min_y, int max_x, int max_y, Color color) {
         draw(() -> impl.fill(min_x, min_y, max_x, max_y, color.getRGB()));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void fill_gradient(int x1, int y1, int x2, int y2, Color color_from, Color color_to) {
         draw(() -> impl.fillGradient(x1, y1, x2, y2, color_from.getRGB(), color_to.getRGB()));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void h_line(int min_x, int max_x, int y, Color color) {
         draw(() -> impl.hLine(min_x, max_x, y, color.getRGB()));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void v_line(int x, int min_y, int max_y, Color color) {
         draw(() -> impl.vLine(x, min_y, max_y, color.getRGB()));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void render_outline(int x, int y, int width, int height, Color color) {
         draw(() -> impl.renderOutline(x, y, width, height, color.getRGB()));
     }
@@ -250,8 +218,6 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     // 颜色
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void set_color(Color color) {
         var rgba = color.getRGBComponents(GET_COLOR_BUFFER.get());
         impl.setColor(rgba[0], rgba[1], rgba[2], rgba[3]);
@@ -260,8 +226,6 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     // 文本
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public int draw_string(String text, float x, float y, Color color, boolean drop_shadow) {
         if (anchor == null) {
             return 0;
@@ -275,15 +239,11 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void draw_string_centered(String text, int x, int y, Color color) {
         draw(() -> impl.drawCenteredString(font(), parseText(text), x, y, color.getRGB()));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void draw_string_wrapped(String text, int x, int y, int line_width, Color color) {
         draw(() -> impl.drawWordWrap(font(), parseText(text), x, y, line_width, color.getRGB()));
     }
@@ -291,24 +251,18 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     // 贴图与物品
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void blit(String texture, int x, int y, int u, int v, int width, int height) {
         var location = parseTexture(texture);
         draw(() -> impl.blit(location, x, y, 0, u, v, width, height, 256, 256));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void blit(String texture, int x, int y, int width, int height, int z, float u, float v, float u_width, float v_height) {
         var location = parseTexture(texture);
         draw(() -> ((GuiGraphicsAccessor) impl).invokeInnerBlit(location, x, x + width, y, y + height, z, u, u + u_width, v, v + v_height));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void blit_nine_sliced(
             String texture, int x, int y, int width, int height,
             int slice_size, int u, int v, int source_width, int source_height
@@ -320,8 +274,6 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void blit_nine_sliced(
             String texture, int x, int y, int width, int height,
             int left_slice, int top_slice, int right_slice, int bottom_slice,
@@ -334,8 +286,6 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void blit_repeating(
             String texture, int x, int y, int width, int height,
             int u, int v, int source_width, int source_height
@@ -345,8 +295,6 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void blit_repeating(
             String texture, int x, int y, int width, int height,
             int u, int v, int source_width, int source_height,
@@ -357,15 +305,11 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void render_item(ItemStack stack, int x, int y) {
         draw(() -> impl.renderItem(stack, x, y));
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void render_item_decorations(ItemStack stack, int x, int y) {
         draw(() -> impl.renderItemDecorations(font(), stack, x, y));
     }
@@ -373,8 +317,6 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     // 裁剪
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void enable_scissor(int min_x, int min_y, int max_x, int max_y) {
         if (anchor == null) {
             // 依旧要压入一次裁剪，保证脚本里的 enable/disable 成对，
@@ -410,8 +352,6 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     }
 
     @Override
-    @NeedHumanReview
-    @PureAiGenerated
     public void disable_scissor() {
         impl.disableScissor();
     }
@@ -421,8 +361,6 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
     /**
      * 在当前用户变换之上再压入锚点变换，并在绘制结束后弹出。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     private void draw(Runnable action) {
         if (anchor == null) {
             return;
@@ -435,8 +373,6 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
         }
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void pushTransform() {
         var anchor = Objects.requireNonNull(this.anchor, "anchor");
         var pose = impl.pose();
@@ -445,22 +381,16 @@ public class InWorldGuiGraphicsImpl extends AbstractGuiGraphicsAPIImpl implement
         pose.mulPoseMatrix(currentTransform());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private void popTransform() {
         impl.pose().popPose();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private Matrix4f currentTransform() {
         return Objects.requireNonNull(transforms.peek(), "transform");
     }
 
     private static final ThreadLocal<float[]> GET_COLOR_BUFFER = ThreadLocal.withInitial(() -> new float[4]);
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static Font font() {
         return Objects.requireNonNull(Minecraft.getInstance().font, "font");
     }

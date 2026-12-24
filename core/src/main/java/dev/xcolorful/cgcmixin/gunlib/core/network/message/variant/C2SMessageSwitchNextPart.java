@@ -17,20 +17,14 @@ import java.util.function.Consumer;
 @PureAiGenerated(comments = {"复用 CGC IMessage / SendUtils 通道；网络 ID 1108（C2S）"})
 public record C2SMessageSwitchNextPart() implements IMessage<C2SMessageSwitchNextPart> {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void encode(FriendlyByteBuf buffer) {
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static C2SMessageSwitchNextPart decode(FriendlyByteBuf buffer) {
         return new C2SMessageSwitchNextPart();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public void handle(Consumer<Runnable> handler, NetworkContext context) {
         if (context.direction() == MessageDirection.CLIENT_TO_SERVER) {

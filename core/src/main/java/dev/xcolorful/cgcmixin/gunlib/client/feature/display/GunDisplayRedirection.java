@@ -38,8 +38,6 @@ public final class GunDisplayRedirection {
     /**
      * 更新 redirection 数据并立即重新应用到当前客户端枪械显示实例
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void setRedirectionData(@Nullable Map<ResourceLocation, List<ResourceLocation>> data) {
         Map<ResourceLocation, List<ResourceLocation>> copy = new HashMap<>();
         if (data != null) {
@@ -57,8 +55,6 @@ public final class GunDisplayRedirection {
     /**
      * 清空已有覆盖并按当前 redirection 数据重新挂载（客户端资源重载后调用）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public static void applyCurrent() {
         for (Map.Entry<ResourceLocation, GunDisplayInstance> entry : ClientResourceApi.getAllGunDisplayInstance()) {
             if ((Object) entry.getValue() instanceof EnhancedGunDisplayInstance enhanced) {

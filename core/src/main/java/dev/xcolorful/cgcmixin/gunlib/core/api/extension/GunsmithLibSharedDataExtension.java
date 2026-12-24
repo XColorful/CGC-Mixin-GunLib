@@ -90,8 +90,6 @@ public class GunsmithLibSharedDataExtension {
                 .orElseGet(ScriptBakery::createDefault));
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable ResourceLocation parseScript(JsonObject rawJson) {
         String raw = ExtensionJson.getString(rawJson, "script", null);
         if (raw == null) {
@@ -105,8 +103,6 @@ public class GunsmithLibSharedDataExtension {
         return location;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Map<String, Object> parseScriptParam(JsonObject rawJson) {
         if (!ExtensionJson.hasValue(rawJson, "script_param")) {
             return null;
@@ -122,8 +118,6 @@ public class GunsmithLibSharedDataExtension {
         return result;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     private static @Nullable Object toJavaValue(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -156,8 +150,6 @@ public class GunsmithLibSharedDataExtension {
         return null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static @Nullable GunsmithLibSharedDataExtension parse(@Nullable JsonElement element) {
         if (element == null || element.isJsonNull()) {
             return null;
@@ -168,32 +160,22 @@ public class GunsmithLibSharedDataExtension {
         return new GunsmithLibSharedDataExtension(element.getAsJsonObject());
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public JsonObject getRawJson() {
         return this.rawJson;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable RaytraceControlData getRaytraceControlData() {
         return this.raytraceControlData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable RicochetData getRicochetData() {
         return this.ricochetData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ScreenShakeData getScreenShakeData() {
         return this.screenShakeData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable DescriptionalAffixData getDescriptionalAffixData() {
         return this.descriptionalAffixData;
     }
@@ -201,62 +183,42 @@ public class GunsmithLibSharedDataExtension {
     /**
      * 客户端显示 JSON 扩展字段；未配置任何显示字段时返回 null
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable GunDisplayExtensionData getGunDisplayExtensionData() {
         return this.gunDisplayExtensionData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable DamageSourceControlData getDamageSourceControlData() {
         return this.damageSourceControlData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public List<PotionEffectData> getPotionEffects() {
         return this.potionEffects;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public int getAreaEffectCloudDuration() {
         return this.areaEffectCloudDuration;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public float getAreaEffectCloudMinSizeRate() {
         return this.areaEffectCloudMinSizeRate;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable DurabilityData getDurabilityData() {
         return this.durabilityData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ShieldData getShieldData() {
         return this.shieldData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable GunExplosiveData getGunExplosiveData() {
         return this.gunExplosiveData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable FireControlData getFireControlData() {
         return this.fireControlData;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable EnergyWeaponData getBatteryData() {
         return this.batteryData;
     }
@@ -264,14 +226,10 @@ public class GunsmithLibSharedDataExtension {
     /**
      * 是否存在 {@code battery_v2} 扩展（用于让旧版 {@code battery} 让路）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean hasBatteryV2() {
         return this.batteryV2Data != null || ExtensionJson.hasValue(this.rawJson, "battery_v2");
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable EnergyWeaponV2Data getBatteryV2Data() {
         return this.batteryV2Data;
     }
@@ -279,8 +237,6 @@ public class GunsmithLibSharedDataExtension {
     /**
      * 命中粒子列表；未配置（字段缺失或为 null）时返回 null，空数组表示显式覆盖为空
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable HitParticleData[] getHitParticles() {
         return this.hitParticles;
     }
@@ -288,8 +244,6 @@ public class GunsmithLibSharedDataExtension {
     /**
      * 开火粒子列表（仅 AAA 粒子）；未配置时返回 null，空数组表示显式覆盖为空
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable HitParticleData[] getShootParticles() {
         return this.shootParticles;
     }
@@ -297,8 +251,6 @@ public class GunsmithLibSharedDataExtension {
     /**
      * 弹道轨迹列表（仅 AAA 粒子）；未配置时返回 null，空数组表示显式覆盖为空
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable HitParticleData[] getBulletTrails() {
         return this.bulletTrails;
     }
@@ -306,8 +258,6 @@ public class GunsmithLibSharedDataExtension {
     /**
      * 配置了子弹轨迹时是否隐藏 CGC 原版弹道曳光，默认 true；仅在安装 AAA Particles 时生效
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean hideVanillaBulletTrails() {
         return this.hideVanillaBulletTrails;
     }
@@ -315,8 +265,6 @@ public class GunsmithLibSharedDataExtension {
     /**
      * F21 是否开启过热视听反馈，默认 false（仅枪械 data 生效）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean enableOverheatFeedback() {
         return this.enableOverheatFeedback;
     }
@@ -324,14 +272,10 @@ public class GunsmithLibSharedDataExtension {
     /**
      * 枪械 / 配件扩展中的属性修饰器条目（不包含 {@code ammo_index} 等无该字段的资源）
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public List<AttributeModifierData> getAttributeModifiers() {
         return this.attributeModifiers;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public boolean isHidden() {
         return ExtensionJson.getBoolean(this.rawJson, "hidden", false);
     }
@@ -339,8 +283,6 @@ public class GunsmithLibSharedDataExtension {
     /**
      * 读取任意原始扩展字段，供后续功能（脚本、耐久、属性等）使用
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable JsonElement getProperty(String key) {
         return ExtensionJson.hasValue(this.rawJson, key) ? this.rawJson.get(key) : null;
     }
@@ -348,8 +290,6 @@ public class GunsmithLibSharedDataExtension {
     /**
      * F26 扩展中配置的逻辑脚本 ID
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable ResourceLocation getScriptId() {
         return this.scriptLocation;
     }
@@ -357,8 +297,6 @@ public class GunsmithLibSharedDataExtension {
     /**
      * F26 扩展中配置的逻辑脚本参数原始 Map
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Map<String, Object> getRawScriptParam() {
         return this.scriptParam;
     }
@@ -366,8 +304,6 @@ public class GunsmithLibSharedDataExtension {
     /**
      * F26 延迟烘焙后的脚本结果表；未配置 script 或脚本不可用时返回空
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<LuaTable> getScript() {
         return Optional.ofNullable(this.bakedScript.get().clazz());
     }
@@ -375,26 +311,18 @@ public class GunsmithLibSharedDataExtension {
     /**
      * F26 延迟烘焙后的脚本参数 Lua 表；未配置 script_param 时为空表
      */
-    @NeedHumanReview
-    @PureAiGenerated
     public LuaTable getScriptParams() {
         return this.bakedScript.get().parameters();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunsmithLibSharedDataExtension> forGun(@Nullable GunInfo gun) {
         return gun != null ? GunsmithLibExtensions.getOptional(gun.index().getGunData()) : Optional.empty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunsmithLibSharedDataExtension> forAmmo(@Nullable AmmoInfo ammo) {
         return ammo != null ? GunsmithLibExtensions.getOptional(ammo.index().getPojo()) : Optional.empty();
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Optional<GunsmithLibSharedDataExtension> forAttachment(@Nullable AttachmentInfo attachment) {
         return attachment != null
                 ? GunsmithLibExtensions.getOptional(attachment.index().getAttachmentData())

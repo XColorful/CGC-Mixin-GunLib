@@ -28,27 +28,19 @@ public class IsGunInstalled implements LootItemCondition {
         this.gunLocation = gunLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public static Builder isGunInstalled(ResourceLocation gunLocation) {
         return new Builder().gunLocation(gunLocation);
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public ResourceLocation getGunLocation() {
         return this.gunLocation;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public boolean test(LootContext context) {
         return ResourceApi.getGunIndexInstance(this.gunLocation) != null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Override
     public LootItemConditionType getType() {
         return Objects.requireNonNull(GunLootFunctions.IS_GUN_INSTALLED.get());
@@ -59,15 +51,11 @@ public class IsGunInstalled implements LootItemCondition {
     public static class Builder implements LootItemCondition.Builder {
         private ResourceLocation gunLocation;
 
-        @NeedHumanReview
-        @PureAiGenerated
         public Builder gunLocation(ResourceLocation gunLocation) {
             this.gunLocation = gunLocation;
             return this;
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public IsGunInstalled build() {
             return new IsGunInstalled(this.gunLocation);
@@ -77,15 +65,11 @@ public class IsGunInstalled implements LootItemCondition {
     @NeedHumanReview
     @PureAiGenerated
     public static class Serializer implements net.minecraft.world.level.storage.loot.Serializer<IsGunInstalled> {
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public void serialize(JsonObject json, IsGunInstalled instance, JsonSerializationContext serializationContext) {
             json.addProperty("gun_id", instance.gunLocation.toString());
         }
 
-        @NeedHumanReview
-        @PureAiGenerated
         @Override
         public IsGunInstalled deserialize(JsonObject json, JsonDeserializationContext deserializationContext) {
             String gunLocationStr = GsonHelper.getAsString(json, "gun_id");

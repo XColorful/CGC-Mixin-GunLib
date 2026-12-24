@@ -23,8 +23,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = _TempExplode.class, remap = false)
 public abstract class TempExplodeSafetyMixin {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Inject(method = "explode", at = @At("HEAD"), cancellable = true)
     private static void cgcm$blockExplodeInSafeDistance(Vec3 hitPos, IGunProjectile iGunProjectile,
                                                         Entity gunProjectile,

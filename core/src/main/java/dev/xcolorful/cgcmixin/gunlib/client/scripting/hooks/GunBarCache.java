@@ -29,8 +29,6 @@ public class GunBarCache {
     public record Frame(long ticks, float partialTicks) {
         public static final Frame ZERO = new Frame(0, 0);
 
-        @NeedHumanReview
-        @PureAiGenerated
         public static Frame current() {
             Minecraft minecraft = Minecraft.getInstance();
             long ticks = minecraft.level != null ? minecraft.level.getGameTime() : 0L;
@@ -57,15 +55,11 @@ public class GunBarCache {
     @Nullable
     Color barColor = null;
 
-    @NeedHumanReview
-    @PureAiGenerated
     public @Nullable Double getBarWidth() {
         float width = barWidth;
         return Float.isFinite(width) ? (double) width : null;
     }
 
-    @NeedHumanReview
-    @PureAiGenerated
     public Optional<Color> getBarColor() {
         return Optional.ofNullable(barColor);
     }

@@ -12,11 +12,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 @PureAiGenerated
 public interface RangefinderAPI {
 
-    @NeedHumanReview
-    @PureAiGenerated
     double gunsmith_getEstimatedRange();
 
-    @NeedHumanReview
-    @PureAiGenerated
     double gunsmith_getEstimatedRange(int pierce);
 }

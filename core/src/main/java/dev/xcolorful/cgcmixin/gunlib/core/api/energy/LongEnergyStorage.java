@@ -16,28 +16,20 @@ public interface LongEnergyStorage {
     /**
      * 存入能量，返回实际（或模拟时将会）接收的能量。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     long receiveEnergyL(long maxReceive, boolean simulate);
 
     /**
      * 抽取能量，返回实际（或模拟时将会）抽取的能量。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     long extractEnergyL(long maxExtract, boolean simulate);
 
     /**
      * 当前存储能量。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     long getEnergyStoredL();
 
     /**
      * 最大可存储能量。
      */
-    @NeedHumanReview
-    @PureAiGenerated
     long getMaxEnergyStoredL();
 }

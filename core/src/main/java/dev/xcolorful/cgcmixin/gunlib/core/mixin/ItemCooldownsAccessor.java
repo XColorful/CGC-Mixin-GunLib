@@ -17,8 +17,6 @@ import java.util.Map;
 @Mixin(ItemCooldowns.class)
 public interface ItemCooldownsAccessor {
 
-    @NeedHumanReview
-    @PureAiGenerated
     @Accessor("cooldowns")
     Map<Item, ?> cgcm$getCooldowns();
 }
