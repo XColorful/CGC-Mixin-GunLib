@@ -5,7 +5,8 @@
   "refmap": "cgcmgunlib.refmap.json",
   "client": [
     "GunProjectileClientMixin",
-    "ItemOverridesMixin"
+    "ItemOverridesMixin",
+    "CameraAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

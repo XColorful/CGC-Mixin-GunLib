@@ -70,6 +70,22 @@ public final class GunsmithLibExtensions {
 
     @NeedHumanReview
     @PureAiGenerated
+    public static @Nullable ScreenShakeData getScreenShake(GunData gunData) {
+        return apply(get(gunData), GunsmithLibSharedDataExtension::getScreenShakeData);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable ScreenShakeData getScreenShake(IGunProjectile projectile, Entity gunProjectile) {
+        GunIndexInstance gunIndex = projectile.getGunIndexInstanceCache();
+        if (gunIndex == null) {
+            gunIndex = ResourceApi.getGunIndexInstance(projectile.getGunLocation(gunProjectile));
+        }
+        return gunIndex != null ? getScreenShake(gunIndex.getGunData()) : null;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
     public static <T> @Nullable T getForProjectile(IGunProjectile projectile, Entity gunProjectile,
                                                    Function<GunsmithLibSharedDataExtension, T> getter) {
         GunIndexInstance gunIndex = projectile.getGunIndexInstanceCache();
