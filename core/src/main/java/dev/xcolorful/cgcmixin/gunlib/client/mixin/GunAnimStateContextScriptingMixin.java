@@ -2,11 +2,13 @@ package dev.xcolorful.cgcmixin.gunlib.client.mixin;
 
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.gunlib.client.scripting.GunsmithLibAnimationScriptExtension;
 import dev.xcolorful.cgcmixin.gunlib.core.scripting.AbstractCommonScriptingExtension;
 import dev.xcolorful.customgun.client.animation.statemachine.GunAnimStateContext;
 import dev.xcolorful.customgun.client.animation.statemachine.ItemAnimStateContext;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.resource.instance.data.GunIndexInstance;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -14,6 +16,7 @@ import org.jetbrains.annotations.Nullable;
 import org.luaj.vm2.LuaTable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 
 import java.util.Optional;
 
@@ -29,6 +32,16 @@ import java.util.Optional;
 })
 @Mixin(value = GunAnimStateContext.class, remap = false)
 public abstract class GunAnimStateContextScriptingMixin implements AbstractCommonScriptingExtension {
+
+    @Unique
+    private final GunsmithLibAnimationScriptExtension cgcm$v2Extension = new GunsmithLibAnimationScriptExtension(this);
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Override
+    public GunsmithLibAnimationScriptExtension gunsmithlib_extension() {
+        return this.cgcm$v2Extension;
+    }
 
     @NeedHumanReview
     @PureAiGenerated
@@ -92,5 +105,17 @@ public abstract class GunAnimStateContextScriptingMixin implements AbstractCommo
         GunIndexInstance index = this.getGunIndexInstance();
         LuaTable params = index != null ? index.getScriptParams() : null;
         return params != null ? params : new LuaTable();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public String translate(String langKey, Object... args) {
+        if (langKey == null) {
+            return "";
+        }
+        if (args == null || args.length == 0) {
+            return I18n.get(langKey);
+        }
+        return I18n.get(langKey, args);
     }
 }

@@ -4,6 +4,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.scripting.ScriptAsyncScheduler;
 import dev.xcolorful.cgcmixin.gunlib.core.scripting.ScriptEventBridge;
+import dev.xcolorful.cgcmixin.gunlib.core.scripting.ScriptPropertyModification;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
@@ -32,6 +33,7 @@ public final class ForgeScriptRegistration {
         event.enqueueWork(() -> {
             ScriptEventBridge.register();
             ScriptAsyncScheduler.registerServer();
+            ScriptPropertyModification.register();
         });
     }
 }

@@ -15,5 +15,9 @@ public interface CommonScriptingExtension extends VanillaCooldownAPI, Rangefinde
 
     @NeedHumanReview
     @PureAiGenerated
+    dev.xcolorful.cgcmixin.gunlib.core.scripting.GunsmithLibCommonScriptExtension gunsmithlib_extension();
+
+    @NeedHumanReview
+    @PureAiGenerated
     String gunsmith_getGunId();
 }

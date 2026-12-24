@@ -3,6 +3,7 @@ package dev.xcolorful.cgcmixin.gunlib.core.mixin;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.scripting.AbstractGunScriptAPIExtension;
+import dev.xcolorful.cgcmixin.gunlib.core.scripting.GunsmithLibLogicScriptExtension;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.script.context.GunScriptApi;
 import net.minecraft.world.entity.LivingEntity;
@@ -12,6 +13,7 @@ import org.jetbrains.annotations.NotNull;
 import org.luaj.vm2.LuaTable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 
 import java.util.Optional;
 
@@ -28,6 +30,16 @@ import java.util.Optional;
 })
 @Mixin(value = GunScriptApi.class, remap = false)
 public abstract class GunScriptApiScriptingMixin implements AbstractGunScriptAPIExtension {
+
+    @Unique
+    private final GunsmithLibLogicScriptExtension cgcm$v2Extension = new GunsmithLibLogicScriptExtension(this);
+
+    @NeedHumanReview
+    @PureAiGenerated
+    @Override
+    public GunsmithLibLogicScriptExtension gunsmithlib_extension() {
+        return this.cgcm$v2Extension;
+    }
 
     @NeedHumanReview
     @PureAiGenerated

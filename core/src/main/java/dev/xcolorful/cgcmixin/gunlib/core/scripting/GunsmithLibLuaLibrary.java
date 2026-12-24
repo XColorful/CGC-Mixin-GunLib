@@ -60,6 +60,7 @@ public final class GunsmithLibLuaLibrary {
             env.set(entry.getKey(), CoerceJavaToLua.coerce(entry.getValue()));
         }
         installCallbackFunctions(env);
+        GunsmithLibStdlib.install(env);
     }
 
     @NeedHumanReview

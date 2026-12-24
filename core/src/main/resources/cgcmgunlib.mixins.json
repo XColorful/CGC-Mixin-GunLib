@@ -47,7 +47,9 @@
     "CooldownInstanceAccessor",
     "GunScriptApiScriptingMixin",
     "ReloadFeedScriptingMixin",
-    "TempExplodeScriptingMixin"
+    "TempExplodeScriptingMixin",
+    "EntityAccessor",
+    "TempExplodeCreateExplosionInvoker"
   ],
   "injectors": {
     "defaultRequire": 1

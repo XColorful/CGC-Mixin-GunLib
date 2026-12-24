@@ -147,13 +147,18 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         boolean headshot = hitResult.headshot() || event.context.isHeadshot();
         AmmoHitAnythingEvent.Pre anyPre = new AmmoHitAnythingEvent.Pre(level, mcHit, bullet);
         AmmoHitEntityEvent entityEvent = new AmmoHitEntityEvent(level, mcHit, hitTarget, bullet, headshot);
+        entityEvent.setBaseDamage(event.context.getBaseDamage());
+        entityEvent.setHeadshotMultiplier(event.context.getHeadshotMultiplier());
         boolean anyCanceled = postAndCheck(anyPre);
         boolean entityCanceled = postAndCheck(entityEvent);
-        if (anyCanceled || entityCanceled) {
-            event.setCanceled(true);
-        }
         invokeCallbacks("gunsmithlib_on_ammo_hit_anything_pre", anyPre);
         invokeCallbacks("gunsmithlib_on_ammo_hit_entity_pre", entityEvent);
+        event.context.setBaseDamage(entityEvent.getBaseDamage());
+        event.context.setHeadshotMultiplier(entityEvent.getHeadshotMultiplier());
+        event.context.setHeadshot(entityEvent.isHeadshot());
+        if (anyCanceled || entityCanceled || anyPre.isCanceled() || entityEvent.isCanceled()) {
+            event.setCanceled(true);
+        }
     }
 
     @NeedHumanReview
@@ -180,6 +185,8 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         AmmoHitEntityEvent entityEvent = new AmmoHitEntityEvent(level, mcHit,
                 event.context.getVictimEntity() != null ? event.context.getVictimEntity() : hitEntity,
                 bullet, hitResult.headshot() || event.context.isHeadshot());
+        entityEvent.setBaseDamage(event.context.getBaseDamage());
+        entityEvent.setHeadshotMultiplier(event.context.getHeadshotMultiplier());
         invokeCallbacks("gunsmithlib_on_ammo_hit_entity_post", entityEvent);
     }
 
@@ -196,7 +203,7 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         AmmoHitAnythingEvent.Pre pre = new AmmoHitAnythingEvent.Pre(level, blockHit, bullet);
         boolean canceled = postAndCheck(pre);
         invokeCallbacks("gunsmithlib_on_ammo_hit_anything_pre", pre);
-        if (canceled) {
+        if (canceled || pre.isCanceled()) {
             event.setCanceled(true);
             return;
         }
@@ -266,7 +273,7 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         boolean selfCanceled = postAndCheck(selfPre);
         invokeCallbacks("gunsmithlib_on_ammo_hit_anything_pre", anyPre);
         invokeCallbacks("gunsmithlib_on_ammo_self_explode_pre", selfPre);
-        return anyCanceled || selfCanceled;
+        return anyCanceled || selfCanceled || anyPre.isCanceled() || selfPre.isCanceled();
     }
 
     @NeedHumanReview
@@ -284,7 +291,25 @@ public final class ScriptEventBridge implements ICustomEventHandler {
     public static void invokeCallbacks(String name, Object... args) {
         try {
             if (ScriptCallbackRegistry.get(name) != null) {
-                ScriptCallbackRegistry.invoke(name, args);
+                Entity previousBullet = ScriptExecutionContext.swapBullet(null);
+                AmmoHitEntityEvent previousEvent = ScriptExecutionContext.swapHitEvent(null);
+                try {
+                    if (args.length > 0 && args[0] != null) {
+                        Object first = args[0];
+                        if (first instanceof AmmoHitEntityEvent hitEntity) {
+                            ScriptExecutionContext.swapBullet(hitEntity.getAmmo());
+                            ScriptExecutionContext.swapHitEvent(hitEntity);
+                        } else if (first instanceof AmmoHitAnythingEvent hitAnything) {
+                            ScriptExecutionContext.swapBullet(hitAnything.getAmmo());
+                        } else if (first instanceof BulletCreateEvent create) {
+                            ScriptExecutionContext.swapBullet(create.getBullet());
+                        }
+                    }
+                    ScriptCallbackRegistry.invoke(name, args);
+                } finally {
+                    ScriptExecutionContext.swapBullet(previousBullet);
+                    ScriptExecutionContext.swapHitEvent(previousEvent);
+                }
             }
         } catch (Exception exception) {
             CgcmGunLib.LOGGER.warn("Script callback {} failed", name, exception);

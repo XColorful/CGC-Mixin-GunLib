@@ -34,7 +34,9 @@ public final class AmmoHitEntityEvent extends CustomEvent {
     private final EntityHitResult hitResult;
     private final Entity hitTarget;
     private final Entity ammo;
-    private final boolean isHeadshot;
+    private boolean isHeadshot;
+    private float baseDamage;
+    private float headshotMultiplier = 1.0F;
 
     public AmmoHitEntityEvent(Level level, EntityHitResult hitResult, Entity hitTarget, Entity ammo, boolean isHeadshot) {
         this.level = level;
@@ -79,6 +81,36 @@ public final class AmmoHitEntityEvent extends CustomEvent {
     @PureAiGenerated
     public boolean isHeadshot() {
         return this.isHeadshot;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public float getBaseDamage() {
+        return this.baseDamage;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public float getHeadshotMultiplier() {
+        return this.headshotMultiplier;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public void setBaseDamage(float baseDamage) {
+        this.baseDamage = baseDamage;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public void setHeadshotMultiplier(float headshotMultiplier) {
+        this.headshotMultiplier = headshotMultiplier;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public void setHeadshot(boolean headshot) {
+        this.isHeadshot = headshot;
     }
 
     @NeedHumanReview

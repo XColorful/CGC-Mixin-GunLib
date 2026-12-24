@@ -17,6 +17,11 @@ public interface GunScriptAPIExtension extends CommonScriptingExtension {
 
     @NeedHumanReview
     @PureAiGenerated
+    @Override
+    dev.xcolorful.cgcmixin.gunlib.core.scripting.GunsmithLibLogicScriptExtension gunsmithlib_extension();
+
+    @NeedHumanReview
+    @PureAiGenerated
     void gunsmith_playOverheatSound();
 
     @NeedHumanReview
