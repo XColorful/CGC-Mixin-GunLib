@@ -26,6 +26,7 @@ public class CgcmGunLibForge {
         ForgeScreenShakeRegistration.register(modEventBus);
         ForgeDamageSourceRegistration.register(modEventBus);
         ForgePotionRegistration.register(modEventBus);
+        ForgeParticleRegistration.register(modEventBus);
         ForgeClientFeatureRegistration.register(modEventBus);
         ForgeAttributeRegistration.register(modEventBus);
         ForgeEffectRegistration.register(modEventBus);

@@ -37,8 +37,8 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 | F14 | [测距仪与弹道计算机](docs/todo/F14-rangefinder-ballistic-computer.md) | ✅ 已完成（部分延后） | `Rangefinder.clip` / `RangefinderAPI` / `RangefinderSupport`、`gunsmithlib:rangefinder_marker` 同步与线段渲染、弹道计算机中键测距与反馈音效、F23 占位符贯通；无 TaCZ 火控 HUD（`MixinRangefinderManager` 以 `RangefinderClientState` 缓存替代），曳光起点修正已由 F31 接入，详见 [分支记录](docs/branches/feat/explosive-and-rangefinder.md) |
 | F15 | [跳弹系统](docs/todo/F15-ricochet.md) | ✅ 已完成 | 按入射角与方块弹性反弹子弹并控制反弹次数 / 重力，提供 `RicochetEvent` 与 CGC 同步 |
 | F16 | [射线检测控制](docs/todo/F16-raytrace-control.md) | ✅ 已完成 | 按枪械 / 弹药扩展数据配置忽略 / 阻挡方块（标签或方块 ID），未匹配时回退 CGC 全局穿透规则 |
-| F17 | [命中 / 开火粒子与 AAA Particles 兼容](docs/todo/F17-hit-shoot-particles.md) | ⚠️ 待办 | 命中 / 开火粒子、自定义爆炸粒子隐藏与可选 AAA Particles 反射兼容 |
-| F18 | [弹道轨迹（AAA 粒子）](docs/todo/F18-bullet-trails.md) | ⚠️ 待办 | 用 AAA 粒子替代原版弹道轨迹，并可隐藏原版轨迹 |
+| F17 | [命中 / 开火粒子与 AAA Particles 兼容](docs/todo/F17-hit-shoot-particles.md) | ✅ 已完成（部分限制） | 解析枪械 / 弹药 `hit_particles` / `shoot_particles`，命中方块 / 实体与自爆生成原版 / AAA 粒子（含自适应方块粒子、爆炸替换缩放与 F13 安全距离跳过），替换原版爆炸包隐藏爆炸粒子，客户端开火生成第一 / 第三人称 AAA 粒子；AAA Particles 为反射可选兼容，未安装时原版逻辑独立工作，详见 [分支记录](docs/branches/feat/particles-and-bullet-trails.md) |
+| F18 | [弹道轨迹（AAA 粒子）](docs/todo/F18-bullet-trails.md) | ✅ 已完成（部分限制） | 解析 `bullet_trails` 与 `hide_vanilla_bullet_trails`（默认 `true`），客户端枪射物加入世界时缓存配置并在下一客户端 tick 绑定 AAA 粒子，安装 AAA 且配置轨迹时跳过 CGC 原版曳光；AAA 未安装时保留原版曳光，详见 [分支记录](docs/branches/feat/particles-and-bullet-trails.md) |
 | F19 | [屏幕震动](docs/todo/F19-screen-shake.md) | ✅ 已完成 | 开火 / 命中 / 命中环境 / 爆炸触发的弹簧阻尼镜头震动参数与网络同步 |
 
 ## 客户端界面与显示
