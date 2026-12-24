@@ -331,6 +331,50 @@
 - [ ] 多人 / 专用服务端：专用服务端仅启用服务端逻辑；两名玩家附近时均收到 1106 包且客户端日志无 `Unknown message id` / 解码错误；远端制导弹丸本地预测飞行，服务端命中判定与客户端视觉一致；射手离线 / 切换维度后制导弹丸不 NPE 并继续或自然结束。
 - [ ] 回归：F13 空爆 / 近炸、F14 测距与弹道计算机、F15 跳弹、F16 `raytrace_control`、F31 曳光稳定与起点修正、F17 粒子 / 弹道轨迹在带火控枪械与普通枪械上均无回归；`ModEntities.GUN_PROJECTILE` 更新间隔改为 2 后对非火控弹丸带宽 / 位置同步无异常。
 
+### F24 逻辑脚本扩展 API（v1）
+
+#### 当前可测（启动 / 沙箱常量 / 基础 API / 事件与日志）
+
+- [ ] 启动与 Mixin：使用 `:forge-compat:reobfJar` 产物启动专用服务端与客户端，日志无 Mixin 注入失败、`NoSuchMethodError`、`NoClassDefFoundError`、`ClassCastException` 与 refmap 缺失警告；确认 `ScriptManagerScriptingMixin`、`GunScriptApiScriptingMixin`、`TempExplodeScriptingMixin`、`ReloadFeedScriptingMixin`、`ItemCooldownsAccessor`、`CooldownInstanceAccessor` 在服务端应用，客户端额外应用 `GunAnimStateContextScriptingMixin` 且专用服务端不加载客户端类。
+- [ ] 沙箱常量与回调入口：在任一带 Lua 逻辑脚本的枪械中打印 `GUNSMITHLIB_INSTALLED`、`GUNSMITHLIB_MAJOR_VERSION` / `MINOR` / `PATCH`（应为 `true`、`7`、`3`、`0`）与 `GUNSMITHLIB_INPUT_*` 常量；`gunsmithlib_register_callback("test_cb", fn)` 后 `gunsmithlib_get_callback("test_cb")` 返回同一函数，`gunsmithlib_unregister_callback("test_cb")` 后返回 `nil`；严格表达式脚本中不出现这些全局（不污染表达式沙箱）。
+- [ ] v1 共享 API：逻辑脚本与客户端动画脚本中调用 `api:gunsmith_getGunId()`（返回当前枪械 id）、`api:gunsmith_getCooldownPercent()` / `api:gunsmith_getCooldownSeconds()`（开火后进入冷却时 > 0，冷却结束为 0）、`api:gunsmith_getEstimatedRange()`（与 F14 测距值一致，安装增加有效射程 / 穿透配件后随之增加）；v2 别名 `get_gun_id` / `get_cooldown_percent` / `get_estimated_range` 返回相同结果。
+- [ ] 异步调度：脚本中调用 `api:gunsmith_asyncRunDelayed(function() ... end, 40)`，约 2 秒后在服务端 tick 中执行一次；`api:gunsmith_asyncRunCycled(function() ... end, 20, 3)` 每约 1 秒执行一次共 3 次后停止；延迟期间射手退出 / 枪械失效不抛异常且回调不再执行；客户端动画脚本中的异步任务按客户端 tick 调度。
+- [ ] 逻辑机 v1 API：脚本调用 `gunsmith_playOverheatSound()`（仅服务端触发过热音效）、`gunsmith_triggerAnimationStateTransition("gunsmithlib:cooldown_start")`（客户端收到动画输入，当前状态机是否响应见限制）、`gunsmith_addEffect({...})` / `gunsmith_addEffectTo(target, {...})`（按 F06 药水表格式施加效果）、`gunsmith_spawnParticle(vec, {...})`（按 F17 粒子表格式生成粒子）；能量 V2 枪械只读 API 返回当前存储与配置容量 / 输入 / 输出速度；非法药水 / 粒子表仅输出告警日志，不中断脚本。
+- [ ] 事件 API：注册 CGC `ICustomEventHandler` 或 Lua 回调，分别触发 `BulletCreateEvent`（子弹加入世界）、`ProjectileHitEntityEvent`（`AmmoHitAnythingEvent.Pre` / `AmmoHitEntityEvent` 可写 `baseDamage` / `headshotMultiplier` / `isHeadshot`）、`ProjectileHitEntityFinishEvent`（Post）、`ProjectileHitBlockEvent`（命中方块 Pre / Post）、`_TempExplode#explode`（`AmmoSelfExplodeEvent` / `AmmoHitAnythingEvent` Pre 可取消、Post 仅在爆炸成功时发布）、`_DefaultGunAction#_defaultReloadFeed`（`GunReloadFeedEvent` Pre 可取消 / Post）；`ScriptExecutionContext` 在 Lua 回调内调用 `api:gunsmithlib_extension():bullet_entity()` / `ammo_hit_entity_event()` / `control_panel()` 返回当前上下文对象，回调外返回 `nil`。
+- [ ] 回归：未安装脚本 / 无 `gunsmithlib` 调用的存量枪械与未安装本模组时行为一致；脚本异常时服务端日志带枪械 id 且不导致后续开火崩溃；专用服务端无客户端类加载异常。
+
+#### 需要测试枪包数据（枪械脚本表 `script` / `data/<ns>/scripts/*.lua` 与客户端动画脚本）
+
+- [ ] `gunsmithlib_on_draw(api)` / `gunsmithlib_on_put_away(api)`：在枪械脚本表定义两个函数，主手切换至该枪 / 切离该枪时分别调用一次，参数 `api` 可调用 v1 API；空手或切换非枪械物品不调用。
+- [ ] `GunReloadFeedEvent` 语义：在枪械 `gunsmithlib_extension` / `script` 中配置供弹事件回调，Pre 中调用 `setCanceled(true)`（或 Lua 回调返回取消）时本次供弹被取消、枪械保持原弹药且 CGC `ShooterReloadFeedEvent` / 客户端同步不执行；`isTactical`（战术换弹）时 `willLoadBarrel()` 为 `false`，普通换弹为 `true`；`INVENTORY` 供弹枪械不发布事件。
+- [ ] 命中写回：命中前事件中把 `baseDamage` 改为 `0` 或 `headshotMultiplier` / `isHeadshot` 改写后，实际伤害正确变化（验证写回 CGC context 生效）；取消事件后子弹不造成伤害且不触发死亡 / 药水等后续效果；命中方块 Pre 取消后方块不被破坏 / 爆炸不触发。
+- [ ] `RicochetEvent`：确认当前版本未实现（F15 跳弹未接入）；使用 F15 跳弹枪械不会收到该事件，无异常日志。
+- [ ] 游戏内运行稳定性：同一枪械频繁开火 / 连续命中 / 换弹 / 切枪时无 `ConcurrentModificationException`、回调泄漏或异步任务在实体卸载后持续执行。
+
+### F25 脚本 API v2 与 gunsmithlib 标准库
+
+#### 当前可测（标准库 / 扩展入口 / 状态查询 / 同步数据 / 属性修改）
+
+- [ ] `gunsmithlib` 标准库：逻辑脚本与客户端动画脚本中调用 `gunsmithlib.new_resource_location("minecraft", "stone")`（返回 `minecraft:stone`）、`new_identifier("foo")`（返回 `minecraft:foo`）、`new_color(255, 0, 0)` / `new_color("#ff0000")` / `new_color(0xff0000)`、`int_color_from_rgb(1, 2, 3)`、`uuid_from_string` / `uuid_to_string` 往返、`new_vector3(1)` / `new_vector3d(1, 2, 3)`、`new_style_builder`（链式 `bold` / `color` / `font` / `italic` / `obfuscated` / `strikethrough` / `underline`）；非法资源位置抛 Lua 错误且不崩溃；`package.loaded.gunsmithlib` 与全局表一致。
+- [ ] `gunsmithlib_extension()` 入口：逻辑脚本返回 `GunsmithLibLogicScriptExtension`，客户端动画脚本返回 `GunsmithLibAnimationScriptExtension`；`get_gun_id()`、`ternary_op(cond, a, b)`、`shooter_states()` / `entity_states()` / `entity_states(entity)`、`get_entity_by_uid` / `get_entity_by_uuid`、`synced_data()`、`target_searcher()` / `search([range, angle])`、`light_getter()`、`battery()`、`rangefinder()`、`vanilla_cooldown()`、`better_async()` 均返回非空或合理默认值（无射手 / 非能量枪械返回 `nil` / `0`，不抛异常）。
+- [ ] 状态包装只读：`shooter_states()` 查询 `position` / `eye_position` / `bounding_box` / `get_head_rotation` / `get_body_rotation` / `get_attribute_value` / `get_potion_effect` / `get_health` / `is_crouching` / `is_on_climbable` / `get_scale` / `is_bolting` / `reload_state` / `is_aiming` / `aiming_progress` / `sprint_time` / 同步冷却；服务端 `server_shoot_states()` 返回 `shoot_needs_ammo` / `shoot_consumes_ammo`（创造 / 无限供弹为 `false`）；客户端 `client_shoot_states()` 返回 `get_scope_type`（无瞄具 / 铁瞄 / 瞄具分别对应 `IRON_ZOOM` / `SIGHT` / `SCOPE`）；`potion_effect_instance(effect)` 返回 `duration_ticks` / `duration_seconds` / `amplifier` / `level` / `is_ambient` / `is_visible` / `shows_icon`。
+- [ ] `entity_states(entity)` 与世界查询：对生物 / 玩家 / 子弹 / 掉落物验证 `position` / `rotation` / `velocity_per_tick` / `get_look_direction` / `is_alive` / `exists` / `is_in_water` / `is_on_fire` / `light_level_*` / `block_light_level_*` / `sky_light_level_*` / `theoretical_light_level_*`；服务端 `get_entity_by_uid` 对离线实体返回 `nil`；客户端 `get_entity_by_uuid` 能查到附近已渲染实体；`light_getter()` 的 `get_block_light_i` / `get_sky_light_i` / `get_level_light_i` / `get_realtime_sky_light_i` / `get_theoretical_light_i` 与 F3 光照或客户端实际光照一致（整数 / 浮点坐标重载一致）。
+- [ ] `synced_data()`：服务端对枪械 `synced_data().set_int("k", 1)` / `set_number("d", 1.5)` / `set_string("s", "x")` 后 `get_int` / `get_number` / `get_string` 立即读回；写入 NBT 键 `gunsmithlib:synced_ints` / `synced_doubles` / `synced_strings` 落盘；客户端读只读视图能读到服务端写入值，调用 setter 抛只读异常；缺省键调用 `get_int` / `get_number` / `get_string` 抛错、`optional_get_*` 返回 `nil`；配件视图 setter 写回 `setAttachmentCustomDataTag`。
+- [ ] `control_panel()` 基础：服务端 `bullet_entity()` 返回当前子弹（回调外由参数传入子弹实体），`get_context_position()` 在命中前 / 命中后返回对应命中点或子弹当前位置；`control_panel().discard()` 立即移除子弹且不报错；客户端调用 `control_panel()` 抛 `UnsupportedOperationException`（不崩溃、可由脚本捕获）。
+- [ ] 属性修改回调：启动日志确认 `ScriptPropertyModification.register` 在 `FMLCommonSetupEvent` 后无异常；枪械脚本实现 `update_modifier_cache(api, property, value)`（或旧名 `modify_property`）时，读取爆炸属性（`gunsmithlib_programmed_airburst_distance` / 爆炸伤害 / 半径 / 击退 / 破坏方块等）与能量动态属性（容量 / 输入 / 输出速度）触发脚本修改；返回 `nil` / 抛异常 / 递归调用时回退原值且不无限递归，日志有告警。
+- [ ] 客户端 `translate` 与兼容 API：客户端动画脚本调用 `context:translate("gui.ok")` 与带参数键返回本地化文本；`logic_script_params()` 返回逻辑脚本参数表；`previous_*` 系列当前恒为 `false` / `-1` / 抛错（限制预期）；`gunsmithlib_on_draw` / `on_put_away` 在 v2 扩展中仍可用；`unload_all_ammo()` / `unload_all_attachments()` / `discard_weapon()`（创造模式跳过）与 `get_shooter_position` / `get_muzzle_position` / `get_front_vector` 返回合理值。
+- [ ] 回归：未启用脚本 / 未实现扩展方法的存量枪械与未安装本模组时一致；客户端 / 专用服务端无 `java.awt.Color` 初始化失败、LuaJ 类缺失或平台类加载错误。
+
+#### 需要测试枪包数据（v2 脚本、目标搜索 / 电池 / 子弹控制面板 / 同步数据 / 属性修改脚本）
+
+- [ ] `target_searcher()` / `search()`：配置带 `fire_control` 或指定范围 / 角度的枪械，持枪时 `search()` 返回最近可攻击目标的 `target()` / `pos()` / `relative_pos()`，无目标返回 `nil`；`search(range, angularRadius)` 覆盖默认有效射程与锁定角；目标在视线 / 角度外不返回；与 F12 火控锁定结果一致（若同时启用）。
+- [ ] 电池 v2 API：对 `battery_v2` 枪械调用 `battery().energy_stored()` / `energy_stored`、`get_configured_battery_capacity` / `max_energy_input_speed` / `max_energy_output_speed`；服务端 `set_energy_stored`、`extract_energy` / `receive_energy`（含 `simulate=true`）按容量与速率限制返回实际变化量；`privileged_extract_energy` / `privileged_receive_energy` 忽略速率上限但仍受容量限制；Forge Energy 能力读写与脚本 API 结果一致。
+- [ ] `control_panel().create_fragments` / `explode`：在脚本中调用无参 / 位置参数 / `(pos, config, true)` 生成破片，破片数量与配置（含 `gunsmithlib_` 前缀与 CGC 键 / TaCZ 别名 `damage` / `radius` / `knockback` / `destroy_block`）生效；`explode` 在指定位置生成爆炸且不提前 `discard` 子弹（与默认命中爆炸对比），`triggers_script_modification=true` 时经枪械脚本修改爆炸伤害 / 半径 / 击退 / 破坏方块，`false` 时保持配置值；无射手 / 无枪械配置的子弹不崩溃。
+- [ ] `AmmoHitEntityEventLua` 写回：在 Lua 命中前回调中调用 `ammo_hit_entity_event():set_base_damage(...)` / `set_headshot_multiplier(...)` / `set_is_headshot(true)`，实际命中伤害 / 爆头表现随之改变；只读上下文调用 setter 抛 `UnsupportedOperationException`；`get_total_damage()` 按 `base_damage × (is_headshot ? headshot_multiplier : 1)` 计算。
+- [ ] 异步 / 冷却 / 测距 v2 别名：`better_async().async_run_delayed` / `async_run_cycled`、`vanilla_cooldown().get_cooldown_seconds` / `get_cooldown_percent`、`rangefinder().get_estimated_range()` / `get_estimated_range(pierce)` 与 v1 API 行为一致；冷却期间在客户端动画脚本中读取百分比随时间变化。
+- [ ] 跨端同步与多玩家：服务端写入 `synced_data()` 后另一客户端 / 重新登录角色读取到最新值；专用服务端仅启用服务端扩展；客户端脚本访问客户端专属对象无 `NoClassDefFoundError`；`java.awt.Color` 在服务端无头环境正常构造与读取 RGB。
+- [ ] 已知限制复核（预期行为，非缺陷）：`RicochetEvent` 不触发；`get_root_gun_id` / `get_root_gun_api` 回退当前枪械；`damage_weapon` / `damage_attachment` 告警并返回 `0`；客户端 `previous_*` 占位；弹药 / 配件 `script_params()` 为空表；`GUNSMITHLIB_INPUT_*` 未驱动客户端状态机；客户端 `gui_graphics` 等 HUD API 不存在（F27）。
+
 ## 堆积测试
 
 ### F19 屏幕震动

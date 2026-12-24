@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.16
+> wiki 版本：`0.0.0`.17
 
 ## 数据位置
 
@@ -481,8 +481,19 @@ CLIENT 配置位于 `config/cgcmgunlib-client.toml`：
 - `Gunsmith.getProximityMuzzlePos` / `hasScope`：枪口近似位置与瞄具检测
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
+## 脚本 API
+
+- 沙箱：CGC 非严格 Lua 沙箱（逻辑脚本与客户端动画脚本）中注入 `GUNSMITHLIB_INSTALLED`、`GUNSMITHLIB_MAJOR_VERSION` / `MINOR` / `PATCH`、`GUNSMITHLIB_INPUT_*` 常量，以及 `gunsmithlib_register_callback(name, fn)` / `gunsmithlib_unregister_callback(name)` / `gunsmithlib_get_callback(name)`
+- 标准库 `gunsmithlib`：`new_identifier` / `new_resource_location`、`new_color`、`int_color_from_rgb`、`uuid_from_string` / `uuid_to_string`、`new_vector3` / `new_vector3d`、`new_style_builder`
+- v1 扩展（`api` 为 CGC `GunScriptApi` 或客户端动画上下文）：`gunsmith_getGunId` / `gunsmith_getCooldownPercent` / `gunsmith_getCooldownSeconds` / `gunsmith_getEstimatedRange([pierce])` / `gunsmith_asyncRunDelayed(fn, ticks, ...)` / `gunsmith_asyncRunCycled(fn, period, count, ...)`；逻辑脚本另有 `gunsmith_playOverheatSound` / `gunsmith_triggerAnimationStateTransition` / `gunsmith_addEffect` / `gunsmith_addEffectTo` / `gunsmith_spawnParticle` 与能量 V2 只读方法
+- v2 扩展：`api:gunsmithlib_extension()`。公共方法 `ternary_op`、`get_gun_id`、`get_cooldown_seconds` / `get_cooldown_percent`、`get_estimated_range`、`async_run_delayed` / `async_run_cycled`、`shooter_states()` / `entity_states([entity])`、`server_shoot_states()` / `client_shoot_states()`、`get_entity_by_uid` / `get_entity_by_uuid` / `get_entity_state_by_*`、`target_searcher()` / `search([range, angle])`、`synced_data()`、`bullet_entity([entity])` / `control_panel()`、`ammo_hit_entity_event([event])`、`potion_effect_instance`、`light_getter()`、`battery()`、`rangefinder()`、`vanilla_cooldown()`、`better_async()`；逻辑脚本提供 `get_root_gun_id` / `get_root_gun_api`、`unload_all_ammo` / `unload_all_attachments` / `discard_weapon`、`get_shooter_position` / `get_muzzle_position` / `get_front_vector`、`play_overheat_sound` / `trigger_animation_state_transition` / `add_potion_effect[_to]` / `spawn_particle`、能量读写与 `privileged_*` 版本；客户端动画提供 `translate(langKey, ...)`、`logic_script_params()`、`client_shoot_states()`
+- 状态对象：`EntityStates`（位置 / 朝向 / 碰撞箱 / 速度 / 姿态 / 环境与 5 类光照）、`ShooterStates`（头身旋转、属性 / 药水 / 生命护甲 / 移动输入、CGC 同步拉栓 / 换弹 / 瞄准 / 冷却）、`ServerShootStates`（`shoot_needs_ammo` / `shoot_consumes_ammo`）、`ClientShootStates`（`get_scope_type`：`SCOPE_TYPE_IRON_ZOOM` / `SIGHT` / `SCOPE`）、`BulletEntityAPI`（`control_panel()` 的 `create_fragments` / `explode` / `discard` 与 `get_context_position()`）、`SyncedData`（物品 NBT `gunsmithlib:synced_ints` / `synced_doubles` / `synced_strings`，服务端可写、客户端只读）、`AABB`、`AmmoHitEntityEventLua`、`PotionEffectInstanceView`、`TargetSearcherExtension.Result`
+- 事件：`BulletCreateEvent`、`AmmoHitEntityEvent`（可写 `baseDamage` / `headshotMultiplier` / `isHeadshot`，写回 CGC 命中上下文）、`AmmoHitAnythingEvent`（Pre 可取消 / Post）、`AmmoSelfExplodeEvent`（Pre 可取消 / Post）、`GunReloadFeedEvent`（Pre 可取消 / Post）；脚本回调名 `gunsmithlib_on_bullet_create`、`gunsmithlib_on_ammo_hit_anything_pre` / `_post`、`gunsmithlib_on_ammo_hit_entity_pre` / `_post`、`gunsmithlib_on_ammo_self_explode_pre` / `_post`、`gunsmithlib_on_gun_reload_feed_pre` / `_post`，以及枪械脚本表钩子 `gunsmithlib_on_draw(api)` / `gunsmithlib_on_put_away(api)`
+- 属性修改：爆炸与能量 V2 动态属性经枪械脚本 `update_modifier_cache(api, property, value)`（回退 `modify_property`）回调，失败 / 返回 `nil` 时回退原值；爆炸属性 id 带 `gunsmithlib_` 前缀
+- 限制（1.20.1 / 当前 CGC 结构）：`RicochetEvent` 未实现（依赖 F15）；`GUNSMITHLIB_INPUT_*` 仅导出常量，尚未接入 F27 客户端状态机；`gunsmithlib_on_draw` / `on_put_away` 仅调用枪械脚本表函数；自爆事件覆盖 CGC 全部 `_TempExplode#explode` 路径，`GunReloadFeedEvent.Pre` 取消整个 `_defaultReloadFeed`；`get_root_gun_*` 回退当前枪械；`damage_weapon` / `damage_attachment` 返回 `0`；客户端 `previous_*` 为占位；弹药 / 配件脚本 API 仅基础容器（F26）；客户端 HUD 绘制 API 属 F27；未运行时验证
+
 # English
-> wiki version: `0.0.0`.16
+> wiki version: `0.0.0`.17
 
 ## Data locations
 
@@ -961,3 +972,14 @@ Always-on client behavior:
 - `Gunsmith.magicReload`: instant reload following CGC ammo feed semantics (magazine feed only, supports `MagicReloadOptions.ALLOW_OVERFLOW`)
 - `Gunsmith.getProximityMuzzlePos` / `hasScope`: approximate muzzle position and scope detection
 - `GunsmithLibExtensions.get` reads extension data from CGC data objects
+
+## Scripting API
+
+- Sandbox: CGC non-strict Lua sandboxes (logic scripts and client animation scripts) receive `GUNSMITHLIB_INSTALLED`, `GUNSMITHLIB_MAJOR_VERSION` / `MINOR` / `PATCH`, `GUNSMITHLIB_INPUT_*` constants, and `gunsmithlib_register_callback(name, fn)` / `gunsmithlib_unregister_callback(name)` / `gunsmithlib_get_callback(name)`
+- Standard library `gunsmithlib`: `new_identifier` / `new_resource_location`, `new_color`, `int_color_from_rgb`, `uuid_from_string` / `uuid_to_string`, `new_vector3` / `new_vector3d`, `new_style_builder`
+- v1 extension (`api` is CGC `GunScriptApi` or the client animation context): `gunsmith_getGunId` / `gunsmith_getCooldownPercent` / `gunsmith_getCooldownSeconds` / `gunsmith_getEstimatedRange([pierce])` / `gunsmith_asyncRunDelayed(fn, ticks, ...)` / `gunsmith_asyncRunCycled(fn, period, count, ...)`; logic scripts also expose `gunsmith_playOverheatSound` / `gunsmith_triggerAnimationStateTransition` / `gunsmith_addEffect` / `gunsmith_addEffectTo` / `gunsmith_spawnParticle` and read-only energy V2 methods
+- v2 extension: `api:gunsmithlib_extension()`. Shared methods: `ternary_op`, `get_gun_id`, `get_cooldown_seconds` / `get_cooldown_percent`, `get_estimated_range`, `async_run_delayed` / `async_run_cycled`, `shooter_states()` / `entity_states([entity])`, `server_shoot_states()` / `client_shoot_states()`, `get_entity_by_uid` / `get_entity_by_uuid` / `get_entity_state_by_*`, `target_searcher()` / `search([range, angle])`, `synced_data()`, `bullet_entity([entity])` / `control_panel()`, `ammo_hit_entity_event([event])`, `potion_effect_instance`, `light_getter()`, `battery()`, `rangefinder()`, `vanilla_cooldown()`, `better_async()`; logic scripts add `get_root_gun_id` / `get_root_gun_api`, `unload_all_ammo` / `unload_all_attachments` / `discard_weapon`, `get_shooter_position` / `get_muzzle_position` / `get_front_vector`, `play_overheat_sound` / `trigger_animation_state_transition` / `add_potion_effect[_to]` / `spawn_particle`, energy read/write plus `privileged_*` variants; client animation adds `translate(langKey, ...)`, `logic_script_params()`, `client_shoot_states()`
+- State objects: `EntityStates` (position / rotation / bounding box / velocity / pose / environment and 5 light kinds), `ShooterStates` (head / body rotation, attributes / potions / health and armor / movement input, CGC synced bolting / reload / aiming / cooldowns), `ServerShootStates` (`shoot_needs_ammo` / `shoot_consumes_ammo`), `ClientShootStates` (`get_scope_type`: `SCOPE_TYPE_IRON_ZOOM` / `SIGHT` / `SCOPE`), `BulletEntityAPI` (`control_panel()` with `create_fragments` / `explode` / `discard`, and `get_context_position()`), `SyncedData` (item NBT `gunsmithlib:synced_ints` / `synced_doubles` / `synced_strings`, writable server-side and read-only client-side), `AABB`, `AmmoHitEntityEventLua`, `PotionEffectInstanceView`, `TargetSearcherExtension.Result`
+- Events: `BulletCreateEvent`, `AmmoHitEntityEvent` (writable `baseDamage` / `headshotMultiplier` / `isHeadshot`, written back to the CGC hit context), `AmmoHitAnythingEvent` (cancelable Pre / Post), `AmmoSelfExplodeEvent` (cancelable Pre / Post), `GunReloadFeedEvent` (cancelable Pre / Post); Lua callback names: `gunsmithlib_on_bullet_create`, `gunsmithlib_on_ammo_hit_anything_pre` / `_post`, `gunsmithlib_on_ammo_hit_entity_pre` / `_post`, `gunsmithlib_on_ammo_self_explode_pre` / `_post`, `gunsmithlib_on_gun_reload_feed_pre` / `_post`, plus gun script table hooks `gunsmithlib_on_draw(api)` / `gunsmithlib_on_put_away(api)`
+- Property modification: explosive and dynamic energy V2 properties call the gun script `update_modifier_cache(api, property, value)` (fallback `modify_property`); failures / `nil` fall back to the original value; explosive property ids carry the `gunsmithlib_` prefix
+- Limits (1.20.1 / current CGC structure): `RicochetEvent` is not implemented (depends on F15); `GUNSMITHLIB_INPUT_*` constants are exported but not wired to the F27 client state machine yet; `gunsmithlib_on_draw` / `on_put_away` only call gun script table functions; self-explode events cover every CGC `_TempExplode#explode` path, and canceling `GunReloadFeedEvent.Pre` cancels the whole `_defaultReloadFeed`; `get_root_gun_*` falls back to the current gun; `damage_weapon` / `damage_attachment` return `0`; client `previous_*` methods are placeholders; ammo / attachment script APIs are basic containers only (F26); client HUD drawing APIs belong to F27; not runtime-verified
