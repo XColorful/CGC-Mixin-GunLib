@@ -2,7 +2,7 @@
 
 > 仅保留尚未在游戏中验证的项目；已通过项请勾选 `[x]` 或标记 `[!]` 并补充现象，回填后由维护者归档到分支记录。
 > 运行时验证前请使用 `:forge-compat:reobfJar` 产物（`forge-compat/build/libs/*.jar`）并复制到测试目录 `mods/`。
-> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/attributes-and-crossfire.md](docs/branches/feat/attributes-and-crossfire.md)、[docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)、[docs/branches/feat/durability-and-gun-shield.md](docs/branches/feat/durability-and-gun-shield.md)、[docs/branches/feat/explosive-and-rangefinder.md](docs/branches/feat/explosive-and-rangefinder.md)。
+> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/attributes-and-crossfire.md](docs/branches/feat/attributes-and-crossfire.md)、[docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)、[docs/branches/feat/durability-and-gun-shield.md](docs/branches/feat/durability-and-gun-shield.md)、[docs/branches/feat/explosive-and-rangefinder.md](docs/branches/feat/explosive-and-rangefinder.md)、[docs/branches/feat/behavior-fixes-config.md](docs/branches/feat/behavior-fixes-config.md)。
 
 ## 当前测试
 
@@ -202,6 +202,24 @@
 - [ ] V2 优先与不重复扣能量：同时配置 `battery` 与 `battery_v2` 时 `battery` 旧版行为与 V1 能力全部不生效；V2 枪械开火不自动扣除能量（未实现 F25 脚本时能量保持充放电后的值），不触发 F09 换弹取消 / 过热锁保持 / 弹药换算
 - [ ] 激光视觉：通过测试代码 / 后续脚本调用 `LaserManager.spawnPulse` 验证第一人称与第三人称线段激光从近似枪口位置射出，命中方块 / 实体 / 未命中时端点与 `Rangefinder.clip` 结果一致，约 0.9s + 淡出后消失；多客户端同时触发各自独立渲染且不互相影响；与 Iris 光影、其它渲染 mod 同开时无崩溃（渲染矩阵 / 队列刷新兼容性未验证）
 - [ ] 已知未实现项复核（预期行为，非缺陷）：电池 HUD 绘制（F20）、充电进度 / 过热视听反馈（F21）、开火扣能量与脚本 API（F25）均未接入；`enable_overheat_feedback` 无效果；`battery_v2` 枪械无自动激光开火
+
+### F31 行为修复与可选配置
+
+#### 当前可测（启动 / 配置 / 指令）
+
+- [ ] 启动与配置生成：使用 `:forge-compat:reobfJar` 产物分别启动专用服务端与客户端，日志无 Mixin 注入失败、`NoSuchFieldError`、`IllegalStateException` 等异常（专用服务端不加载客户端 tracer / 交互推断类也不报缺失类）；`config/cgcmgunlib-common.toml` 生成 `alt_ap_formula = true`、`enable_special_hurt = true`、`enable_remove_interception = true`、`interact_key_inferencing = true`、`improve_tracer_rotation_stability = true`；`config/cgcmgunlib-client.toml` 生成 `improve_tracer_start_position_when_aiming = true`。逐项改为 `false` 重启，确认启动 / 运行无异常且对应行为切换（具体条目见下）；`remove_explosion_iframe` 与 `use_attack_damage` 为既有配置，按 F05 / F02 小节验证即可。
+- [ ] 既有实现沿用检查：确认 F05 `remove_explosion_iframe` 与 F02 `use_attack_damage` 行为不变，无重复 Mixin 注入 / 重复事件监听导致的二次伤害或日志冲突。
+- [ ] 交互键推断（无需枪包）：在 CGC 交互键名单为空且默认结果为 `false` 时开启 `interact_key_inferencing`，使用交互键对准箱子 / 门（方块 `use` 重写）、村民（`Mob.mobInteract` 重写）应可交互；对准石头、掉落物等未重写目标不应因推断变为可交互；将 `minecraft:chest` 加入 CGC 交互键黑名单方块后箱子仍不可交互（显式黑名单不被推断覆盖）；将 `minecraft:cow` 加入白名单后始终可交互；将 `interact_key_inferencing` 设为 `false` 后箱子 / 村民恢复不可交互（显式白名单除外）。楼梯（如 `minecraft:oak_stairs`）不报错且交互性跟随模型方块（自定义楼梯模型方块为可交互方块时需测试包验证）；通过数据包把方块 / 实体加入 CGC `InteractKeyType` 黑名单标签后推断不应覆盖黑名单。
+- [ ] 冷却禁瞄（客户端常开，需测试代码 / 可设置原版物品冷却的枪械）：CGC 本体不设置原版物品冷却，需通过测试模组或调试代码在瞄准时执行 `player.getCooldowns().addCooldown(player.getMainHandItem().getItem(), 100)`；下一客户端 tick 应取消瞄准（`ILocalShooter#cgc$isAim()` 变为 `false`，服务端同步退出瞄准），冷却期间再次按瞄准键不应进入瞄准；冷却结束后可正常瞄准；旁观模式不触发；控制台 / 服务端日志无异常，客户端只通过 CGC 瞄准状态包同步。
+
+#### 需要测试枪包 / 数据包 / 测试模组
+
+- [ ] `alt_ap_formula`：配置带 `armor_piercing_ratio` 属性（如 50%）的枪械分别射击无甲与铁甲 / 下界合金甲生物，对比 `alt_ap_formula = true` 与 `false`：开启时只结算一次全额伤害（不再出现普通段 + 穿甲段两次受伤提示 / 事件），护甲与韧性在结算时按 `-armorIgnore` 临时削减且结算后目标属性恢复原值；穿甲率 100% 时目标仍受到一次全额伤害（不是 0 伤害）；穿甲率 0% 时与普通单次伤害一致。用数据包 / 伤害事件验证 `damage_source_control`：配置 `master_type: "minecraft:on_fire"`、`master_type_ap: "minecraft:arrow"`，开启替代公式时单次命中伤害类型为 `minecraft:on_fire`（`master_type_ap` 不参与），关闭后恢复两段伤害类型。
+- [ ] `enable_special_hurt`（子弹 / 近战 / 爆炸，需数据包标签与测试实体）：在数据包 `data/gunsmithlib/tags/entity_types/use_special_hurt.json` 中加入目标实体类型（如 `minecraft:zombie` 或测试模组 Mob），用对应枪械子弹、近战攻击与爆炸弹药分别命中，确认伤害正常且日志无异常；使用重写了 `hurt` / `actuallyHurt` / `setHealth` 并会抛异常的测试实体，验证 `super` 调用绕过其重写、异常时日志出现 `Tag gunsmithlib:use_special_hurt is unsupported on entity type ...` 且加入不支持集合后自动回退普通受伤调用（后续命中不再反复抛错）；`enable_special_hurt = false` 时不走特殊路径；未加标签的 Mob 行为与原版 / CGC 一致。
+- [ ] `enable_remove_interception`（需测试模组）：由位于游戏层、类名不在安全前缀（不在 `com.mojang.` / `net.minecraft.` / `net.minecraftforge.` / `net.neoforged.` / `net.fabricmc.` / `com.tacz.` / `mod.chloeprime.` / `cn.chloeprime.` / `dev.xcolorful.`）且实现 `Goal` / `Behavior` 或 `Enemy` 的类，在飞行中的 CGC 枪射物上调用 `discard()` / `remove(KILLED)`：`enable_remove_interception = true` 时服务端取消移除，射物继续飞行；改为 `false` 后立即被移除；CGC 自身命中、超时、方块碰撞与正常清理仍能移除射物（`dev.xcolorful.` 前缀不被拦截，无残留实体）；普通实体与其他模组弹丸不受影响。
+- [ ] `improve_tracer_rotation_stability`（需枪包与曳光 / 爆炸弹药）：`true` 时远距离连续射击曳光弹，观察客户端曳光不再出现随机倾斜 / 抖动；关闭后对比可复现原问题。未安装 `taczexpands` 时榴弹弹道粒子轨迹与子弹实际轨迹一致、不再下坠更快；安装 `taczexpands` 时确认 `ClientboundMoveEntityPacket` 不丢弃而 `ClientboundTeleportEntityPacket` 仍丢弃。多人 / 集成服务端下确认客户端弹丸位置、命中判定与服务端无显著偏差，无残留枪射物或命中丢失。
+- [ ] `improve_tracer_start_position_when_aiming`（需枪包与瞄具 / 曳光弹）：第一人称对近距离方块 / 目标（50 格内，如 5–10 格）射击曳光弹，曳光起点随缓存射程缩短而靠近枪口，不出现原版起点过低 / 颤动；为枪械安装瞄具并开镜瞄准射击时，曳光起点从瞄具下方（约 `-0.75` 偏移随瞄准进度插值）而非瞄准镜中心发出；未装瞄具时仅应用近距离修正；超过 50 格或未命中 / 未触发客户端缓存时退回默认 50 行为；将 `improve_tracer_start_position_when_aiming = false` 后恢复 CGC 原始起点表现；高射速 / 多弹丸下观察客户端无明显卡顿。
+- [ ] 交互推断（可选枪包 / 测试实体）：`gun_interact` 等使用 CGC 交互键的枪械包中，确认箱子 / 门 / 村民可按交互键交互且与显式黑白名单一致；可结合 F22 / 武器示例包回归。
 
 ## 堆积测试
 
