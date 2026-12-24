@@ -22,6 +22,7 @@ public class GunsmithLibSharedDataExtension {
     private final @Nullable RicochetData ricochetData;
     private final @Nullable ScreenShakeData screenShakeData;
     private final @Nullable DescriptionalAffixData descriptionalAffixData;
+    private final @Nullable DamageSourceControlData damageSourceControlData;
     private final List<AttributeModifierData> attributeModifiers;
 
     protected GunsmithLibSharedDataExtension(JsonObject rawJson) {
@@ -30,6 +31,7 @@ public class GunsmithLibSharedDataExtension {
         this.ricochetData = RicochetData.fromJson(rawJson.get("ricochet"));
         this.screenShakeData = ScreenShakeData.fromJson(rawJson.get("screen_shake"));
         this.descriptionalAffixData = DescriptionalAffixData.fromJson(rawJson.get("descriptional_affixes"));
+        this.damageSourceControlData = DamageSourceControlData.fromJson(rawJson.get("damage_source_control"));
         this.attributeModifiers = AttributeModifierData.fromJsonArray(rawJson.get("attribute_modifiers"));
     }
 
@@ -73,6 +75,12 @@ public class GunsmithLibSharedDataExtension {
     @PureAiGenerated
     public @Nullable DescriptionalAffixData getDescriptionalAffixData() {
         return this.descriptionalAffixData;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable DamageSourceControlData getDamageSourceControlData() {
+        return this.damageSourceControlData;
     }
 
     /**

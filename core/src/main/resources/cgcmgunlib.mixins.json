@@ -9,7 +9,10 @@
     "ProjectileImpactManagerMixin",
     "TempExplodeMixin",
     "GunItemMixin",
-    "DefaultGunActionMixin"
+    "DefaultGunActionMixin",
+    "DamageSourceMixin",
+    "ExplosionDamageSourceAccessor",
+    "TempExplodeProjectileExplosionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

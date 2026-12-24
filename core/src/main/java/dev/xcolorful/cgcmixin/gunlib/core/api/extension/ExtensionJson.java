@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * {@code gunsmithlib_extension} 内部使用的严格 JSON 字段读取工具
@@ -15,6 +16,19 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 final class ExtensionJson {
 
     private ExtensionJson() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    static @Nullable String getString(JsonObject object, String key, @Nullable String defaultValue) {
+        if (!hasValue(object, key)) {
+            return defaultValue;
+        }
+        JsonElement element = object.get(key);
+        if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) {
+            throw new IllegalArgumentException(key + " must be a string");
+        }
+        return element.getAsString();
     }
 
     static boolean hasValue(JsonObject object, String key) {
