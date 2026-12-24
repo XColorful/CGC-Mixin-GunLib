@@ -6,6 +6,8 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 /**
  * 挂载到 CGC {@code ResourcePojo} 上的 {@code gunsmithlib_extension} 数据。
  * <p>
@@ -20,6 +22,7 @@ public class GunsmithLibSharedDataExtension {
     private final @Nullable RicochetData ricochetData;
     private final @Nullable ScreenShakeData screenShakeData;
     private final @Nullable DescriptionalAffixData descriptionalAffixData;
+    private final List<AttributeModifierData> attributeModifiers;
 
     protected GunsmithLibSharedDataExtension(JsonObject rawJson) {
         this.rawJson = rawJson;
@@ -27,6 +30,7 @@ public class GunsmithLibSharedDataExtension {
         this.ricochetData = RicochetData.fromJson(rawJson.get("ricochet"));
         this.screenShakeData = ScreenShakeData.fromJson(rawJson.get("screen_shake"));
         this.descriptionalAffixData = DescriptionalAffixData.fromJson(rawJson.get("descriptional_affixes"));
+        this.attributeModifiers = AttributeModifierData.fromJsonArray(rawJson.get("attribute_modifiers"));
     }
 
     @NeedHumanReview
@@ -69,6 +73,15 @@ public class GunsmithLibSharedDataExtension {
     @PureAiGenerated
     public @Nullable DescriptionalAffixData getDescriptionalAffixData() {
         return this.descriptionalAffixData;
+    }
+
+    /**
+     * 枪械 / 配件扩展中的属性修饰器条目（不包含 {@code ammo_index} 等无该字段的资源）
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public List<AttributeModifierData> getAttributeModifiers() {
+        return this.attributeModifiers;
     }
 
     @NeedHumanReview

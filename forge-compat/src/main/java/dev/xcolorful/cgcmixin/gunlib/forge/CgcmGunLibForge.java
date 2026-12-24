@@ -18,11 +18,14 @@ public class CgcmGunLibForge {
 
         CgcmGunLib.init();
 
+        ForgeConfigRegistration.register();
+
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ForgeContentRegistration.register(modEventBus);
         ForgeRecipeLootRegistration.register(modEventBus);
         ForgeScreenShakeRegistration.register(modEventBus);
         ForgeClientFeatureRegistration.register(modEventBus);
+        ForgeAttributeRegistration.register(modEventBus);
 
         if (mcSide == McSide.CLIENT) {
             _CgcmGunLibForgeClient.init();

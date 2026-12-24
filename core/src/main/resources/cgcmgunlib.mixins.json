@@ -7,7 +7,9 @@
     "ResourcePojoMixin",
     "ProjectilePhysicsManagerMixin",
     "ProjectileImpactManagerMixin",
-    "TempExplodeMixin"
+    "TempExplodeMixin",
+    "GunItemMixin",
+    "DefaultGunActionMixin"
   ],
   "injectors": {
     "defaultRequire": 1
