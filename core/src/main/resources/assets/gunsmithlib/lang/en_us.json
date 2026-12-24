@@ -1,5 +1,18 @@
 {
   "block.gunsmithlib.gun_steel_block": "Gun Metal Block",
   "block.gunsmithlib.giga_ammo_block": "Giga Shell Block",
-  "gunsmithlib.message.particle_block_hint": "Technical block used as a fallback particle texture for CGC gun content items"
+  "gunsmithlib.message.particle_block_hint": "Technical block used as a fallback particle texture for CGC gun content items",
+  "gunsmithlib.message.press_sheft_to_expand_tooltip": "Hold §6L-Shift§r to view details",
+  "gunsmithlib.affix.prefix": "| ",
+  "gunsmithlib.affix.arcana_hint": "§e⚠ §cTaCZ: Arcana is required to switch ammo types",
+  "gunsmithlib.affix.explosive": "Explosive",
+  "gunsmithlib.affix.explosive_prgrammable": "Programmable Ammo",
+  "gunsmithlib.affix.frag": "Fragments",
+  "gunsmithlib.affix.cluster": "Cluster Bomb",
+  "gunsmithlib.affix.debuff": "Debuff",
+  "gunsmithlib.affix.aim_assist": "Aim Assist",
+  "gunsmithlib.affix.fire_control": "Missile",
+  "gunsmithlib.affix.chargeable": "Chargeable",
+  "gunsmithlib.affix.heat": "Heat",
+  "gunsmithlib.affix.shield": "Shield"
 }

@@ -1,0 +1,34 @@
+package dev.xcolorful.cgcmixin.gunlib.client.feature;
+
+import dev.xcolorful.cgcmixin.gunlib.client.feature.papi.ClientPlaceholders;
+import dev.xcolorful.cgcmixin.gunlib.client.feature.papi.PapiTargetCache;
+import dev.xcolorful.cgcmixin.gunlib.client.feature.tooltip.AmmoTooltipNewLineFix;
+import dev.xcolorful.cgcmixin.gunlib.client.feature.tooltip.DescriptionalGunAffix;
+import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+
+/**
+ * 客户端特性入口：注册 Tooltip 与占位符相关的 CGC 事件处理器
+ */
+@NeedHumanReview
+@PureAiGenerated
+public final class GunLibClientFeatures {
+
+    protected static boolean initialized;
+
+    private GunLibClientFeatures() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void init() {
+        if (initialized) {
+            return;
+        }
+        initialized = true;
+        AmmoTooltipNewLineFix.register();
+        DescriptionalGunAffix.register();
+        PapiTargetCache.register();
+        ClientPlaceholders.register();
+    }
+}

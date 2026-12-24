@@ -1,7 +1,7 @@
 [English](#English)
 
 # 内容与配方
-> wiki 版本：`0.0.0`.6
+> wiki 版本：`0.0.0`.7
 
 ## 内容方块与物品
 
@@ -58,7 +58,7 @@
 Java API：`GunContentType`、`GunRecipeSerializers`、`GunLootFunctions` 提供类型 ID 读写、配方序列化器常量与战利品函数 / 条件构建器。
 
 # English
-> wiki version: `0.0.0`.6
+> wiki version: `0.0.0`.7
 
 ## Content blocks and items
 

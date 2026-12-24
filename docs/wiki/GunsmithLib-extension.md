@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.6
+> wiki 版本：`0.0.0`.7
 
 ## 数据位置
 
@@ -22,8 +22,27 @@
 | `raytrace_control` | object | 枪械数据 / 弹药索引 | 控制子弹忽略 / 阻挡的方块，见下文 |
 | `ricochet` | object | 枪械数据 / 弹药索引 | 控制子弹跳弹，见下文 |
 | `screen_shake` | object | 枪械数据 | 开火 / 命中 / 命中环境 / 爆炸触发的镜头震动，见下文 |
+| `descriptional_affixes` | object | 客户端枪械显示 | Tooltip 描述性词缀文本行，见下文 |
 
 扩展 JSON 类型错误会在资源加载阶段报错并在日志中定位到对应资源。
+
+## 描述性词缀（`descriptional_affixes`）
+
+```json
+"gunsmithlib_extension": {
+  "descriptional_affixes": {
+    "before": ["gunsmithlib.affix.before_example"],
+    "replace": ["gunsmithlib.affix.custom_only"],
+    "after": ["gunsmithlib.affix.after_example"]
+  }
+}
+```
+
+- `before` / `after` / `replace`：字符串数组，元素为本地化键；缺失字段不渲染
+- 渲染顺序：`before` → `replace`（未配置 `replace` 时改用内置词缀）→ `after`
+- 默认在文本前加 `gunsmithlib.affix.prefix` 前缀；对应本地化文本以 `§|` 开头时视为自带前缀，不再重复添加
+- 内置词缀：提前安装 TaCZ Arcana 提示、爆炸、可编程爆炸、破片 / 集群炸弹、异常状态、辅助瞄准 / 导弹、可充电、高温、盾牌（按 CGC 扩展原始数据与枪械数据自动判断；对应玩法系统尚未实现时仅反映数据）
+- 详细占位符与配置见 [客户端 Tooltip 与占位符](Client-tooltip-and-placeholders)
 
 ## 射线检测控制（`raytrace_control`）
 
@@ -93,7 +112,7 @@
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.6
+> wiki version: `0.0.0`.7
 
 ## Data locations
 
@@ -114,8 +133,27 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | `raytrace_control` | object | Gun data / ammo index | Controls blocks ignored / obstructed by bullets, see below |
 | `ricochet` | object | Gun data / ammo index | Controls bullet ricochet, see below |
 | `screen_shake` | object | Gun data | Camera shake on shoot / hit / impact / explosion, see below |
+| `descriptional_affixes` | object | Client gun display | Tooltip descriptive affix text lines, see below |
 
 Invalid extension JSON types fail resource loading with the offending resource and field reported in the log.
+
+## Descriptive affixes (`descriptional_affixes`)
+
+```json
+"gunsmithlib_extension": {
+  "descriptional_affixes": {
+    "before": ["gunsmithlib.affix.before_example"],
+    "replace": ["gunsmithlib.affix.custom_only"],
+    "after": ["gunsmithlib.affix.after_example"]
+  }
+}
+```
+
+- `before` / `after` / `replace`: string arrays of localization keys; missing fields are not rendered
+- Render order: `before` → `replace` (or built-in affixes when `replace` is absent) → `after`
+- The `gunsmithlib.affix.prefix` prefix is added by default; localized text starting with `§|` is treated as already prefixed
+- Built-in affixes: TaCZ Arcana install hint, explosive, programmable ammo, fragments / cluster bomb, debuff, aim assist / missile, chargeable, heat, shield (inferred from raw CGC extension JSON and gun data; data-only while the corresponding gameplay systems are not implemented)
+- See [Client tooltip and placeholders](Client-tooltip-and-placeholders#English) for placeholders and configuration
 
 ## Raytrace control (`raytrace_control`)
 

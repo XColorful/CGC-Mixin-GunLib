@@ -19,12 +19,14 @@ public class GunsmithLibSharedDataExtension {
     private final @Nullable RaytraceControlData raytraceControlData;
     private final @Nullable RicochetData ricochetData;
     private final @Nullable ScreenShakeData screenShakeData;
+    private final @Nullable DescriptionalAffixData descriptionalAffixData;
 
     protected GunsmithLibSharedDataExtension(JsonObject rawJson) {
         this.rawJson = rawJson;
         this.raytraceControlData = RaytraceControlData.fromJson(rawJson.get("raytrace_control"));
         this.ricochetData = RicochetData.fromJson(rawJson.get("ricochet"));
         this.screenShakeData = ScreenShakeData.fromJson(rawJson.get("screen_shake"));
+        this.descriptionalAffixData = DescriptionalAffixData.fromJson(rawJson.get("descriptional_affixes"));
     }
 
     @NeedHumanReview
@@ -61,6 +63,12 @@ public class GunsmithLibSharedDataExtension {
     @PureAiGenerated
     public @Nullable ScreenShakeData getScreenShakeData() {
         return this.screenShakeData;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable DescriptionalAffixData getDescriptionalAffixData() {
+        return this.descriptionalAffixData;
     }
 
     @NeedHumanReview
