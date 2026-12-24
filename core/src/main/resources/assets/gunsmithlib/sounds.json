@@ -1,0 +1,14 @@
+{
+  "note_block_instrument.gun_steel_block": {
+    "subtitle": "subtitles.block.note_block.note",
+    "sounds": [
+      "gunsmithlib:note_block_instrument/gun_steel_block"
+    ]
+  },
+  "note_block_instrument.giga_ammo_block": {
+    "subtitle": "subtitles.block.note_block.note",
+    "sounds": [
+      "gunsmithlib:note_block_instrument/giga_ammo_block"
+    ]
+  }
+}

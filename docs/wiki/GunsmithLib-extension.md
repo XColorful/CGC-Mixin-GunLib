@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.3
+> wiki 版本：`0.0.0`.4
 
 ## 数据位置
 
@@ -70,7 +70,7 @@
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.3
+> wiki version: `0.0.0`.4
 
 ## Data locations
 

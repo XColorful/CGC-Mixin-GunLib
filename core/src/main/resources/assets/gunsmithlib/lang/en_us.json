@@ -1,0 +1,5 @@
+{
+  "block.gunsmithlib.gun_steel_block": "Gun Metal Block",
+  "block.gunsmithlib.giga_ammo_block": "Giga Shell Block",
+  "gunsmithlib.message.particle_block_hint": "Technical block used as a fallback particle texture for CGC gun content items"
+}

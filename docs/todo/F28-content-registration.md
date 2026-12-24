@@ -18,7 +18,13 @@
 
 ## 当前状态
 
-- GunsmithLib 7.0.0 新增方块与粒子回退、7.3.0 保持；依赖 kuroutils 的 `CustomInstrumentBlock` 接口与 Forge 物品 / 方块注册、`ItemOverrides` Mixin。CGC Mixin GunLib 尚未实现。
+- ✅ 已在本仓库实现（2026-12-24，分支 `feat/content-and-compat`）：
+  - 通过 CGC `IRegistrarFactory` 注册 `gunsmithlib:gun_steel_block`、`gunsmithlib:giga_ammo_block`（默认朝上可朝向方块）、对应 `ParticleTextureBlockItem` 与 `note_block_instrument.*` 音效（沿用 `gunsmithlib` 命名空间以兼容上游资源 / 数据包）。
+  - 创造标签页：Forge `BuildCreativeModeTabContentsEvent` 加入原版“建筑方块”标签页。
+  - 音符盒自定义乐器：core 提供跨平台 `CustomInstrumentBlock` 接口，`forge-compat` 的 `NoteBlockMixin` 在 `NoteBlock#triggerEvent` 的声音播放点替换为自定义乐器声音；不引入 kuroutils 依赖。
+  - 粒子纹理回退：核实 CGC 枪械 / 弹药 / 配件物品使用 `builtin/entity` 模型，粒子图标为缺失贴图，因此已实现 `ContentItemParticleTextureFixSystem` 与客户端 `ItemOverridesMixin`，枪械 / 配件取 `gun_steel_block`、弹药取 `giga_ammo_block` 的粒子图标。
+  - 方块状态 / 模型 / 掉落表 / 配方 / 标签 / 语言 / `sounds.json` 以资源 JSON 提供；未包含原美术与音效资产（无贴图与音频文件），需由资源包提供。
+  - 已知限制：未做游戏内运行时验证；音符盒自定义乐器仅对放在音符盒下方的方块生效（与原版乐器选择逻辑一致）。
 
 ## 能否接到 CGC
 
