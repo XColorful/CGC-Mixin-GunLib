@@ -47,8 +47,8 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 | --- | --- | --- | --- |
 | F20 | [客户端显示扩展](docs/todo/F20-client-display-extension.md) | ⚠️ 待办 | 隐藏热量条、弹药显示模式、变体名称 / 图标、解锁半透明、火控 HUD 版本（部分可接入） |
 | F21 | [弹药类型 HUD 与过热视听反馈](docs/todo/F21-ammo-type-hud-overheat-feedback.md) | ⚠️ 待办 | 弹药类型名称 / 图标 HUD、过热音效与冒烟反馈（部分可接入） |
-| F22 | [客户端 Tooltip 扩展](docs/todo/F22-client-tooltip-extension.md) | ⚠️ 待办 | Shift 展开枪械 Tooltip、Tooltip 事件 API、弹药 Tooltip 换行修复与描述性词缀（部分可接入） |
-| F23 | [PAPI / Textshow 占位符](docs/todo/F23-papi-placeholders.md) | ⚠️ 待办 | 14 个 `%gunsmithlib:*%` 占位符与客户端瞄准目标缓存（部分可接入） |
+| F22 | [客户端 Tooltip 扩展](docs/todo/F22-client-tooltip-extension.md) | ✅ 已完成 | Shift 展开枪械 Tooltip、Tooltip 事件 API、弹药 Tooltip 换行修复与描述性词缀（内置词缀按 CGC 数据判断）；属性数值修正待 F02 / 脚本显示属性，详见 [分支记录](docs/branches/feat/client-tooltip-and-placeholders.md) |
+| F23 | [PAPI / Textshow 占位符](docs/todo/F23-papi-placeholders.md) | ✅ 已完成 | 14 个占位符（`gunsmithlib:<name>` 与裸键）与客户端瞄准目标缓存、`papi_rangefinding_distance` 配置；`airburst_distance` 为只读实现，无 Textshow 原生入口，详见 [分支记录](docs/branches/feat/client-tooltip-and-placeholders.md) |
 
 ## 脚本系统
 

@@ -2,9 +2,31 @@
 
 > 仅保留尚未在游戏中验证的项目；已通过项请勾选 `[x]` 或标记 `[!]` 并补充现象，回填后由维护者归档到分支记录。
 > 运行时验证前请使用 `:forge-compat:reobfJar` 产物（`forge-compat/build/libs/*.jar`）并复制到测试目录 `mods/`。
-> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)。
+> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)。
 
 ## 当前测试
+
+### F22 客户端 Tooltip 扩展
+
+- [ ] 给一把枪配置超过 3 行的本地化描述：未按住 Shift 时枪械 Tooltip 只显示前 3 行并在末尾显示“按住左 Shift 查看详情”提示（`gunsmithlib.message.press_sheft_to_expand_tooltip`），Tooltip 宽度 / 高度足够、不裁切；按住 Shift 时显示全部描述行且不显示提示；描述不超过 3 行时不显示提示
+- [ ] 弹药 Tooltip 换行修复：将某弹药本地化描述改为含 `\n` 的文本（例如 `"第一行\n第二行"`），物品 Tooltip 中渲染为两行独立文本并保留样式；不对其他物品 Tooltip 或枪械描述产生多余拆分
+- [ ] 枪械显示 `assets/<namespace>/display/guns/*.json` 的 `gunsmithlib_extension` 中添加 `descriptional_affixes`：分别测试 `before` / `after` / `replace` 字符串数组，基础信息后按 `before` → `replace`（或内置词缀）→ `after` 顺序渲染；默认带 `| ` 前缀，文本翻译以 `§|` 开头时不加前缀；无 `descriptional_affixes` 时仅渲染内置词缀；写入非法类型（如 `"before": "x"` 或数组内非字符串）时资源加载报错并定位到该显示扩展
+- [ ] 内置词缀检测：分别为含 CGC 爆炸数据、近距离引信 / 空爆距离（可编程）、`fragments`（破片 / 集群）、`potion_effects` 有害效果、`fire_control.angular_range`（<12 辅助瞄准，≥12 导弹 / 火控）、`battery` / `battery_v2` 或当前开火模式蓄力数据、热量数据、`shield.block_*_damage_angle`、`arcana_extras.ammo_types` 的枪械验证对应词缀出现与消失；`hint_arcana_installation=false` 时不显示 Arcana 提示，安装 `taczexpands` 后也不显示提示
+- [ ] Tooltip 事件 API：通过 CGC 事件注册器监听 `GunTooltipEvent.ComputeWidth` / `ComputeHeight` 并通过 `pumpWidth` / `pumpHeight` 追加尺寸，验证 Tooltip 宽高随内容扩展；监听 `RenderGunTooltipTextEvent` 各阶段（`BeforeDescription`、`AfterDescription`、`AfterAmmoInfo`、`AfterBaseInfo`、`AfterExtraDamageInfo`、`AfterUpgradeTip`、`AfterPackInfo`），验证触发顺序与 CGC `GunTooltipMask` 部件顺序一致、`enqueue` 渲染器与 `pumpHeight` 偏移正确；取消某个阶段事件后对应 CGC 部件文本、图片与高度均被跳过且不崩溃；注意监听器需注册到具体事件子类
+- [ ] 注册 `GunTooltipEvent` / `RenderGunTooltipTextEvent` 的监听器后打开 / 关闭 / 切换 Tooltip 无异常，且移除自定义监听器时其余 Tooltip 表现与未安装本模组时一致
+
+### F23 PAPI / Textshow 占位符
+
+- [ ] 在枪械显示模型文字 / 文本渲染中使用 `%gunsmithlib:<name>%` 与 `%<name>%` 两种写法（14 个键：`rangefinder_result`、`airburst_distance`、`ammo_stock`、`player_pos`、`target_pos`、`heat_percent`、`block_light`、`sky_light`、`realtime_light`、`theoretical_light`、`realtime_sky_light`、`target_name`、`target_size`、`charge_progress`），均能被 CGC `PlaceholderManager` 替换；未注册键与 `%%` 行为保持 CGC 原逻辑
+- [ ] 客户端配置 `config/cgcmgunlib-client.toml` 生成 `hint_arcana_installation` 与 `papi_rangefinding_distance`（默认 `128.0`，范围 `0`–`1024`）；修改 `papi_rangefinding_distance` 后目标缓存有效距离随之变化，设为 `0` 时无目标（`target_*` 返回 `-`）
+- [ ] `player_pos` / `target_pos` 输出 `x, y, z` 精确到 1 位小数；`target_pos` / `target_name` / `target_size` 在主手持有枪械且瞄准方块 / 实体时更新，`target_name` 去除格式字符、`target_size` 为实体包围盒参考大小 `%.1f`、未瞄准 / 未持枪时返回 `-`；`target_name` / `target_pos` / `target_size` 在最大瞄准距离边缘截断符合配置
+- [ ] `rangefinder_result` 输出 `%.2f` 预估射程，随配件子弹速度修饰与 `projectileSpeedMultiplier` 变化，射程内命中方块 / 实体返回命中距离，未命中返回估算最大射程；同一 tick / partialTick 内结果缓存，切换枪械或视角后下一 tick 更新
+- [ ] `airburst_distance` 输出 `%.1f`：配置 `airburst_rangefinder_max_distance > 0` 且 NBT 有 `gunsmithlib:airburst_rangefinder_stored_distance > 0` 时优先读取；否则按 `gunsmithlib:airburst_index` 从扩展 `gun_explosive.airburst_distances` 取挡位；无数据时返回 `0.0`
+- [ ] `ammo_stock` 输出主手枪械备用弹药整数，虚拟备弹枪械读取 dummy ammo 数量、库存供弹枪械读取背包弹药数，每 tick 更新，未持枪时归零
+- [ ] `heat_percent`：枪械 NBT 含热量值时输出 `0`–`100` 整数（不再如上游只输出 `0`–`1`），无热量数据 / 无 NBT 热量时返回 `-`；`charge_progress`：蓄力枪械输出 `0`–`100` 整数，无蓄力数据 / 无玩家时返回 `-`，不同开火模式分别读取各自 `charging` 数据
+- [ ] 光照占位符（`block_light` / `sky_light` / `realtime_light` / `theoretical_light` / `realtime_sky_light`）输出 `0`–`15` 整数，取身体与头部探测位置较大值；在洞穴 / 露天 / 雷雨 / 夜晚切换时数值与 F3 光照一致，天空变暗在 tick 开始时刷新；未进入世界 / 无玩家时返回 `-`；`-` 占位符不影响其他文字
+
+## 堆积测试
 
 ### F19 屏幕震动
 
@@ -14,8 +36,6 @@
 - [ ] 爆炸弹药配置 `on_explosion` 后，命中方块 / 实体或引信延迟爆炸时在爆炸位置触发 `EXPLOSION` 震动且不再重复触发 `IMPACT`；`on_explosion` 留空时爆炸回退使用 `on_impact` 参数；普通子弹不触发爆炸震动
 - [ ] 配置 `translation_magnitude_x/y/z` 时相机位置随震动偏移（对应左右 / 上下 / 前后方向）并衰减；`intensity` 改变旋转 / 平移振幅上限（旋转上限 `45 × intensity` 度、平移上限 `1.8 × intensity` 格）；连续快速触发超过 32 次时旧处理器按轮转被复用，不崩溃
 - [ ] 存档未配置 `screen_shake` 的枪械 / 子弹行为与未安装本模组时一致，无额外震动与报错
-
-## 堆积测试
 
 ### F01 数据扩展与 Gunsmith API
 
