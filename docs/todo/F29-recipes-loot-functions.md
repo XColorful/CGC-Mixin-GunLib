@@ -15,7 +15,12 @@
 
 ## 当前状态
 
-- GunsmithLib 7.3.0 已实现；依赖 TaCZ 内容 ID 接口、原版锻造配方与战利品注册表。CGC Mixin GunLib 尚未实现。
+- ✅ 已在本仓库实现（2026-12-24，分支 `feat/content-and-compat`）：
+  - `GunContentType`：CGC 内容类型枚举（`GUN` / `AMMO` / `ATTACHMENT`），使用 CGC `IGun` / `IAmmo` / `IAttachment` 数据访问接口读写内容 ID，空 ID 判定使用 CGC `ResourceTag.NULL_LOCATION`；按 ID 构造物品复用 `Gunsmith.createGunItemFromId` / `createAmmoItemFromId` / `createAttachmentItemFromId`，枪械按目标索引初始化默认开火模式。
+  - 配方 `gunsmithlib:smithing_transform_tacz_content_id`（`SmithTableTransformTaCZContentIdRecipe` 继承原版 `SmithingTransformRecipe`），通过 CGC `IRegistrarFactory.createRecipeSerializers` 注册；匹配规则复用 `Gunsmith.getGunInfo`、`GunInfo#getTotalAmmo` / `#getTotalMagazineSize` 与 `GunData#getAmmoLocation`，组装时复制输入并改写内容 ID、枪械初始化默认开火模式。
+  - 战利品函数 `gunsmithlib:init_gun_info` / `init_ammo_info` / `init_attachment_info` 与条件 `gunsmithlib:is_gun_installed` / `is_ammo_installed` / `is_gun_installed_in_database`（配件条件沿用上游实际 ID），通过 CGC `IRegistrarFactory.create` 注册到 `BuiltInRegistries.LOOT_FUNCTION_TYPE` / `LOOT_CONDITION_TYPE`；内容存在性查询复用 `ResourceApi` 索引实例接口，枪械初始化复用 `GunInfo#setFireMode` / `#setTotalAmmo` 与 `IGunStateAccess#setHeatCount`。
+  - 未添加示例数据文件 / 数据生成器；未做游戏内运行时验证。
+  - API 命名差异：`TaCZContentType` 改为 `GunContentType`；序列化器与战利品注册 ID 保持上游 `gunsmithlib:*` 命名空间。
 
 ## 能否接到 CGC
 

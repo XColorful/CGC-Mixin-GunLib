@@ -37,3 +37,11 @@
 - [ ] 将 `gun_steel_block` 或 `giga_ammo_block` 放在音符盒下方（上方为空气）并敲击 / 红石触发音符盒时播放对应 `note_block_instrument.gun_steel_block` / `note_block_instrument.giga_ammo_block` 声音（需自备贴图与音频资源包；无资源时日志仅提示缺失资源，不应导致崩溃）
 - [ ] 使用 CGC 枪械 / 配件 / 弹药物品破坏物品实体时，物品粒子图标取自 `gun_steel_block` / `giga_ammo_block` 的粒子模型（配合资源包贴图后不再显示黑紫缺失贴图）；普通物品粒子行为不变
 - [ ] 合成配方：8 铁块 + 煤炭合成 24 个 `gun_steel_block`、8 铜块 + 火药合成 24 个 `giga_ammo_block`，且反向无序合成分别返回 3 个铁锭 / 铜锭
+
+## F29 数据驱动配方与战利品函数
+
+- [ ] 在数据包 `data/<namespace>/recipes/` 添加 `type: "gunsmithlib:smithing_transform_tacz_content_id"` 的配方（`template` / `base` / `addition` / `tacz_content_type` / `result_id`），`tacz_content_type` 分别测试 `gun` / `ammo` / `attachment`（含大写形式）；配方加载无报错，锻造台中用对应类型物品可产出改写内容 ID 的产物，枪械同时把开火模式设为目标枪械默认模式
+- [ ] 转换空枪或弹尽的枪械始终允许；枪内有弹时，弹药种类一致且总弹药量不超过目标枪械总容量才允许，弹尽不匹配或超容量时锻造台匹配失败；转换前后弹药种类不同且枪内有弹时不允许
+- [ ] 非法 `tacz_content_type` 或非法 `result_id` 的配方 JSON 导致明确的配方解析错误日志（不静默忽略、不崩溃）
+- [ ] 数据包战利品表使用 `gunsmithlib:init_gun_info`（带 / 不带 `ammo`）、`gunsmithlib:init_ammo_info`、`gunsmithlib:init_attachment_info` 后，掉落的枪械带正确内容 ID、开火模式与总弹药量（有热量数据的枪械热量为 0），弹药 / 配件带正确内容 ID
+- [ ] 战利品表条件 `gunsmithlib:is_gun_installed`、`gunsmithlib:is_ammo_installed`、`gunsmithlib:is_gun_installed_in_database`（字段 `attachment_id`）分别对已安装 / 未安装内容 ID 返回 true / false，并可用于条件掉落

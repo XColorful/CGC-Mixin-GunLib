@@ -9,6 +9,7 @@
 | 功能 | 状态 | 提交 | 说明 |
 | --- | --- | --- | --- |
 | F28 内容注册（存储方块 / 音符盒 / 粒子回退） | ✅ 已完成 | `feat: implement F28 content registration` | 见下方“F28 实现说明” |
+| F29 数据驱动配方与战利品函数 | ✅ 已完成 | `feat: implement F29 recipes and loot functions` | 见下方“F29 实现说明” |
 
 ## F28 实现说明
 
@@ -19,6 +20,14 @@
 - 资源：添加方块状态、方块 / 物品模型、掉落表、合成配方与配方进度、方块 / 物品标签、语言与 `sounds.json`；按仓库规则**未包含原 GunsmithLib 美术 / 音效资产**（无贴图与 `.ogg` 文件），贴图与音频需由资源包提供。
 - 平台 API 新增：Forge `BuildCreativeModeTabContentsEvent`、`FMLJavaModLoadingContext.get().getModEventBus()`、Mixin `NoteBlock#triggerEvent` / `Level.playSeededSound`（`Level` 目标使用 SRG 映射）；客户端 `ItemOverrides#resolve` 注入。未新增第三方依赖。
 
+## F29 实现说明
+
+- `GunContentType`：CGC 内容类型枚举（`GUN` / `AMMO` / `ATTACHMENT`），复用 CGC `IGun` / `IAmmo` / `IAttachment` 数据访问接口与 `ResourceTag.NULL_LOCATION` 空 ID 判定；按 ID 构造复用 `Gunsmith.create*ItemFromId`，枪械按索引首项开火模式初始化默认开火模式。
+- 配方 `gunsmithlib:smithing_transform_tacz_content_id`（`SmithTableTransformTaCZContentIdRecipe` 继承原版 `SmithingTransformRecipe`），经 CGC `IRegistrarFactory.createRecipeSerializers` 注册；匹配时复用 `Gunsmith.getGunInfo`、`GunInfo#getTotalAmmo` / `#getTotalMagazineSize`、`GunData#getAmmoLocation`；组装复制输入物品并改写内容 ID，枪械同时初始化默认开火模式。
+- 战利品函数 `init_gun_info` / `init_ammo_info` / `init_attachment_info` 与条件 `is_gun_installed` / `is_ammo_installed` / `is_gun_installed_in_database`（配件条件沿用上游实际 ID 与字段 `attachment_id`）；通过 CGC `IRegistrarFactory.create` 注册到 `BuiltInRegistries.LOOT_FUNCTION_TYPE` / `LOOT_CONDITION_TYPE`，条件查询复用 `ResourceApi` 索引实例接口，枪械初始化复用 `GunInfo#setFireMode` / `#setTotalAmmo` 与 `IGunStateAccess#setHeatCount`。
+- 平台接线：`ForgeRecipeLootRegistration.register(IEventBus)` 调用两个核心注册入口的 `registerAll`；未引入新依赖。未添加示例配方 / 战利品数据文件。
+- 已知差异：`TaCZContentType` 命名为 `GunContentType`；配方 / 战利品 ID 保持上游 `gunsmithlib:*` 命名空间；`assemble` 在输入不是对应内容类型时返回输入拷贝（上游返回原输入栈）。
+
 ## 测试状态
 
-- 尚未进行运行时验证；未创建测试服务器。F28 需自备贴图 / 音频资源包验证方块外观、粒子回退与音符盒声音；具体步骤见 `TESTING.md`。
+- 尚未进行运行时验证；未创建测试服务器。F28 需自备贴图 / 音频资源包验证方块外观、粒子回退与音符盒声音；F29 需在数据包中配置配方与战利品表验证；具体步骤见 `TESTING.md`。
