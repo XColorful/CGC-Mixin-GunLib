@@ -56,8 +56,8 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 | --- | --- | --- | --- |
 | F24 | [逻辑脚本扩展 API（v1）](docs/todo/F24-scripting-v1.md) | ✅ 已完成（部分限制） | 向 CGC 非严格 Lua 沙箱注入 `GUNSMITHLIB_*` 常量与回调入口；`GunScriptApi` / `GunAnimStateContext` 混入 v1 共享与逻辑机扩展（冷却、测距、异步、音效 / 动画、药水、粒子、能量只读）；新增 `BulletCreateEvent`、`AmmoHitEntityEvent`、`AmmoHitAnythingEvent`、`AmmoSelfExplodeEvent`、`GunReloadFeedEvent` 与 `gunsmithlib_on_draw` / `on_put_away` 钩子；`RicochetEvent` 依赖 F15 未实现，详见 [分支记录](docs/branches/feat/scripting-v1-v2.md) |
 | F25 | [脚本 API v2 与 gunsmithlib 标准库](docs/todo/F25-scripting-v2-stdlib.md) | ✅ 已完成（部分限制） | 注入 `gunsmithlib` 标准库；`gunsmithlib_extension()` 提供状态 / 实体 / 目标搜索 / 同步数据 / 光照 / 电池 / 子弹 `control_panel()` / 冷却 / 异步 / 测距 API、能量读写、`translate` 与客户端 `logic_script_params`；爆炸与能量属性脚本修改回调；补充弹药 / 配件基础容器（F26 补齐），客户端 `previous_*` 与 `damage_weapon` 等受限项见 [分支记录](docs/branches/feat/scripting-v1-v2.md) |
-| F26 | [弹药与配件逻辑脚本](docs/todo/F26-ammo-attachment-scripting.md) | ⚠️ 待办 | 弹药 / 配件 `script` / `script_param` 字段与 Ammo / Attachment 脚本 API（部分可接入） |
-| F27 | [客户端动画脚本与 HUD 绘制 API](docs/todo/F27-client-scripting-hud.md) | ⚠️ 待办 | 动画状态机扩展、绘制钩子、GuiGraphics / 世界坐标 HUD、显示属性修改与 FOV（部分可接入） |
+| F26 | [弹药与配件逻辑脚本](docs/todo/F26-ammo-attachment-scripting.md) | ✅ 已完成（未运行时验证） | 解析枪械 / 弹药 / 配件 `script` 与 `script_param` 并烘焙；弹药属性修改与命中前 / 后 / 击杀脚本；配件按固定顺序链式修改枪械属性与配件自身属性；接入 CGC 修饰器缓存、`evalByScript` 与 F04 耐久（部分复杂修饰器未接入，详见 [分支记录](docs/branches/feat/ammo-attachment-and-client-scripting.md)） |
+| F27 | [客户端动画脚本与 HUD 绘制 API](docs/todo/F27-client-scripting-hud.md) | ✅ 已完成（未运行时验证，细节见分支记录） | 动画脚本扩展（`previous_*`、`gui_graphics`、`gui_graphics_in_world`、世界投影、FOV 查询、`translate`）；HUD 前后两个绘制钩子；`GuiGraphicsAPI` / `InWorldGuiGraphics` / `TextStyleBuilder` / `InanimatableContext`；显示属性修改接入 HUD / Tooltip / F04 耐久条（F08 变体切换与 `max_durability_modifiable` 未接入，详见 [分支记录](docs/branches/feat/ammo-attachment-and-client-scripting.md)） |
 
 ## 内容与兼容
 

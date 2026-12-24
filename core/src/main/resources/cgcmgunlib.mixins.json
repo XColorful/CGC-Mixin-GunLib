@@ -46,6 +46,7 @@
     "ItemCooldownsAccessor",
     "CooldownInstanceAccessor",
     "GunScriptApiScriptingMixin",
+    "GunScriptManagerScriptingMixin",
     "ReloadFeedScriptingMixin",
     "TempExplodeScriptingMixin",
     "EntityAccessor",

@@ -7,6 +7,8 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.GunInfo;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.Gunsmith;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.energy.GunEnergyProperties;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.explosive.GunExplosiveProperties;
+import dev.xcolorful.cgcmixin.gunlib.core.scripting.ammo.AmmoScripting;
+import dev.xcolorful.cgcmixin.gunlib.core.scripting.attachment.AttachmentScripting;
 import dev.xcolorful.customgun.core.api.entity.ILivingShooter;
 import dev.xcolorful.customgun.core.api.entity.shooter.ILivingShooterGetter;
 import dev.xcolorful.customgun.core.api.script.ScriptMethodType;
@@ -24,13 +26,15 @@ import org.luaj.vm2.lib.jse.CoerceLuaToJava;
 
 /**
  * F25 脚本属性修改接线：将 {@link GunExplosiveProperties} / {@link GunEnergyProperties}
- * 的修改回调转发到枪械行为脚本的 {@code update_modifier_cache}（兼容上游 {@code modify_property}）。
+ * 的修改回调转发到枪械行为脚本的 {@code update_modifier_cache}（兼容上游 {@code modify_property}），
+ * 并按 F26 顺序串联弹药脚本、枪械逻辑脚本与已安装配件脚本。
  * <p>
  * 属性 id 使用上游 {@code gunsmithlib_*} 命名；能量属性与爆炸属性常量见各自类。
  */
 @NeedHumanReview
 @PureAiGenerated(comments = {
         "CGC 的 IGunModifier 脚本方法为 update_modifier_cache(api, property, value)；上游 v2 文档使用 modify_property，先找前者再回退后者",
+        "F26 顺序：弹药 gunsmithlib_ammo_modify_property → 枪械逻辑脚本 update_modifier_cache/modify_property → 配件 gunsmithlib_attachment_modify_property",
         "脚本缺失 / 缓存无效 / 抛异常 / 返回 nil 时一律回退原值，避免破坏默认行为",
         "ThreadLocal 重入保护防止脚本内部读取同一属性时无限递归",
         "未做运行时验证：真实枪械脚本对扩展属性 id 的解析与类型转换语义待实测"
@@ -131,33 +135,44 @@ public final class ScriptPropertyModification {
         try {
             ILivingShooter livingShooter = shooter != null
                     ? ILivingShooterGetter.cgc$fromLivingEntity(shooter) : null;
-            GunScriptApi api = GunScriptApi.of(livingShooter, shooter, gun.gunItem(), gun.gunStack());
-            if (!api.isCacheValid()) {
-                return null;
+            double current = original;
+
+            Double ammoValue = AmmoScripting.modifyProperty(gun.gunStack(), livingShooter, shooter, gun.gunItem(),
+                    "modify_property", propertyId, Double.class, current);
+            if (ammoValue != null) {
+                current = ammoValue;
             }
-            LuaTable script = api.getScript();
-            LuaFunction function = ScriptMethodType.UPDATE_MODIFIER_CACHE.getFunction(script);
-            if (function == null && script != null) {
-                LuaValue legacy = script.get("modify_property");
-                if (legacy.isfunction()) {
-                    function = legacy.checkfunction();
+
+            GunScriptApi api = GunScriptApi.of(livingShooter, shooter, gun.gunItem(), gun.gunStack());
+            if (api.isCacheValid()) {
+                LuaTable script = api.getScript();
+                LuaFunction function = ScriptMethodType.UPDATE_MODIFIER_CACHE.getFunction(script);
+                if (function == null && script != null) {
+                    LuaValue legacy = script.get("modify_property");
+                    if (legacy.isfunction()) {
+                        function = legacy.checkfunction();
+                    }
+                }
+                if (function != null) {
+                    LuaValue result = function.call(
+                            CoerceJavaToLua.coerce(api),
+                            LuaValue.valueOf(propertyId),
+                            LuaValue.valueOf(current));
+                    if (result != null && !result.isnil()) {
+                        Object coerced = CoerceLuaToJava.coerce(result, resultType);
+                        if (coerced instanceof Number number) {
+                            current = number.doubleValue();
+                        }
+                    }
                 }
             }
-            if (function == null) {
-                return null;
+
+            Double attachValue = AttachmentScripting.modifyGunProperty(current, gun.gunItem(), livingShooter,
+                    gun.gunStack(), shooter, "modify_property", propertyId, Double.class);
+            if (attachValue != null) {
+                current = attachValue;
             }
-            LuaValue result = function.call(
-                    CoerceJavaToLua.coerce(api),
-                    LuaValue.valueOf(propertyId),
-                    LuaValue.valueOf(original));
-            if (result == null || result.isnil()) {
-                return null;
-            }
-            Object coerced = CoerceLuaToJava.coerce(result, resultType);
-            if (coerced instanceof Number number) {
-                return number.doubleValue();
-            }
-            return null;
+            return current == original ? null : current;
         } catch (Exception exception) {
             CgcmGunLib.LOGGER.warn("Script property modification failed for {}={}", propertyId, original, exception);
             return null;

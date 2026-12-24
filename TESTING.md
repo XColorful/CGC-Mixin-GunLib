@@ -375,6 +375,44 @@
 - [ ] 跨端同步与多玩家：服务端写入 `synced_data()` 后另一客户端 / 重新登录角色读取到最新值；专用服务端仅启用服务端扩展；客户端脚本访问客户端专属对象无 `NoClassDefFoundError`；`java.awt.Color` 在服务端无头环境正常构造与读取 RGB。
 - [ ] 已知限制复核（预期行为，非缺陷）：`RicochetEvent` 不触发；`get_root_gun_id` / `get_root_gun_api` 回退当前枪械；`damage_weapon` / `damage_attachment` 告警并返回 `0`；客户端 `previous_*` 占位；弹药 / 配件 `script_params()` 为空表；`GUNSMITHLIB_INPUT_*` 未驱动客户端状态机；客户端 `gui_graphics` 等 HUD API 不存在（F27）。
 
+### F26 弹药与配件逻辑脚本
+
+#### 当前可测（启动 / 资源加载 / 基础兼容 / 日志）
+
+- [ ] 启动与 Mixin：使用 `:forge-compat:reobfJar` 产物分别启动专用服务端与客户端，日志无 Mixin 注入失败、`NoSuchMethodError`、`NoClassDefFoundError`、`ClassCastException` 与 refmap 缺失警告；确认 `GunScriptManagerScriptingMixin` 在服务端应用，`FMLCommonSetupEvent` 后 `AmmoScripting` / `ScriptGunModifierHook` 注册成功（可观察后续脚本调用日志），专用服务端不加载客户端脚本类。
+- [ ] 扩展字段校验：在测试枪械 / 弹药索引 / 配件数据的 `gunsmithlib_extension` 中分别写入非法 `script`（如 `"bad id"`）与非法 `script_param`（如 `"script_param": []` 或 `"script_param": 123`），资源加载阶段报错并定位到对应资源；删除非法配置后恢复正常加载。
+- [ ] 未配置脚本回归：使用未配置 `script` 的存量枪械与配件进行开火 / 换弹 / 装拆配件 / 命中实体 / 伤害测试，行为与安装前一致，无 `ScriptBakery` 告警洪泛、无 `NullPointerException`、无属性被清零。
+- [ ] 缺失数据脚本：配置 `script` 指向不存在的 `data/<ns>/scripts/*.lua` 时，首次读取对应属性 / 命中时日志出现一次 `Script ... not found`（或 `not valid` / `produced no result table`）告警，属性保持原值，游戏不崩溃；重新加载资源后修复脚本可再次生效。
+
+#### 需要测试枪包数据（枪械 / 弹药 / 配件 `gunsmithlib_extension.script` 与 `data/<ns>/scripts/*.lua`）
+
+- [ ] 弹药属性脚本：在弹药索引 `gunsmithlib_extension` 配置 `"script": "<ns>:scripts/ammo_test"`、`"script_param": {"k": 1, "s": "text", "b": true}`，脚本定义 `gunsmithlib_ammo_modify_property(api, id, value)` 打印 `api:ammo_id()` / `api:ammo_index()` / `api:script_params().k`（及 `api:get_gun_api()` / 驼峰别名）并按 `id` 返回修改值（如 `"rpm"` / `"ads"` / `"ammo_speed"` / `"effective_range"` / `"weight_modifier"` 返回 `value + 偏移`）；装备与弹药对应枪械并刷新修饰器（开火 / 换弹 / 安装配件后），HUD / 实际射速 / 开镜 / 弹速 / 有效射程随脚本返回值变化，且不改变枪械实际弹药数；返回 `nil` / 抛异常时回退原值并在日志记录弹药 id 与属性 id。
+- [ ] 弹药运行时属性：在弹药脚本分别处理 `"armor_ignore"` / `"head_shot"` / `"pierce"` / `"knockback"`，验证命中护甲目标伤害、爆头倍率、穿透目标数 / 击退随返回值变化；命中同一目标时缓存在同一次修饰器计算内不重复叠加。
+- [ ] 弹药命中事件：弹药脚本定义 `gunsmithlib_ammo_pre_hit_entity(api, event)`、`gunsmithlib_ammo_post_hit_entity(api, event)`，命中前打印并在 `event:set_base_damage(...)` / `set_headshot_multiplier(...)` / `set_is_headshot(true)` 修改；验证实际命中伤害 / 爆头按写回值生效，命中完成与击杀时 `post_hit_entity` 均被调用（击杀场景按 `AmmoHitEntityEvent` 语义分别触发 Finish 与 Kill），`api:shooter_states()` / `api:script_params()` 可用，客户端不执行服务端脚本，异常仅告警且不中断后续命中。
+- [ ] 配件属性链顺序：在 MAGAZINE（`EXTENDED_MAG`）、MUZZLE、LASER、GRIP、SCOPE、STOCK 各安装带脚本的配件，脚本定义 `gunsmithlib_attachment_modify_property(api, id, value)` 与（测试兼容）`gunsmithlib_modify_attachment_property(api, id, value)`，打印 `api:attachment_type()` / `attachment_id()` / `attachment_index()` / `attachment_stack()` / `script_params()` 并链式修改 `"rpm"` / `"ads"` / `"damage"` 等属性；确认调用顺序固定为 MAGAZINE → MUZZLE → LASER → GRIP → SCOPE → STOCK（随后为模组追加槽位），后一个配件收到前一个配件的返回值，最终属性等于链式结果；仅定义回退方法名的脚本同样生效；某配件抛异常时保留此前链上结果并记录告警。
+- [ ] 配件自身属性与耐久：脚本通过 `gunsmithlib_modify_attachment_property` 修改配件自身属性；在配件脚本调用 `api:damage_attachment(n)` 后，枪械 NBT 中该配件耐久按 F04 `durability` 规则减少、跨客户端同步刷新，耐久耗尽按 `breaks_on_durability_exhausted` / `transform_to_on_durability_exhausted` 处理；`api:synced_data()` 服务端可写并可被客户端读取，客户端 setter 抛只读异常；服务端写后广播物品栏刷新。
+- [ ] 配件自身属性脚本入口：调用 `AttachmentScripting.modifyAttachmentProperty` 的耐久上限等自身属性修改在测试枪包中生效（当前仅提供 API，未接入 F04 `max_durability_modifiable`；记录预期为「API 可调用，耐久上限暂不随脚本变化」）。
+- [ ] `gunsmithlib:shoot` / 逻辑脚本耐久入口：逻辑脚本调用 `api:gunsmithlib_extension():damage_weapon(n)` / `damage_attachment("slot", n)` 分别扣除主手枪械 / 对应配件耐久并返回实际扣除量；客户端 / 无射手 / 非法槽位返回 `0` 且不抛异常；与 F04 `damage_cases` 开火扣耐久回归无冲突。
+
+### F27 客户端动画脚本与 HUD 绘制 API
+
+#### 当前可测（启动 / 客户端 Mixin / 无脚本回归）
+
+- [ ] 启动与 Mixin：使用 `:forge-compat:reobfJar` 产物启动客户端与专用服务端，日志无 Mixin 注入失败、refmap 缺失或 `NoSuchMethodError`；客户端确认应用 `LuaAnimStateMachineMixin`、`LuaAnimStateMachineBuilderMixin`、`AnimStateContextInanimatableMixin`、`GuiGraphicsAccessor`、`GameRendererFovClientMixin`、`ItemStackDisplayPropertyMixin`、`GunHudAmmoDisplayMixin`、`GunTooltipAmmoDisplayMixin`；专用服务端不加载 `ClientGunScriptingState` / `RenderHudHook` / `GuiGraphicsAPIImpl` 等客户端类且无 `NoClassDefFoundError`。
+- [ ] 无脚本回归：主手持有未配置动画脚本的存量枪械、普通物品或空手时，HUD action bar、Tooltip、物品栏 / 手持耐久条与 F04 自定义耐久条颜色保持原样；`ItemStack#isBarVisible` / `getBarWidth` / `getBarColor` 无脚本调用异常；`GunHudAmmoDisplayMixin` / `GunTooltipAmmoDisplayMixin` 重定向不改变原有弹药显示。
+- [ ] 显示脚本服务端隔离：专用服务端加载带客户端动画脚本的枪包时，服务端日志无 `gunsmithlib_modify_display_property` / `gunsmithlib_render_hud*` 执行记录或 `java.awt.Color` 相关错误；客户端正常进入世界无 `NoClassDefFoundError`。
+- [ ] 客户端动画扩展基础：动画脚本调用 `context:gunsmithlib_extension()` 获取客户端扩展，验证 `get_camera_fov()` 与 `get_camera_v_fov()` 相等、`get_camera_h_fov()` 符合宽高比换算且进入世界后随瞄准镜 / 疾跑 / FOV 设置变化；`translate("gui.ok")` 正常返回本地化文本，带参数键走 `String.format` 且无参时不对 `%` 做格式化；`logic_script_params()` 返回枪械脚本参数表；`GUNSMITHLIB_INPUT_*` 常量在客户端动画脚本可见。
+- [ ] `previous_*` 限制行为：默认 `has_previous_gun_id()` 为 `false`、`get_previous_ammo_amount()` / `get_previous_total_ammo_amount()` 为 `-1`、`get_previous_has_bullet_in_barrel()` 为 `false`、`get_previous_gun_id()` 抛 `IllegalStateException`；F08 变体系统接入前，若同一枪械物品栈的 gun id 发生变化（客户端 tick 兜底）后再查询应返回旧 gun id / 旧弹药 / 旧枪膛状态 / 总数（主手切换物品栈时清空，不把普通切枪误判为变体切换）。
+
+#### 需要测试枪包数据（客户端动画脚本 `assets/<ns>/scripts/*.lua`、`gunsmithlib_modify_display_property` 与 HUD 钩子）
+
+- [ ] `GuiGraphicsAPI` 基础绘制：动画状态机脚本定义 `gunsmithlib_render_hud(context, gui)`，使用 `metrics = gui:width()` / `height()`、`fill` / `fill_gradient` / `h_line` / `v_line` / `render_outline` / `set_color`、`draw_string`（含 `gunsmithlib.new_color` 与 `gunsmithlib.new_style_builder()` 的 `push_style` / `push_format` / `pop_style`）、`blit` / `blit_nine_sliced` / `blit_repeating`、`render_item` / `render_item_decorations`、`push_pose` / `pop_pose` / `translate` / `scale` / `rotate`、`enable_scissor` / `disable_scissor`；全部调用不崩溃且绘制位置、颜色、文本样式与裁剪区域符合预期；非法贴图 / 样式参数仅脚本错误日志不崩游戏。
+- [ ] HUD 绘制钩子时机：同一动画脚本同时实现 `gunsmithlib_render_hud(context, gui)`（在原版 HUD 完成后绘制，盖在手部之上）与 `gunsmithlib_render_hud_before_hand(context, gui)`（在 AFTER_LEVEL 世界渲染结束、手部渲染前绘制，手部 / 手持物盖在其上）；F1 隐藏界面时 `before_hand` 不绘制；主手为空 / 普通物品 / 无脚本枪械时两个钩子均不触发；第一人称与第三人称均按预期触发；`before_hand` 绘制期间深度测试关闭、结束后恢复，GUI / 世界投影与模型视图矩阵、着色器颜色恢复正常，不污染后续帧。
+- [ ] 世界锚定 HUD 与世界投影：在 HUD 钩子中调用 `context:gunsmithlib_extension():world_pos_to_screen_pos(world_pos)`，屏幕内坐标返回非 `nil` 且与目标屏幕位置一致，相机背后 / 相机未初始化返回 `nil`；调用 `gui_graphics()` 独立绘制不污染当前 HUD；调用 `gui_graphics_in_world(world_pos[, scale[, distance_scaled]])` 在实体头顶绘制血条 / 锁定准星，锚点在屏外或背后时 `visible()` 为 `false` 且所有绘制为空操作，`distance_scaled=true` 时随距离与开镜 FOV 缩放、`false` 时屏幕尺寸恒定；缩放 / 旋转 / 裁剪与 `GuiGraphicsAPI` 语义一致。
+- [ ] 显示属性 `gunsmithlib_displayed_ammo_amount`：动画脚本定义 `gunsmithlib_modify_display_property(context, id, original)`，当 `id == "gunsmithlib_displayed_ammo_amount"` 返回固定值（如 `42`）时，动作条 HUD 与 Tooltip 显示的弹药量均变为该值而枪械实际弹匣 / 枪膛 / 备弹不变；返回 `nil`、非数值或抛异常时恢复原弹药量并记录告警；脚本访问 `context:gunsmithlib_extension()` 可用，调用动画方法（如 `context:trigger(...)`）抛 `UnsupportedOperationException`（可由 `pcall` 捕获）。
+- [ ] 显示属性耐久条：枪械或配件配置 F04 `durability` 后在动画脚本返回 `gunsmithlib_durability_bar_length=0.5` 与 `gunsmithlib_durability_bar_color= gunsmithlib.new_color(255, 0, 0)`；物品栏 / 手持耐久条显示（即使原版 `isBarVisible` 为 `false`）、宽度约为 `round(0.5 * 13)=7`、颜色为红色；长度返回 `-1` 或 `nil` 时保持原版 / F04 耐久条颜色与可见性；连续同一帧多次读取仅执行一次脚本（可在脚本内计数验证），F5 切换视角 / 物品栏刷新不残留旧缓存，脚本异常时回退原值并记录告警。
+- [ ] 动画脚本错误隔离与多玩家：在主手脚本的 `gunsmithlib_render_hud` / `before_hand` / `gunsmithlib_modify_display_property` 中故意抛 Lua 错误、返回错误类型或递归读取当前属性，客户端日志仅出现一次（或每次钩子一次）warn 且不崩溃、不破坏 HUD / 手部渲染；多人客户端下其他玩家发火 / 换弹不影响本地 HUD 脚本，本地脚本不向服务端发送错误数据。
+
 ## 堆积测试
 
 ### F19 屏幕震动
