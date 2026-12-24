@@ -1,0 +1,72 @@
+package dev.xcolorful.cgcmixin.gunlib.core.api.extension;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * 挂载到 CGC {@code ResourcePojo} 上的 {@code gunsmithlib_extension} 数据。
+ * <p>
+ * 原始 JSON 完整保留以便后续功能读取未建模字段；已建模字段在解析时校验并缓存。
+ */
+@NeedHumanReview
+@PureAiGenerated(comments = {"CGC 适配版：统一使用该类承载枪械 / 弹药 / 配件 / 显示的扩展数据，不再拆分 TaCZ 专用包装接口"})
+public class GunsmithLibSharedDataExtension {
+
+    private final JsonObject rawJson;
+    private final @Nullable RaytraceControlData raytraceControlData;
+    private final @Nullable RicochetData ricochetData;
+
+    protected GunsmithLibSharedDataExtension(JsonObject rawJson) {
+        this.rawJson = rawJson;
+        this.raytraceControlData = RaytraceControlData.fromJson(rawJson.get("raytrace_control"));
+        this.ricochetData = RicochetData.fromJson(rawJson.get("ricochet"));
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable GunsmithLibSharedDataExtension parse(@Nullable JsonElement element) {
+        if (element == null || element.isJsonNull()) {
+            return null;
+        }
+        if (!element.isJsonObject()) {
+            throw new IllegalArgumentException("gunsmithlib_extension must be an object");
+        }
+        return new GunsmithLibSharedDataExtension(element.getAsJsonObject());
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public JsonObject getRawJson() {
+        return this.rawJson;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable RaytraceControlData getRaytraceControlData() {
+        return this.raytraceControlData;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable RicochetData getRicochetData() {
+        return this.ricochetData;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public boolean isHidden() {
+        return ExtensionJson.getBoolean(this.rawJson, "hidden", false);
+    }
+
+    /**
+     * 读取任意原始扩展字段，供后续功能（脚本、耐久、属性等）使用
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable JsonElement getProperty(String key) {
+        return ExtensionJson.hasValue(this.rawJson, key) ? this.rawJson.get(key) : null;
+    }
+}

@@ -1,0 +1,24 @@
+# feat/data-extension-and-gameplay
+
+- 范围：TODO「基础与数据扩展 / 玩法系统」类别
+- 基线：CGC `core1.20.1`（提交 `f0991ebbb`），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
+- 运行时测试状态：**尚未进行运行时/游戏内验证**；待测项见 [TESTING.md](../../TESTING.md)
+
+## 功能提交
+
+| 功能 | 状态 | 提交 | 说明 |
+| --- | --- | --- | --- |
+| F01 数据扩展与 Gunsmith API | ✅ 已完成 | `feat: implement F01 data extension and Gunsmith API` | 见下方“F01 实现说明” |
+| F16 射线检测控制 | ⚠️ 待办 | - | 待实现 |
+| F15 跳弹系统 | ⚠️ 待办 | - | 待实现 |
+
+## F01 实现说明
+
+- 通过 `ResourcePojoMixin` 在所有 CGC `ResourcePojo`（枪械 / 弹药 / 配件 data 与索引、客户端 GunDisplay）上识别 `gunsmithlib_extension`，解析并保留原始 JSON，`writeCustomValue` 写回以便随 CGC 数据同步链路下发。
+- 已建模字段：`raytrace_control`、`ricochet`、`hidden`；其余字段通过 `GunsmithLibSharedDataExtension#getRawJson()` / `#getProperty(String)` 原样保留给后续功能读取。
+- 提供 `Gunsmith` / `GunInfo` / `AmmoInfo` / `AttachmentInfo` / `MagicReloadOptions` 查询与即时装填 API。
+- CGC 适配差异：统一使用 `GunsmithLibSharedDataExtension` 承载扩展数据，不拆分 TaCZ 专用 `Enhanced*` 包装接口；`getProximityMuzzlePos` 暂未包含上游客户端 bob 补偿（core 侧无等价接口，已标注 `NeedHumanReview`）。
+
+## 测试状态
+
+- 尚未进行运行时验证；未创建测试服务器。日志解析、Mixin 注入与游戏内行为均待用户按 `TESTING.md` 验证。

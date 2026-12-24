@@ -21,7 +21,11 @@
 
 ## 当前状态
 
-- GunsmithLib 7.3.0 已实现，作为其余扩展功能的数据入口；依赖 Mixin TaCZ 的 Gson 反序列化与索引构建流程。CGC Mixin GunLib 尚未实现。
+- ✅ 已在本仓库实现（2026-12-24，分支 `feat/data-extension-and-gameplay`）：
+  - `ResourcePojoMixin` 在 CGC 所有 `ResourcePojo`（枪械 / 弹药 / 配件数据及索引、客户端 `GunDisplay`）的 `readCustomKey` / `writeCustomValue` 中识别、解析并写回 `gunsmithlib_extension`，原始 JSON 完整保留并随 CGC 现有数据同步链路下发。
+  - 统一使用 `GunsmithLibSharedDataExtension` 承载扩展数据（`raytrace_control`、`ricochet`、`hidden` 已建模，其余字段通过 `getProperty` 读取），未按 TaCZ 类型拆分 `Enhanced*` 包装接口。
+  - 提供 `Gunsmith`、`GunInfo`、`AmmoInfo`、`AttachmentInfo`、`MagicReloadOptions` API；物品构造复用 CGC `GunBuilder` / `AmmoBuilder` / `AttachmentBuilder`，即时装填遵循 CGC `AmmoFeedType` / `BoltType` / 背包与虚拟备弹语义。
+  - 已知限制：`getProximityMuzzlePos` 暂未包含上游客户端 bob 补偿；`script` / `script_param` 等未建模字段仅按原始 JSON 保留，供后续 F24–F27 读取；未做游戏内运行时验证。
 
 ## 能否接到 CGC
 

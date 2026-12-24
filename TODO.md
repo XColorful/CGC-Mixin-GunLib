@@ -16,7 +16,7 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
-| F01 | [数据扩展与 Gunsmith API](docs/todo/F01-data-extension-api.md) | ⚠️ 待办 | `gunsmithlib_extension` 数据挂载、Enhanced 数据包装、物品信息查询与即时装填 API |
+| F01 | [数据扩展与 Gunsmith API](docs/todo/F01-data-extension-api.md) | ✅ 已完成 | `gunsmithlib_extension` 数据挂载与同步、统一扩展容器、`Gunsmith` 物品信息查询 / 物品构造 / 即时装填 / 枪口近似位置 API |
 | F02 | [枪械属性系统与属性修饰器](docs/todo/F02-attributes.md) | ⚠️ 待办 | 注册 `gunsmithlib:*` 属性、数据内 attribute modifiers 与伤害/速度/弹容量联动（部分可接入） |
 | F03 | [从创造标签页隐藏](docs/todo/F03-hide-from-creative-tab.md) | ✅ CGC 已内置 | 枪械数据配置 `hidden` 后不出现在创造标签页；CGC 以 index `hide_in_game` 实现 |
 
