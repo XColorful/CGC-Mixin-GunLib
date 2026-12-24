@@ -37,6 +37,7 @@ public class GunsmithLibSharedDataExtension {
     private final @Nullable HitParticleData[] shootParticles;
     private final @Nullable HitParticleData[] bulletTrails;
     private final boolean hideVanillaBulletTrails;
+    private final boolean enableOverheatFeedback;
 
     protected GunsmithLibSharedDataExtension(JsonObject rawJson) {
         this.rawJson = rawJson;
@@ -62,6 +63,7 @@ public class GunsmithLibSharedDataExtension {
         this.bulletTrails = HitParticleData.fromJsonArray(rawJson.get("bullet_trails"),
                 "gunsmithlib_extension.bullet_trails");
         this.hideVanillaBulletTrails = ExtensionJson.getBoolean(rawJson, "hide_vanilla_bullet_trails", true);
+        this.enableOverheatFeedback = ExtensionJson.getBoolean(rawJson, "enable_overheat_feedback", false);
     }
 
     @NeedHumanReview
@@ -212,6 +214,15 @@ public class GunsmithLibSharedDataExtension {
     @PureAiGenerated
     public boolean hideVanillaBulletTrails() {
         return this.hideVanillaBulletTrails;
+    }
+
+    /**
+     * F21 是否开启过热视听反馈，默认 false（仅枪械 data 生效）
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public boolean enableOverheatFeedback() {
+        return this.enableOverheatFeedback;
     }
 
     /**

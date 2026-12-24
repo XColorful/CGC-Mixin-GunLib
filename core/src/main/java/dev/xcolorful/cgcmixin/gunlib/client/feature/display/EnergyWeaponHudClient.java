@@ -30,7 +30,7 @@ public final class EnergyWeaponHudClient {
     }
 
     /**
-     * 修改 CGC 生成的枪械 HUD 消息；非电池显示模式返回原消息
+     * 修改 CGC 生成的枪械 HUD 消息；非电池显示模式仍交给 F21 弹药类型 HUD 装饰后返回
      */
     @NeedHumanReview
     @PureAiGenerated
@@ -39,9 +39,9 @@ public final class EnergyWeaponHudClient {
             return original;
         }
         if (!EnergyWeaponVisuals.HUD.isEnabledFor(gunItem)) {
-            return original;
+            return AmmoTypeHudClient.decorateMessage(gunItem, original);
         }
-        return buildBatteryMessage(player, iGun, gunItem);
+        return AmmoTypeHudClient.decorateMessage(gunItem, buildBatteryMessage(player, iGun, gunItem));
     }
 
     private static Component buildBatteryMessage(LocalPlayer player, IGun iGun, ItemStack gunItem) {

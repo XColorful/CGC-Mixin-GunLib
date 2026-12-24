@@ -103,6 +103,16 @@ public final class GunsmithLibExtensions {
     }
 
     /**
+     * F21 是否开启过热视听反馈：仅支持枪械 data，不回退弹药扩展，默认 false
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean enableOverheatFeedback(GunData gunData) {
+        Boolean value = apply(get(gunData), GunsmithLibSharedDataExtension::enableOverheatFeedback);
+        return Boolean.TRUE.equals(value);
+    }
+
+    /**
      * F10 新版电池扩展仅支持枪械 data，不回退弹药扩展
      */
     @NeedHumanReview
