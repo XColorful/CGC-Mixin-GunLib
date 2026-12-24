@@ -6,6 +6,46 @@
 
 ## 当前测试
 
+### F05 伤害来源控制
+
+#### 当前可测（资源加载 / 配置 / 日志）
+
+- [ ] 配置校验与日志：在测试枪 data 的 `gunsmithlib_extension.damage_source_control` 写入非法类型（如 `"master_type": 123`、`"inject_is": "x"`）时资源加载阶段报错并定位；`inject_is` / `inject_is_not` 写入非 `#tag` 条目（如 `"minecraft:on_fire"`）时资源加载阶段日志出现 error “only #tags are supported … Ignoring 'minecraft:on_fire'”，该条目被忽略且不崩溃；非法 tag（如 `"#bad id"`）或非法 `master_type` 资源位置同样记录 error 并忽略。
+- [ ] 配置生成：启动后 `config/cgcmgunlib-common.toml` 生成 `remove_explosion_iframe = true`（默认 true）；改为 `false` 后重启（或按配置热重载方式）观察爆炸无敌帧行为随之变化。
+
+#### 需要测试枪包数据（枪械 / 弹药 `gunsmithlib_extension.damage_source_control`）
+
+- [ ] `master_type`：枪械配置 `master_type: "minecraft:on_fire"` 后射击普通生物，击杀提示 / 死亡消息显示火焰类型（或通过监听伤害事件确认 `DamageSource.type()` 为目标类型、直接实体为子弹、造成实体为射手）；配置格式合法但未注册的类型（如 `"minecraft:not_a_damage_type"`）时命中日志报 “Unknown damage type …” 并仍按原 `customgun:bullet` 结算。
+- [ ] 弹药索引中的 `damage_source_control` 在枪械未配置时生效；枪械与弹药同时配置时枪械优先。
+- [ ] `master_type_ap`（弃用项保留）：枪械配置穿甲率（`gunsmithlib:armor_piercing_ratio` 属性或对应修饰器）> 0，并设 `master_type: "minecraft:arrow"`、`master_type_ap: "minecraft:on_fire"`；命中带护甲目标时普通段与穿甲段分别使用对应伤害类型（可结合抗火目标 / 伤害事件验证两段类型不同）。
+- [ ] `inject_is` / `inject_is_not`：配置 `inject_is: ["#minecraft:is_fire"]` 后对带抗火效果（`/effect give @s minecraft:fire_resistance 30`）的目标射击应被抗火拦截不受伤；同时配置 `inject_is_not: ["#minecraft:is_fire"]` 后抗火不再拦截，且 `inject_is_not` 优先于 `inject_is`。
+- [ ] 配置 `inject_is: ["#minecraft:bypasses_armor"]` 时对铁甲 / 下界合金甲目标伤害明显提高（护甲不减伤）；配置 `inject_is: ["#minecraft:bypasses_cooldown"]` 时在 10 tick 内连续命中同一目标，第二次伤害不被受击无敌帧忽略（与未配置时对比）。
+- [ ] 创造目标跳过无敌贯穿：配置 `inject_is: ["#minecraft:bypasses_invulnerability"]`，非创造目标持不死图腾 / 处于无敌（如 `Invulnerable:1b`）时攻击应无视无敌并跳过图腾触发；创造模式玩家作为目标时不掉血 / 不死亡且无异常。
+- [ ] 爆炸伤害源：爆炸弹药配置 `master_type_explosion: "minecraft:on_fire"`、`inject_is: ["#minecraft:bypasses_armor"]`，爆炸命中生物时伤害类型为火焰且无视护甲；配置 `inject_is_not: ["#minecraft:is_explosion"]` 可屏蔽原爆炸标签（验证原版爆炸免疫 / 减免失效）；未知 `master_type_explosion` 日志报错并保留原爆炸伤害源。
+- [ ] `remove_explosion_iframe`：默认 `true` 时用爆炸弹药在 10 tick 内连续命中同一目标，每次爆炸均造成伤害；配置改为 `false` 后同样条件下后续爆炸伤害被受击无敌帧忽略或仅按 `lastHurt` 增量结算。
+- [ ] 未配置 `damage_source_control` 的枪械 / 弹药命中与爆炸行为与未安装本模组一致；`master_type` 替换后若需保留 `customgun:bullet_damage` 等 CGC 标签，应通过 `inject_is` 显式注入并验证生效。
+
+### F06 药水效果与 3D 药水云
+
+#### 当前可测（实体注册 / 指令 / 配置 / 粒子）
+
+- [ ] 启动后 `/summon gunsmithlib:area_effect_cloud_3d ~ ~ ~` 可生成实体且客户端无缺失实体 / 渲染器警告（复用 `NoopRenderer`）；等待期结束后客户端粒子呈球形分布而非 2D 地面圆盘。
+- [ ] 通过 `/data merge entity @e[type=gunsmithlib:area_effect_cloud_3d,limit=1] {Duration: 100, WaitTime: 0, Radius: 3, RadiusPerTick: -0.01f}`（按需附加 `Effects`）后，同一水平位置、与云中心垂直距离在半径内的生物获得效果，垂直距离超出半径但水平距离在半径内的生物不获得效果（验证球体距离判定）；半径随 `RadiusPerTick` 收缩并更新碰撞箱。
+- [ ] 资源加载校验：`potion_effects` 非数组 / 条目非对象 / 缺少 `effect_id` / `effect_id` 非法资源位置 / 数值字段类型错误时资源加载阶段报错并定位到 `gunsmithlib_extension.potion_effects[i]` 字段；`area_effect_cloud_duration` / `area_effect_cloud_min_size_rate` 类型错误同样加载报错。
+
+#### 需要测试枪包数据（枪械 / 配件 / 弹药 `potion_effects` 与药水云参数）
+
+- [ ] 命中基础字段：配置 `potion_effects: [{"effect_id": "minecraft:slowness", "duration": 100, "level": 2, "is_ambient": true, "visible": true, "show_icon": true, "chance": 1}]` 后射击生物，目标获得缓慢 II 约 5 秒、粒子变淡且客户端显示图标；分别将 `is_ambient` / `visible` / `show_icon` 设为 false 验证对应视觉 / 图标变化（`visible:false` 隐藏粒子，`show_icon:false` 隐藏 HUD 图标）。
+- [ ] 概率与叠加：`chance: 0.25` 多次射击统计施加比例约 25%；`max_stack_level: 6` 时连续命中同一目标等级按已有等级叠加并夹取到 6 级上限；`max_stack_level: 0` 时每次命中直接覆盖为配置等级。
+- [ ] 汇总枪械 / 配件 / 弹药：分别在枪械数据、已安装 / 内置配件数据、弹药索引配置不同效果，发射一发命中后三者同时施加；仅配件或仅弹药配置时各自生效；直接创建 / 无射手的枪射物只汇总枪械与弹药扩展（不含配件）；发射后立即卸下配件不影响该发子弹已缓存效果。
+- [ ] `force`：配置 `{"effect_id": "minecraft:poison", "force": true}` 射击僵尸（亡灵免疫中毒）应成功施加并可见；`force: false` 同配置射击僵尸不施加；对普通生物两种路径均可施加并可升级；再生效果对亡灵同理。
+- [ ] 爆炸药水云生成：爆炸弹药配置 `potion_effects`（如缓慢）与 `area_effect_cloud_duration: 100`，命中方块 / 生物 / 引信延迟爆炸后在爆炸位置生成 `gunsmithlib:area_effect_cloud_3d`，初始半径等于爆炸数据 `explodeScale`（碰撞箱 `2r×2r` 立方体中心在爆炸点），100 tick 后消失；范围内生物获得效果；客户端球形粒子正常且无 2D 圆盘粒子。
+- [ ] 药水云收缩与边界值：`area_effect_cloud_min_size_rate` 默认 0 时云线性收缩至 0；设为 `0.5` 时结束半径约为初始一半；`area_effect_cloud_duration: 0` / 负数或无 `potion_effects` 时不生成药水云。
+- [ ] 药水云专用覆盖：`chance: 0` + `area_cloud_chance: 1` 时命中不施加但爆炸仍生成药水云并施加；`level: 1` + `area_cloud_level: 4` 时云施加 4 级效果（amplifier 3）；`area_cloud_chance: 0` 时该条目不写入云，全部效果检定失败时不生成药水云。
+- [ ] 多扩展药水云参数合并：枪械 / 配件 / 弹药分别配置 `potion_effects` 与不同 `area_effect_cloud_duration` / `area_effect_cloud_min_size_rate` 时分别取最大值（未配置该字段的扩展默认 600 / 0 仍参与比较）。
+- [ ] 药水云内 `force` 行为：云内效果由原版云逻辑施加，`force` 不绕过目标免疫（如僵尸对中毒免疫）；确认与记录一致。
+- [ ] 子弹 NBT 缓存：通过调试 / 其他模组触发枪射物 `addAdditionalSaveData` / `readAdditionalSaveData` 后，`cgcmgunlib_potion_*` 中的效果列表与药水云参数保持一致，非法条目读取时跳过不崩溃。
+
 ### F22 客户端 Tooltip 扩展
 
 - [ ] 给一把枪配置超过 3 行的本地化描述：未按住 Shift 时枪械 Tooltip 只显示前 3 行并在末尾显示“按住左 Shift 查看详情”提示（`gunsmithlib.message.press_sheft_to_expand_tooltip`），Tooltip 宽度 / 高度足够、不裁切；按住 Shift 时显示全部描述行且不显示提示；描述不超过 3 行时不显示提示

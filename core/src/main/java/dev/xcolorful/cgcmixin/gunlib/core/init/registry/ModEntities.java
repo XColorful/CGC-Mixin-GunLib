@@ -1,0 +1,39 @@
+package dev.xcolorful.cgcmixin.gunlib.core.init.registry;
+
+import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.gunlib.core.entity.AreaEffectCloud3D;
+import dev.xcolorful.customgun.CustomGun;
+import dev.xcolorful.customgun.core.api.init.registry.IRegistrar;
+import dev.xcolorful.customgun.core.api.init.registry.IRegistryObject;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+
+/**
+ * 实体注册（沿用 {@code gunsmithlib} 命名空间）
+ */
+@NeedHumanReview
+@PureAiGenerated(comments = {"使用 CGC IRegistrarFactory 注册 EntityType；参数沿用上游 AreaEffectCloud3D 的免疫火焰 / 尺寸 / 追踪配置"})
+public final class ModEntities {
+
+    public static final IRegistrar<EntityType<?>> ENTITY_TYPES =
+            CustomGun.getRegistrarFactory().createEntityTypes(ModSounds.LEGACY_NAMESPACE);
+
+    public static final IRegistryObject<EntityType<AreaEffectCloud3D>> AREA_EFFECT_CLOUD_3D =
+            ENTITY_TYPES.register("area_effect_cloud_3d", () -> EntityType.Builder
+                    .<AreaEffectCloud3D>of(AreaEffectCloud3D::new, MobCategory.MISC)
+                    .fireImmune()
+                    .sized(6.0F, 6.0F)
+                    .clientTrackingRange(10)
+                    .updateInterval(Integer.MAX_VALUE)
+                    .build("area_effect_cloud_3d"));
+
+    private ModEntities() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void registerAll(Object registrarHook) {
+        ENTITY_TYPES.registerAll(registrarHook);
+    }
+}

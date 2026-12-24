@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.8
+> wiki 版本：`0.0.0`.9
 
 ## 数据位置
 
@@ -23,6 +23,10 @@
 | `raytrace_control` | object | 枪械数据 / 弹药索引 | 控制子弹忽略 / 阻挡的方块，见下文 |
 | `ricochet` | object | 枪械数据 / 弹药索引 | 控制子弹跳弹，见下文 |
 | `screen_shake` | object | 枪械数据 | 开火 / 命中 / 命中环境 / 爆炸触发的镜头震动，见下文 |
+| `damage_source_control` | object | 枪械数据 / 弹药索引 | 替换子弹与爆炸伤害类型、注入伤害类型标签，见下文 |
+| `potion_effects` | array | 枪械数据 / 配件数据 / 弹药索引 | 命中施加与爆炸药水云使用的药水效果列表，见下文 |
+| `area_effect_cloud_duration` | integer | 枪械数据 / 配件数据 / 弹药索引 | 爆炸药水云持续时间（刻），默认 `600`，见下文 |
+| `area_effect_cloud_min_size_rate` | number | 枪械数据 / 配件数据 / 弹药索引 | 爆炸药水云结束时保留的最小半径比例，默认 `0`，见下文 |
 | `descriptional_affixes` | object | 客户端枪械显示 | Tooltip 描述性词缀文本行，见下文 |
 
 扩展 JSON 类型错误会在资源加载阶段报错并在日志中定位到对应资源。
@@ -142,6 +146,57 @@
 - 客户端最多同时维护 32 个震动处理器，以弹簧-阻尼模拟衰减并随时间抖动；`translation_magnitude_*` 对应相机左右 / 上下 / 前后方向位移
 - 本模组内置弹簧-阻尼模拟，不需要安装 Ritchie's Projectile Library
 
+## 伤害来源控制（`damage_source_control`）
+
+```json
+"gunsmithlib_extension": {
+  "damage_source_control": {
+    "master_type": "minecraft:on_fire",
+    "master_type_ap": "minecraft:on_fire",
+    "master_type_explosion": "minecraft:explosion",
+    "inject_is": ["#minecraft:bypasses_armor"],
+    "inject_is_not": ["#minecraft:is_fire"]
+  }
+}
+```
+
+- `master_type`：替换子弹普通伤害的伤害类型；`master_type_ap`：替换穿甲段伤害的伤害类型（保留兼容，上游已标记弃用）；`master_type_explosion`：替换爆炸伤害的伤害类型。值为伤害类型资源位置，未注册或非法类型记录日志并保留原伤害类型
+- `inject_is` / `inject_is_not`：向最终伤害源注入 / 屏蔽伤害类型标签的数组；**仅支持 `#namespace:tag`**，条目以 `#` 开头写入标签，非 `#` 条目在资源加载阶段记录错误日志并忽略；`inject_is_not` 优先于 `inject_is`，覆盖判定不传递到未显式注入的标签
+- 命中玩家目标为创造模式时跳过 `#minecraft:bypasses_invulnerability` 注入
+- 子弹命中与爆炸均可注入；枪械数据优先于弹药索引
+- COMMON 配置 `remove_explosion_iframe`（`config/cgcmgunlib-common.toml`，默认 `true`）：为 `true` 时 CGC 枪械爆炸伤害源自动注入 `#minecraft:bypasses_cooldown`，使爆炸无视受击无敌帧
+- 替换为其他伤害类型后，原 CGC 伤害类型自带的 `customgun:*` 标签不再自动具备，需要时通过 `inject_is` 显式注入
+
+## 药水效果与 3D 药水云（`potion_effects`）
+
+```json
+"gunsmithlib_extension": {
+  "potion_effects": [
+    {
+      "effect_id": "minecraft:slowness",
+      "duration": 100,
+      "level": 2,
+      "is_ambient": false,
+      "visible": true,
+      "show_icon": true,
+      "chance": 0.5,
+      "max_stack_level": 4,
+      "force": false,
+      "area_cloud_chance": 1,
+      "area_cloud_level": 1
+    }
+  ],
+  "area_effect_cloud_duration": 200,
+  "area_effect_cloud_min_size_rate": 0.25
+}
+```
+
+- `potion_effects`：药水效果对象数组；必填 `effect_id`（状态效果资源位置），`duration` 默认 `20` 刻，`level` 默认 `1`，`is_ambient` 默认 `false`，`visible` 默认 `true`，`show_icon` 默认 `true`，`chance` 默认 `1`，`max_stack_level` 默认 `0`（不叠加，直接覆盖为配置等级），`force` 默认 `false`；可选 `area_cloud_chance` / `area_cloud_level`（爆炸药水云检定用，缺省回退 `chance` / `level`）
+- 汇总与缓存：子弹发射时汇总枪械数据、已安装 / 内置配件与弹药索引中的效果并缓存到子弹（随子弹 NBT 保存 / 读取）；`area_effect_cloud_duration`（默认 `600` 刻）与 `area_effect_cloud_min_size_rate`（默认 `0`）在各扩展间取最大值
+- 命中施加：子弹命中生物时按 `chance` 判定后施加效果；`max_stack_level > 0` 时按已有等级叠加等级并夹取到上限；`force: true` 绕过生物的效果免疫（如亡灵对中毒 / 再生）强制施加
+- 爆炸药水云：子弹爆炸时，若配置了效果且 `area_effect_cloud_duration > 0`，在爆炸位置生成 `gunsmithlib:area_effect_cloud_3d`，初始半径等于爆炸范围，持续指定刻数并线性收缩到初始半径的 `min_size_rate` 比例；范围判定为 3D 球体，客户端显示球形粒子且不显示原版 2D 圆盘粒子
+- 药水云生成时按 `area_cloud_chance` / `area_cloud_level` 逐条检定效果；全部检定失败时不生成药水云；云内效果由原版药水云逻辑施加，`force` 在云内不生效
+
 ## Gunsmith API
 
 - `Gunsmith.getGunInfo` / `getAmmoInfo` / `getAttachmentInfo`：通过物品查询 CGC 索引实例
@@ -151,7 +206,7 @@
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.8
+> wiki version: `0.0.0`.9
 
 ## Data locations
 
@@ -173,6 +228,10 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | `raytrace_control` | object | Gun data / ammo index | Controls blocks ignored / obstructed by bullets, see below |
 | `ricochet` | object | Gun data / ammo index | Controls bullet ricochet, see below |
 | `screen_shake` | object | Gun data | Camera shake on shoot / hit / impact / explosion, see below |
+| `damage_source_control` | object | Gun data / ammo index | Replaces bullet and explosion damage types and injects damage type tags, see below |
+| `potion_effects` | array | Gun data / Attachment data / ammo index | Potion effect list for hit application and explosion area effect clouds, see below |
+| `area_effect_cloud_duration` | integer | Gun data / Attachment data / ammo index | Explosion area effect cloud duration in ticks, default `600`, see below |
+| `area_effect_cloud_min_size_rate` | number | Gun data / Attachment data / ammo index | Minimum radius ratio remaining when the explosion cloud expires, default `0`, see below |
 | `descriptional_affixes` | object | Client gun display | Tooltip descriptive affix text lines, see below |
 
 Invalid extension JSON types fail resource loading with the offending resource and field reported in the log.
@@ -291,6 +350,57 @@ Invalid extension JSON types fail resource loading with the offending resource a
 - Strength falls off with squared distance from the source and is cut off by `range`, capped at 45; `intensity` scales both effective amplitude and caps (rotation cap `45 × intensity` degrees, camera translation cap `1.8 × intensity` blocks)
 - The client keeps up to 32 concurrent shake handlers simulated with a spring-damper; `translation_magnitude_*` correspond to camera left-right / up-down / forward-backward offsets
 - The spring-damper simulation is built into this mod; Ritchie's Projectile Library is not required
+
+## Damage source control (`damage_source_control`)
+
+```json
+"gunsmithlib_extension": {
+  "damage_source_control": {
+    "master_type": "minecraft:on_fire",
+    "master_type_ap": "minecraft:on_fire",
+    "master_type_explosion": "minecraft:explosion",
+    "inject_is": ["#minecraft:bypasses_armor"],
+    "inject_is_not": ["#minecraft:is_fire"]
+  }
+}
+```
+
+- `master_type`: damage type replacing the normal bullet damage; `master_type_ap`: damage type replacing armor-piercing damage (kept for compatibility, deprecated upstream); `master_type_explosion`: damage type replacing explosion damage. Values are damage type resource locations; unregistered or invalid types log an error and keep the original damage type
+- `inject_is` / `inject_is_not`: tag arrays injected into / excluded from the final damage source; **only `#namespace:tag` entries are supported**, entries starting with `#` are written as tags, non-`#` entries log an error during resource loading and are ignored; `inject_is_not` takes priority over `inject_is`, and overrides are not transitive beyond explicitly injected tags
+- When the hit target is a creative-mode player, `#minecraft:bypasses_invulnerability` injection is skipped
+- Applies to both bullet hits and explosions; gun data takes priority over the ammo index
+- COMMON config `remove_explosion_iframe` (`config/cgcmgunlib-common.toml`, default `true`): when `true`, CGC gun explosion damage sources automatically receive `#minecraft:bypasses_cooldown` so explosions ignore hurt invulnerability ticks
+- Replacing the damage type removes the original CGC `customgun:*` tags; inject them explicitly through `inject_is` when needed
+
+## Potion effects and 3D area effect clouds (`potion_effects`)
+
+```json
+"gunsmithlib_extension": {
+  "potion_effects": [
+    {
+      "effect_id": "minecraft:slowness",
+      "duration": 100,
+      "level": 2,
+      "is_ambient": false,
+      "visible": true,
+      "show_icon": true,
+      "chance": 0.5,
+      "max_stack_level": 4,
+      "force": false,
+      "area_cloud_chance": 1,
+      "area_cloud_level": 1
+    }
+  ],
+  "area_effect_cloud_duration": 200,
+  "area_effect_cloud_min_size_rate": 0.25
+}
+```
+
+- `potion_effects`: array of potion effect objects; `effect_id` (status effect resource location) is required; `duration` defaults to `20` ticks, `level` to `1`, `is_ambient` to `false`, `visible` to `true`, `show_icon` to `true`, `chance` to `1`, `max_stack_level` to `0` (no stacking, overwritten with the configured level), `force` to `false`; optional `area_cloud_chance` / `area_cloud_level` (used for explosion cloud rolls, fall back to `chance` / `level`)
+- Aggregation and caching: effects from gun data, installed / built-in attachments and the ammo index are aggregated when the bullet is launched and cached on the bullet (saved / loaded with bullet NBT); `area_effect_cloud_duration` (default `600` ticks) and `area_effect_cloud_min_size_rate` (default `0`) take the maximum across extensions
+- Hit application: when a bullet hits a living entity, each effect is rolled against `chance` and applied; when `max_stack_level > 0`, levels stack with the existing level and clamp to the cap; `force: true` bypasses effect immunity (e.g. undead immunity to poison / regeneration)
+- Explosion area effect cloud: when the bullet explodes with configured effects and `area_effect_cloud_duration > 0`, `gunsmithlib:area_effect_cloud_3d` spawns at the explosion position with initial radius equal to the explosion range, lasts the configured ticks and shrinks linearly to `min_size_rate` of the initial radius; range checks use a 3D sphere and the client renders spherical particles instead of the vanilla 2D disc particles
+- On cloud spawn, effects are rolled individually with `area_cloud_chance` / `area_cloud_level`; no cloud is spawned if all rolls fail; effects inside the cloud are applied by vanilla area effect cloud logic, where `force` does not apply
 
 ## Gunsmith API
 

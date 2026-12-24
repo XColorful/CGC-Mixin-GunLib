@@ -25,8 +25,8 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 | 编号 | 功能 | 当前状态 | 简述 |
 | --- | --- | --- | --- |
 | F04 | [耐久度系统](docs/todo/F04-durability-system.md) | ⚠️ 待办 | 枪械 / 配件耐久、损坏事件、颜色与耐久条、断裂与变形、修理材料 |
-| F05 | [伤害来源控制](docs/todo/F05-damage-source-control.md) | ⚠️ 待办 | 覆盖子弹 / 穿甲 / 爆炸伤害类型并注入伤害类型标签（部分可接入） |
-| F06 | [药水效果与 3D 药水云](docs/todo/F06-potion-effects-area-cloud.md) | ⚠️ 待办 | 命中施加药水效果，爆炸生成可配置大小与持续时间的 3D 药水云 |
+| F05 | [伤害来源控制](docs/todo/F05-damage-source-control.md) | ✅ 已完成 | 解析 `damage_source_control`，命中 / 爆炸替换伤害类型并注入 / 屏蔽伤害类型标签，创造目标跳过无敌贯穿注入，接入 `remove_explosion_iframe`（默认 `true`），详见 [分支记录](docs/branches/feat/damage-sources-and-hit-effects.md) |
+| F06 | [药水效果与 3D 药水云](docs/todo/F06-potion-effects-area-cloud.md) | ✅ 已完成 | 解析并汇总枪械 / 配件 / 弹药 `potion_effects`，命中按概率 / 等级施加（`force` 绕过抗性 / 免疫），爆炸生成可配置持续时间 / 收缩比例的 `gunsmithlib:area_effect_cloud_3d` 球形药水云，详见 [分支记录](docs/branches/feat/damage-sources-and-hit-effects.md) |
 | F07 | [Crossfire 状态效果](docs/todo/F07-effect-crossfire.md) | ✅ 已完成 | 注册 `gunsmithlib:crossfire` 状态效果与 `crossfire_buff_power` 配置，按等级乘算 `gunsmithlib:bullet_damage`，详见 [分支记录](docs/branches/feat/attributes-and-crossfire.md) |
 | F08 | [多弹种 / 枪械变体系统](docs/todo/F08-gun-ammo-variants.md) | ⚠️ 待办 | 变体集合数据包、多部位 / 开火模式变体切换、状态保存、轮盘与按键、JEI |
 | F09 | [能量武器 V1（旧版 battery）](docs/todo/F09-energy-weapon-v1.md) | ⚠️ 待办 | 旧版充电武器数据与过热换弹机制（上游自 6.2 弃用，仅旧包兼容） |
