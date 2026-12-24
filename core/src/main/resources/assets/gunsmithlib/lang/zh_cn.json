@@ -42,6 +42,10 @@
   "subtitle.gunsmithlib.shield_blocks_bullet": "子弹被枪盾格挡",
   "subtitle.gunsmithlib.ballistic_computer": "弹道计算机提示音",
   "key.gunsmithlib.ballistic_computer": "弹道计算机",
+  "key.gunsmithlib.switch_part_or_ammo_type": "切换部位 / 弹种",
+  "gunsmithlib.screen.variant_select.title": "选择变体",
+  "gunsmithlib.message.variant.empty_part": "当前部位没有可用变体",
+  "gunsmithlib.message.variant.empty_variant": "该变体不可用",
   "gunsmithlib.message.airburst_rangefinder.too_close": "目标距离过近（至少 %s 米）",
   "gunsmithlib.message.airburst_rangefinder.too_far": "目标超出测距范围"
 }

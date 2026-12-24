@@ -42,6 +42,10 @@
   "subtitle.gunsmithlib.shield_blocks_bullet": "Bullet blocked by shield",
   "subtitle.gunsmithlib.ballistic_computer": "Ballistic computer beeps",
   "key.gunsmithlib.ballistic_computer": "Ballistic Computer",
+  "key.gunsmithlib.switch_part_or_ammo_type": "Switch Part / Ammo Type",
+  "gunsmithlib.screen.variant_select.title": "Select Variant",
+  "gunsmithlib.message.variant.empty_part": "This part has no available variant",
+  "gunsmithlib.message.variant.empty_variant": "This variant is not available",
   "gunsmithlib.message.airburst_rangefinder.too_close": "Target too close (minimum %s m)",
   "gunsmithlib.message.airburst_rangefinder.too_far": "Target out of range"
 }

@@ -127,6 +127,16 @@ public final class ClientGunScriptingState {
         lastObservedHasBulletInBarrel = hasBarrelAmmo;
     }
 
+    /**
+     * F08 变体切换流程结束时调用：清空 previous_* 并重置主手跟踪基线，
+     * 避免下一 tick 的兜底检测把刚完成的切换再次记录为 gun id 变化
+     */
+    @NeedHumanReview
+    @PureAiGenerated(comments = {"供 F08 AmmoVariantSystem 客户端切换流程调用；原先仅由客户端 tick 兜底跟踪"})
+    public static void onVariantSwitchFinished() {
+        resetObserved();
+    }
+
     @NeedHumanReview
     @PureAiGenerated
     private static void resetObserved() {
