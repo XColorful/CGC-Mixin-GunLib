@@ -1,0 +1,108 @@
+package dev.xcolorful.cgcmixin.gunlib.core.api.extension;
+
+import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.customgun.core.api.entity.IGunProjectile;
+import dev.xcolorful.customgun.core.api.resource.ResourceApi;
+import dev.xcolorful.customgun.core.resource.ResourcePojo;
+import dev.xcolorful.customgun.core.resource.data.data.GunData;
+import dev.xcolorful.customgun.core.resource.data.index.AmmoIndex;
+import dev.xcolorful.customgun.core.resource.instance.data.AmmoIndexInstance;
+import dev.xcolorful.customgun.core.resource.instance.data.GunIndexInstance;
+import net.minecraft.world.entity.Entity;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
+import java.util.function.Function;
+
+/**
+ * {@code gunsmithlib_extension} 查询入口
+ */
+@NeedHumanReview
+@PureAiGenerated
+public final class GunsmithLibExtensions {
+
+    public static final String EXTENSION_KEY = "gunsmithlib_extension";
+
+    private GunsmithLibExtensions() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable GunsmithLibSharedDataExtension get(@Nullable ResourcePojo<?> pojo) {
+        if (pojo instanceof GunsmithLibExtensionHolder holder) {
+            return holder.getGunsmithLibExtension();
+        }
+        return null;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static Optional<GunsmithLibSharedDataExtension> getOptional(@Nullable ResourcePojo<?> pojo) {
+        return Optional.ofNullable(get(pojo));
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static <T> @Nullable T getGunOrAmmo(GunData gunData, Function<GunsmithLibSharedDataExtension, T> getter) {
+        if (gunData == null) {
+            return null;
+        }
+        T onGun = apply(get(gunData), getter);
+        if (onGun != null) {
+            return onGun;
+        }
+        AmmoIndex ammoIndex = ResourceApi.getAmmoIndex(gunData.getAmmoLocation());
+        return apply(get(ammoIndex), getter);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable RaytraceControlData getRaytraceControl(GunData gunData) {
+        return getGunOrAmmo(gunData, GunsmithLibSharedDataExtension::getRaytraceControlData);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable RicochetData getRicochet(GunData gunData) {
+        return getGunOrAmmo(gunData, GunsmithLibSharedDataExtension::getRicochetData);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static <T> @Nullable T getForProjectile(IGunProjectile projectile, Entity gunProjectile,
+                                                   Function<GunsmithLibSharedDataExtension, T> getter) {
+        GunIndexInstance gunIndex = projectile.getGunIndexInstanceCache();
+        if (gunIndex == null) {
+            gunIndex = ResourceApi.getGunIndexInstance(projectile.getGunLocation(gunProjectile));
+        }
+        if (gunIndex != null) {
+            T onGun = apply(get(gunIndex.getGunData()), getter);
+            if (onGun != null) {
+                return onGun;
+            }
+        }
+        AmmoIndexInstance ammoIndex = projectile.getAmmoIndexInstanceCache();
+        if (ammoIndex == null) {
+            ammoIndex = ResourceApi.getAmmoIndexInstance(projectile.getAmmoLocation(gunProjectile));
+        }
+        return ammoIndex != null ? apply(get(ammoIndex.getPojo()), getter) : null;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable RaytraceControlData getRaytraceControl(IGunProjectile projectile, Entity gunProjectile) {
+        return getForProjectile(projectile, gunProjectile, GunsmithLibSharedDataExtension::getRaytraceControlData);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable RicochetData getRicochet(IGunProjectile projectile, Entity gunProjectile) {
+        return getForProjectile(projectile, gunProjectile, GunsmithLibSharedDataExtension::getRicochetData);
+    }
+
+    private static <T> @Nullable T apply(@Nullable GunsmithLibSharedDataExtension extension,
+                                         Function<GunsmithLibSharedDataExtension, T> getter) {
+        return extension == null ? null : getter.apply(extension);
+    }
+}

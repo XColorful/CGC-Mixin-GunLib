@@ -1,9 +1,13 @@
 {
-  "package": "dev.xcolorful.cgcmixin.gunlib.mixin",
+  "package": "dev.xcolorful.cgcmixin.gunlib.core.mixin",
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_17",
   "refmap": "cgcmgunlib.refmap.json",
-  "mixins": [],
+  "mixins": [
+    "ResourcePojoMixin",
+    "ProjectilePhysicsManagerMixin",
+    "ProjectileImpactManagerMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
