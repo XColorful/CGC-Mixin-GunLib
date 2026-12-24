@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "cgcmgunlib.refmap.json",
   "mixins": [
-    "ResourcePojoMixin"
+    "ResourcePojoMixin",
+    "ProjectilePhysicsManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

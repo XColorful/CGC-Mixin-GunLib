@@ -12,3 +12,10 @@
 - [ ] 使用 `Gunsmith.createGunItemFromId` / `createAmmoItemFromId` / `createAttachmentItemFromId` 构造的物品可被 `IGunGetter` / `IAmmoGetter` / `IAttachmentGetter` 识别，且 `Gunsmith.getGunInfo` / `getAmmoInfo` / `getAttachmentInfo` 返回对应索引实例
 - [ ] `Gunsmith.hasScope` 在装配/未装配瞄具时分别返回 `true` / `false`；`getProximityMuzzlePos` 随瞄准进度变化且位置位于视线附近
 - [ ] `Gunsmith.magicReload`：弹匣供弹枪械可从背包/虚拟备弹装填并返回实际装填数；非弹匣供弹、主手换弹/切枪/拉栓中、满弹匣（未传 `ALLOW_OVERFLOW`）时不装填；传入 `ALLOW_OVERFLOW` 可溢出；闭膛枪械优先补 1 发枪管子弹
+
+## F16 射线检测控制
+
+- [ ] 在枪械 data 的 `gunsmithlib_extension.raytrace_control` 配置 `{"ignores": ["minecraft:glass"]}` 后，子弹可穿透玻璃方块；未配置 `raytrace_control` 的枪械行为与 CGC 原版一致
+- [ ] 配置 `{"obstructs": ["minecraft:glass"]}` 时，即使玻璃在 `ignores` 或 CGC 默认穿透标签中，子弹仍被玻璃阻挡（`obstructs` 优先于 `ignores`）
+- [ ] 配置标签形式（如 `"#minecraft:leaves"`）与默认 `#tacz:bullet_ignore`（映射为 CGC 穿透标签）均生效；弹药索引中的 `raytrace_control` 可对使用该弹药的枪械生效，且枪械配置优先于弹药配置
+- [ ] 使用未注册或非法条目（如非法资源位置、非数组 `ignores`）时，非法条目被忽略或日志明确报错，不导致崩溃

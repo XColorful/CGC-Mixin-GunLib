@@ -9,7 +9,7 @@
 | 功能 | 状态 | 提交 | 说明 |
 | --- | --- | --- | --- |
 | F01 数据扩展与 Gunsmith API | ✅ 已完成 | `feat: implement F01 data extension and Gunsmith API` | 见下方“F01 实现说明” |
-| F16 射线检测控制 | ⚠️ 待办 | - | 待实现 |
+| F16 射线检测控制 | ✅ 已完成 | `feat: implement F16 raytrace control` | 见下方“F16 实现说明” |
 | F15 跳弹系统 | ⚠️ 待办 | - | 待实现 |
 
 ## F01 实现说明
@@ -18,6 +18,12 @@
 - 已建模字段：`raytrace_control`、`ricochet`、`hidden`；其余字段通过 `GunsmithLibSharedDataExtension#getRawJson()` / `#getProperty(String)` 原样保留给后续功能读取。
 - 提供 `Gunsmith` / `GunInfo` / `AmmoInfo` / `AttachmentInfo` / `MagicReloadOptions` 查询与即时装填 API。
 - CGC 适配差异：统一使用 `GunsmithLibSharedDataExtension` 承载扩展数据，不拆分 TaCZ 专用 `Enhanced*` 包装接口；`getProximityMuzzlePos` 暂未包含上游客户端 bob 补偿（core 侧无等价接口，已标注 `NeedHumanReview`）。
+
+## F16 实现说明
+
+- 扩展 `RaytraceControlData` 与 `RaytraceControlSystem`；通过 `ProjectilePhysicsManagerMixin` 在 `ProjectilePhysicsManager.physicTick` 的 `rayTraceBlocksWithFilter` 调用点合并过滤谓词。
+- `obstructs` 优先于 `ignores`，未匹配时回退 CGC 全局 `PROJECTILE_TARGET_BLOCK_FILTER`；`#tacz:bullet_ignore` 映射为 CGC 穿透标签。
+- 已知限制：仅覆盖弹丸方块射线；`@Redirect` 与其他模组同点 `@Redirect` 存在冲突风险；未做运行时验证。
 
 ## 测试状态
 

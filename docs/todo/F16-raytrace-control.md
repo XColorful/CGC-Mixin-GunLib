@@ -15,7 +15,11 @@
 
 ## 当前状态
 
-- GunsmithLib 7.3.0 已实现；依赖 TaCZ `BlockRayTrace.IGNORES` 与 `BlockRaytrace` 调用点。CGC Mixin GunLib 尚未实现。
+- ✅ 已在本仓库实现（2026-12-24，分支 `feat/data-extension-and-gameplay`）：
+  - `RaytraceControlData` 解析 `gunsmithlib_extension.raytrace_control` 的 `ignores`（默认 `["#tacz:bullet_ignore"]`）与 `obstructs`（默认空），支持 `#namespace:tag` 标签与普通方块 ID，非法类型在加载阶段报错。
+  - 判定顺序为 `obstructs`（不忽略）> `ignores`（忽略）> 回退 CGC `ProjectilePhysicsManager.PROJECTILE_TARGET_BLOCK_FILTER`；`#tacz:bullet_ignore` 映射到 CGC `RaytraceType.BLOCK.getProjectilePassthrough()` 标签。
+  - `GunsmithLibExtensions` 按枪械数据优先、弹药索引次之的顺序读取扩展；`ProjectilePhysicsManagerMixin` 通过 `@Redirect` 合并每发弹丸的方块射线过滤谓词。
+  - 已知限制：仅覆盖 `ProjectilePhysicsManager.physicTick` 的弹丸方块射线检测，不含测距 / 火控等其他射线；`@Redirect` 若与其他模组对同一调用点的 `@Redirect` 冲突会导致 Mixin 加载失败（尚未游戏内验证）。
 
 ## 能否接到 CGC
 

@@ -36,7 +36,7 @@ CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/G
 | F13 | [爆炸弹药扩展](docs/todo/F13-explosive-extensions.md) | ⚠️ 待办 | 空爆距离、近炸引信、破片、安全距离、保护掉落物与空爆 HUD |
 | F14 | [测距仪与弹道计算机](docs/todo/F14-rangefinder-ballistic-computer.md) | ⚠️ 待办 | 测距 API、标记实体、弹道计算机按键、测距 PAPI 与相关修正 |
 | F15 | [跳弹系统](docs/todo/F15-ricochet.md) | ⚠️ 待办 | 按入射角与方块弹性反弹子弹并控制反弹次数 / 重力 |
-| F16 | [射线检测控制](docs/todo/F16-raytrace-control.md) | ⚠️ 待办 | 按枪械数据配置忽略 / 阻挡方块（标签或方块 ID） |
+| F16 | [射线检测控制](docs/todo/F16-raytrace-control.md) | ✅ 已完成 | 按枪械 / 弹药扩展数据配置忽略 / 阻挡方块（标签或方块 ID），未匹配时回退 CGC 全局穿透规则 |
 | F17 | [命中 / 开火粒子与 AAA Particles 兼容](docs/todo/F17-hit-shoot-particles.md) | ⚠️ 待办 | 命中 / 开火粒子、自定义爆炸粒子隐藏与可选 AAA Particles 反射兼容 |
 | F18 | [弹道轨迹（AAA 粒子）](docs/todo/F18-bullet-trails.md) | ⚠️ 待办 | 用 AAA 粒子替代原版弹道轨迹，并可隐藏原版轨迹 |
 | F19 | [屏幕震动](docs/todo/F19-screen-shake.md) | ⚠️ 待办 | 开火 / 命中 / 命中环境 / 爆炸触发的镜头震动参数与网络同步 |

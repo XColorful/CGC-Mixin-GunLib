@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.1
+> wiki 版本：`0.0.0`.2
 
 ## 数据位置
 
@@ -19,10 +19,26 @@
 | 字段 | 类型 | 适用位置 | 说明 |
 | --- | --- | --- | --- |
 | `hidden` | boolean | 枪械数据 | 兼容 GunsmithLib 枪械隐藏标记；CGC 原生仍以索引 `hide_in_game` 控制创造标签页显示 |
-| `raytrace_control` | object | 枪械数据 / 弹药索引 | 见后续射线检测控制文档 |
+| `raytrace_control` | object | 枪械数据 / 弹药索引 | 控制子弹忽略 / 阻挡的方块，见下文 |
 | `ricochet` | object | 枪械数据 / 弹药索引 | 见后续跳弹文档 |
 
 扩展 JSON 类型错误会在资源加载阶段报错并在日志中定位到对应资源。
+
+## 射线检测控制（`raytrace_control`）
+
+```json
+"gunsmithlib_extension": {
+  "raytrace_control": {
+    "ignores": ["#tacz:bullet_ignore", "minecraft:glass"],
+    "obstructs": ["minecraft:iron_bars"]
+  }
+}
+```
+
+- `ignores`：子弹射线忽略的方块列表，默认为 `["#tacz:bullet_ignore"]`（映射为 CGC 方块穿透标签）
+- `obstructs`：必定阻挡子弹的方块列表，默认为空
+- 列表项支持方块 ID 或 `#namespace:tag` 方块标签
+- 优先级：`obstructs` > `ignores` > CGC 全局方块穿透规则；枪械数据优先于弹药索引
 
 ## Gunsmith API
 
@@ -33,7 +49,7 @@
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.1
+> wiki version: `0.0.0`.2
 
 ## Data locations
 
@@ -51,10 +67,26 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | Field | Type | Location | Description |
 | --- | --- | --- | --- |
 | `hidden` | boolean | Gun data | Compatible with GunsmithLib's gun hidden flag; CGC still uses index `hide_in_game` for creative tab visibility |
-| `raytrace_control` | object | Gun data / ammo index | See the raytrace control documentation |
+| `raytrace_control` | object | Gun data / ammo index | Controls blocks ignored / obstructed by bullets, see below |
 | `ricochet` | object | Gun data / ammo index | See the ricochet documentation |
 
 Invalid extension JSON types fail resource loading with the offending resource and field reported in the log.
+
+## Raytrace control (`raytrace_control`)
+
+```json
+"gunsmithlib_extension": {
+  "raytrace_control": {
+    "ignores": ["#tacz:bullet_ignore", "minecraft:glass"],
+    "obstructs": ["minecraft:iron_bars"]
+  }
+}
+```
+
+- `ignores`: blocks ignored by bullet ray tracing; defaults to `["#tacz:bullet_ignore"]` (mapped to CGC's block passthrough tag)
+- `obstructs`: blocks that always obstruct bullets; empty by default
+- Entries accept block IDs or `#namespace:tag` block tags
+- Priority: `obstructs` > `ignores` > CGC global block passthrough rules; gun data takes priority over ammo index
 
 ## Gunsmith API
 
