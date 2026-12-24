@@ -47,3 +47,36 @@
 - 未启动客户端 / 专用服务端实机验证：键位注册与重绑（`CustomInputKey` / `InputKey` / `ClientKeyMappingRegistry`）、`RicochetSyncKey` 在 `CommonSetup` 注册后的跳弹同步、网络消息子包迁移与 `NetworkUtils` 编解码、标签常量提取后的实体 / 方块行为、`GunAmmoVariantSet` 变体解析与切换、`AirburstSystem` / 火控 nullable 改动的运行时行为。
 - `D:\Github\CGC-Mixin-GunLib.wiki` 仅完成本地同步，未提交、未推送。
 - 公开 Java API 的命名与签名变更（`GunInfo` / `AmmoInfo` / `AttachmentInfo`、`AmmoVariantSystem.setGunLocation`、`ChangeGunLocationOption` 等）可能影响外部 addon，需要下游同步更新后再回归。
+
+## Review 提交 `edcfdc8` 处理记录
+
+处理：`edcfdc8 review: Inspect simple directory structure issue`，并完成全仓库同类问题与 AI 注解冗余清理。
+
+### 注册结构整理
+
+- 处理 `ForgeAttributeRegistration` 上的 todo：全部 Forge 注册改为 CGC/Tactical 风格的装饰器注册，不再由 `CgcmGunLibForge` 逐个调用 `Forge*Registration.register(modEventBus)`。
+  - `forge/event/events/ForgeAttributeRegistration`：`@Mod.EventBusSubscriber(bus = MOD)` 静态 `@SubscribeEvent` 处理 `EntityAttributeModificationEvent`；`ForgeAttributeEvents`：`@Mod.EventBusSubscriber(bus = FORGE)` 处理 `ItemAttributeModifierEvent` / `ItemTooltipEvent`。
+  - `ForgeEnergyEvents`：改为 `@Mod.EventBusSubscriber(bus = FORGE)` 静态 `@SubscribeEvent` 处理 `AttachCapabilitiesEvent<ItemStack>`；能力键改为事件内懒加载，避免装饰器类加载早于 CGC 初始化。
+  - 新增 `ForgeCreativeTabEvents`（`@Mod.EventBusSubscriber(bus = MOD)`）承接 `BuildCreativeModeTabContentsEvent`；原 `ForgeAttributeRegistration` todo 已移除，注解本体保留为 `@NeedHumanReview`。
+- 核心事件处理器与同步键统一收口到 `core/init/CommonSetup#onCommonSetup`（属性战斗、伤害源、耐久、能量/充能、空爆、目标搜索、命中粒子、药水效果、震屏、枪盾、变体、脚本桥接/调度器/属性修改/弹药与枪械钩子、跳弹同步键），由 `forge/init/ForgeCommonSetup` 唯一一次 `FMLCommonSetupEvent` 装饰器调用；删除 17 个重复监听 `FMLCommonSetupEvent` / `FMLClientSetupEvent` 的 `Forge*Registration` 类。
+- 平台主类 `CgcmGunLibForge` 按 CGC/Tactical 模式仅保留：`CgcmGunLib.init(mcSide, new ForgeModConfigSpecBuilder())` 与内容注册器 `registerAll(modEventBus)`（`ModSounds` / `ModBlocks` / `ModItems` / `ModEntities` / `GunAttributes` / `GunEffects` / `GunRecipeSerializers` / `GunLootFunctions`）。
+- 配置注册迁入 core init：`GunLibConfig` 由 `CgcmGunLib.init(...)` 构建并 `buildAndRegister(COMMON)`，`GunLibClientConfig` 由 `CgcmGunLibClient.init(...)` 构建并 `buildAndRegister(CLIENT)`；平台侧仍直接传入 `new ForgeModConfigSpecBuilder()`，保留模组构造阶段的并行安全写法；删除 `ForgeConfigRegistration` / `ForgeClientConfigRegistration`。
+- 客户端特性注册：新增 `forgeclient/init/ForgeClientSetup` 装饰器（`Dist.CLIENT` + `FMLClientSetupEvent`）调用 `GunLibClientFeatures.init()`；新增 core `client/init/ClientEntityRendererRegistry` 与 `forgeclient/init/ForgeClientEntityRendererRegistry` 装饰器（`EntityRenderersEvent.RegisterRenderers`），统一注册激光、3D 药水云与测距标记渲染器；删除 `ForgeClientFeatureRegistration`、`ForgeEnergyRegistration`、`ForgePotionRegistration`、`ForgeRangefinderRegistration`、`ForgeScreenShakeRegistration` 中重复的客户端监听。
+- 网络注册：保留 `ForgeNetworkRegistry`（复用 CGC `CustomGunForge.networkAdapter` 与显式 ID 1100–1114），由 `ForgeCommonSetup` 单点调用，消除原三处 FMLCommonSetup 重复调用；包路径按 CGC 风格移到 `forge/init/`。
+- 目录结构：`forge/init`（`ForgeCommonSetup`、`ForgeNetworkRegistry`）、`forge/event/events`（保留 review 提交移动后的装饰器事件类）、`forgeclient/init`（`ForgeClientSetup`、`ForgeClientEntityRendererRegistry`、`ForgeClientKeyMappingRegistry`），删除 `forgeclient/` 根层职责类 `ForgeClientConfigRegistration`。
+
+### 全仓库 AI 注解清理
+
+- 全量排查根下 `core/src` 与 `forge-compat/src` 全部 Java 文件：类声明已有 `@PureAiGenerated` 时，移除其直接方法上的冗余 `@NeedHumanReview` / `@PureAiGenerated`；类上无 `@PureAiGenerated` 的方法注解全部保留。
+- 共清理 `4208` 处方法级 AI 注解（`@NeedHumanReview` 与 `@PureAiGenerated` 各 2104 处，覆盖 341 个文件）；其中 9 处带 `comments` 的方法级 `@PureAiGenerated` 先转换为 `//` 注释保留说明后删除。
+- 新增类级 AI 标记：新增 `ClientEntityRendererRegistry`、`ForgeAttributeEvents`、`ForgeCreativeTabEvents`、`ForgeClientEntityRendererRegistry`、`ForgeClientSetup` 共 5 个类，另为 `CgcmGunLibClient` 补充类级标记，合计新增 `@PureAiGenerated` 6 处、`@NeedHumanReview` 6 处；`ForgeNetworkRegistry` 仅迁移包路径，沿用既有类级标记。
+
+### 验证
+
+- Gradle 构建：`JAVA_HOME="E:/Software/Minecraft/JDK/jdk-17" JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8" ./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline` 退出码 `0`，`BUILD SUCCESSFUL in 49s`；仅既有 `FMLJavaModLoadingContext.get()` 弃用警告。
+- 静态检查：core 无 `net.minecraftforge.*` / `net.neoforged.*` / Bukkit import（仅 `SuspiciousBehaviorFirewall` 字符串前缀与 mixin 注释提及）；`@NeedHumanReview(todo = ...)` 全局为 `0` 处；无新增第三方依赖、无 `gradle.properties` / 资源 / Mixin 配置改动；类上有 `@PureAiGenerated` 的方法级冗余注解复扫为 `0`。
+- 公开文档未变化（无配置项 / 功能 / 命名面向用户变更），未改动 `docs/wiki/` 与本地 `.wiki` 仓库。
+
+### 未验证项（本轮）
+
+- 未启动专用服务端 / 客户端实机验证：`@Mod.EventBusSubscriber` 装饰器自动发现（MOD / FORGE 双总线）、`FMLCommonSetupEvent` 统一注册后的全部核心事件处理器、`EntityRenderersEvent.RegisterRenderers` 客户端渲染器注册、`AttachCapabilitiesEvent` 懒加载能力键、配置构建器经 core init 注册到 `cgcmgunlib-common.toml` / `cgcmgunlib-client.toml`、网络消息注册顺序与显式 ID。
