@@ -4,7 +4,8 @@
 - 基线：CGC `core1.20.1`（提交 `f0991ebbb`），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
 - 功能提交：`376af97 feat: implement F05 damage source control`、`62a2944 feat: implement F06 potion effects and 3D area effect cloud`
 - 运行时测试状态：**尚未进行运行时 / 游戏内验证**；未启动游戏、未创建测试服务器 / 测试枪包。待测项见 [TESTING.md](../../TESTING.md) 的「当前测试」F05 / F06 小节
-- Wiki：本分支更新 `GunsmithLib-extension.md`（wiki 版本 `.8` → `.9`）并同步至本地 `D:\Github\CGC-Mixin-GunLib.wiki`（提交 `bf9be6d docs: document damage source control and potion effect extensions`）；本地 wiki 已提交、**未推送**（推送需用户批准）；`Home.md` / `_Sidebar.md` 无新增页面，无需改动
+- Wiki：本分支更新 `GunsmithLib-extension.md`（wiki 版本 `.8` → `.9`）并同步至本地 `D:\Github\CGC-Mixin-GunLib.wiki`（提交 `bf9be6d docs: document damage source control and potion effect extensions`）；分支与本地 wiki 均已推送；`Home.md` / `_Sidebar.md` 无新增页面，无需改动
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/6（待审查）
 
 ## 功能清单
 
