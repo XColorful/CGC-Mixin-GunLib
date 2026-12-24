@@ -10,6 +10,7 @@ public class CgcmGunLibForgeClient {
         if (initialized) return;
 
         CgcmGunLibClient.init();
+        ForgeClientConfigRegistration.register();
         initialized = true;
     }
 }

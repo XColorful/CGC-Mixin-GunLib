@@ -6,7 +6,9 @@
   "client": [
     "GunProjectileClientMixin",
     "ItemOverridesMixin",
-    "CameraAccessor"
+    "CameraAccessor",
+    "ClientGunTooltipMixin",
+    "GunDescriptionPartMixin"
   ],
   "injectors": {
     "defaultRequire": 1
