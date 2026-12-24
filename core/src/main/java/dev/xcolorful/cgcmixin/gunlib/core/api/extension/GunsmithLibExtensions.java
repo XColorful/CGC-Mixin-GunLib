@@ -151,6 +151,30 @@ public final class GunsmithLibExtensions {
         return getForProjectile(projectile, gunProjectile, GunsmithLibSharedDataExtension::getRaytraceControlData);
     }
 
+    /**
+     * F17 命中粒子：枪械 data 优先，未配置时回退弹药索引扩展
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable HitParticleData[] getHitParticles(GunData gunData) {
+        return getGunOrAmmo(gunData, GunsmithLibSharedDataExtension::getHitParticles);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable HitParticleData[] getHitParticles(IGunProjectile projectile, Entity gunProjectile) {
+        return getForProjectile(projectile, gunProjectile, GunsmithLibSharedDataExtension::getHitParticles);
+    }
+
+    /**
+     * F17 开火粒子：枪械 data 优先，未配置时回退弹药索引扩展
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable HitParticleData[] getShootParticles(GunData gunData) {
+        return getGunOrAmmo(gunData, GunsmithLibSharedDataExtension::getShootParticles);
+    }
+
     @NeedHumanReview
     @PureAiGenerated
     public static @Nullable RicochetData getRicochet(IGunProjectile projectile, Entity gunProjectile) {

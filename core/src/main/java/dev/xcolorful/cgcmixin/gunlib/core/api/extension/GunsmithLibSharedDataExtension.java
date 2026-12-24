@@ -32,6 +32,8 @@ public class GunsmithLibSharedDataExtension {
     private final @Nullable GunExplosiveData gunExplosiveData;
     private final @Nullable EnergyWeaponData batteryData;
     private final @Nullable EnergyWeaponV2Data batteryV2Data;
+    private final @Nullable HitParticleData[] hitParticles;
+    private final @Nullable HitParticleData[] shootParticles;
 
     protected GunsmithLibSharedDataExtension(JsonObject rawJson) {
         this.rawJson = rawJson;
@@ -49,6 +51,10 @@ public class GunsmithLibSharedDataExtension {
         this.gunExplosiveData = GunExplosiveData.fromJson(rawJson.get("gun_explosive"));
         this.batteryData = EnergyWeaponData.fromJson(rawJson.get("battery"));
         this.batteryV2Data = EnergyWeaponV2Data.fromJson(rawJson.get("battery_v2"));
+        this.hitParticles = HitParticleData.fromJsonArray(rawJson.get("hit_particles"),
+                "gunsmithlib_extension.hit_particles");
+        this.shootParticles = HitParticleData.fromJsonArray(rawJson.get("shoot_particles"),
+                "gunsmithlib_extension.shoot_particles");
     }
 
     @NeedHumanReview
@@ -154,6 +160,24 @@ public class GunsmithLibSharedDataExtension {
     @PureAiGenerated
     public @Nullable EnergyWeaponV2Data getBatteryV2Data() {
         return this.batteryV2Data;
+    }
+
+    /**
+     * 命中粒子列表；未配置（字段缺失或为 null）时返回 null，空数组表示显式覆盖为空
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable HitParticleData[] getHitParticles() {
+        return this.hitParticles;
+    }
+
+    /**
+     * 开火粒子列表（仅 AAA 粒子）；未配置时返回 null，空数组表示显式覆盖为空
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable HitParticleData[] getShootParticles() {
+        return this.shootParticles;
     }
 
     /**

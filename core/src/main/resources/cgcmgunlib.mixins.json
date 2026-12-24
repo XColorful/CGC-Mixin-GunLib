@@ -8,6 +8,8 @@
     "ProjectilePhysicsManagerMixin",
     "ProjectileImpactManagerMixin",
     "TempExplodeMixin",
+    "TempExplodeHitParticleMixin",
+    "TempExplodeExplosionParticleMixin",
     "GunItemMixin",
     "DefaultGunActionMixin",
     "DamageSourceMixin",

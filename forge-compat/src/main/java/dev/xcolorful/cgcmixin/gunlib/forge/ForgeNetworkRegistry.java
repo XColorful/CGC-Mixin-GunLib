@@ -6,6 +6,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.network.message.C2SMessageBallisticCom
 import dev.xcolorful.cgcmixin.gunlib.core.network.message.C2SMessageSelectAirburst;
 import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageBallisticComputerFeedback;
 import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageGunAnimation;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageNoParticleExplosion;
 import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageScreenShake;
 import dev.xcolorful.customgun.core.api.network.INetworkAdapter;
 import dev.xcolorful.customgun.core.api.network.MessageDirection;
@@ -26,6 +27,7 @@ public final class ForgeNetworkRegistry {
     private static final int C2S_SELECT_AIRBURST_MESSAGE_ID = 1102;
     private static final int C2S_BALLISTIC_COMPUTER_MESSAGE_ID = 1103;
     private static final int S2C_BALLISTIC_COMPUTER_FEEDBACK_MESSAGE_ID = 1104;
+    private static final int S2C_NO_PARTICLE_EXPLOSION_MESSAGE_ID = 1105;
 
     private static boolean registered;
 
@@ -52,6 +54,8 @@ public final class ForgeNetworkRegistry {
                 C2SMessageBallisticComputer.class, C2SMessageBallisticComputer::decode, MessageDirection.CLIENT_TO_SERVER);
         adapter.registerMessage(S2C_BALLISTIC_COMPUTER_FEEDBACK_MESSAGE_ID,
                 S2CMessageBallisticComputerFeedback.class, S2CMessageBallisticComputerFeedback::decode, MessageDirection.SERVER_TO_CLIENT);
+        adapter.registerMessage(S2C_NO_PARTICLE_EXPLOSION_MESSAGE_ID,
+                S2CMessageNoParticleExplosion.class, S2CMessageNoParticleExplosion::decode, MessageDirection.SERVER_TO_CLIENT);
         registered = true;
     }
 }
