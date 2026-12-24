@@ -41,7 +41,15 @@
     "GunProjectileFireControlMixin",
     "ModEntitiesUpdateIntervalMixin",
     "ChunkMapHomingTrackDeltaMixin",
-    "DefaultGunFireOverheatMixin"
+    "DefaultGunFireOverheatMixin",
+    "ScriptManagerScriptingMixin",
+    "ItemCooldownsAccessor",
+    "CooldownInstanceAccessor",
+    "GunScriptApiScriptingMixin",
+    "ReloadFeedScriptingMixin",
+    "TempExplodeScriptingMixin",
+    "EntityAccessor",
+    "TempExplodeCreateExplosionInvoker"
   ],
   "injectors": {
     "defaultRequire": 1

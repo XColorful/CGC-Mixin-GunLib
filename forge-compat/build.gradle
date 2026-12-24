@@ -85,6 +85,10 @@ dependencies {
     annotationProcessor "${mixin_annotation}"
 
     compileOnly fg.deobf("${customgun_maven}")
+
+    // 与 CGC 一致的 LuaJ 编译期依赖（仅编译，运行时由 CGC jarJar 提供）
+    compileOnly "${luaj_figuramc_core}"
+    compileOnly "${luaj_figuramc_jse}"
 }
 
 tasks.named('jar', Jar).configure {

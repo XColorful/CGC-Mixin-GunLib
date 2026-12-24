@@ -2,7 +2,6 @@ package dev.xcolorful.cgcmixin.gunlib.core.feature.explosive;
 
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.gunlib.core.api.entity.ExplosiveBulletData;
 import dev.xcolorful.cgcmixin.gunlib.core.api.extension.FragDistribution;
 import dev.xcolorful.cgcmixin.gunlib.core.api.extension.GunExplosiveData;
 import dev.xcolorful.cgcmixin.gunlib.core.api.extension.GunExplosiveFragData;
@@ -21,15 +20,20 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * F13 破片系统：CGC 爆炸成功后以 {@code fragments.config_id} 对应枪械生成破片子弹
+ * <p>
+ * F25 追加 {@link #createFragile(Entity, Vec3, GunExplosiveFragData, boolean)}，供脚本
+ * {@code bullet_entity():control_panel():create_fragments(...)} 调用。
  */
 @NeedHumanReview
 @PureAiGenerated(comments = {
         "对应上游 FragSystem：上游使用假玩家 + 枪械物品发射并维护曳光弹起点椅子实体，CGC 改为直接构造 GunProjectile",
         "限制：破片 GunProjectile 以 shooter 为 owner、livingShooter 传 null，因此不携带射手枪械修饰缓存，也不触发 CGC 开火事件 / Lua 脚本",
-        "限制：CGC _TempExplode 不提供 HitResult 与方块面法线，破片总按完整球形分布生成（未复刻命中方块时数量减半并镜像入射面的优化）"
+        "限制：CGC _TempExplode 不提供 HitResult 与方块面法线，破片总按完整球形分布生成（未复刻命中方块时数量减半并镜像入射面的优化）",
+        "createFragile 显式传入的 GunExplosiveFragData 必须含 config_id；triggersScriptModification=false 时跳过 frag_count 的脚本属性修改"
 })
 public final class FragSystem {
 
@@ -39,20 +43,53 @@ public final class FragSystem {
     @NeedHumanReview
     @PureAiGenerated
     public static void onExplosion(Vec3 hitPos, IGunProjectile iGunProjectile, Entity gunProjectile) {
-        if (!(gunProjectile.level() instanceof ServerLevel serverLevel)) {
-            return;
-        }
-        LivingEntity shooter = gunProjectile instanceof Projectile projectile
-                && projectile.getOwner() instanceof LivingEntity le ? le : null;
-        if (shooter == null) {
-            return;
-        }
         GunExplosiveData data = GunsmithLibExtensions.getGunExplosive(iGunProjectile, gunProjectile);
         GunExplosiveFragData fragData = data != null ? data.getFragData() : null;
         if (fragData == null || fragData.getConfigId() == null) {
             return;
         }
+        spawnFromData(gunProjectile, hitPos, fragData, true);
+    }
+
+    /**
+     * 供脚本控制面板调用：在指定位置生成破片
+     *
+     * @param explicitData               显式破片配置；为 null 时读取枪械配置的破片数据
+     * @param triggersScriptModification 是否允许脚本 modify_property 修改 frag_count
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void createFragile(Entity gunProjectile, Vec3 center,
+                                     @Nullable GunExplosiveFragData explicitData,
+                                     boolean triggersScriptModification) {
+        if (gunProjectile == null || center == null || !(gunProjectile.level() instanceof ServerLevel)) {
+            return;
+        }
+        GunExplosiveFragData fragData = explicitData;
+        if (fragData == null && gunProjectile instanceof IGunProjectile projectile) {
+            GunExplosiveData data = GunsmithLibExtensions.getGunExplosive(projectile, gunProjectile);
+            fragData = data != null ? data.getFragData() : null;
+        }
+        if (fragData == null || fragData.getConfigId() == null) {
+            return;
+        }
+        spawnFromData(gunProjectile, center, fragData, triggersScriptModification);
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static void spawnFromData(Entity gunProjectile, Vec3 hitPos,
+                                      GunExplosiveFragData fragData,
+                                      boolean triggersScriptModification) {
+        if (!(gunProjectile.level() instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        LivingEntity shooter = gunProjectile instanceof Projectile projectile
+                && projectile.getOwner() instanceof LivingEntity le ? le : null;
         ResourceLocation launcherId = fragData.getConfigId();
+        if (launcherId == null) {
+            return;
+        }
         GunIndex launcherIndexPojo = ResourceApi.getGunIndex(launcherId);
         GunIndexInstance launcherIndex = ResourceApi.getGunIndexInstance(launcherId);
         if (launcherIndexPojo == null || launcherIndex == null) {
@@ -66,13 +103,15 @@ public final class FragSystem {
         if (ammoLocation == null) {
             ammoLocation = ResourceTag.NULL_LOCATION;
         }
-        double modifiedCount = GunExplosiveProperties.resolve(gunProjectile, shooter,
-                GunExplosiveProperties.FRAG_COUNT, fragData.getCount());
+        double baseCount = fragData.getCount();
+        double modifiedCount = triggersScriptModification
+                ? GunExplosiveProperties.resolve(gunProjectile, shooter, GunExplosiveProperties.FRAG_COUNT, baseCount)
+                : baseCount;
         int count = (int) Math.max(0.0D, Math.round(modifiedCount));
         if (count <= 0) {
             return;
         }
-        RandomSource rng = shooter.getRandom();
+        RandomSource rng = shooter != null ? shooter.getRandom() : serverLevel.getRandom();
         ResourceLocation finalAmmoLocation = ammoLocation;
         switch (fragData.getDistribution()) {
             case RANDOM -> {
@@ -111,12 +150,14 @@ public final class FragSystem {
 
     @NeedHumanReview
     @PureAiGenerated
-    private static void spawnFragment(ServerLevel level, LivingEntity shooter, Vec3 spawnPos,
+    private static void spawnFragment(ServerLevel level, @Nullable LivingEntity shooter, Vec3 spawnPos,
                                       ResourceLocation launcherId, ResourceLocation displayLocation,
                                       ResourceLocation ammoLocation, Vec3 direction, float velocity) {
         GunProjectile frag = GunProjectile.create(ModEntities.GUN_PROJECTILE.get(), level, spawnPos,
                 null, launcherId, displayLocation, ammoLocation);
-        frag.setOwner(shooter);
+        if (shooter != null) {
+            frag.setOwner(shooter);
+        }
         frag.shoot(direction.x, direction.y, direction.z, velocity, 0.0F);
         level.addFreshEntity(frag);
     }

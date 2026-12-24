@@ -16,6 +16,7 @@ import dev.xcolorful.cgcmixin.gunlib.client.feature.tooltip.DescriptionalGunAffi
 import dev.xcolorful.cgcmixin.gunlib.client.feature.tracer.TracerStartPositionFixClient;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.gunlib.core.scripting.ScriptAsyncScheduler;
 
 /**
  * 客户端特性入口：注册 Tooltip 与占位符相关的 CGC 事件处理器
@@ -50,5 +51,6 @@ public final class GunLibClientFeatures {
         AmmoTypeHudClient.register();
         OverheatFeedbackClient.register();
         FireControlVisuals.register();
+        ScriptAsyncScheduler.registerClient();
     }
 }

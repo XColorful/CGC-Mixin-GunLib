@@ -26,9 +26,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
 
 import java.util.Collections;
 import java.util.Map;
@@ -276,5 +278,47 @@ public final class HitParticleSystem implements ICustomEventHandler {
     @PureAiGenerated
     private static boolean consumeHitHandled(Entity bullet) {
         return HIT_HANDLED.remove(bullet) != null;
+    }
+
+    /**
+     * 在指定位置生成单条数据配置的粒子（对应上游 {@code HitParticleSystem#spawnAt}），供脚本 spawn_particle 使用
+     */
+    @NeedHumanReview
+    @PureAiGenerated(comments = {"仅服务端广播原版粒子；AAA 粒子按其代理可用性生成；normal 取数据 dx/dy/dz 归一化"})
+    public static void spawnAt(Level level, Vector3d pos, HitParticleData data) {
+        if (level == null || pos == null || data == null) {
+            return;
+        }
+        Boolean isAaa = data.isAaaParticle();
+        if (Boolean.FALSE.equals(isAaa) && AaaParticleProxy.isInstalled()) {
+            return;
+        }
+        Vec3 mojPos = new Vec3(pos.x(), pos.y(), pos.z());
+        if (Boolean.TRUE.equals(isAaa)) {
+            ResourceLocation id = data.getParticleId();
+            if (id == null) {
+                return;
+            }
+            Vec3 normal = new Vec3(data.getDX(), data.getDY(), data.getDZ());
+            if (normal.lengthSqr() <= 1.0E-12D) {
+                normal = new Vec3(0.0D, 1.0D, 0.0D);
+            } else {
+                normal = normal.normalize();
+            }
+            AaaParticleProxy.addParticle(level, true, id, mojPos, normal, 1.0F, data.getAaaParticleData());
+            return;
+        }
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        ParticleOptions particle = data.getParticle();
+        if (particle == null) {
+            return;
+        }
+        boolean isFar = data.isExplosiveParticleAlternate();
+        for (ServerPlayer player : serverLevel.players()) {
+            serverLevel.sendParticles(player, particle, isFar, pos.x(), pos.y(), pos.z(),
+                    data.getCount(), data.getDX(), data.getDY(), data.getDZ(), data.getSpeed());
+        }
     }
 }
