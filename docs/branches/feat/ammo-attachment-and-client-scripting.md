@@ -3,7 +3,8 @@
 - 范围：TODO「脚本系统」F26 弹药与配件逻辑脚本、F27 客户端动画脚本与 HUD 绘制 API
 - 基线：CGC `core1.20.1` 合并提交 `efaf76f`（F24/F25 脚本分支），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
 - 功能提交：`5edc5cf feat: implement F26 ammo and attachment logic scripting`、`1406fcf feat: implement F27 client animation scripting and HUD API`
-- 文档 / 测试 / Wiki：本分支后续 docs commit（本文件所在提交）更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 同步更新 `GunsmithLib-extension.md`（wiki 版本 `.17` → `.18`，无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；未推送远端
+- 文档 / 测试 / Wiki：本分支后续 docs commit（本文件所在提交）更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 同步更新 `GunsmithLib-extension.md`（wiki 版本 `.17` → `.18`，无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；分支与本地 wiki 均已推送
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/15（待审查）
 - 运行时测试状态：**尚未进行运行时 / 游戏内验证**；未启动游戏、未准备带脚本的测试枪包。待测项见 [TESTING.md](../../TESTING.md) 的「当前测试」F26 / F27 小节
 
 ## 功能清单
