@@ -14,10 +14,13 @@ public final class GunLibClientConfig {
 
     public static final double DEFAULT_PAPI_RANGEFINDING_DISTANCE = 128.0D;
     public static final boolean DEFAULT_IMPROVE_TRACER_START_POSITION_WHEN_AIMING = true;
+    public static final AmmoTypeHudMode DEFAULT_HUD_AMMO_TYPE_OPTION = AmmoTypeHudMode.STYLED;
 
     public static IModConfigSpec<Boolean> HINT_ARCANA_INSTALLATION;
     public static IModConfigSpec<Double> PAPI_RANGEFINDING_DISTANCE;
     public static IModConfigSpec<Boolean> IMPROVE_TRACER_START_POSITION_WHEN_AIMING;
+    public static IModConfigSpec<AmmoTypeHudMode> HUD_AMMO_TYPE_NAME_OPTION;
+    public static IModConfigSpec<AmmoTypeHudMode> HUD_AMMO_TYPE_ICON_OPTION;
 
     private GunLibClientConfig() {
     }
@@ -38,6 +41,22 @@ public final class GunLibClientConfig {
                 Added in version 5.9.3""");
         IMPROVE_TRACER_START_POSITION_WHEN_AIMING = builder.addConfig("improve_tracer_start_position_when_aiming",
                 DEFAULT_IMPROVE_TRACER_START_POSITION_WHEN_AIMING);
+
+        builder.addComment("""
+                How to display the current ammo type's name in the gun HUD.
+                - DISABLE: Keep CGC's default gun HUD
+                - ENABLE:  Show the ammo type's name with its original color
+                - STYLED:  Show the ammo type's name with unified HUD color""");
+        HUD_AMMO_TYPE_NAME_OPTION = builder.addConfig("hud_ammo_type_name_option",
+                DEFAULT_HUD_AMMO_TYPE_OPTION);
+
+        builder.addComment("""
+                How to display the current ammo type's icon in the gun HUD.
+                - DISABLE: Don't display
+                - ENABLE:  Show the ammo type's slot texture
+                - STYLED:  Show the ammo type's slot texture with unified HUD tint""");
+        HUD_AMMO_TYPE_ICON_OPTION = builder.addConfig("hud_ammo_type_icon_option",
+                DEFAULT_HUD_AMMO_TYPE_OPTION);
     }
 
     @NeedHumanReview
@@ -60,5 +79,21 @@ public final class GunLibClientConfig {
         return IMPROVE_TRACER_START_POSITION_WHEN_AIMING == null
                 ? DEFAULT_IMPROVE_TRACER_START_POSITION_WHEN_AIMING
                 : IMPROVE_TRACER_START_POSITION_WHEN_AIMING.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static AmmoTypeHudMode getHudAmmoTypeNameOption() {
+        return HUD_AMMO_TYPE_NAME_OPTION == null
+                ? DEFAULT_HUD_AMMO_TYPE_OPTION
+                : HUD_AMMO_TYPE_NAME_OPTION.get();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static AmmoTypeHudMode getHudAmmoTypeIconOption() {
+        return HUD_AMMO_TYPE_ICON_OPTION == null
+                ? DEFAULT_HUD_AMMO_TYPE_OPTION
+                : HUD_AMMO_TYPE_ICON_OPTION.get();
     }
 }

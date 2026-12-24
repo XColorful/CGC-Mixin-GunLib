@@ -42,6 +42,16 @@ public final class GunsmithLibExtensions {
         return Optional.ofNullable(get(pojo));
     }
 
+    /**
+     * F20 客户端显示扩展字段（仅客户端枪械显示 JSON 使用）
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable GunDisplayExtensionData getGunDisplayExtensionData(@Nullable ResourcePojo<?> pojo) {
+        GunsmithLibSharedDataExtension extension = get(pojo);
+        return extension != null ? extension.getGunDisplayExtensionData() : null;
+    }
+
     @NeedHumanReview
     @PureAiGenerated
     public static <T> @Nullable T getGunOrAmmo(GunData gunData, Function<GunsmithLibSharedDataExtension, T> getter) {
@@ -90,6 +100,16 @@ public final class GunsmithLibExtensions {
     @PureAiGenerated
     public static @Nullable EnergyWeaponData getBattery(GunData gunData) {
         return apply(get(gunData), GunsmithLibSharedDataExtension::getBatteryData);
+    }
+
+    /**
+     * F21 是否开启过热视听反馈：仅支持枪械 data，不回退弹药扩展，默认 false
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean enableOverheatFeedback(GunData gunData) {
+        Boolean value = apply(get(gunData), GunsmithLibSharedDataExtension::enableOverheatFeedback);
+        return Boolean.TRUE.equals(value);
     }
 
     /**

@@ -2,8 +2,10 @@ package dev.xcolorful.cgcmixin.gunlib.client.feature;
 
 import dev.xcolorful.cgcmixin.gunlib.client.feature.energy.laser.LaserManager;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.behavior.CantAimWhenGunItemIsInCooldownClient;
+import dev.xcolorful.cgcmixin.gunlib.client.feature.display.AmmoTypeHudClient;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.explosive.AirburstHudClient;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.explosive.AirburstSelectClientSystem;
+import dev.xcolorful.cgcmixin.gunlib.client.feature.overheat.OverheatFeedbackClient;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.papi.ClientPlaceholders;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.particle.BulletTrailClientSystem;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.particle.ShootParticleClientSystem;
@@ -44,5 +46,7 @@ public final class GunLibClientFeatures {
         CantAimWhenGunItemIsInCooldownClient.register();
         ShootParticleClientSystem.register();
         BulletTrailClientSystem.register();
+        AmmoTypeHudClient.register();
+        OverheatFeedbackClient.register();
     }
 }

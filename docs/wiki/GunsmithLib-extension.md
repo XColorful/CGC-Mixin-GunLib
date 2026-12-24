@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.14
+> wiki 版本：`0.0.0`.15
 
 ## 数据位置
 
@@ -33,6 +33,13 @@
 | `battery` | object | 枪械数据 | 旧版能量武器配置（与 `battery_v2` 互斥），见下文 |
 | `battery_v2` | object | 枪械数据 | 新版能量武器容量、充放电速率与动态属性开关，见下文 |
 | `descriptional_affixes` | object | 客户端枪械显示 | Tooltip 描述性词缀文本行，见下文 |
+| `hide_heat_bar_overlay` | boolean | 客户端枪械显示 | 隐藏热量条 HUD（CGC 无热量条 overlay，仅解析保存），见下文 |
+| `current_ammo_display_type` | string | 客户端枪械显示 | 弹药显示模式 `default` / `battery` / `counter`，默认 `default`，见下文 |
+| `variant_name` | string | 客户端枪械显示 | 弹种轮盘菜单显示名称（支持本地化键；F08 未实现，仅解析保存） |
+| `variant_icon` | string | 客户端枪械显示 | 弹种轮盘菜单显示图标（含 `textures/` 与 `.png`；F08 未实现，仅解析保存） |
+| `unlock_transparency` | boolean | 客户端枪械显示 | 解锁第一人称半透明渲染，默认 `false`，见下文 |
+| `fire_control_hud_version` | integer | 客户端枪械显示 | 火控 HUD 版本，默认 `2`（F12 未实现，仅解析保存） |
+| `enable_overheat_feedback` | boolean | 枪械数据 | 过热视听反馈（烟雾 + 音效），默认 `false`，见下文 |
 | `hit_particles` | array | 枪械数据 / 弹药索引 | 命中方块 / 实体的粒子列表（枪械优先，未配置回退弹药），见下文 |
 | `shoot_particles` | array | 枪械数据 / 弹药索引 | 客户端开火 AAA 粒子列表，见下文 |
 | `bullet_trails` | array | 枪械数据 / 弹药索引 | AAA Particles 弹道轨迹列表，见下文 |
@@ -338,7 +345,38 @@
   - 能量以 long 存于 NBT `gunsmithlib:energy_v2_stored`；能力键 `gunsmithlib:energy_weapon_v2_cap` 同时实现 core `GunEnergyStorage` 与 Forge `IEnergyStorage`，Forge int 查询在超出范围时饱和截断；long 精度走 `GunBattery` / `GunEnergyStorage`
   - 动态属性：`dynamic_capacity` / `dynamic_max_input_speed` / `dynamic_max_output_speed` 分别查询属性名 `gunsmithlib_energy_capacity` / `gunsmithlib_max_energy_input_speed` / `gunsmithlib_max_energy_output_speed`；当前默认恒等，由 F25 脚本通过 `GunEnergyProperties` 接入
   - 激光：注册实体 `gunsmithlib:magic_laser`（客户端本地渲染载体，线段绘制、约 1.4s 淡出、无贴图）；`LaserManager.spawnPulse` 提供触发入口，与上游一致不自动接入开火；`MagicLaserUtils.clip` 使用 `Rangefinder.clip`
-- 未实现 / 延后（见分支记录）：电池 HUD（F20）、充电进度与过热视听反馈（F21）、开火扣能量与脚本 API（F25）、`enable_overheat_feedback`、旧版充能触发脚本回调；旧版 `charge_power` 无额外每 tick 自动充电
+- 未实现 / 延后（见分支记录）：充电进度、开火扣能量与脚本 API（F25）、旧版充能触发脚本回调；旧版 `charge_power` 无额外每 tick 自动充电。电池 HUD 与过热视听反馈已实现，见下文
+
+## 客户端显示扩展与弹药类型 HUD
+
+以下字段位于客户端枪械显示 JSON 的 `gunsmithlib_extension`（与 `descriptional_affixes` 同处）：
+
+- `hide_heat_bar_overlay`（boolean，默认 `false`）：隐藏热量条 HUD；CGC 1.20.1 无热量条 overlay，当前仅解析保存
+- `current_ammo_display_type`（`default` / `battery` / `counter`，默认 `default`）：`default` 能量武器显示电池 HUD，其余显示弹药计数；`battery` 强制所有枪械显示电池 HUD；`counter` 强制不显示电池 HUD；非法值在资源加载阶段报错
+  - CGC 未引入上游电池 HUD 贴图，电池 HUD 以原版 action bar 文本呈现：`百分比%`（`0%` 红色、`100%` 青色、其余白色）+ 备弹（能量武器为 `getBackupAmmoDisplay`，暗青色）+ 原开火模式括号；普通枪械强制 `battery` 时百分比按（弹匣 + 枪管 + 虚拟备弹）/ 总弹容量计算
+- `variant_name`（string，可选，支持本地化键）/ `variant_icon`（资源位置，需包含 `textures/` 与 `.png`）：弹种轮盘菜单显示名称 / 图标；变体系统（F08）未实现，当前仅解析保存
+- `unlock_transparency`（boolean，默认 `false`）：解锁第一人称半透明渲染，映射 CGC `enable_transparency`（`entityTranslucent`）；开启后渲染开销增加
+- `fire_control_hud_version`（integer，默认 `2`）：火控 HUD 版本（`0` 关闭、`1` `[+]`、`2` 默认）；火控 HUD（F12）未实现，当前仅解析保存
+
+弹药类型 HUD 在枪械 HUD 末尾追加当前弹药类型 `name_lang` 本地化名称，并在 action bar 文本左侧绘制 `×` + 弹药 `slot_texture_location` 图标；客户端配置 `hud_ammo_type_name_option` / `hud_ammo_type_icon_option`（`DISABLE` / `ENABLE` / `STYLED`，默认 `STYLED`）分别控制名称与图标，配置项见 [客户端 Tooltip 与占位符](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/Client-tooltip-and-placeholders#配置)：
+
+- 名称：`DISABLE` 保持 CGC 原样；`ENABLE` 保留 `§` 原色；`STYLED` 去除格式并使用统一 `#D0D0D0`
+- 图标：`DISABLE` 不显示；`ENABLE` 原样显示；`STYLED` 统一乘 `#D0D0D0` 着色（降级为颜色 tint，未使用上游 `gunsmithlib:ammo_type` 着色器）；图标仅在枪械 HUD 文本显示期间同步淡出，无槽位贴图或 `NULL_LOCATION` 时不绘制
+- 显示 redirection：`GunDisplayRedirection.setRedirectionData(map)` 可指定主枪械 ID → 变体枪械 ID 列表，让变体复用主枪械的模型与动画状态机，资源重载后自动重新应用（供 F08 变体系统使用）
+
+## 过热视听反馈（`enable_overheat_feedback`）
+
+```json
+"gunsmithlib_extension": {
+  "enable_overheat_feedback": true
+}
+```
+
+- 适用位置：仅枪械数据；boolean，默认 `false`
+- `true` 时，武器过热锁定期：
+  - 客户端每 2 tick 在近似枪口位置生成 `minecraft:poof` 烟雾
+  - 服务端在过热锁由未锁定变为锁定的瞬间播放 `minecraft:entity.generic.extinguish_fire`（音量 `1`、音调 `0.8`）
+- 仅接入 CGC 开火过热路径；脚本 / 直接设置过热锁不会触发音效（F24 未实现）
 
 ## 行为修复与可选配置
 
@@ -412,7 +450,7 @@ CLIENT 配置位于 `config/cgcmgunlib-client.toml`：
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.14
+> wiki version: `0.0.0`.15
 
 ## Data locations
 
@@ -444,6 +482,13 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | `battery` | object | Gun data | Legacy energy weapon configuration (mutually exclusive with `battery_v2`), see below |
 | `battery_v2` | object | Gun data | New energy weapon capacity, charge / discharge speeds and dynamic flags, see below |
 | `descriptional_affixes` | object | Client gun display | Tooltip descriptive affix text lines, see below |
+| `hide_heat_bar_overlay` | boolean | Client gun display | Hides the heat bar HUD (CGC has no heat bar overlay, parsed and stored only), see below |
+| `current_ammo_display_type` | string | Client gun display | Ammo display mode `default` / `battery` / `counter`, default `default`, see below |
+| `variant_name` | string | Client gun display | Display name in the ammo type wheel menu (supports localization keys; F08 not implemented, parsed and stored only) |
+| `variant_icon` | string | Client gun display | Display icon in the ammo type wheel menu (include `textures/` and `.png`; F08 not implemented, parsed and stored only) |
+| `unlock_transparency` | boolean | Client gun display | Unlocks first-person translucent rendering, default `false`, see below |
+| `fire_control_hud_version` | integer | Client gun display | Fire control HUD version, default `2` (F12 not implemented, parsed and stored only) |
+| `enable_overheat_feedback` | boolean | Gun data | Overheat audio-visual feedback (smoke + sound), default `false`, see below |
 | `hit_particles` | array | Gun data / ammo index | Particles spawned when hitting blocks / entities (gun overrides ammo), see below |
 | `shoot_particles` | array | Gun data / ammo index | Client-side AAA particles spawned on firing, see below |
 | `bullet_trails` | array | Gun data / ammo index | AAA Particles bullet trail list, see below |
@@ -749,7 +794,38 @@ Invalid extension JSON types fail resource loading with the offending resource a
   - Energy is stored as a long in NBT `gunsmithlib:energy_v2_stored`; the capability key `gunsmithlib:energy_weapon_v2_cap` implements both core `GunEnergyStorage` and Forge `IEnergyStorage`; Forge int queries saturate on overflow, while long precision is available via `GunBattery` / `GunEnergyStorage`
   - Dynamic properties: `dynamic_capacity` / `dynamic_max_input_speed` / `dynamic_max_output_speed` query the property names `gunsmithlib_energy_capacity` / `gunsmithlib_max_energy_input_speed` / `gunsmithlib_max_energy_output_speed`; the default modifier is identity and is wired by F25 scripts through `GunEnergyProperties`
   - Laser: registers entity `gunsmithlib:magic_laser` (client-local render carrier, line rendering, fades out in about 1.4s, no texture); `LaserManager.spawnPulse` is the trigger entry and, matching upstream, is not attached to firing automatically; `MagicLaserUtils.clip` uses `Rangefinder.clip`
-- Deferred / not implemented (see branch record): battery HUD (F20), charge progress and overheat audio-visual feedback (F21), firing energy deduction and script API (F25), `enable_overheat_feedback`, legacy charge-trigger script callback; legacy `charge_power` has no per-tick auto-charging
+- Deferred / not implemented (see branch record): charge progress, firing energy deduction and script API (F25), legacy charge-trigger script callback; legacy `charge_power` has no per-tick auto-charging. The battery HUD and overheat audio-visual feedback are implemented, see below
+
+## Client display extension and ammo type HUD
+
+The following fields live in `gunsmithlib_extension` of the client gun display JSON (alongside `descriptional_affixes`):
+
+- `hide_heat_bar_overlay` (boolean, default `false`): hides the heat bar HUD; CGC 1.20.1 has no heat bar overlay, currently parsed and stored only
+- `current_ammo_display_type` (`default` / `battery` / `counter`, default `default`): `default` shows the battery HUD for energy weapons and ammo count otherwise; `battery` forces the battery HUD for all guns; `counter` forces ammo count; invalid values fail resource loading
+  - Upstream battery HUD textures are not bundled; the battery HUD is rendered as vanilla action bar text: `percent%` (red at `0%`, aqua at `100%`, white otherwise) + reserve ammo (`getBackupAmmoDisplay` for energy weapons, dark aqua) + the original fire mode brackets; for non-energy guns forced to `battery`, the percentage is (magazine + barrel + virtual reserve) / total magazine size
+- `variant_name` (string, optional, supports localization keys) / `variant_icon` (resource location, must include `textures/` and `.png`): display name / icon in the ammo type wheel menu; the variant system (F08) is not implemented, currently parsed and stored only
+- `unlock_transparency` (boolean, default `false`): unlocks first-person translucent rendering, mapped to CGC `enable_transparency` (`entityTranslucent`); increases rendering cost
+- `fire_control_hud_version` (integer, default `2`): fire control HUD version (`0` off, `1` `[+]`, `2` default); the fire control HUD (F12) is not implemented, currently parsed and stored only
+
+The ammo type HUD appends the current ammo type's localized `name_lang` to the gun HUD and draws a `×` + ammo `slot_texture_location` icon to the left of the action bar text; client options `hud_ammo_type_name_option` / `hud_ammo_type_icon_option` (`DISABLE` / `ENABLE` / `STYLED`, default `STYLED`) control the name and icon respectively, see [Client tooltip and placeholders](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/Client-tooltip-and-placeholders#configuration):
+
+- Name: `DISABLE` keeps CGC's original HUD; `ENABLE` keeps original `§` colors; `STYLED` strips formatting and uses unified `#D0D0D0`
+- Icon: `DISABLE` hides it; `ENABLE` shows the texture as-is; `STYLED` multiplies it by `#D0D0D0` (degraded to a color tint; the upstream `gunsmithlib:ammo_type` shader is not used); the icon fades out together with the gun HUD text and is not drawn when there is no slot texture or it is `NULL_LOCATION`
+- Display redirection: `GunDisplayRedirection.setRedirectionData(map)` maps a master gun ID to a list of variant gun IDs so variants reuse the master gun's model and animation state machine; reapplied automatically after resource reload (for the F08 variant system)
+
+## Overheat audio-visual feedback (`enable_overheat_feedback`)
+
+```json
+"gunsmithlib_extension": {
+  "enable_overheat_feedback": true
+}
+```
+
+- Location: gun data only; boolean, default `false`
+- When `true`, while the weapon is overheat-locked:
+  - the client spawns `minecraft:poof` smoke near the muzzle every 2 ticks
+  - the server plays `minecraft:entity.generic.extinguish_fire` at the moment the overheat lock changes from unlocked to locked (volume `1`, pitch `0.8`)
+- Only hooked into CGC's firing overheat path; scripts / direct overheat lock changes do not play the sound (F24 not implemented)
 
 ## Behavior fixes and optional configs
 

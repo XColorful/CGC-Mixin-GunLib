@@ -34,7 +34,8 @@
     "EntityUtilsSpecialHurtMixin",
     "EntityRemoveInterceptionMixin",
     "StairBlockAccessor",
-    "ServerEntityTracerTrackingMixin"
+    "ServerEntityTracerTrackingMixin",
+    "DefaultGunFireOverheatMixin"
   ],
   "injectors": {
     "defaultRequire": 1

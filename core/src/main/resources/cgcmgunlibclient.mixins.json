@@ -11,7 +11,12 @@
     "GunDescriptionPartMixin",
     "GunProjectileRendererTracerMixin",
     "GunProjectileRendererBulletTrailMixin",
-    "InteractFilterDataInferenceMixin"
+    "InteractFilterDataInferenceMixin",
+    "GunDisplayMixin",
+    "GunDisplayInstanceMixin",
+    "AssetsInstanceManagerMixin",
+    "GunHudBuilderMixin",
+    "GuiOverlayMessageAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
