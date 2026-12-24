@@ -1,0 +1,75 @@
+# TODO
+
+GunsmithLib 7.3.0（上游仓库 `D:\Github\GunsmithLib`，`master` 分支提交 `42a8a5e`，Minecraft 1.20.1 / Forge 47.3.19，依赖 TaCZ 1.2.0 hotfix 系列）功能统计与 CGC 接入评估。
+
+状态说明：
+
+- **⚠️ 待办**：尚未在 CGC Mixin GunLib 实现；CGC 侧具备对应结构，可通过 CGC 公开 API/事件或 Mixin CGC 内部实现接入。简述末尾标注“部分可接入”者，表示仅部分环节可直接接入，其余需按 CGC 自身结构另做处理。
+- **✅ 已完成**：已在本仓库实现。
+- **✅ CGC 已内置**：CGC 本体已提供等价功能，无需迁移。
+- **❌ 阻塞**：不能直接接到 CGC，已在文档中留下说明，暂不研究适配方式。
+- **❌ 不适用**：不属于 CGC 迁移范围（仅服务于 TaCZ 原版实现、依赖其内部类/网络协议，或上游已弃用/移除）。
+
+每个功能的详细说明、源码位置与接入判断见 `docs/todo/` 下对应文档。
+
+## 基础与数据扩展
+
+| 编号 | 功能 | 当前状态 | 简述 |
+| --- | --- | --- | --- |
+| F01 | [数据扩展与 Gunsmith API](docs/todo/F01-data-extension-api.md) | ⚠️ 待办 | `gunsmithlib_extension` 数据挂载、Enhanced 数据包装、物品信息查询与即时装填 API |
+| F02 | [枪械属性系统与属性修饰器](docs/todo/F02-attributes.md) | ⚠️ 待办 | 注册 `gunsmithlib:*` 属性、数据内 attribute modifiers 与伤害/速度/弹容量联动（部分可接入） |
+| F03 | [从创造标签页隐藏](docs/todo/F03-hide-from-creative-tab.md) | ✅ CGC 已内置 | 枪械数据配置 `hidden` 后不出现在创造标签页；CGC 以 index `hide_in_game` 实现 |
+
+## 玩法系统
+
+| 编号 | 功能 | 当前状态 | 简述 |
+| --- | --- | --- | --- |
+| F04 | [耐久度系统](docs/todo/F04-durability-system.md) | ⚠️ 待办 | 枪械 / 配件耐久、损坏事件、颜色与耐久条、断裂与变形、修理材料 |
+| F05 | [伤害来源控制](docs/todo/F05-damage-source-control.md) | ⚠️ 待办 | 覆盖子弹 / 穿甲 / 爆炸伤害类型并注入伤害类型标签（部分可接入） |
+| F06 | [药水效果与 3D 药水云](docs/todo/F06-potion-effects-area-cloud.md) | ⚠️ 待办 | 命中施加药水效果，爆炸生成可配置大小与持续时间的 3D 药水云 |
+| F07 | [Crossfire 状态效果](docs/todo/F07-effect-crossfire.md) | ⚠️ 待办 | 提升枪械伤害的状态效果与 `crossfire_buff_power` 配置 |
+| F08 | [多弹种 / 枪械变体系统](docs/todo/F08-gun-ammo-variants.md) | ⚠️ 待办 | 变体集合数据包、多部位 / 开火模式变体切换、状态保存、轮盘与按键、JEI |
+| F09 | [能量武器 V1（旧版 battery）](docs/todo/F09-energy-weapon-v1.md) | ⚠️ 待办 | 旧版充电武器数据与过热换弹机制（上游自 6.2 弃用，仅旧包兼容） |
+| F10 | [能量武器 V2（battery_v2）](docs/todo/F10-energy-weapon-v2.md) | ⚠️ 待办 | 可充放电能力、动态容量 / 功率、充电进度、激光视觉与过热反馈 |
+| F11 | [枪盾](docs/todo/F11-gun-shield.md) | ⚠️ 待办 | 按角度与状态格挡原版 / 子弹伤害，换弹停用与斧头破盾规则 |
+| F12 | [火控与制导](docs/todo/F12-fire-control-homing.md) | ⚠️ 待办 | 锁定角 / 距离、子弹发射截获或制导弹道、火控 HUD 与方块目标支持 |
+| F13 | [爆炸弹药扩展](docs/todo/F13-explosive-extensions.md) | ⚠️ 待办 | 空爆距离、近炸引信、破片、安全距离、保护掉落物与空爆 HUD |
+| F14 | [测距仪与弹道计算机](docs/todo/F14-rangefinder-ballistic-computer.md) | ⚠️ 待办 | 测距 API、标记实体、弹道计算机按键、测距 PAPI 与相关修正 |
+| F15 | [跳弹系统](docs/todo/F15-ricochet.md) | ⚠️ 待办 | 按入射角与方块弹性反弹子弹并控制反弹次数 / 重力 |
+| F16 | [射线检测控制](docs/todo/F16-raytrace-control.md) | ⚠️ 待办 | 按枪械数据配置忽略 / 阻挡方块（标签或方块 ID） |
+| F17 | [命中 / 开火粒子与 AAA Particles 兼容](docs/todo/F17-hit-shoot-particles.md) | ⚠️ 待办 | 命中 / 开火粒子、自定义爆炸粒子隐藏与可选 AAA Particles 反射兼容 |
+| F18 | [弹道轨迹（AAA 粒子）](docs/todo/F18-bullet-trails.md) | ⚠️ 待办 | 用 AAA 粒子替代原版弹道轨迹，并可隐藏原版轨迹 |
+| F19 | [屏幕震动](docs/todo/F19-screen-shake.md) | ⚠️ 待办 | 开火 / 命中 / 命中环境 / 爆炸触发的镜头震动参数与网络同步 |
+
+## 客户端界面与显示
+
+| 编号 | 功能 | 当前状态 | 简述 |
+| --- | --- | --- | --- |
+| F20 | [客户端显示扩展](docs/todo/F20-client-display-extension.md) | ⚠️ 待办 | 隐藏热量条、弹药显示模式、变体名称 / 图标、解锁半透明、火控 HUD 版本（部分可接入） |
+| F21 | [弹药类型 HUD 与过热视听反馈](docs/todo/F21-ammo-type-hud-overheat-feedback.md) | ⚠️ 待办 | 弹药类型名称 / 图标 HUD、过热音效与冒烟反馈（部分可接入） |
+| F22 | [客户端 Tooltip 扩展](docs/todo/F22-client-tooltip-extension.md) | ⚠️ 待办 | Shift 展开枪械 Tooltip、Tooltip 事件 API、弹药 Tooltip 换行修复与描述性词缀（部分可接入） |
+| F23 | [PAPI / Textshow 占位符](docs/todo/F23-papi-placeholders.md) | ⚠️ 待办 | 14 个 `%gunsmithlib:*%` 占位符与客户端瞄准目标缓存（部分可接入） |
+
+## 脚本系统
+
+| 编号 | 功能 | 当前状态 | 简述 |
+| --- | --- | --- | --- |
+| F24 | [逻辑脚本扩展 API（v1）](docs/todo/F24-scripting-v1.md) | ⚠️ 待办 | `gunsmithlib` 脚本扩展、子弹 / 命中 / 装填事件、异步、冷却与测距 API（部分可接入） |
+| F25 | [脚本 API v2 与 gunsmithlib 标准库](docs/todo/F25-scripting-v2-stdlib.md) | ⚠️ 待办 | 状态包装、目标搜索、同步数据、子弹 / 光照 / 电池 API 与标准库（部分可接入） |
+| F26 | [弹药与配件逻辑脚本](docs/todo/F26-ammo-attachment-scripting.md) | ⚠️ 待办 | 弹药 / 配件 `script` / `script_param` 字段与 Ammo / Attachment 脚本 API（部分可接入） |
+| F27 | [客户端动画脚本与 HUD 绘制 API](docs/todo/F27-client-scripting-hud.md) | ⚠️ 待办 | 动画状态机扩展、绘制钩子、GuiGraphics / 世界坐标 HUD、显示属性修改与 FOV（部分可接入） |
+
+## 内容与兼容
+
+| 编号 | 功能 | 当前状态 | 简述 |
+| --- | --- | --- | --- |
+| F28 | [内容注册（存储方块 / 音符盒 / 粒子回退）](docs/todo/F28-content-registration.md) | ⚠️ 待办 | 枪钢块 / 巨型弹药块、音符盒乐器与粒子纹理回退物品 |
+| F29 | [数据驱动配方与战利品函数](docs/todo/F29-recipes-loot-functions.md) | ⚠️ 待办 | `smithing_transform_tacz_content_id` 配方与枪械 / 配件 / 弹药战利品函数（部分可接入） |
+| F30 | [JEI 兼容](docs/todo/F30-jei-compat.md) | ❌ 阻塞 | 耐久修理铁砧配方与弹种组查询界面；CGC 尚未提供 JEI 兼容 |
+
+## 修复与可选配置
+
+| 编号 | 功能 | 当前状态 | 简述 |
+| --- | --- | --- | --- |
+| F31 | [行为修复与可选配置](docs/todo/F31-behavior-fixes-config.md) | ⚠️ 待办 | 备用穿甲公式、爆炸无敌帧、特殊受伤、删除拦截、交互推断、追踪起点 / 稳定、冷却禁瞄等（部分可接入） |
+| F32 | [1.20.1 弹丸生成事件 / 归属修复](docs/todo/F32-fix-projectile-join-world-owner.md) | ❌ 不适用 | TaCZ 1.20.1 生成包与子弹创建事件 / owner 修复；CGC 弹丸同步与事件体系不同 |

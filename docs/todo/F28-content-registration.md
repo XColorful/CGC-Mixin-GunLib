@@ -1,0 +1,33 @@
+# F28 内容注册（存储方块 / 音符盒 / 粒子回退）
+
+## 功能
+
+- 注册两个建筑方块及其 `BlockItem`：
+  - `gunsmithlib:gun_steel_block`：普通方块 `SimpleCustomInstrumentBlock`，作为音符盒乐器时播放自定义声音 `note_block_instrument.gun_steel_block`，对应 `NoteBlockInstrument.IRON_XYLOPHONE`。
+  - `gunsmithlib:giga_ammo_block`：可朝向方块 `SimpleCustomInstrumentDirectionalBlock`（默认朝上，支持旋转 / 镜像 / 放置朝向），音符盒乐器播放 `note_block_instrument.giga_ammo_block`。
+- 两者物品均使用 `ParticleTextureBlockItem`（继承 `BlockItem`）：高级 Tooltip 中提示该方块可作为粒子纹理使用（没有自定义 Lore 时显示 `gunsmithlib.message.particle_block_hint`）；在创造模式“建筑方块”标签页展示。
+- 作为 TaCZ 内容物品粒子贴图的回退：`ContentItemParticleTextureFixSystem` 把枪械 / 配件物品指向 `gun_steel_block`、弹药物品指向 `giga_ammo_block`，`ContentItemParticleTextureFixMixin` 包装 `ItemOverrides.resolve`，让物品实体粒子图标取对应方块的粒子模型，避免 TaCZ 内容物品使用缺失模型导致黑紫粒子。
+- 附带数据生成：方块状态、方块 / 物品标签、配方、战利品表等 datagen 类（`GunsmithLibDatagen`、`GunsmithLibBlockStateProvider`、`GunsmithLibRecipeProvider` 等）。
+
+## GunsmithLib 源码
+
+- 注册：`src/main/java/mod/chloeprime/gunsmithlib/GunsmithLib.java`（`Blocks`、`Items`、`SoundEvents`）。
+- 方块与物品：`common/block/SimpleCustomInstrumentBlock.java`、`SimpleCustomInstrumentDirectionalBlock.java`、`common/item/ParticleTextureBlockItem.java`。
+- 粒子回退：`client/bugfix/tacz/ContentItemParticleTextureFixSystem.java`、`mixin/client/tacz/bugfix/ContentItemParticleTextureFixMixin.java`。
+- 数据生成：`src/main/java/mod/chloeprime/gunsmithlib/data/`。
+
+## 当前状态
+
+- GunsmithLib 7.0.0 新增方块与粒子回退、7.3.0 保持；依赖 kuroutils 的 `CustomInstrumentBlock` 接口与 Forge 物品 / 方块注册、`ItemOverrides` Mixin。CGC Mixin GunLib 尚未实现。
+
+## 能否接到 CGC
+
+**结论：可接入 CGC（待办；粒子回退修复部分对 CGC 不适用）。**
+
+依据（实现方式：使用 CGC 注册抽象注册方块 / 物品 / 音效，平台特定音符盒乐器回调放 compat 模块）：
+
+- CGC 有跨平台注册设施：`core/api/init/registry/IRegistrarFactory.java` 提供 `createBlocks`、`createItems`、`createSounds`、`createBlockEntities` 等，`core/init/registry/ModBlocks.java` / `ModItems.java` / `ModSounds.java` 是现有用法示例；本仓库可经 CGC registrar 注册两个方块、对应 `BlockItem` 与两个 `SoundEvent`（`note_block_instrument.*`），并在创造标签页注册（CGC `ModCreativeTabs` / 界面分类或使用原版 `BuildCreativeModeTabContentsEvent` 兼容层）。
+- 音符盒自定义乐器回调：上游依赖 Forge `IForgeBlock#getNoteBlockSound` 与 kuroutils `CustomInstrumentBlock`（1.20.1 平台 API）。CGC core 禁止平台 import，应在 compat 模块实现对应平台 mixin / 兼容接口（CGC 跨版本差异：高版本音符盒乐器 / 声音更多由数据驱动或 Block 方法名不同），并按 CLAUDE 要求报告新增平台 API；项目兼容政策也不建议为两个装饰方块引入 kuroutils 编译依赖，可直接自写平台适配。
+- `ParticleTextureBlockItem` 可移植为 CGC `BlockItem` 子类，高级 Tooltip 提示可用原版 `appendHoverText` 或 CGC Tooltip 兼容层；注意 CGC 跨版本 `appendHoverText` 签名变化。
+- 粒子回退部分：上游修复针对 TaCZ 内容物品（枪 / 配件 / 弹药物品）使用缺失 block model 作为粒子图标而显示黑紫方块。CGC 的枪 / 弹药 / 配件物品与模型体系不同（如 `AmmoItem`、`GunItem` 由 CGC 自身渲染 / 数据驱动），不能直接判断是否具有相同缺陷；需要先核实 CGC 物品实体粒子渲染路径，若不出现黑紫粒子则这部分不迁移，仅保留两个装饰方块 / 粒子纹理方块。
+- 不确定项：CGC `IRegistrarFactory` 是否已有方块属性 / 物品属性的跨版本封装需核对 `ModBlocks` 用法；CGC 现有创造标签页创建方式与 `ItemType` 体系需要把新物品接入哪个标签页；音符盒乐器的音效注册名需保留原命名空间或改用 addon 命名空间（取决于资源兼容策略）。
