@@ -1,4 +1,4 @@
-package dev.xcolorful.cgcmixin.gunlib.forge;
+package dev.xcolorful.cgcmixin.gunlib.forge.event.events;
 
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
@@ -21,7 +21,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 /**
  * F02 枪械属性的平台接线：注册属性、挂接到生物实体、接入物品属性事件与配件 Tooltip
  */
-@NeedHumanReview
+@NeedHumanReview(todo = "全部改成装饰器注册，不要在forge侧模组主类里逐个注册；已经有CommonSetup#onCommonSetup的就不要在forge侧反复重新注册")
 @PureAiGenerated(comments = {
         "属性经 CGC IRegistrar.registerAll 挂接 mod event bus；EntityAttributeModificationEvent 把所有实体属性挂到全部生物类型",
         "ItemAttributeModifierEvent 将枪械与配件的属性修饰器合并写入 MainHand；ItemTooltipEvent 追加配件属性说明",

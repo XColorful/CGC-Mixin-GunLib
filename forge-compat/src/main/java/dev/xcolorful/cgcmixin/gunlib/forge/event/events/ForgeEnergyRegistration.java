@@ -1,4 +1,4 @@
-package dev.xcolorful.cgcmixin.gunlib.forge;
+package dev.xcolorful.cgcmixin.gunlib.forge.event.events;
 
 import dev.xcolorful.cgcmixin.gunlib.client.feature.energy.laser.MagicLaserRenderer;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
