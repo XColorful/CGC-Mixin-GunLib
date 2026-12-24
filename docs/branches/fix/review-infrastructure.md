@@ -1,6 +1,7 @@
 # 分支处理记录：fix/review-infrastructure
 
-- 分支：`fix/review-infrastructure`（基于 `core1.20.1`，基线 `b20fbe7`；当前任务在工作区直接修改，未新建或切换分支）
+- 分支：`fix/review-infrastructure`（基于 `core1.20.1`，基线 `b20fbe7`）
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/18（待审查）
 - 参考：`D:\Github\CGC-Mixin-Addon` `fix/review-infrastructure`（`9525afe`，只读）、`D:\Github\CGC-Tactical-Addon`、`D:\Github\Custom-Gun-Continued`（`core1.20.1`，只读）、`.claude/skills/ai-generation-convention/SKILL.md`、CGC `resource-location-usage-convention`
 - 范围：GunLib 14 项基础设施 review 核对、同类跨版本/命名问题清理、公开文档同步
 - 构建验证：`JAVA_HOME="E:/Software/Minecraft/JDK/jdk-17" JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8" ./gradlew :forge-compat:compileJava :forge-compat:reobfJar --offline`，退出码 `0`，输出 `BUILD SUCCESSFUL in 45s`；仅有既有 `FMLJavaModLoadingContext.get()` 弃用警告
