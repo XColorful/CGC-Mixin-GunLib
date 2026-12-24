@@ -6,7 +6,8 @@
   "mixins": [
     "ResourcePojoMixin",
     "ProjectilePhysicsManagerMixin",
-    "ProjectileImpactManagerMixin"
+    "ProjectileImpactManagerMixin",
+    "TempExplodeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

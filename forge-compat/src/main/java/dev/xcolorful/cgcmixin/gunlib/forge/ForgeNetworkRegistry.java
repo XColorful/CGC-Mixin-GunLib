@@ -1,0 +1,41 @@
+package dev.xcolorful.cgcmixin.gunlib.forge;
+
+import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageScreenShake;
+import dev.xcolorful.customgun.core.api.network.INetworkAdapter;
+import dev.xcolorful.customgun.core.api.network.MessageDirection;
+import dev.xcolorful.customgun.forge.CustomGunForge;
+
+/**
+ * 复用 CGC 的 {@link INetworkAdapter} 与既有通道注册本模组的 S2C 屏幕震动消息
+ */
+@NeedHumanReview
+@PureAiGenerated(comments = {
+        "CGC 暂未公开扩展模组消息注册入口，沿用 CGC-Mixin-Overrider 的做法使用 CustomGunForge.networkAdapter",
+        "消息 ID 使用 1100，避开 CGC 内部从 0 递增的 ID 与 Overrider 的 1000/1001；待 CGC 提供公开注册 API 后应改走官方入口"
+})
+public final class ForgeNetworkRegistry {
+
+    private static final int S2C_SCREEN_SHAKE_MESSAGE_ID = 1100;
+
+    private static boolean registered;
+
+    private ForgeNetworkRegistry() {
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static void register() {
+        if (registered) {
+            return;
+        }
+        INetworkAdapter adapter = CustomGunForge.networkAdapter;
+        if (adapter == null) {
+            throw new IllegalStateException("CGC network adapter is not initialized");
+        }
+        adapter.registerMessage(S2C_SCREEN_SHAKE_MESSAGE_ID,
+                S2CMessageScreenShake.class, S2CMessageScreenShake::decode, MessageDirection.SERVER_TO_CLIENT);
+        registered = true;
+    }
+}
