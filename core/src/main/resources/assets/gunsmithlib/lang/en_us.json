@@ -39,5 +39,9 @@
   "gunsmithlib.affix.chargeable": "Chargeable",
   "gunsmithlib.affix.heat": "Heat",
   "gunsmithlib.affix.shield": "Shield",
-  "subtitle.gunsmithlib.shield_blocks_bullet": "Bullet blocked by shield"
+  "subtitle.gunsmithlib.shield_blocks_bullet": "Bullet blocked by shield",
+  "subtitle.gunsmithlib.ballistic_computer": "Ballistic computer beeps",
+  "key.gunsmithlib.ballistic_computer": "Ballistic Computer",
+  "gunsmithlib.message.airburst_rangefinder.too_close": "Target too close (minimum %s m)",
+  "gunsmithlib.message.airburst_rangefinder.too_far": "Target out of range"
 }

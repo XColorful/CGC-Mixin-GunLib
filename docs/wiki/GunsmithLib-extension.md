@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.10
+> wiki 版本：`0.0.0`.11
 
 ## 数据位置
 
@@ -29,6 +29,7 @@
 | `area_effect_cloud_min_size_rate` | number | 枪械数据 / 配件数据 / 弹药索引 | 爆炸药水云结束时保留的最小半径比例，默认 `0`，见下文 |
 | `durability` | object | 枪械数据 / 配件数据 | 枪械与配件的耐久度配置，见下文 |
 | `shield` | object | 枪械数据 / 配件数据 | 枪盾格挡角度与条件，见下文 |
+| `gun_explosive` | object | 枪械数据 | 空爆 / 近炸 / 破片 / 安全距离，见下文 |
 | `descriptional_affixes` | object | 客户端枪械显示 | Tooltip 描述性词缀文本行，见下文 |
 
 扩展 JSON 类型错误会在资源加载阶段报错并在日志中定位到对应资源。
@@ -257,6 +258,51 @@
 - 格挡成功时播放 `gunsmithlib:shield_blocks_bullet` 音效、触发客户端枪械动画（`gunsmithlib:shield_blocks_bullet` / `gunsmithlib:shield_blocks_damage`），原版伤害格挡还会复刻举盾击退与斧头破盾（`undisableable_by_axes` 为 `true` 时不破盾）
 - 持有枪盾时 `isBlocking` / `isDamageSourceBlocked` 等价于举盾；未满足条件时原版持盾行为不再生效（主手为枪械时不举其他盾）
 
+## 爆炸弹药（`gun_explosive`）
+
+```json
+"gunsmithlib_extension": {
+  "gun_explosive": {
+    "airburst_distances": [50, 100, 150],
+    "airburst_distances_distribution": 0.1,
+    "airburst_rangefinder_max_distance": 500,
+    "proximity_fuse_distance": 2,
+    "prevent_destroying_loot_items": false,
+    "fragments": {
+      "config_id": "example:frag_gun",
+      "count": 64,
+      "min_frag_velocity": 1,
+      "max_frag_velocity": 2,
+      "distribution": "random"
+    },
+    "safety_distance": 10,
+    "safety_distance_flags": ["prevents_proximity_fuse"]
+  }
+}
+```
+
+- 适用位置：仅枪械数据（配件 / 弹药中的 `gun_explosive` 不解析）
+- `airburst_distances`：空爆距离挡位数组（格），默认空；开火时按枪械 NBT `gunsmithlib:airburst_index` 选取挡位（默认 `0`，越界夹取）；按住 Shift 使用切换开火模式键在挡位间循环，右下角显示 `💥<距离>m` 空爆 HUD
+- `airburst_distances_distribution`：空爆距离随机误差比例，默认 `0`；实际距离 = 选定距离 × 在 `1 - d` 与 `1 + d` 之间按高斯映射的随机系数（`d = 1` 时约 `0~2×`）
+- `airburst_rangefinder_max_distance`：弹道计算机测距装表最大距离，未配置或 ≤ `0` 时不支持装表；瞄准时按鼠标中键（可在按键设置修改 `key.gunsmithlib.ballistic_computer`）测距并写入 NBT `gunsmithlib:airburst_rangefinder_stored_distance`，优先于预设挡位；未瞄准时按该键清除已存距离
+- `proximity_fuse_distance`：近炸引信探测距离（格），默认 `0`（关闭）；子弹每 tick 沿位移切片对敌对 / 可攻击目标做球形检测，命中时在该点爆炸；高速子弹按切片检测以减少穿模
+- `prevent_destroying_loot_items`：为 `true` 时爆炸不伤害掉落物实体，默认 `false`
+- `fragments`：破片配置；`config_id` 为破片使用的完整枪械 ID，`count` 默认 `64`，`min_frag_velocity` / `max_frag_velocity` 默认 `1`，`distribution` 支持 `random`（默认）与 `uniform`；爆炸成功后按配置在爆炸位置以该枪械发射破片子弹（以射手为 owner；不使用原射手枪械修饰缓存，不触发开火脚本 / 动画；当前按完整球形分布）
+- `safety_distance`：安全距离（格），默认 `0`；`safety_distance_flags` 默认 `["prevents_proximity_fuse"]`，可选：
+  - `prevents_airburst_rangefindinng`（上游拼写）：阻止低于安全距离的空爆测距结果（弹道计算机过近提示）
+  - `prevents_proximity_fuse`：子弹飞行距离低于安全距离时阻止近炸引信
+  - `prevents_explosion`：子弹飞行距离低于安全距离时阻止子弹爆炸与生成破片（空爆会在飞出安全距离后触发）
+- 空爆 / 近炸触发的爆炸继续复用 CGC 爆炸链路，因此伤害源控制、药水云、屏幕震动与破片会同时生效；安全距离阻止爆炸时不会触发屏幕震动
+- 扩展字段类型错误会在资源加载阶段报错并定位
+
+## 测距与弹道计算机
+
+- `Rangefinder.clip(shooter, start, direction, pierce, maxRange)`：测距射线检测，返回 `Result`（`getLength` / `getLengthOrDefault(fallback)` / `asHitResult()`，具体类型为 `BlockResult` / `EntityResult` / `MissResult`）；方块使用 CGC 射线工具与 `raytrace_control` / 全局穿透规则，实体过滤射手、载具、同载具乘客、非存活 / 不可拾取 / 旁观者与穿透标签实体，按穿透数量取最近 `pierce + 1` 个实体
+- `RangefinderAPI`（`gunsmith_getEstimatedRange()` / `gunsmith_getEstimatedRange(int pierce)`）与 `RangefinderSupport`（临时射线检测标记缓存、预估最大射程与预估射程计算）为公共编程接口；预估射程按子弹速度（含配件修饰与同步倍率）× 子弹生命周期计算
+- `gunsmithlib:rangefinder_marker`：弹道计算机测距成功后在命中点生成的同步标记实体，客户端使用线段绘制红色十字准星（无贴图资产），约 `100` 刻（5 秒）后自动消失；该实体也用于 `Rangefinder.clip` 的临时实体射线检测（不加入世界）
+- 弹道计算机：瞄准时按鼠标中键测距，命中且不短于安全距离时写入自定义空爆距离并显示标记，播放 `gunsmithlib:ballistic_computer` 音效（原版 `block.note_block.bit` 事件别名，无新增音频资产）；未瞄准时清除已存距离；超出射程 / 过近分别显示 `gunsmithlib.message.airburst_rangefinder.too_far` / `too_close` 提示
+- 占位符 `rangefinder_result` 与 `airburst_distance` 复用上述测距与空爆查询结果，详见 [客户端 Tooltip 与占位符](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/Client-tooltip-and-placeholders)
+
 ## Gunsmith API
 
 - `Gunsmith.getGunInfo` / `getAmmoInfo` / `getAttachmentInfo`：通过物品查询 CGC 索引实例
@@ -266,7 +312,7 @@
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.10
+> wiki version: `0.0.0`.11
 
 ## Data locations
 
@@ -294,6 +340,7 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | `area_effect_cloud_min_size_rate` | number | Gun data / Attachment data / ammo index | Minimum radius ratio remaining when the explosion cloud expires, default `0`, see below |
 | `durability` | object | Gun data / Attachment data | Durability configuration for guns and attachments, see below |
 | `shield` | object | Gun data / Attachment data | Gun shield blocking angles and conditions, see below |
+| `gun_explosive` | object | Gun data | Airburst / proximity fuse / fragments / safety distance, see below |
 | `descriptional_affixes` | object | Client gun display | Tooltip descriptive affix text lines, see below |
 
 Invalid extension JSON types fail resource loading with the offending resource and field reported in the log.
@@ -521,6 +568,51 @@ Invalid extension JSON types fail resource loading with the offending resource a
 - No blocking while the item is on cooldown (`Player#getCooldowns`) or when the player is too close to the source; `#minecraft:bypasses_shield` damage types are never blocked
 - A successful block plays `gunsmithlib:shield_blocks_bullet`, triggers a client gun animation (`gunsmithlib:shield_blocks_bullet` / `gunsmithlib:shield_blocks_damage`), and for vanilla damage also replicates vanilla shield knockback and axe disabling (`undisableable_by_axes: true` prevents disabling)
 - Holding a gun shield makes `isBlocking` / `isDamageSourceBlocked` behave as if raising a shield; when conditions are not met, vanilla shield blocking no longer applies (holding a gun prevents blocking with another shield)
+
+## Explosive ammo (`gun_explosive`)
+
+```json
+"gunsmithlib_extension": {
+  "gun_explosive": {
+    "airburst_distances": [50, 100, 150],
+    "airburst_distances_distribution": 0.1,
+    "airburst_rangefinder_max_distance": 500,
+    "proximity_fuse_distance": 2,
+    "prevent_destroying_loot_items": false,
+    "fragments": {
+      "config_id": "example:frag_gun",
+      "count": 64,
+      "min_frag_velocity": 1,
+      "max_frag_velocity": 2,
+      "distribution": "random"
+    },
+    "safety_distance": 10,
+    "safety_distance_flags": ["prevents_proximity_fuse"]
+  }
+}
+```
+
+- Locations: gun data only (`gun_explosive` in attachment / ammo data is ignored)
+- `airburst_distances`: airburst distance presets in blocks, empty by default; on firing the preset is selected via gun NBT `gunsmithlib:airburst_index` (default `0`, clamped); hold Shift with the switch-fire-mode key to cycle presets; an airburst HUD shows `💥<distance>m` at the bottom-right
+- `airburst_distances_distribution`: random airburst distance error ratio, default `0`; actual distance = selected distance × a Gaussian-mapped random factor between `1 - d` and `1 + d` (`d = 1` gives about `0~2×`)
+- `airburst_rangefinder_max_distance`: max range for ballistic computer ranging, unsupported when absent or <= `0`; while aiming, middle-click (rebindable via `key.gunsmithlib.ballistic_computer`) ranges the target and stores the result in NBT `gunsmithlib:airburst_rangefinder_stored_distance`, taking priority over presets; pressing the key while not aiming clears the stored distance
+- `proximity_fuse_distance`: proximity fuse detection radius in blocks, default `0` (disabled); each tick the bullet slices its movement and performs spherical checks against hostile / attackable targets, exploding at the matching point; slicing reduces high-speed tunneling
+- `prevent_destroying_loot_items`: when `true`, explosions do not damage item entities, default `false`
+- `fragments`: fragment configuration; `config_id` is the full gun ID used for fragments, `count` defaults to `64`, `min_frag_velocity` / `max_frag_velocity` default to `1`, `distribution` supports `random` (default) and `uniform`; after a successful explosion the configured gun launches fragment bullets at the explosion position (the shooter is set as owner; the shooter's gun modifier cache is not used and firing scripts / animations are not triggered; fragments currently use a full-sphere distribution)
+- `safety_distance`: safety distance in blocks, default `0`; `safety_distance_flags` defaults to `["prevents_proximity_fuse"]`, supported values:
+  - `prevents_airburst_rangefindinng` (upstream spelling): rejects airburst ranging results shorter than the safety distance (ballistic computer too-close prompt)
+  - `prevents_proximity_fuse`: blocks the proximity fuse while the bullet has traveled less than the safety distance
+  - `prevents_explosion`: blocks explosion and fragment generation while the bullet has traveled less than the safety distance (airburst triggers after leaving the safe distance)
+- Airburst / proximity explosions go through the CGC explosion pipeline, so damage source control, potion clouds, screen shake and fragments apply together; screen shake is skipped when the explosion is blocked by safety distance
+- Invalid field types fail resource loading with an error pointing to the field
+
+## Rangefinder and ballistic computer
+
+- `Rangefinder.clip(shooter, start, direction, pierce, maxRange)`: ranging ray trace returning a `Result` (`getLength` / `getLengthOrDefault(fallback)` / `asHitResult()`, concrete types `BlockResult` / `EntityResult` / `MissResult`); blocks use CGC ray utilities with `raytrace_control` and global pass-through rules; entities exclude the shooter, vehicle, same-vehicle passengers, non-alive / unpickable / spectator entities and pass-through-tagged entities, returning the nearest `pierce + 1` entities
+- `RangefinderAPI` (`gunsmith_getEstimatedRange()` / `gunsmith_getEstimatedRange(int pierce)`) and `RangefinderSupport` (temporary ray-trace marker cache, estimated max range and estimated range helpers) are the public programming interfaces; estimated max range = bullet speed (with attachment modifiers and sync multiplier) × bullet lifetime
+- `gunsmithlib:rangefinder_marker`: a synced marker spawned at the hit position after a successful ballistic computer measurement; the client draws a red crosshair with lines (no texture assets) and the marker disappears after about `100` ticks (5 seconds); the same entity type is also used off-world as the temporary ray-trace marker for `Rangefinder.clip`
+- Ballistic computer: while aiming, press middle mouse to range; a valid hit beyond the safety distance stores the custom airburst distance, spawns the marker and plays `gunsmithlib:ballistic_computer` (an event alias of vanilla `block.note_block.bit`, no new audio assets); pressing while not aiming clears the stored distance; out-of-range / too-close targets show `gunsmithlib.message.airburst_rangefinder.too_far` / `too_close`
+- The `rangefinder_result` and `airburst_distance` placeholders reuse these ranging and airburst queries; see [Client tooltip and placeholders](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/Client-tooltip-and-placeholders#English)
 
 ## Gunsmith API
 

@@ -1,5 +1,7 @@
 package dev.xcolorful.cgcmixin.gunlib.client.feature;
 
+import dev.xcolorful.cgcmixin.gunlib.client.feature.explosive.AirburstHudClient;
+import dev.xcolorful.cgcmixin.gunlib.client.feature.explosive.AirburstSelectClientSystem;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.papi.ClientPlaceholders;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.papi.PapiTargetCache;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.tooltip.AmmoTooltipNewLineFix;
@@ -30,5 +32,7 @@ public final class GunLibClientFeatures {
         DescriptionalGunAffix.register();
         PapiTargetCache.register();
         ClientPlaceholders.register();
+        AirburstHudClient.register();
+        AirburstSelectClientSystem.register();
     }
 }

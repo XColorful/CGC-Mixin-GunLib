@@ -2,7 +2,7 @@
 
 > 仅保留尚未在游戏中验证的项目；已通过项请勾选 `[x]` 或标记 `[!]` 并补充现象，回填后由维护者归档到分支记录。
 > 运行时验证前请使用 `:forge-compat:reobfJar` 产物（`forge-compat/build/libs/*.jar`）并复制到测试目录 `mods/`。
-> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/attributes-and-crossfire.md](docs/branches/feat/attributes-and-crossfire.md)、[docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)、[docs/branches/feat/durability-and-gun-shield.md](docs/branches/feat/durability-and-gun-shield.md)。
+> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/attributes-and-crossfire.md](docs/branches/feat/attributes-and-crossfire.md)、[docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)、[docs/branches/feat/durability-and-gun-shield.md](docs/branches/feat/durability-and-gun-shield.md)、[docs/branches/feat/explosive-and-rangefinder.md](docs/branches/feat/explosive-and-rangefinder.md)。
 
 ## 当前测试
 
@@ -108,6 +108,48 @@
 - [ ] `ammo_stock` 输出主手枪械备用弹药整数，虚拟备弹枪械读取 dummy ammo 数量、库存供弹枪械读取背包弹药数，每 tick 更新，未持枪时归零
 - [ ] `heat_percent`：枪械 NBT 含热量值时输出 `0`–`100` 整数（不再如上游只输出 `0`–`1`），无热量数据 / 无 NBT 热量时返回 `-`；`charge_progress`：蓄力枪械输出 `0`–`100` 整数，无蓄力数据 / 无玩家时返回 `-`，不同开火模式分别读取各自 `charging` 数据
 - [ ] 光照占位符（`block_light` / `sky_light` / `realtime_light` / `theoretical_light` / `realtime_sky_light`）输出 `0`–`15` 整数，取身体与头部探测位置较大值；在洞穴 / 露天 / 雷雨 / 夜晚切换时数值与 F3 光照一致，天空变暗在 tick 开始时刷新；未进入世界 / 无玩家时返回 `-`；`-` 占位符不影响其他文字
+
+### F13 爆炸弹药扩展
+
+#### 当前可测（资源加载 / 按键 / 音效 / 未配置兼容）
+
+- [ ] 资源加载校验：在枪械 data 的 `gunsmithlib_extension.gun_explosive` 写入非法类型（`gun_explosive` 非对象、`airburst_distances` 非数字数组、`fragments` 非对象、`fragments.distribution` 非 `random`/`uniform`、`fragments.config_id` 非法资源位置、`safety_distance_flags` 非字符串数组）时资源加载阶段报错并定位到字段；`fragments.config_id` 缺省或 `fragments` 缺失时正常加载且不生成破片
+- [ ] 启动与注册检查：启动日志无 Mixin 注入失败 / 实体或音效注册异常；`gunsmithlib:ballistic_computer` 音效可由 `sounds.json` 的 `block.note_block.bit` event 别名播放；控制设置中出现「弹道计算机」按键（`key.gunsmithlib.ballistic_computer`，分类为 CGC 射手，默认鼠标中键），可重绑
+- [ ] 未配置 `gun_explosive` 的枪械：不显示空爆 HUD，Shift + 切换开火模式键仍执行原开火模式切换，瞄准时按弹道计算机键无 NBT 变化、无音效、无报错；普通射击 / 爆炸行为与 F13 之前一致
+- [ ] `airburst_distance` 占位符仍复用 F13 查询：未配置 `gun_explosive` 返回 `0.0`；配置挡位 / 存入测距值后返回值与 HUD 显示一致（需在枪械显示文本中放入占位符）
+
+#### 需要测试枪包数据（枪械 `gunsmithlib_extension.gun_explosive`）
+
+- [ ] 空爆预设与 HUD：枪械配置 `airburst_distances: [50, 100, 150]` 与 CGC 爆炸数据（`enable_explode=true`），瞄准 / 不开镜开火分别验证子弹在约 `50 / 100 / 150` 格处爆炸；右下角显示 `💥50m` 等 HUD，Shift 切换开火模式键循环挡位并播放切换音效（配置了 `airburst_rangefinder_max_distance > 0` 时播放弹道计算机音效），其他玩家 / 重进后服务端 NBT `gunsmithlib:airburst_index` 同步正确；切换中不触发 CGC 原开火模式切换 / 音效 / C2S 包
+- [ ] `airburst_distances_distribution`：分别配置 `0` 与 `0.5` / `1` 射击多次，验证 `0` 时固定距离爆炸，非零时爆炸距离在 `1 ± d` 比例范围内随机偏移且不会出现负距离；`airburst_rangefinder_max_distance > 0` 时存入的自定义测距距离优先于预设挡位
+- [ ] 空爆与其他爆炸扩展联动：同时配置 F05 伤害源控制、F06 `potion_effects`、F19 `on_explosion` 震屏与破片，验证空爆点只爆炸一次（无重复爆炸 / 重复粒子 / 重复伤害），药水云在空爆点生成、爆炸伤害类型按 F05 替换、震屏按 F19 触发；未配置爆炸数据的枪械不会因有空爆挡位而爆炸
+- [ ] 近炸引信：配置 `proximity_fuse_distance: 2` 与爆炸数据，向距离射线一定侧偏的生物 / 靶子射击，验证子弹经过其 2 格内即爆炸（而非穿透或等命中方块）；高速子弹（提高 `bullet_speed`）不穿模；不攻击射手自身、乘坐的载具 / 同车乘客、旁观者、不可拾取或已死亡目标；无目标时正常飞行
+- [ ] 破片（`fragments`）：配置 `config_id` 指向一把破片枪、`count: 16`、`min_frag_velocity: 1`、`max_frag_velocity: 3`、`distribution: random`，爆炸后验证在爆炸点生成 16 个破片子弹并向球面随机方向飞出，速度在范围内变化，伤害归属到原射手；改为 `distribution: uniform` 后破片方向均匀覆盖球面；`fragments.config_id` 未安装 / 未加载时不生成破片且无崩溃
+- [ ] `prevent_destroying_loot_items`：在地面放置掉落物并分别用 `true` / `false` 枪械在掉落物旁爆炸，验证 `true` 时掉落物不受爆炸伤害（也不被击退飞出），`false` 时按原版 / CGC 爆炸伤害掉落物
+- [ ] 安全距离：配置 `safety_distance: 10` 与不同 `safety_distance_flags` 组合：
+  - 默认（仅 `prevents_proximity_fuse`）：目标在 10 格内时近炸不触发，飞出 10 格后恢复；普通命中 / 空爆仍可爆炸
+  - `prevents_proximity_fuse`：移除该标记后 10 格内近炸也会触发
+  - `prevents_explosion`：10 格内命中方块 / 实体不爆炸、不生成破片、不触发震屏，空爆子弹在到达设定距离但仍在安全距离内时继续飞行并在飞出 10 格后爆炸；普通延迟引信同理
+  - `prevents_airburst_rangefindinng`（上游拼写）：弹道计算机对 10 格内目标测距时显示 `gunsmithlib.message.airburst_rangefinder.too_close` 且不写入自定义距离
+- [ ] 安全距离与 `prevent_destroying_loot_items` 同时配置、`fragments` 与药水云同时配置时无 NPE / 重复爆炸，`/data get entity` 查看子弹 NBT 含 `cgcmgunlib_explosive_*` 存档字段且重载后按原状态继续
+- [ ] 脚本属性接口占位：`GunExplosiveProperties` 默认恒等（空爆 / 近炸 / 安全距离 / 破片数量均按数据文件值），`GunExplosiveProperties.setModifier` 回调可替换（F25 脚本尚未实现，本项仅确认无脚本依赖时行为不变）
+
+### F14 测距仪与弹道计算机
+
+#### 当前可测（注册 / 按键 / 占位符兼容）
+
+- [ ] 启动与注册检查：启动日志无 `gunsmithlib:rangefinder_marker` 注册 / 渲染器注册 / Mixin 相关错误；`gunsmithlib:rangefinder_marker` 已注册（`/summon` 因 `noSummon` 被拒绝属预期）；日志无 `key.gunsmithlib.ballistic_computer` 键位冲突或缺失翻译告警
+- [ ] 客户端按键：主手非枪械或枪械未配置 `airburst_rangefinder_max_distance > 0` 时按鼠标中键（或重绑后的键）不发包、无音效、无报错；打开 GUI / 未聚焦游戏窗口时按键不触发；旁观模式不触发
+- [ ] 占位符与缓存：`rangefinder_result` 在主手持有枪械时输出 `%.2f` 命中距离 / 未命中返回估算最大射程，同 tick + partialTick 内缓存，下一 tick 切换视角后更新；非枪械 / 无玩家返回 `0`；`airburst_distance` 与 HUD / 弹道计算机写值一致（需要枪械显示文本中放入占位符，可使用 F23 已有测试枪包）
+
+#### 需要测试枪包数据（测距 / 标记实体 / 弹道计算机）
+
+- [ ] 测距规则与穿透：配置 `airburst_rangefinder_max_distance: 200` 的枪械，在 200 格内瞄准方块 / 实体按弹道计算机键，验证写入 NBT `gunsmithlib:airburst_rangefinder_stored_distance` 的距离等于实际命中距离（与 `/tp` / 方块坐标估算一致）；朝天空或无方块方向按该键显示 `gunsmithlib.message.airburst_rangefinder.too_far` 且不写入；退出瞄准状态再按该键清除已存距离并播放一次提示音，清除后 `airburst_distance` 回退到预设挡位 / `0.0`
+- [ ] 射线检测过滤：给测距枪配置 `raytrace_control`（如忽略 `minecraft:glass`）或 CGC 穿透配置，验证 `rangefinder_result` 与弹道计算机可穿过忽略方块命中后方方块；配置 `obstructs` 后必定被阻挡；实体命中优先于方块（同距离内），命中玩家自身 / 载具 / 同车乘客 / 旁观者 / 已死亡 / 不可拾取实体被忽略；带 `#tacz:bullet_ignore` 对应 CGC 穿透标签的实体被忽略
+- [ ] 标记实体同步与渲染：弹道计算机测距成功后命中点出现红色线段十字准星（无贴图 / 无缺失材质告警），约 5 秒（100 刻）后自动消失；附近其他玩家同样能看到标记；退出重进 / 切换维度后标记不残留（`noSave`）；命中实体移动时标记停在测距时的命中位置；同一玩家连续测距生成多个标记时各自独立到期
+- [ ] 反馈音效与提示：测距成功与清除成功各播放一次 `gunsmithlib:ballistic_computer`；`too_close` / `too_far` 以 actionbar 显示且不播放成功音效；多人服务器中仅触发玩家本人收到反馈音效，不影响其他玩家
+- [ ] 测试模组 / 插件调用公共 API（可选）：通过自定义测试模组调用 `Rangefinder.clip(shooter, start, direction, pierce, maxRange)`，验证 `BlockResult` / `EntityResult` / `MissResult` 类型、`getLength` / `getLengthOrDefault` / `asHitResult` 语义，`pierce = 0` 与 `pierce = 1` 时命中实体数量及返回目标符合「命中实体数小于 `pierce + 1` 且方块命中时返回方块，否则返回第 `pierce + 1` 个实体」；调用 `RangefinderSupport.getEstimatedMaxRange` / `getEstimatedRange` 与 `RangefinderAPI` 返回值一致
+- [ ] F23 `rangefinder_result` 与 F14 联动回归：命中玻璃 / 可穿透方块、命中实体、未命中三种情况输出与 F14 测距一致；切换枪械 / 配件 `bullet_speed` 修饰与 `projectileSpeedMultiplier` 后估算最大射程按公式变化；无 TaCZ 火控 HUD 时客户端不报错（CGC 无 `RangefinderManager`，以 `RangefinderClientState` 缓存替代）
 
 ### F02 枪械属性系统与属性修饰器
 

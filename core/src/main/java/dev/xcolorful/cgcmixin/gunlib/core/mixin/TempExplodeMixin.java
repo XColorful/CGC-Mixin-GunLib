@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.gunlib.core.mixin;
 
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.gunlib.core.feature.explosive.SafetyDistanceSystem;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.screenshake.ScreenShakeSystem;
 import dev.xcolorful.customgun.core.api.entity.IGunProjectile;
 import dev.xcolorful.customgun.core.projectile.impact._TempExplode;
@@ -24,6 +25,10 @@ public abstract class TempExplodeMixin {
     @PureAiGenerated
     @Inject(method = "explode", at = @At("HEAD"))
     private static void cgcm$onExplode(Vec3 hitPos, IGunProjectile iGunProjectile, Entity gunProjectile, CallbackInfo ci) {
+        // F13 安全距离阻止爆炸时，不与其它 HEAD 注入争抢顺序，直接跳过屏幕震动
+        if (SafetyDistanceSystem.isExplosionBlockedBySafety(gunProjectile, hitPos)) {
+            return;
+        }
         ScreenShakeSystem.onExplosion(hitPos, iGunProjectile, gunProjectile);
     }
 }

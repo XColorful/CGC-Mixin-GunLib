@@ -11,6 +11,7 @@ public class CgcmGunLibForgeClient {
 
         CgcmGunLibClient.init();
         ForgeClientConfigRegistration.register();
+        ForgeClientKeyRegistration.register();
         initialized = true;
     }
 }

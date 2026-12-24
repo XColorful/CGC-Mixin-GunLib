@@ -29,6 +29,7 @@ public class GunsmithLibSharedDataExtension {
     private final float areaEffectCloudMinSizeRate;
     private final @Nullable DurabilityData durabilityData;
     private final @Nullable ShieldData shieldData;
+    private final @Nullable GunExplosiveData gunExplosiveData;
 
     protected GunsmithLibSharedDataExtension(JsonObject rawJson) {
         this.rawJson = rawJson;
@@ -43,6 +44,7 @@ public class GunsmithLibSharedDataExtension {
         this.areaEffectCloudMinSizeRate = ExtensionJson.getFloat(rawJson, "area_effect_cloud_min_size_rate", 0.0F);
         this.durabilityData = DurabilityData.fromJson(rawJson.get("durability"));
         this.shieldData = ShieldData.fromJson(rawJson.get("shield"));
+        this.gunExplosiveData = GunExplosiveData.fromJson(rawJson.get("gun_explosive"));
     }
 
     @NeedHumanReview
@@ -121,6 +123,12 @@ public class GunsmithLibSharedDataExtension {
     @PureAiGenerated
     public @Nullable ShieldData getShieldData() {
         return this.shieldData;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable GunExplosiveData getGunExplosiveData() {
+        return this.gunExplosiveData;
     }
 
     /**

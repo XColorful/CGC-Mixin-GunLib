@@ -1,7 +1,7 @@
 [English](#English)
 
 # 客户端 Tooltip 与占位符
-> wiki 版本：`0.0.0`.8
+> wiki 版本：`0.0.0`.9
 
 ## 枪械 Tooltip 展开
 
@@ -25,8 +25,8 @@
 
 | 名称 | 示例输出 | 说明 |
 | --- | --- | --- |
-| `rangefinder_result` | `42.50` | 按当前枪械估算最大射程并沿视线测距，保留 2 位小数；未命中返回估算射程 |
-| `airburst_distance` | `150.0` | 当前空爆距离（只读），保留 1 位小数；无数据返回 `0.0` |
+| `rangefinder_result` | `42.50` | 按当前枪械估算最大射程并沿视线测距（复用 F14 测距规则，受射线检测控制与可穿透实体影响），保留 2 位小数；未命中返回估算射程 |
+| `airburst_distance` | `150.0` | 当前空爆距离（含弹道计算机存入的自定义距离与所选挡位），保留 1 位小数；无数据返回 `0.0` |
 | `ammo_stock` | `120` | 主手枪械备用弹药数；未持枪归零 |
 | `player_pos` | `12.3, 64.0, -4.5` | 玩家脚底坐标，精度 1 位小数 |
 | `target_pos` | `12.3, 64.0, -4.5` | 瞄准命中点坐标，精度 1 位小数 |
@@ -44,6 +44,7 @@
 - 瞄准类占位符（`target_pos` / `target_name` / `target_size`）通过客户端 tick 缓存的射线检测结果更新，仅主手持有枪械时刷新
 - 光照占位符取玩家身体与头部探测位置光照的较大值，区块未加载时按 `0` 处理
 - 本模组未提供 Textshow 原生接入；CGC 占位符仅在 CGC 自身调用 `PlaceholderManager` 的文本渲染路径生效
+- `airburst_distance` 与弹道计算机共用枪械 NBT `gunsmithlib:airburst_index` / `gunsmithlib:airburst_rangefinder_stored_distance`，弹道计算机按键与空爆 HUD 见 [GunsmithLib 数据扩展](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/GunsmithLib-extension#爆炸弹药gun_explosive)
 
 ## 配置
 
@@ -63,7 +64,7 @@
 - `RenderGunTooltipTextEvent.BeforeDescription` / `AfterDescription` / `AfterAmmoInfo` / `AfterBaseInfo` / `AfterExtraDamageInfo` / `AfterUpgradeTip` / `AfterPackInfo`：对应 CGC Tooltip 部件渲染阶段，可 `enqueue` 自定义渲染器并使用 `pumpHeight` 留空；取消阶段事件会跳过对应 CGC 部件的文本、图片与高度
 
 # English
-> wiki version: `0.0.0`.8
+> wiki version: `0.0.0`.9
 
 ## Gun tooltip expansion
 
@@ -87,8 +88,8 @@ Placeholders are registered in CGC `PlaceholderManager` and can be used with `%k
 
 | Name | Example output | Description |
 | --- | --- | --- |
-| `rangefinder_result` | `42.50` | Estimates max range from the current gun and ray-traces along the view; 2 decimal places, returns estimated max range on a miss |
-| `airburst_distance` | `150.0` | Current airburst distance (read-only), 1 decimal place; returns `0.0` when unavailable |
+| `rangefinder_result` | `42.50` | Estimates max range from the current gun and ray-traces along the view (reusing F14 rangefinder rules, affected by ray-trace control and pierceable entities); 2 decimal places, returns estimated max range on a miss |
+| `airburst_distance` | `150.0` | Current airburst distance (including ballistic-computer stored distance and the selected preset), 1 decimal place; returns `0.0` when unavailable |
 | `ammo_stock` | `120` | Reserve ammo of the main-hand gun; resets to zero when not holding a gun |
 | `player_pos` | `12.3, 64.0, -4.5` | Player foot position, 1 decimal place |
 | `target_pos` | `12.3, 64.0, -4.5` | Aimed hit position, 1 decimal place |
@@ -106,6 +107,7 @@ Placeholders are registered in CGC `PlaceholderManager` and can be used with `%k
 - Target placeholders (`target_pos` / `target_name` / `target_size`) update from the client-tick cached ray trace and only refresh while holding a gun in the main hand
 - Light placeholders take the maximum light at the player's body and head probe positions; unloaded chunks are treated as `0`
 - Native Textshow integration is not provided; CGC placeholders only take effect in CGC text rendering paths that call `PlaceholderManager`
+- `airburst_distance` shares gun NBT `gunsmithlib:airburst_index` / `gunsmithlib:airburst_rangefinder_stored_distance` with the ballistic computer; see the ballistic computer key and airburst HUD in [GunsmithLib data extension](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/GunsmithLib-extension#explosive-ammo-gun_explosive)
 
 ## Configuration
 
