@@ -2,6 +2,7 @@
 
 - 范围：TODO「内容与兼容」类别（F28、F29；F30 阻塞、F32 不适用，保持原状）
 - 基线：CGC `core1.20.1`（提交 `f0991ebbb`）与 PR #1 合并后的 `core1.20.1` 状态，上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/2（待审查）
 - 运行时测试状态：**尚未进行运行时/游戏内验证**；未提供测试服务器 / 枪包；待测项见 [TESTING.md](../../TESTING.md)
 
 ## 功能提交
