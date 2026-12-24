@@ -3,9 +3,9 @@
 - 范围：TODO「玩法系统」F17 命中 / 开火粒子与 AAA Particles 兼容、F18 弹道轨迹（AAA 粒子）
 - 基线：CGC `core1.20.1`（提交 `b8371a7`），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
 - 功能提交：`0b3a753 feat: implement F17 hit and shoot particles with AAA compatibility`、`2656dde feat: implement F18 AAA bullet trails`
-- 文档 / 测试 / Wiki：本分支后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 提交 `ecf3a51 docs: document particles and bullet trails extensions`（`GunsmithLib-extension.md` wiki 版本 `.13` → `.14`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；分支与本地 wiki 均未推送
+- 文档 / 测试 / Wiki：本分支后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 提交 `ecf3a51 docs: document particles and bullet trails extensions`（`GunsmithLib-extension.md` wiki 版本 `.13` → `.14`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；分支与本地 wiki 均已推送
 - 运行时测试状态：**尚未进行运行时 / 游戏内验证**；未启动客户端 / 服务端、未准备带 `hit_particles` / `shoot_particles` / `bullet_trails` 的测试枪包、未安装 AAA Particles 实测。待测项见 [TESTING.md](../../TESTING.md) 的「当前测试」F17 / F18 小节
-- PR：未创建（用户未要求）
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/11（待审查）
 
 ## 功能清单
 
