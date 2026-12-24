@@ -1,12 +1,26 @@
 package dev.xcolorful.cgcmixin.gunlib.core.api.extension;
 
+import com.google.common.base.Suppliers;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.AmmoInfo;
+import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.AttachmentInfo;
+import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.GunInfo;
+import dev.xcolorful.cgcmixin.gunlib.core.scripting.ScriptBakery;
+import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
+import org.luaj.vm2.LuaTable;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Supplier;
 
 /**
  * 挂载到 CGC {@code ResourcePojo} 上的 {@code gunsmithlib_extension} 数据。
@@ -39,6 +53,9 @@ public class GunsmithLibSharedDataExtension {
     private final @Nullable HitParticleData[] bulletTrails;
     private final boolean hideVanillaBulletTrails;
     private final boolean enableOverheatFeedback;
+    private final @Nullable ResourceLocation script;
+    private final @Nullable Map<String, Object> scriptParam;
+    private final Supplier<ScriptBakery.BakedScript> bakedScript;
 
     protected GunsmithLibSharedDataExtension(JsonObject rawJson) {
         this.rawJson = rawJson;
@@ -66,6 +83,77 @@ public class GunsmithLibSharedDataExtension {
                 "gunsmithlib_extension.bullet_trails");
         this.hideVanillaBulletTrails = ExtensionJson.getBoolean(rawJson, "hide_vanilla_bullet_trails", true);
         this.enableOverheatFeedback = ExtensionJson.getBoolean(rawJson, "enable_overheat_feedback", false);
+        this.script = parseScript(rawJson);
+        this.scriptParam = parseScriptParam(rawJson);
+        this.bakedScript = Suppliers.memoize(() -> ScriptBakery
+                .bake(this.script, this.scriptParam)
+                .orElseGet(ScriptBakery::createDefault));
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static @Nullable ResourceLocation parseScript(JsonObject rawJson) {
+        String raw = ExtensionJson.getString(rawJson, "script", null);
+        if (raw == null) {
+            return null;
+        }
+        ResourceLocation location = ResourceLocation.tryParse(raw);
+        if (location == null) {
+            throw new IllegalArgumentException(
+                    "gunsmithlib_extension.script must be a valid resource location, got: " + raw);
+        }
+        return location;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static @Nullable Map<String, Object> parseScriptParam(JsonObject rawJson) {
+        if (!ExtensionJson.hasValue(rawJson, "script_param")) {
+            return null;
+        }
+        JsonElement element = rawJson.get("script_param");
+        if (!element.isJsonObject()) {
+            throw new IllegalArgumentException("gunsmithlib_extension.script_param must be an object");
+        }
+        Map<String, Object> result = new LinkedHashMap<>();
+        for (Map.Entry<String, JsonElement> entry : element.getAsJsonObject().entrySet()) {
+            result.put(entry.getKey(), toJavaValue(entry.getValue()));
+        }
+        return result;
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    private static @Nullable Object toJavaValue(@Nullable JsonElement element) {
+        if (element == null || element.isJsonNull()) {
+            return null;
+        }
+        if (element.isJsonPrimitive()) {
+            JsonPrimitive primitive = element.getAsJsonPrimitive();
+            if (primitive.isBoolean()) {
+                return primitive.getAsBoolean();
+            }
+            if (primitive.isNumber()) {
+                return primitive.getAsDouble();
+            }
+            return primitive.getAsString();
+        }
+        if (element.isJsonArray()) {
+            JsonArray array = element.getAsJsonArray();
+            List<Object> list = new ArrayList<>(array.size());
+            for (JsonElement item : array) {
+                list.add(toJavaValue(item));
+            }
+            return list;
+        }
+        if (element.isJsonObject()) {
+            Map<String, Object> map = new LinkedHashMap<>();
+            for (Map.Entry<String, JsonElement> entry : element.getAsJsonObject().entrySet()) {
+                map.put(entry.getKey(), toJavaValue(entry.getValue()));
+            }
+            return map;
+        }
+        return null;
     }
 
     @NeedHumanReview
@@ -255,5 +343,61 @@ public class GunsmithLibSharedDataExtension {
     @PureAiGenerated
     public @Nullable JsonElement getProperty(String key) {
         return ExtensionJson.hasValue(this.rawJson, key) ? this.rawJson.get(key) : null;
+    }
+
+    /**
+     * F26 扩展中配置的逻辑脚本 ID
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable ResourceLocation getScriptId() {
+        return this.script;
+    }
+
+    /**
+     * F26 扩展中配置的逻辑脚本参数原始 Map
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable Map<String, Object> getRawScriptParam() {
+        return this.scriptParam;
+    }
+
+    /**
+     * F26 延迟烘焙后的脚本结果表；未配置 script 或脚本不可用时返回空
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public Optional<LuaTable> getScript() {
+        return Optional.ofNullable(this.bakedScript.get().clazz());
+    }
+
+    /**
+     * F26 延迟烘焙后的脚本参数 Lua 表；未配置 script_param 时为空表
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public LuaTable getScriptParams() {
+        return this.bakedScript.get().parameters();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static Optional<GunsmithLibSharedDataExtension> forGun(@Nullable GunInfo gun) {
+        return gun != null ? GunsmithLibExtensions.getOptional(gun.index().getGunData()) : Optional.empty();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static Optional<GunsmithLibSharedDataExtension> forAmmo(@Nullable AmmoInfo ammo) {
+        return ammo != null ? GunsmithLibExtensions.getOptional(ammo.index().getPojo()) : Optional.empty();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static Optional<GunsmithLibSharedDataExtension> forAttachment(@Nullable AttachmentInfo attachment) {
+        return attachment != null
+                ? GunsmithLibExtensions.getOptional(attachment.index().getAttachmentData())
+                : Optional.empty();
     }
 }

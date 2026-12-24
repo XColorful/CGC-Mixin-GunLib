@@ -183,4 +183,48 @@ public final class ScriptLuaUtil {
     public static Object luaToJava(LuaValue value, Class<?> type) {
         return CoerceLuaToJava.coerce(value, type);
     }
+
+    /**
+     * F26 将脚本返回值转换为指定 Java 类型；转换失败时返回 fallback
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    @SuppressWarnings("unchecked")
+    public static <T> T coerceResult(LuaValue result, Class<T> type, T fallback) {
+        if (result == null || result.isnil()) {
+            return fallback;
+        }
+        try {
+            Object coerced = CoerceLuaToJava.coerce(result, type);
+            if (type.isInstance(coerced)) {
+                return type.cast(coerced);
+            }
+        } catch (Exception ignored) {
+        }
+        if (result.isnumber()) {
+            double number = result.todouble();
+            if (type == Float.class) {
+                return (T) Float.valueOf((float) number);
+            }
+            if (type == Double.class) {
+                return (T) Double.valueOf(number);
+            }
+            if (type == Integer.class) {
+                return (T) Integer.valueOf((int) number);
+            }
+            if (type == Long.class) {
+                return (T) Long.valueOf((long) number);
+            }
+            if (type == Short.class) {
+                return (T) Short.valueOf((short) number);
+            }
+            if (type == Byte.class) {
+                return (T) Byte.valueOf((byte) number);
+            }
+        }
+        if (result.isboolean() && type == Boolean.class) {
+            return (T) Boolean.valueOf(result.toboolean());
+        }
+        return fallback;
+    }
 }

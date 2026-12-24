@@ -9,6 +9,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.scripting.content.ServerBatteryExt
 import dev.xcolorful.cgcmixin.gunlib.core.api.scripting.content.ServerShootStates;
 import dev.xcolorful.cgcmixin.gunlib.core.api.scripting.content.SyncedData;
 import dev.xcolorful.cgcmixin.gunlib.core.api.energy.GunBattery;
+import dev.xcolorful.cgcmixin.gunlib.core.feature.durability.DurabilitySystem;
 import dev.xcolorful.cgcmixin.gunlib.core.scripting.content.ServerShooterStatesImpl;
 import dev.xcolorful.customgun.core.api.item.IGun;
 import dev.xcolorful.customgun.core.api.item.attachment.AttachmentCategory;
@@ -24,13 +25,13 @@ import org.luaj.vm2.LuaValue;
  * v2 逻辑脚本扩展对象（对应上游 {@code GunsmithLibLogicScriptExtension}）
  * <p>
  * 在公共扩展基础上提供服务端能力：能量读写、效果与粒子、过热音效、动画状态转移、
- * 武器 / 配件卸载抛弃与耐久消耗入口（CGC 暂无耐久系统，消耗耐久方法返回 0）。
+ * 武器 / 配件卸载抛弃与耐久消耗入口（F26 接入 F04 DurabilitySystem）。
  */
 @NeedHumanReview
 @PureAiGenerated(comments = {
         "get_root_gun_id / get_root_gun_api 在 CGC 尚无子母弹发射上下文（LauncherContext）时回退当前枪械",
         "unload_all_ammo 复用 IGun#unloadAmmo；unload_all_attachments 遍历 AttachmentCategory 并通过 removeAttachment 卸载",
-        "damage_weapon / damage_attachment 依赖 GunsmithLib 7.2 DurabilitySystem，CGC 本体无耐久系统，保留入口返回 0 并告警"
+        "damage_weapon / damage_attachment 接入 F04 DurabilitySystem；无射手 / 非服务端 / 非法槽位返回 0"
 })
 @SuppressWarnings("unused")
 public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExtension implements ServerBatteryExtension {
@@ -192,16 +193,34 @@ public class GunsmithLibLogicScriptExtension extends GunsmithLibCommonScriptExte
     @NeedHumanReview
     @PureAiGenerated
     public int damage_weapon(int amount) {
-        CgcmGunLib.LOGGER.warn("damage_weapon is not supported: CGC has no durability system (requested {})", amount);
-        return 0;
+        LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
+        if (shooter == null || shooter.level().isClientSide) {
+            return 0;
+        }
+        ItemStack item = this.v1.gunsmithlib$getCurrentItem();
+        if (item == null || item.isEmpty()) {
+            return 0;
+        }
+        return DurabilitySystem.damageGun(item, amount, shooter);
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public int damage_attachment(String slot, int amount) {
-        CgcmGunLib.LOGGER.warn("damage_attachment is not supported: CGC has no durability system (slot={}, amount={})",
-                slot, amount);
-        return 0;
+        LivingEntity shooter = this.v1.gunsmithlib$getShooter().orElse(null);
+        if (shooter == null || shooter.level().isClientSide || amount <= 0) {
+            return 0;
+        }
+        GunInfo gun = this.gunInfo().orElse(null);
+        if (gun == null) {
+            return 0;
+        }
+        AttachmentCategory category = AttachmentCategory.fromString(slot);
+        if (category == null || category == AttachmentCategory.NONE) {
+            CgcmGunLib.LOGGER.warn("damage_attachment failed: unknown attachment slot {}", slot);
+            return 0;
+        }
+        return DurabilitySystem.damageAttachment(gun, category, amount, shooter);
     }
 
     // -------- 服务端电池 --------

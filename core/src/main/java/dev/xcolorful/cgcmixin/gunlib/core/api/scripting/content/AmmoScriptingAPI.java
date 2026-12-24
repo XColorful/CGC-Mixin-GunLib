@@ -9,16 +9,16 @@ import net.minecraft.resources.ResourceLocation;
 import org.luaj.vm2.LuaTable;
 
 /**
- * 弹药脚本 API（对应上游 {@code AmmoScriptingAPI}；F26 基础容器）
+ * 弹药脚本 API（对应上游 {@code AmmoScriptingAPI}）
  * <p>
  * 提供枪械 API、弹药 ID / index、脚本参数与射手状态入口。
- * CGC 当前 AmmoIndexInstance 未公开脚本参数字段，{@code script_params} 由调用方传入（缺省为空表），
- * 完整弹药脚本字段解析留给 F26。
+ * 弹药 {@code script} / {@code script_param} 由 F26 {@code GunsmithLibSharedDataExtension} 解析，
+ * 宿主通过 {@code script_params} 传入烘焙后的参数表。
  */
 @NeedHumanReview
 @PureAiGenerated(comments = {
-        "F25 仅提供基础容器与别名，不实现对弹药 data 中 script/script_param 的解析",
-        "AmmoIndexInstance 在 CGC 中无 getScriptParams，F26 补齐弹药脚本加载后由宿主传入"
+        "F25 提供基础容器，F26 接入扩展解析后的脚本参数与脚本调用",
+        "shooter_states 在无射手上下文（如无主实体）时返回 null"
 })
 @SuppressWarnings("unused")
 public final class AmmoScriptingAPI {
@@ -60,7 +60,8 @@ public final class AmmoScriptingAPI {
     @NeedHumanReview
     @PureAiGenerated
     public ShooterStates shooter_states() {
-        return ShooterStates.of(this.gun.getLivingShooter());
+        var shooter = this.gun.getLivingShooter();
+        return shooter != null ? ShooterStates.of(shooter) : null;
     }
 
     @NeedHumanReview
@@ -91,5 +92,11 @@ public final class AmmoScriptingAPI {
     @PureAiGenerated
     public ShooterStates getShooterStates() {
         return this.shooter_states();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public AmmoInfo getAmmoInfo() {
+        return this.ammoInfo;
     }
 }
