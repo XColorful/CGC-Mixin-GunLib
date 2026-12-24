@@ -2,7 +2,7 @@
 
 > 仅保留尚未在游戏中验证的项目；已通过项请勾选 `[x]` 或标记 `[!]` 并补充现象，回填后由维护者归档到分支记录。
 > 运行时验证前请使用 `:forge-compat:reobfJar` 产物（`forge-compat/build/libs/*.jar`）并复制到测试目录 `mods/`。
-> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/attributes-and-crossfire.md](docs/branches/feat/attributes-and-crossfire.md)、[docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)、[docs/branches/feat/durability-and-gun-shield.md](docs/branches/feat/durability-and-gun-shield.md)、[docs/branches/feat/explosive-and-rangefinder.md](docs/branches/feat/explosive-and-rangefinder.md)、[docs/branches/feat/behavior-fixes-config.md](docs/branches/feat/behavior-fixes-config.md)、[docs/branches/feat/particles-and-bullet-trails.md](docs/branches/feat/particles-and-bullet-trails.md)。
+> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/attributes-and-crossfire.md](docs/branches/feat/attributes-and-crossfire.md)、[docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)、[docs/branches/feat/durability-and-gun-shield.md](docs/branches/feat/durability-and-gun-shield.md)、[docs/branches/feat/explosive-and-rangefinder.md](docs/branches/feat/explosive-and-rangefinder.md)、[docs/branches/feat/behavior-fixes-config.md](docs/branches/feat/behavior-fixes-config.md)、[docs/branches/feat/particles-and-bullet-trails.md](docs/branches/feat/particles-and-bullet-trails.md)、[docs/branches/feat/fire-control-homing.md](docs/branches/feat/fire-control-homing.md)。
 
 ## 当前测试
 
@@ -303,6 +303,33 @@
 - [ ] 过热反馈烟雾：枪械 data 配置 `"enable_overheat_feedback": true` 且带热量数据（`heat_data`）的枪械持续射击至过热锁定，锁定期间约每 2 tick 在枪口近似位置生成 `POOF` 烟雾（速度向上 `0.25`），视野内其他玩家可见相同烟雾；未过热 / 解锁降温后烟雾停止；第三人称 / 其他玩家过热时本地客户端同样能看到烟雾；多个实体同时过热时各自独立节奏。
 - [ ] 过热反馈音效：过热锁定瞬间服务端播放 `minecraft:entity.generic.extinguish_fire` 音效（音量 `1`、音调 `0.8`），锁定保持期间不重复播放，解锁降温后不播放；关闭 `enable_overheat_feedback` 或枪械未过热时不播放；多人下附近玩家均能听到；对比 `needs_reload_on_full_heat` 枪械换弹解锁后再次过热仍播放一次；脚本 / 调试直接 `setOverheatLock` 不播放（F24 未实现）。
 - [ ] 既有实现回归：F09 / F10 能量武器 HUD（F20）与电池行为、F13 空爆 HUD、F22 描述性词缀、F31 曳光起点修正无回归；HUD 消息链 `GunHudBuilderMixin` 不导致原版 action bar 消息重复或异常。
+
+### F12 火控与制导
+
+#### 当前可测（启动 / 配置 / 资源加载校验 / 缓存与日志）
+
+- [ ] 启动与 Mixin：使用 `:forge-compat:reobfJar` 产物启动专用服务端与客户端，日志无 Mixin 注入失败、`NoSuchMethodError`、`NoClassDefFoundError`、`ClassCastException`，也无 refmap 缺失导致的目标未找到警告；确认 `GunDataParsingMixin` / `GunDisplayParsingMixin`、`DefaultGunFireFireControlMixin`、`GunProjectileFireControlMixin`、`ModEntitiesUpdateIntervalMixin`、`ChunkMapHomingTrackDeltaMixin` 均应用；专用服务端不加载客户端类，客户端 `GunDisplayParsingMixin` 已应用。
+- [ ] 配置生成：启动后 `config/cgcmgunlib-client.toml` 生成 `official_fire_control_on_blocks = true` 与 `official_fire_control_on_block_calibration_passes = 4`；分别改为 `false` / `0` 并重启确认值保持且无 Forge 配置回写循环 / 反复重载日志；写入越界值（如 `-1` 或超过 `2147483647`）按配置范围处理。
+- [ ] 资源加载校验：在测试枪 data 的 `gunsmithlib_extension.fire_control` 写入非法类型（如 `"fire_control": []`、`"angular_range": "x"`、`"torque": true`、`"torque_lerp_rate": {}`）时资源加载阶段报错并定位到 `gunsmithlib_extension.fire_control.*`；写入旧格式顶层键 `tacz_fire_control_extension:fire_control_system` 的 `aim_cone_angle` 非数字时同样报错并定位。
+- [ ] 未配置 `fire_control` 与旧键的存量枪械：射击行为、HUD 与未安装本模组时一致，无额外准星 / 方框标记 / 锁定日志；普通 `GunProjectile` 仍保持 F31 曳光稳定（位置 / 传送包被过滤）行为。
+- [ ] 火控 HUD 版本读取：客户端枪械显示 JSON 配置 `fire_control_hud_version` 为 `0` / `1` / `2`（缺省 `2`）；无需特定枪包时可通过带扩展数据的最小枪械观察主手切换时版本值变化（需数据修复生效：`GunDisplayParsingMixin` 正常加载 `gunsmithlib_extension`），客户端无异常；`0` 时不绘制任何火控准星。
+- [ ] 目标搜索缓存与回归：客户端 / 服务端 tick 后 `TargetSearcherCache` 清空，无跨 tick 残留锁定；打开背包 / 切换维度 / 重载资源包后无 NPE 或持续绘制旧目标。
+- [ ] 调试日志：开启 debug 日志后，无锁定目标时不刷屏；有锁定目标时日志出现 `[cgcmgunlib-debug] fire control high-speed lock ...` / `fire control homing bullet created ...` / `fire control hud locked ...` / `fire control hud lost ...` / `fire control block prediction ...` 之一，字段可读且不抛异常。
+
+#### 需要测试枪包数据（枪械 data `gunsmithlib_extension.fire_control` 或旧 TaCZ 顶层键 + 客户端枪械显示）
+
+- [ ] 高速动能弹（无 `torque`）：枪械 data 配置 `{"angular_range": 15, "range_override": 100}`（另配普通高速子弹），准星对准射程内可攻击生物后开火，子弹发射后直接朝目标命中点修正并在飞行中继续追踪移动目标；日志出现 `fire control high-speed lock`；多人下附近客户端观感与服务端命中一致（依赖 `trackDeltas` 放行，F31 不应丢弃该子弹移动包）；未瞄准目标 / 目标在锥角外或 LOS 被方块阻挡时不锁定。
+- [ ] 低速制导弹（有 `torque`）：枪械 data 配置 `{"angular_range": 15, "torque": 5, "torque_lerp_rate": 1}`（低速子弹），开火后子弹每 tick 限角转向追踪目标，`torque_lerp_rate` 增大时前段转向更快；服务端与客户端日志出现 `fire control homing bullet created`；客户端收到 S2C ID 1106 后本地预测转向与服务端 2 tick 位置修正无明显抖动 / 瞬移（验证 `updateInterval` 缩短到 2 且速度包正常）。
+- [ ] 属性联动：在枪械 / 配件 `attribute_modifiers` 中添加 `gunsmithlib:aim_lock_range`（如 `amount: 50`）与 `gunsmithlib:aim_lock_angle`（如 `amount: 30`，`operation: ADDITION`），锁定距离 / 角度按配置 base 与属性修饰器动态扩大；卸下配件后恢复原值；仅配置属性无 `fire_control` 数据时不锁定（枪械无扩展数据时搜索返回空）。
+- [ ] `range_override` 与有效射程：`range_override` 留空 / `-1` 时按武器有效射程锁定（安装增加有效射程的配件后锁定距离随之增加）；设为正数（如 `30`）时覆盖有效射程为 30 格；超过 `1024` 按 `1024` 处理；`angular_range < 0.5` 时始终不锁定。
+- [ ] 旧版 TaCZ 火控数据兼容：在枪械 data 顶层写入 `"tacz_fire_control_extension:fire_control_system": {"aim_cone_angle": 20}`，无新版 `fire_control` 时锁定角按 20 度生效且不报错；同时配置新版 `fire_control` 时新版优先；不检测 TaCZ 模组，日志无相关冲突提示。
+- [ ] 火控 HUD v1：`fire_control_hud_version: 1`，持枪瞄准锁定生物时在目标投影位置显示红色 `[+]`，移动视角 / 目标出屏后准星跟随并离屏消失；变焦 / 高 GUI 缩放下位置对齐。
+- [ ] 火控 HUD v2：`fire_control_hud_version: 2`，锁定敌对生物（僵尸 / 骷髅等）显示红色准星，中立生物（实现 `NeutralMob` 的生物，如末影人 / 狼）显示黄色，友好 / 玩家 / 其他显示青色；锁定瞬间外环从大约 `3×` 在 10 tick 内过渡到 `1×` 并持续慢速旋转；目标超过 16 格时准星上方显示目标名称，≤ 16 格时不显示；切换 `fire_control_hud_version` 为 `0` 时不绘制。
+- [ ] 敌我判定：锁定狼 / 猫 / 马 / 被驯服的宠物（`OwnableEntity` / `TraceableEntity`）按主人敌我关系着色；射向被玩家所属实体 owner 的同伴显示青色；敌对生物与友方生物在同一视野内切换目标时颜色与选中动画正确刷新，日志出现 `fire control hud locked` / `lost`。
+- [ ] 方块落点预测：持带 `fire_control` 的枪械、开镜瞄准进度 ≥ 0.9 并瞄准远处方块，`official_fire_control_on_blocks = true` 时出现橙色十字落点标记并约每 10 tick 输出 `fire control block prediction gun=... distance=... drop=... pos=...`；`official_fire_control_on_blocks = false` 时不出现标记；`official_fire_control_on_block_calibration_passes` 改为 `0` 时不校准（仅初始落点），改为 `8` 时标记更接近实际弹着点；瞄准实体或天空时不显示方块标记。
+- [ ] 与 CGC 瞄具 / 视角 / 开火模式兼容：装配瞄具开镜（含归零角度调整）、切换开火模式（半自动 / 全自动）时射击与火控准星 / 方块预测位置不漂移，火控不改动玩家视角与归零值；潜行 / 非枪械 / 换弹中不触发火控搜索。
+- [ ] 多人 / 专用服务端：专用服务端仅启用服务端逻辑；两名玩家附近时均收到 1106 包且客户端日志无 `Unknown message id` / 解码错误；远端制导弹丸本地预测飞行，服务端命中判定与客户端视觉一致；射手离线 / 切换维度后制导弹丸不 NPE 并继续或自然结束。
+- [ ] 回归：F13 空爆 / 近炸、F14 测距与弹道计算机、F15 跳弹、F16 `raytrace_control`、F31 曳光稳定与起点修正、F17 粒子 / 弹道轨迹在带火控枪械与普通枪械上均无回归；`ModEntities.GUN_PROJECTILE` 更新间隔改为 2 后对非火控弹丸带宽 / 位置同步无异常。
 
 ## 堆积测试
 
