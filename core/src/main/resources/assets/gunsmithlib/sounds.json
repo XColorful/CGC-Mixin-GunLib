@@ -19,5 +19,14 @@
         "type": "event"
       }
     ]
+  },
+  "ballistic_computer": {
+    "subtitle": "subtitle.gunsmithlib.ballistic_computer",
+    "sounds": [
+      {
+        "name": "block.note_block.bit",
+        "type": "event"
+      }
+    ]
   }
 }

@@ -31,6 +31,9 @@ public final class ModSounds {
     public static final IRegistryObject<SoundEvent> SHIELD_BLOCKS_BULLET = SOUNDS.register(
             "shield_blocks_bullet",
             () -> create("shield_blocks_bullet"));
+    public static final IRegistryObject<SoundEvent> BALLISTIC_COMPUTER = SOUNDS.register(
+            "ballistic_computer",
+            () -> create("ballistic_computer"));
 
     private ModSounds() {
     }

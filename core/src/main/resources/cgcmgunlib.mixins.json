@@ -19,7 +19,12 @@
     "ItemDurabilityMixin",
     "ItemStackDurabilityMixin",
     "LivingEntityShieldMixin",
-    "PlayerShieldMixin"
+    "PlayerShieldMixin",
+    "GunProjectileExplosiveMixin",
+    "ProjectilePhysicsManagerExplosiveMixin",
+    "TempExplodeSafetyMixin",
+    "TempExplodeFragMixin",
+    "TempExplodeMercyLootMixin"
   ],
   "injectors": {
     "defaultRequire": 1

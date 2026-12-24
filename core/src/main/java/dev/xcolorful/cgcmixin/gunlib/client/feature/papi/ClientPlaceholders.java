@@ -1,16 +1,12 @@
 package dev.xcolorful.cgcmixin.gunlib.client.feature.papi;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import dev.xcolorful.cgcmixin.gunlib.client.api.papi.Papi;
 import dev.xcolorful.cgcmixin.gunlib.client.config.GunLibClientConfig;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.gunlib.core.api.extension.GunsmithLibExtensions;
-import dev.xcolorful.cgcmixin.gunlib.core.api.extension.GunsmithLibSharedDataExtension;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.GunInfo;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.Gunsmith;
+import dev.xcolorful.cgcmixin.gunlib.core.feature.explosive.AirburstSystem;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.client.api.entity.shooter.ILocalShooterGetter;
 import dev.xcolorful.customgun.core.config.SyncConfig;
@@ -25,7 +21,6 @@ import dev.xcolorful.customgun.core.resource.data.data.gun._HeatData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -36,6 +31,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
+import java.util.OptionalDouble;
 
 /**
  * GunsmithLib 占位符在 CGC 占位符框架中的实现。
@@ -46,13 +42,11 @@ import java.util.Locale;
 @PureAiGenerated(comments = {
         "CGC 没有 TaCZ 的 PapiManager，统一注册到 CGC PlaceholderManager（IPlaceholderParser）",
         "与上游差异：heat_percent / charge_progress 修复了上游漏乘 100 的问题；ammo_stock 改为客户端 tick 缓存",
-        "airburst_distance 为只读实现：读取扩展原始 JSON 与上游 NBT 键，无 F13 挡位选择界面"
+        "airburst_distance 复用 F13 AirburstSystem#getSelectedDistance（含弹道计算机写入的自定义距离）"
 })
 public final class ClientPlaceholders {
 
     private static final String NAMESPACE = "gunsmithlib:";
-    private static final String NBT_AIRBURST_INDEX = "gunsmithlib:airburst_index";
-    private static final String NBT_AIRBURST_STORED_DISTANCE = "gunsmithlib:airburst_rangefinder_stored_distance";
 
     private static boolean registered;
 
@@ -141,29 +135,7 @@ public final class ClientPlaceholders {
         if (gun == null) {
             return "0.0";
         }
-        GunsmithLibSharedDataExtension extension = GunsmithLibExtensions.get(gun.index().getGunData());
-        JsonObject explosive = objectField(extension, "gun_explosive");
-        if (explosive == null) {
-            return "0.0";
-        }
-        CompoundTag tag = stack.getTag();
-        double rangefinderMax = doubleField(explosive, "airburst_rangefinder_max_distance", 0.0D);
-        if (rangefinderMax > 0.0D && tag != null) {
-            double stored = tag.getDouble(NBT_AIRBURST_STORED_DISTANCE);
-            if (stored > 0.0D) {
-                return String.format(Locale.ROOT, "%.1f", stored);
-            }
-        }
-        JsonArray distances = arrayField(explosive, "airburst_distances");
-        if (distances == null || distances.size() == 0) {
-            return "0.0";
-        }
-        int index = tag != null ? tag.getInt(NBT_AIRBURST_INDEX) : 0;
-        JsonElement selected = distances.get(Mth.clamp(index, 0, distances.size() - 1));
-        if (selected == null || !selected.isJsonPrimitive() || !selected.getAsJsonPrimitive().isNumber()) {
-            return "0.0";
-        }
-        return String.format(Locale.ROOT, "%.1f", selected.getAsDouble());
+        OptionalDouble distance = AirburstSystem.getSelectedDistance(gun);        return distance.isPresent() ? String.format(Locale.ROOT, "%.1f", distance.getAsDouble()) : "0.0";
     }
 
     @NeedHumanReview
@@ -298,34 +270,6 @@ public final class ClientPlaceholders {
         float progress = ILocalShooterGetter.fromLocalPlayer(player).cgc$getChargeProgress();
         int percent = Mth.clamp(Math.round(Math.abs(progress / maxCharge) * 100.0F), 0, 100);
         return String.valueOf(percent);
-    }
-
-    @NeedHumanReview
-    @PureAiGenerated
-    private static @Nullable JsonObject objectField(@Nullable GunsmithLibSharedDataExtension extension, String key) {
-        if (extension == null) {
-            return null;
-        }
-        JsonElement element = extension.getProperty(key);
-        return element != null && element.isJsonObject() ? element.getAsJsonObject() : null;
-    }
-
-    @NeedHumanReview
-    @PureAiGenerated
-    private static double doubleField(JsonObject object, String key, double fallback) {
-        JsonElement element = object.get(key);
-        if (element == null || element.isJsonNull() || !element.isJsonPrimitive()
-                || !element.getAsJsonPrimitive().isNumber()) {
-            return fallback;
-        }
-        return element.getAsDouble();
-    }
-
-    @NeedHumanReview
-    @PureAiGenerated
-    private static @Nullable JsonArray arrayField(JsonObject object, String key) {
-        JsonElement element = object.get(key);
-        return element != null && element.isJsonArray() ? element.getAsJsonArray() : null;
     }
 
     @NeedHumanReview

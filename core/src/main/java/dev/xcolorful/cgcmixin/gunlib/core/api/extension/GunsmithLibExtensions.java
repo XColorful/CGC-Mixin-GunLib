@@ -74,6 +74,28 @@ public final class GunsmithLibExtensions {
         return apply(get(gunData), GunsmithLibSharedDataExtension::getScreenShakeData);
     }
 
+    /**
+     * F13 爆炸弹药扩展仅支持枪械 data，不回退弹药扩展
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable GunExplosiveData getGunExplosive(GunData gunData) {
+        return apply(get(gunData), GunsmithLibSharedDataExtension::getGunExplosiveData);
+    }
+
+    /**
+     * 从枪射物缓存的枪械数据读取爆炸弹药扩展，不回退弹药扩展
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable GunExplosiveData getGunExplosive(IGunProjectile projectile, Entity gunProjectile) {
+        GunIndexInstance gunIndex = projectile.getGunIndexInstanceCache();
+        if (gunIndex == null) {
+            gunIndex = ResourceApi.getGunIndexInstance(projectile.getGunLocation(gunProjectile));
+        }
+        return gunIndex != null ? getGunExplosive(gunIndex.getGunData()) : null;
+    }
+
     @NeedHumanReview
     @PureAiGenerated
     public static @Nullable ScreenShakeData getScreenShake(IGunProjectile projectile, Entity gunProjectile) {
