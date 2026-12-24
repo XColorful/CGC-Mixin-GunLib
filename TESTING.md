@@ -2,7 +2,7 @@
 
 > 仅保留尚未在游戏中验证的项目；已通过项请勾选 `[x]` 或标记 `[!]` 并补充现象，回填后由维护者归档到分支记录。
 > 运行时验证前请使用 `:forge-compat:reobfJar` 产物（`forge-compat/build/libs/*.jar`）并复制到测试目录 `mods/`。
-> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/attributes-and-crossfire.md](docs/branches/feat/attributes-and-crossfire.md)、[docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)、[docs/branches/feat/durability-and-gun-shield.md](docs/branches/feat/durability-and-gun-shield.md)、[docs/branches/feat/explosive-and-rangefinder.md](docs/branches/feat/explosive-and-rangefinder.md)、[docs/branches/feat/behavior-fixes-config.md](docs/branches/feat/behavior-fixes-config.md)。
+> 尚未进行运行时验证；多数功能需含 `gunsmithlib_extension` 的枪包数据，待找到合适枪包后测试；分支记录见 [docs/branches/feat/attributes-and-crossfire.md](docs/branches/feat/attributes-and-crossfire.md)、[docs/branches/feat/client-tooltip-and-placeholders.md](docs/branches/feat/client-tooltip-and-placeholders.md)、[docs/branches/feat/screen-shake.md](docs/branches/feat/screen-shake.md)、[docs/branches/feat/data-extension-and-gameplay.md](docs/branches/feat/data-extension-and-gameplay.md)、[docs/branches/feat/content-and-compat.md](docs/branches/feat/content-and-compat.md)、[docs/branches/feat/durability-and-gun-shield.md](docs/branches/feat/durability-and-gun-shield.md)、[docs/branches/feat/explosive-and-rangefinder.md](docs/branches/feat/explosive-and-rangefinder.md)、[docs/branches/feat/behavior-fixes-config.md](docs/branches/feat/behavior-fixes-config.md)、[docs/branches/feat/particles-and-bullet-trails.md](docs/branches/feat/particles-and-bullet-trails.md)。
 
 ## 当前测试
 
@@ -220,6 +220,53 @@
 - [ ] `improve_tracer_rotation_stability`（需枪包与曳光 / 爆炸弹药）：`true` 时远距离连续射击曳光弹，观察客户端曳光不再出现随机倾斜 / 抖动；关闭后对比可复现原问题。未安装 `taczexpands` 时榴弹弹道粒子轨迹与子弹实际轨迹一致、不再下坠更快；安装 `taczexpands` 时确认 `ClientboundMoveEntityPacket` 不丢弃而 `ClientboundTeleportEntityPacket` 仍丢弃。多人 / 集成服务端下确认客户端弹丸位置、命中判定与服务端无显著偏差，无残留枪射物或命中丢失。
 - [ ] `improve_tracer_start_position_when_aiming`（需枪包与瞄具 / 曳光弹）：第一人称对近距离方块 / 目标（50 格内，如 5–10 格）射击曳光弹，曳光起点随缓存射程缩短而靠近枪口，不出现原版起点过低 / 颤动；为枪械安装瞄具并开镜瞄准射击时，曳光起点从瞄具下方（约 `-0.75` 偏移随瞄准进度插值）而非瞄准镜中心发出；未装瞄具时仅应用近距离修正；超过 50 格或未命中 / 未触发客户端缓存时退回默认 50 行为；将 `improve_tracer_start_position_when_aiming = false` 后恢复 CGC 原始起点表现；高射速 / 多弹丸下观察客户端无明显卡顿。
 - [ ] 交互推断（可选枪包 / 测试实体）：`gun_interact` 等使用 CGC 交互键的枪械包中，确认箱子 / 门 / 村民可按交互键交互且与显式黑白名单一致；可结合 F22 / 武器示例包回归。
+
+### F17 命中 / 开火粒子与 AAA Particles 兼容
+
+#### 当前可测（启动 / 资源加载 / 未安装 AAA 兼容）
+
+- [ ] 资源加载校验：在枪械 / 弹药 data 的 `gunsmithlib_extension.hit_particles` / `shoot_particles` 写入非法类型（非数组、条目非对象、`aaa_particle_data` 非对象、`parameters` 含非数字、`triggers` 含非整数 / 超出 int 范围）时资源加载阶段报错并定位到 `gunsmithlib_extension.<field>[i]...`；未配置或置 `null` 时正常加载；显式空数组 `[]` 覆盖弹药配置（枪械配置优先）。
+- [ ] 未配置粒子扩展的枪械 / 弹药：命中方块 / 实体 / 爆炸行为与原版 CGC 一致，不隐藏原版爆炸粒子，无额外粒子和报错；启动日志无 Mixin 注入失败（`TempExplodeHitParticleMixin` / `TempExplodeExplosionParticleMixin` 已应用），专用服务端无客户端类加载错误。
+- [ ] 未安装 AAA Particles 环境（不含 `aaa_particles` mod）：`hit_particles` 中 `is_aaa_particle: true` 条目被忽略且不报错；`is_aaa_particle: false` 条目作为原版粒子正常生成；`shoot_particles` 全部忽略；`explosive_particle_alternate` 的原版粒子仍生成且隐藏原版爆炸粒子仍生效；日志不出现 AAA API 解析 warn。
+- [ ] 非爆炸子弹配置 `explosive_particle_alternate: true` 的条目：普通命中（`getExplosionData` 未启用爆炸）不生成该替换条目，只在含爆炸数据的子弹爆炸 / 空爆 / 引信事件时生成。
+
+#### 需要测试枪包数据（枪械 / 弹药 `gunsmithlib_extension.hit_particles`，原版粒子）
+
+- [ ] 命中方块：配置原版粒子（如 `minecraft:crit`、带元数据 `minecraft:item minecraft:apple`，`count: 10`、`dx/dy/dz: 0.1`、`speed: 0.1`），射击方块时在命中点沿方块面法线外偏移约 `0.25` 格生成对应粒子，`item` 粒子显示苹果物品纹理；非法 `particle_id` 首次使用日志 warn 并跳过该条，不崩溃。
+- [ ] 命中实体：射击生物 / 玩家时粒子在命中点沿子弹飞行反方向偏移约 `0.25` 格生成；命中自身 / 无速度退化时法线向上不出 NaN。
+- [ ] 自适应方块粒子：`is_adaptive_block_particle: true` 时命中方块喷出命中方块的破坏粒子（`BlockParticleOption(BLOCK, state)`），命中实体不生成；`false` 时命中方块不生成但命中实体按配置粒子生成；缺省时命中方块和实体均按 `particle_id` 原粒子生成。
+- [ ] 枪械覆盖弹药：枪械与弹药索引分别配置不同 `hit_particles` 时使用枪械配置；枪械显式配置 `[]` 时命中不生成粒子（不回退弹药）；枪械未配置时使用弹药索引配置。
+- [ ] `explosive_particle_alternate`：爆炸弹药配置替换粒子（如 `minecraft:explosion` 或 `minecraft:large_smoke`，`count` 便于观察），直接命中方块 / 实体、空爆、延迟引信爆炸时在命中 / 爆炸点生成替换粒子；原版爆炸烟雾 / 爆炸粒子不出现，但爆炸音效、实体伤害 / 击退与方块破坏（`toBlow` 列表）仍正常；多人下其他玩家同样看不到原版爆炸粒子但仍被击退 / 看到方块破坏。配置 `false` 时不替换、不隐藏原版爆炸粒子。
+- [ ] 隐藏原版爆炸包隔离：配置替换粒子后连续交替使用「配置替换粒子」与「未配置替换粒子」的枪械爆炸，未配置枪械原版爆炸粒子 / 音效 / 击退正常，`TempExplodeExplosionParticleMixin` 的 `ThreadLocal` 不残留；如方便用网络调试 / 测试模组确认监听原版爆炸包的第三方模组不再收到被替换的 `ClientboundExplodePacket`（自定义包替代）。
+- [ ] F13 安全距离联动：爆炸弹药同时配置 `explosive_particle_alternate: true`、`safety_distance` 与 `prevents_explosion`，安全距离内命中 / 触发不爆炸、不生成替换粒子、不隐藏爆炸包；飞出安全距离后正常爆炸并生成替换粒子；`explosive_particle_alternate: false` 且安全距离阻止时行为与 F13 一致。
+- [ ] 自爆去重：直接命中的爆炸弹只生成一次命中 / 爆炸粒子（`HIT_HANDLED` 生效），不出现两份；被安全距离阻止后飞出再爆炸能正常生成一次。
+
+#### 需要 AAA Particles（安装 `aaa_particles`，配置 `aaa_particle_data` 与 AAA 粒子 id）
+
+- [ ] AAA 命中粒子：`hit_particles` 配置 `is_aaa_particle: true`、`particle_id` 为已注册 Effekseer 粒子 id、`aaa_particle_data.scale` 与 `parameters` / `triggers`，命中方块 / 实体时在 AAA 约定位置与法线朝向生成粒子；`is_aaa_particle: false` 的原版备选条目在安装 AAA 后被跳过（不会同时出现原版粒子）。
+- [ ] AAA 粒子参数：不同 `aaa_particle_data.scale` 粒子大小不同，`parameters` 传入动态输入影响粒子外观，`triggers` 触发对应触发器；`aaa_particle_data` 缺省时按 scale 1 且无参数 / 触发器生成。
+- [ ] AAA 爆炸替换缩放：爆炸弹药配置 `is_aaa_particle: true` + `explosive_particle_alternate: true`，对比默认爆炸数据与通过配件修饰器 / CGC 爆炸缩放修改改变爆炸半径后的 AAA 粒子大小，应按「运行时爆炸半径 / 数据基础爆炸半径」比例缩放（默认比值 1）；同时原版爆炸粒子隐藏、安全距离内跳过。
+- [ ] AAA 开火粒子（`shoot_particles`）：枪械 / 弹药配置 `shoot_particles` 且 `is_aaa_particle: true`（枪械优先回退弹药），第一人称开火粒子从枪口 / 准星偏移位置朝视线方向生成；第三人称、其他玩家视角或旁观实体时从固定局部偏移 `(0.06, -0.08, 0.8)` 按偏航 / 视线方向生成；`is_aaa_particle` 缺省 / `false` 的条目不生成；装瞄具 / 瞄准开火时第一人称偏移随 `muzzleRenderOffset` 变化；联机下本地开火与 S2C 同步开火各生成一次不重复。
+- [ ] AAA 异常回退：`shoot_particles` / `hit_particles` 非法 AAA 粒子 id 被跳过且不崩溃；AAA Particles 已加载但 API 反射失败时日志出现一次 warn，所有 AAA 条目静默跳过，原版粒子与隐藏逻辑不受影响；仅客户端安装 AAA 时服务端命中 AAA 被跳过（服务端出现一次 warn），原版命中粒子仍正常。
+
+### F18 弹道轨迹（AAA 粒子）
+
+#### 当前可测（启动 / 资源加载 / 未安装 AAA）
+
+- [ ] 资源加载校验：`gunsmithlib_extension.bullet_trails` 非法类型 / 条目非对象 / `aaa_particle_data` 非法以及 `hide_vanilla_bullet_trails` 非 boolean 时资源加载阶段报错并定位字段；未配置时正常加载。
+- [ ] 未配置 `bullet_trails` 或未安装 AAA Particles 时，`hide_vanilla_bullet_trails: true` 不生效，CGC 原版曳光保持正常显示；启动日志无 Mixin 注入失败（`GunProjectileRendererBulletTrailMixin` / F31 `GunProjectileRendererTracerMixin` 均应用），客户端开火 / 移动 / 渲染无异常。
+- [ ] 安装 AAA 但 `bullet_trails` 中所有条目未设置 `is_aaa_particle: true`（缺省 / `false`）时，不绑定 AAA 轨迹粒子；扩展 `hide_vanilla_bullet_trails` 默认 `true` 时原版曳光隐藏（当前实现不要求至少一条有效轨迹），显式 `false` 时原版曳光保留。
+- [ ] F31 共存回归：未配置 `bullet_trails` 时 F31 的 `improve_tracer_start_position_when_aiming` 第一人称曳光起点仍正常（`GunProjectileRendererTracerMixin` 重定向未受影响）。
+
+#### 需要测试枪包数据与 AAA Particles（`gunsmithlib_extension.bullet_trails`）
+
+- [ ] 基础 AAA 轨迹：枪械 data 配置 `bullet_trails: [{"particle_id": "<已注册 AAA 粒子 id>", "is_aaa_particle": true, "aaa_particle_data": {"scale": 1.0}}]`，安装 AAA Particles 后客户端开枪，每颗枪射物生成随子弹飞行的 AAA 弹道拖尾；`aaa_particle_data.scale` 改变轨迹大小；不同枪械 / 弹药配置不同粒子 id 各自生效。
+- [ ] 枪械优先回退弹药：枪械与弹药索引同时配置 `bullet_trails` 时使用枪械配置；枪械显式 `[]` 时不生成轨迹（不回退）；枪械未配置时回退弹药索引配置；其他玩家发射的枪射物在本地客户端同样绑定轨迹。
+- [ ] `hide_vanilla_bullet_trails` 默认与开关：不写该字段时默认 `true`，配置有效 AAA 轨迹后 CGC 原版曳光线不再显示，仅见 AAA 轨迹；显式 `false` 时 AAA 轨迹与 CGC 原版曳光同时显示；隐藏后 F31 第一人称起点修正不再可见（曳光整体取消），但爆炸粒子 / 音效等不受影响。
+- [ ] `is_aaa_particle` 强制：`bullet_trails` 条目省略 `is_aaa_particle` 或设为 `false` 时被忽略不生成 AAA 轨迹。
+- [ ] 高速子弹与生命周期：提高 `bullet_speed` / 高射速连续射击下 AAA 轨迹紧随子弹、不抖动 / 不滞后 / 不残留；命中方块 / 实体立即移除的子弹不抛异常；子弹超时 / 销毁后 AAA 绑定粒子随实体结束。
+- [ ] AAA 未安装 / API 不兼容回退：移除 AAA Particles 模组或使用不兼容版本启动，`bullet_trails` 被忽略，CGC 原版曳光正常显示；日志出现一次 AAA API 解析 warn 且不刷屏、不崩溃。
+- [ ] 多人 / 专用服务端回归：专用服务端未安装 AAA 时客户端轨迹仍按客户端配置生成（客户端侧 AAA），服务端无缺失类异常；多人下每个客户端只绑定自身可见枪射物一次，无重复轨迹或明显卡顿。
 
 ## 堆积测试
 

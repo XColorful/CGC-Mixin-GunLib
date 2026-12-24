@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.13
+> wiki 版本：`0.0.0`.14
 
 ## 数据位置
 
@@ -33,6 +33,10 @@
 | `battery` | object | 枪械数据 | 旧版能量武器配置（与 `battery_v2` 互斥），见下文 |
 | `battery_v2` | object | 枪械数据 | 新版能量武器容量、充放电速率与动态属性开关，见下文 |
 | `descriptional_affixes` | object | 客户端枪械显示 | Tooltip 描述性词缀文本行，见下文 |
+| `hit_particles` | array | 枪械数据 / 弹药索引 | 命中方块 / 实体的粒子列表（枪械优先，未配置回退弹药），见下文 |
+| `shoot_particles` | array | 枪械数据 / 弹药索引 | 客户端开火 AAA 粒子列表，见下文 |
+| `bullet_trails` | array | 枪械数据 / 弹药索引 | AAA Particles 弹道轨迹列表，见下文 |
+| `hide_vanilla_bullet_trails` | boolean | 枪械数据 / 弹药索引 | 配置 `bullet_trails` 时隐藏 CGC 原版曳光，默认 `true`，仅安装 AAA Particles 时生效，见下文 |
 
 扩展 JSON 类型错误会在资源加载阶段报错并在日志中定位到对应资源。
 
@@ -360,6 +364,45 @@ CLIENT 配置位于 `config/cgcmgunlib-client.toml`：
 
 - 瞄准时若主手物品处于原版物品冷却中，自动取消瞄准并阻止冷却期间进入瞄准（无配置项）
 
+## 粒子与弹道轨迹（`hit_particles` / `shoot_particles` / `bullet_trails`）
+
+```json5
+"gunsmithlib_extension": {
+  "hit_particles": [
+    {
+      "particle_id": "minecraft:crit",
+      "dx": 0.1, "dy": 0.1, "dz": 0.1, "speed": 0.1, "count": 8,
+      "explosive_particle_alternate": false,
+      "is_adaptive_block_particle": false,
+      "is_aaa_particle": false
+    }
+  ],
+  "shoot_particles": [
+    {
+      "particle_id": "gunsmithlib:shoot_smoke",
+      "is_aaa_particle": true,
+      "aaa_particle_data": { "scale": 1.0, "parameters": [0, 0, 0, 0], "triggers": [] }
+    }
+  ],
+  "bullet_trails": [
+    {
+      "particle_id": "gunsmithlib:tracer",
+      "is_aaa_particle": true,
+      "aaa_particle_data": { "scale": 1.5 }
+    }
+  ],
+  "hide_vanilla_bullet_trails": true
+}
+```
+
+- 通用条目字段：`particle_id`（默认 `minecraft:explosion`；原版粒子支持带元数据写法，如 `minecraft:item minecraft:apple`；AAA 粒子为资源位置）、`dx` / `dy` / `dz` / `speed`（默认 `0`）、`count`（默认 `0`）、`explosive_particle_alternate`（爆炸替换粒子 / 远渲染距离）、`is_adaptive_block_particle`（三态）、`is_aaa_particle`（三态）、`aaa_particle_data`（`scale` 默认 `1`，`parameters` 为 Effekseer 动态输入数组，通常 4 个，`triggers` 为整数触发器数组）
+- `hit_particles`：枪械 data 优先，未配置时回退弹药索引；在服务端按命中位置与法线偏移生成（方块命中偏移 `0.25`，AAA 粒子沿速度反方向偏移 `0.125`）。`explosive_particle_alternate: true` 仅在爆炸命中时生效，AAA 粒子按实际 / 基础爆炸半径比例缩放，并隐藏原版爆炸粒子（保留音效、击退与方块结算）；F13 安全距离阻止爆炸时跳过。`is_adaptive_block_particle` 为 `true` 时命中方块改用方块粒子（命中实体跳过），`false` 时命中方块跳过，缺省按 `particle_id` 原粒子播放
+- `shoot_particles`：仅处理 `is_aaa_particle: true` 的条目（必须显式设置）；客户端在开火事件中按第一人称枪口偏移或第三人称固定偏移、朝向与 `aaa_particle_data` 生成
+- `is_aaa_particle`：`true` 仅在安装 AAA Particles 时生成，未安装时忽略该条；`false` 为原版备选条目，安装 AAA Particles 时跳过；缺省按原版粒子且不受 AAA 安装状态影响
+- `bullet_trails`：仅支持 AAA 粒子，条目必须 `is_aaa_particle: true` 否则忽略；客户端在枪射物加入客户端世界时读取配置并缓存，下一客户端 tick 通过 AAA `bindParticleZP` 绑定到实体随其移动；未安装 AAA Particles 时忽略该配置并保留 CGC 原版曳光
+- `hide_vanilla_bullet_trails`：默认 `true`，仅在该枪械 / 弹药扩展配置了 `bullet_trails` 且安装 AAA Particles 时生效，隐藏 CGC `GunProjectileRenderer` 自带曳光；设为 `false` 时 AAA 轨迹与原版曳光重叠显示
+- AAA Particles 为可选模组：通过 `aaa_particles` mod id 检测与反射调用 `AAALevel` / `ParticleEmitterInfo`（依据 AAA Particles 2.2.3 API）；未安装或 API 不匹配时静默跳过 AAA 条目，原版粒子与隐藏逻辑仍独立工作；`aaa_particle_data` 字段类型错误在资源加载阶段报错并定位到路径
+
 ## Gunsmith API
 
 - `Gunsmith.getGunInfo` / `getAmmoInfo` / `getAttachmentInfo`：通过物品查询 CGC 索引实例
@@ -369,7 +412,7 @@ CLIENT 配置位于 `config/cgcmgunlib-client.toml`：
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.13
+> wiki version: `0.0.0`.14
 
 ## Data locations
 
@@ -401,6 +444,10 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | `battery` | object | Gun data | Legacy energy weapon configuration (mutually exclusive with `battery_v2`), see below |
 | `battery_v2` | object | Gun data | New energy weapon capacity, charge / discharge speeds and dynamic flags, see below |
 | `descriptional_affixes` | object | Client gun display | Tooltip descriptive affix text lines, see below |
+| `hit_particles` | array | Gun data / ammo index | Particles spawned when hitting blocks / entities (gun overrides ammo), see below |
+| `shoot_particles` | array | Gun data / ammo index | Client-side AAA particles spawned on firing, see below |
+| `bullet_trails` | array | Gun data / ammo index | AAA Particles bullet trail list, see below |
+| `hide_vanilla_bullet_trails` | boolean | Gun data / ammo index | Hides CGC's own tracer when `bullet_trails` is configured, default `true`, effective only with AAA Particles installed, see below |
 
 Invalid extension JSON types fail resource loading with the offending resource and field reported in the log.
 
@@ -727,6 +774,45 @@ CLIENT options in `config/cgcmgunlib-client.toml`:
 Always-on client behavior:
 
 - While aiming, if the main-hand item is on vanilla item cooldown, aiming is cancelled and prevented until the cooldown ends (no config option)
+
+## Particles and bullet trails (`hit_particles` / `shoot_particles` / `bullet_trails`)
+
+```json5
+"gunsmithlib_extension": {
+  "hit_particles": [
+    {
+      "particle_id": "minecraft:crit",
+      "dx": 0.1, "dy": 0.1, "dz": 0.1, "speed": 0.1, "count": 8,
+      "explosive_particle_alternate": false,
+      "is_adaptive_block_particle": false,
+      "is_aaa_particle": false
+    }
+  ],
+  "shoot_particles": [
+    {
+      "particle_id": "gunsmithlib:shoot_smoke",
+      "is_aaa_particle": true,
+      "aaa_particle_data": { "scale": 1.0, "parameters": [0, 0, 0, 0], "triggers": [] }
+    }
+  ],
+  "bullet_trails": [
+    {
+      "particle_id": "gunsmithlib:tracer",
+      "is_aaa_particle": true,
+      "aaa_particle_data": { "scale": 1.5 }
+    }
+  ],
+  "hide_vanilla_bullet_trails": true
+}
+```
+
+- Shared entry fields: `particle_id` (default `minecraft:explosion`; vanilla particles accept metadata syntax such as `minecraft:item minecraft:apple`; AAA particles use a resource location), `dx` / `dy` / `dz` / `speed` (default `0`), `count` (default `0`), `explosive_particle_alternate` (explosion replacement / long render distance), `is_adaptive_block_particle` (tri-state), `is_aaa_particle` (tri-state), `aaa_particle_data` (`scale` default `1`, `parameters` Effekseer dynamic input array, usually 4 values, `triggers` integer trigger array)
+- `hit_particles`: gun data takes priority and falls back to the ammo index; spawned server-side offset along the hit normal (vanilla particles offset by `0.25`; AAA particles offset by `0.125` opposite to velocity). `explosive_particle_alternate: true` applies only to explosion hits, scales AAA particles by the runtime / base explosion radius ratio and hides the vanilla explosion particle while keeping sound, knockback and block updates; skipped when F13 safety distance blocks the explosion. `is_adaptive_block_particle`: `true` uses the hit block's particle on block hits (skipped on entity hits), `false` skips block hits, omitted plays the configured `particle_id`
+- `shoot_particles`: only entries with `is_aaa_particle: true` are used (must be explicit); on the client they are spawned on the gun fire event at the first-person muzzle offset or the fixed third-person offset using the view direction and `aaa_particle_data`
+- `is_aaa_particle`: `true` entries run only when AAA Particles is installed and are ignored otherwise; `false` entries are vanilla fallbacks skipped when AAA Particles is installed; omitted entries play as vanilla particles regardless of AAA installation
+- `bullet_trails`: AAA-only; entries must set `is_aaa_particle: true` or are ignored. The client reads and caches the config when a projectile joins the client level, then binds AAA particles to the entity on the next client tick via `bindParticleZP`. When AAA Particles is absent the config is ignored and CGC's vanilla tracer is kept
+- `hide_vanilla_bullet_trails`: default `true`; effective only when the gun / ammo extension configures `bullet_trails` and AAA Particles is installed, hiding CGC's built-in `GunProjectileRenderer` tracer. Set `false` to show AAA trails and the vanilla tracer together
+- AAA Particles is optional: detection uses the `aaa_particles` mod id and calls `AAALevel` / `ParticleEmitterInfo` reflectively (based on the AAA Particles 2.2.3 API). When absent or the API does not match, AAA entries are silently skipped while vanilla particles and hide logic keep working independently. Invalid `aaa_particle_data` types fail resource loading with the offending path reported
 
 ## Gunsmith API
 
