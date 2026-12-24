@@ -10,7 +10,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.AttachmentInfo;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.GunInfo;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.Gunsmith;
 import dev.xcolorful.cgcmixin.gunlib.core.init.registry.ModSounds;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageGunAnimation;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.shield.S2CMessageGunAnimation;
 import dev.xcolorful.customgun.core.api.entity.ShooterProperty;
 import dev.xcolorful.customgun.core.api.entity.shooter.ILivingShooterGetter;
 import dev.xcolorful.customgun.core.api.item.attachment.AttachmentCategory;
@@ -124,11 +124,11 @@ public final class ShieldBehavior {
             if (category == AttachmentCategory.NONE) {
                 continue;
             }
-            ItemStack attachmentStack = gun.gunItem().getAttachment(gun.gunStack(), category);
-            if (attachmentStack.isEmpty()) {
+            ItemStack attachmentItem = gun.iGun().getAttachment(gun.gunItem(), category);
+            if (attachmentItem.isEmpty()) {
                 continue;
             }
-            @Nullable AttachmentInfo attachment = Gunsmith.getAttachmentInfo(attachmentStack).orElse(null);
+            @Nullable AttachmentInfo attachment = Gunsmith.getAttachmentInfo(attachmentItem).orElse(null);
             if (attachment == null) {
                 continue;
             }

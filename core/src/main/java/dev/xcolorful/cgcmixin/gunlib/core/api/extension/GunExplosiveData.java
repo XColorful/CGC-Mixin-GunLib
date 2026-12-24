@@ -12,7 +12,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedHashSet;
 import java.util.Optional;
-import java.util.OptionalDouble;
 import java.util.Set;
 
 /**
@@ -151,10 +150,8 @@ public final class GunExplosiveData {
 
     @NeedHumanReview
     @PureAiGenerated
-    public OptionalDouble getAirburstRangefinderMaxDistance() {
-        return this.airburstRangefinderMaxDistance == null
-                ? OptionalDouble.empty()
-                : OptionalDouble.of(this.airburstRangefinderMaxDistance);
+    public @Nullable Double getAirburstRangefinderMaxDistance() {
+        return this.airburstRangefinderMaxDistance;
     }
 
     @NeedHumanReview

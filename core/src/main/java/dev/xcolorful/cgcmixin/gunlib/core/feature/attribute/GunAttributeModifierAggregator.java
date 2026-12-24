@@ -43,16 +43,16 @@ public final class GunAttributeModifierAggregator {
      */
     @NeedHumanReview
     @PureAiGenerated
-    public static List<BakedModifier> collectForGun(ItemStack gunStack) {
-        if (gunStack == null || gunStack.isEmpty()) {
+    public static List<BakedModifier> collectForGun(ItemStack gunItem) {
+        if (gunItem == null || gunItem.isEmpty()) {
             return List.of();
         }
-        @Nullable GunInfo gunInfo = Gunsmith.getGunInfo(gunStack).orElse(null);
+        @Nullable GunInfo gunInfo = Gunsmith.getGunInfo(gunItem).orElse(null);
         if (gunInfo == null) {
             return List.of();
         }
         Map<ModifierKey, AttributeModifier> merged = new LinkedHashMap<>();
-        CompoundTag customData = NBTUtils.getCustomData(gunStack);
+        CompoundTag customData = NBTUtils.getCustomData(gunItem);
         boolean hasOverride = customData != null && customData.contains("AttributeModifiers", Tag.TAG_LIST);
         if (!hasOverride) {
             @Nullable GunsmithLibSharedDataExtension extension = GunsmithLibExtensions.get(gunInfo.index().getGunData());
@@ -64,9 +64,9 @@ public final class GunAttributeModifierAggregator {
             if (category == AttachmentCategory.NONE) {
                 continue;
             }
-            ResourceLocation attachmentLocation = gunInfo.gunItem().getAttachmentLocation(gunStack, category);
+            var attachmentLocation = gunInfo.iGun().getAttachmentLocation(gunItem, category);
             if (ResourceTag.NULL_LOCATION.equals(attachmentLocation)) {
-                attachmentLocation = gunInfo.gunItem().getBuiltinAttachmentLocation(gunStack, category);
+                attachmentLocation = gunInfo.iGun().getBuiltinAttachmentLocation(gunItem, category);
             }
             if (ResourceTag.NULL_LOCATION.equals(attachmentLocation)) {
                 continue;

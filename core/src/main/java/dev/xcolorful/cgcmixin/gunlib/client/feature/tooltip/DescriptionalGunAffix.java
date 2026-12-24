@@ -244,14 +244,14 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
     @NeedHumanReview
     @PureAiGenerated
     private static @Nullable GunsmithLibSharedDataExtension getDisplayExtension(GunInfo gun) {
-        GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(gun.gunStack());
+        GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(gun.gunItem());
         return display == null ? null : GunsmithLibExtensions.get(display.getPojo());
     }
 
     @NeedHumanReview
     @PureAiGenerated
     private static @Nullable GunsmithLibSharedDataExtension getAmmoExtension(GunInfo gun) {
-        ResourceLocation ammoLocation = gun.index().getGunData().getAmmoLocation();
+        var ammoLocation = gun.index().getGunData().getAmmoLocation();
         return ammoLocation == null ? null : GunsmithLibExtensions.get(ResourceApi.getAmmoIndex(ammoLocation));
     }
 
@@ -298,7 +298,7 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
         if (configId == null) {
             return false;
         }
-        ResourceLocation location = CustomGun.getMcRegistry().createResourceLocation(configId);
+        var location = CustomGun.getMcRegistry().createResourceLocation(configId);
         if (location == null) {
             return false;
         }
@@ -331,7 +331,7 @@ public final class DescriptionalGunAffix implements ICustomEventHandler {
             if (effectId == null) {
                 continue;
             }
-            ResourceLocation location = CustomGun.getMcRegistry().createResourceLocation(effectId);
+            var location = CustomGun.getMcRegistry().createResourceLocation(effectId);
             if (location == null) {
                 continue;
             }

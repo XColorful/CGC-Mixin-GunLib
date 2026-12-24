@@ -23,23 +23,23 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 @NeedHumanReview
 @PureAiGenerated
 public class InitAttachmentInfo extends LootItemConditionalFunction {
-    private final ResourceLocation attachmentId;
+    private final ResourceLocation attachmentLocation;
 
-    public InitAttachmentInfo(LootItemCondition[] conditions, ResourceLocation attachmentId) {
+    public InitAttachmentInfo(LootItemCondition[] conditions, ResourceLocation attachmentLocation) {
         super(conditions);
-        this.attachmentId = attachmentId;
+        this.attachmentLocation = attachmentLocation;
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public static LootItemConditionalFunction.Builder<?> initAttachmentInfo(ResourceLocation attachmentId) {
-        return simpleBuilder(conditions -> new InitAttachmentInfo(conditions, attachmentId));
+    public static LootItemConditionalFunction.Builder<?> initAttachmentInfo(ResourceLocation attachmentLocation) {
+        return simpleBuilder(conditions -> new InitAttachmentInfo(conditions, attachmentLocation));
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public ResourceLocation getAttachmentId() {
-        return this.attachmentId;
+    public ResourceLocation getAttachmentLocation() {
+        return this.attachmentLocation;
     }
 
     @NeedHumanReview
@@ -47,7 +47,7 @@ public class InitAttachmentInfo extends LootItemConditionalFunction {
     @Override
     public ItemStack run(ItemStack stack, LootContext context) {
         if (IAttachmentGetter.fromItemStack(stack) != null) {
-            GunContentType.ATTACHMENT.setId(stack, this.attachmentId);
+            GunContentType.ATTACHMENT.setId(stack, this.attachmentLocation);
         }
         return stack;
     }
@@ -67,19 +67,19 @@ public class InitAttachmentInfo extends LootItemConditionalFunction {
         @Override
         public void serialize(JsonObject json, InitAttachmentInfo instance, JsonSerializationContext serializationContext) {
             super.serialize(json, instance, serializationContext);
-            json.addProperty("attachment_id", instance.attachmentId.toString());
+            json.addProperty("attachment_id", instance.attachmentLocation.toString());
         }
 
         @NeedHumanReview
         @PureAiGenerated
         @Override
         public InitAttachmentInfo deserialize(JsonObject json, JsonDeserializationContext deserializationContext, LootItemCondition[] conditions) {
-            String attachmentIdStr = GsonHelper.getAsString(json, "attachment_id");
-            ResourceLocation attachmentId = ResourceLocation.tryParse(attachmentIdStr);
-            if (attachmentId == null) {
-                throw new JsonParseException("Invalid resource location: " + attachmentIdStr);
+            String attachmentLocationStr = GsonHelper.getAsString(json, "attachment_id");
+            var attachmentLocation = ResourceLocation.tryParse(attachmentLocationStr);
+            if (attachmentLocation == null) {
+                throw new JsonParseException("Invalid resource location: " + attachmentLocationStr);
             }
-            return new InitAttachmentInfo(conditions, attachmentId);
+            return new InitAttachmentInfo(conditions, attachmentLocation);
         }
     }
 }

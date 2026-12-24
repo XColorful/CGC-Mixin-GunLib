@@ -67,7 +67,7 @@ public class BaseShooterStatesImpl extends EntityStatesImpl implements ShooterSt
     @NeedHumanReview
     @PureAiGenerated
     private static Attribute findAttribute(String id) {
-        ResourceLocation location = ResourceLocation.tryParse(id);
+        var location = ResourceLocation.tryParse(id);
         if (location == null) {
             return null;
         }
@@ -78,7 +78,7 @@ public class BaseShooterStatesImpl extends EntityStatesImpl implements ShooterSt
     @PureAiGenerated
     @Override
     public PotionEffectInstanceView get_potion_effect(String effect_id) {
-        ResourceLocation location = ResourceLocation.tryParse(effect_id);
+        var location = ResourceLocation.tryParse(effect_id);
         if (location == null) {
             return null;
         }

@@ -16,6 +16,7 @@ import dev.xcolorful.customgun.core.api.item.gun.IGunGetter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * 客户端电池显示数据接口（对应上游 GunsmithLib {@code EnergyWeaponVisuals}）
@@ -139,7 +140,7 @@ public final class EnergyWeaponVisuals {
             if (gun == null || gun.isEmpty()) {
                 return false;
             }
-            IGun iGun = IGunGetter.fromItemStack(gun);
+            @Nullable IGun iGun = IGunGetter.fromItemStack(gun);
             return iGun != null && iGun.hasOverheatLock(gun);
         }
 

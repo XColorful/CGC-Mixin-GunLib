@@ -59,15 +59,15 @@ public final class GunAmmoVariantSetLoader
         try {
             for (Map.Entry<ResourceLocation, Resource> entry
                     : CONVERTER.listMatchingResources(resourceManager).entrySet()) {
-                ResourceLocation id = CONVERTER.fileToId(entry.getKey());
+                var entryLocation = CONVERTER.fileToId(entry.getKey());
                 try (Reader reader = entry.getValue().openAsReader();
                      JsonReader jsonReader = new JsonReader(reader)) {
                     jsonReader.setLenient(true);
                     JsonElement element = JsonParser.parseReader(jsonReader);
-                    result.put(id, element.toString());
+                    result.put(entryLocation, element.toString());
                 } catch (Exception e) {
                     CgcmGunLib.LOGGER.error("GunAmmoVariantSetLoader: failed to read variant set {}",
-                            id, e);
+                            entryLocation, e);
                 }
             }
         } finally {
@@ -86,7 +86,7 @@ public final class GunAmmoVariantSetLoader
         try {
             this.rawJsonMap = Collections.unmodifiableMap(new HashMap<>(data));
             Map<ResourceLocation, GunAmmoVariantSet> parsed = parseRawMap(data);
-            GunVariantRegistry.mergeByGunId(parsed.values());
+            GunVariantRegistry.mergeByGunLocation(parsed.values());
         } finally {
             profiler.pop();
         }

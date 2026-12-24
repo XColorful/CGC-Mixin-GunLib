@@ -41,9 +41,9 @@ public abstract class ItemStackDurabilityMixin {
         if (data == null) {
             return;
         }
-        ResourceLocation transformTo = data.getTransformToOnDurabilityExhausted();
-        if (transformTo != null) {
-            boolean transformed = DurabilitySystem.transformOnExhausted(self, transformTo);
+        var transformToLocation = data.getTransformToOnDurabilityExhausted();
+        if (transformToLocation != null) {
+            boolean transformed = DurabilitySystem.transformOnExhausted(self, transformToLocation);
             if (transformed) {
                 cir.setReturnValue(false);
                 return;

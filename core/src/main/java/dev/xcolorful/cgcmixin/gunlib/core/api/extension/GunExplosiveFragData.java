@@ -18,15 +18,15 @@ public final class GunExplosiveFragData {
     public static final double DEFAULT_MIN_FRAG_VELOCITY = 1.0D;
     public static final double DEFAULT_MAX_FRAG_VELOCITY = 1.0D;
 
-    private final @Nullable ResourceLocation configId;
+    private final @Nullable ResourceLocation configLocation;
     private final int count;
     private final double minFragVelocity;
     private final double maxFragVelocity;
     private final FragDistribution distribution;
 
-    private GunExplosiveFragData(@Nullable ResourceLocation configId, int count, double minFragVelocity,
+    private GunExplosiveFragData(@Nullable ResourceLocation configLocation, int count, double minFragVelocity,
                                  double maxFragVelocity, FragDistribution distribution) {
-        this.configId = configId;
+        this.configLocation = configLocation;
         this.count = count;
         this.minFragVelocity = minFragVelocity;
         this.maxFragVelocity = maxFragVelocity;
@@ -37,10 +37,10 @@ public final class GunExplosiveFragData {
     @PureAiGenerated
     public static GunExplosiveFragData fromJson(com.google.gson.JsonObject object, String path) {
         String rawConfigId = ExtensionJson.getString(object, "config_id", null);
-        ResourceLocation configId = null;
+        @Nullable ResourceLocation configLocation = null;
         if (rawConfigId != null && !rawConfigId.isBlank()) {
-            configId = ResourceLocation.tryParse(rawConfigId);
-            if (configId == null) {
+            configLocation = ResourceLocation.tryParse(rawConfigId);
+            if (configLocation == null) {
                 throw new IllegalArgumentException(path + ".config_id must be a valid resource location, got '"
                         + rawConfigId + "'");
             }
@@ -53,7 +53,7 @@ public final class GunExplosiveFragData {
         double maxVelocity = ExtensionJson.getDouble(object, "max_frag_velocity", DEFAULT_MAX_FRAG_VELOCITY);
         FragDistribution distribution = FragDistribution.fromJson(
                 ExtensionJson.getString(object, "distribution", null), path + ".distribution");
-        return new GunExplosiveFragData(configId, count, minVelocity, maxVelocity, distribution);
+        return new GunExplosiveFragData(configLocation, count, minVelocity, maxVelocity, distribution);
     }
 
     /**
@@ -62,7 +62,7 @@ public final class GunExplosiveFragData {
     @NeedHumanReview
     @PureAiGenerated
     public @Nullable ResourceLocation getConfigId() {
-        return this.configId;
+        return this.configLocation;
     }
 
     @NeedHumanReview

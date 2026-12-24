@@ -75,11 +75,11 @@ public final class RangefinderSupport {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static double getEstimatedMaxRange(@Nullable Entity shooter, ItemStack gunStack) {
+    public static double getEstimatedMaxRange(@Nullable Entity shooter, ItemStack gunItem) {
         if (!(shooter instanceof LivingEntity living)) {
             return 0.0D;
         }
-        GunInfo gun = Gunsmith.getGunInfo(gunStack).orElse(null);
+        GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);
         return gun != null ? getEstimatedMaxRange(living, gun) : 0.0D;
     }
 
@@ -102,11 +102,11 @@ public final class RangefinderSupport {
      */
     @NeedHumanReview
     @PureAiGenerated
-    public static double getEstimatedRange(@Nullable Entity shooter, ItemStack gunStack, int pierce) {
+    public static double getEstimatedRange(@Nullable Entity shooter, ItemStack gunItem, int pierce) {
         if (!(shooter instanceof LivingEntity living)) {
             return 0.0D;
         }
-        GunInfo gun = Gunsmith.getGunInfo(gunStack).orElse(null);
+        GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);
         if (gun == null) {
             return 0.0D;
         }

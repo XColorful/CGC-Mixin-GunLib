@@ -5,7 +5,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.api.entity.FireControlBulletData;
 import dev.xcolorful.cgcmixin.gunlib.core.api.entity.FireControlProjectileState;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageSyncLockedTarget;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.firecontrol.S2CMessageSyncLockedTarget;
 import dev.xcolorful.customgun.core.util.EntityUtils;
 import dev.xcolorful.customgun.core.util.SendUtils;
 import net.minecraft.server.level.ServerLevel;

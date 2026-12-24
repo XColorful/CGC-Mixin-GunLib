@@ -3,7 +3,7 @@ package dev.xcolorful.cgcmixin.gunlib.core.mixin;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.particle.HitParticleSystem;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageNoParticleExplosion;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.explosive.S2CMessageNoParticleExplosion;
 import dev.xcolorful.customgun.core.projectile.impact._TempExplode;
 import dev.xcolorful.customgun.core.resource.data.data.gun.bullet._ExplosionData;
 import dev.xcolorful.customgun.core.util.SendUtils;

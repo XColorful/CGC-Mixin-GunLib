@@ -27,7 +27,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
-import java.util.OptionalDouble;
 
 /**
  * GunsmithLib 占位符在 CGC 占位符框架中的实现。
@@ -103,7 +102,8 @@ public final class ClientPlaceholders {
         if (gun == null) {
             return "0.0";
         }
-        OptionalDouble distance = AirburstSystem.getSelectedDistance(gun);        return distance.isPresent() ? String.format(Locale.ROOT, "%.1f", distance.getAsDouble()) : "0.0";
+        Double distance = AirburstSystem.getSelectedDistance(gun);
+        return distance != null ? String.format(Locale.ROOT, "%.1f", distance) : "0.0";
     }
 
     @NeedHumanReview
@@ -139,7 +139,7 @@ public final class ClientPlaceholders {
     @PureAiGenerated
     private static String heatPercent(ItemStack stack) {
         GunInfo gun = Gunsmith.getGunInfo(stack).orElse(null);
-        if (gun == null || !gun.gunItem().hasHeat(gun.gunStack())) {
+        if (gun == null || !gun.iGun().hasHeat(gun.gunItem())) {
             return "-";
         }
         _HeatData heatData = gun.index().getGunData().getHeatData();
@@ -150,7 +150,7 @@ public final class ClientPlaceholders {
         if (!(max > 0.0F)) {
             return "-";
         }
-        float current = gun.gunItem().getHeatCount(gun.gunStack());
+        float current = gun.iGun().getHeatCount(gun.gunItem());
         int percent = Mth.clamp((int) Math.floor(current / max * 100.0F + 1e-7F), 0, 100);
         return String.valueOf(percent);
     }

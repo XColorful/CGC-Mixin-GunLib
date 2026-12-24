@@ -53,7 +53,7 @@ public class GunsmithLibSharedDataExtension {
     private final @Nullable HitParticleData[] bulletTrails;
     private final boolean hideVanillaBulletTrails;
     private final boolean enableOverheatFeedback;
-    private final @Nullable ResourceLocation script;
+    private final @Nullable ResourceLocation scriptLocation;
     private final @Nullable Map<String, Object> scriptParam;
     private final Supplier<ScriptBakery.BakedScript> bakedScript;
 
@@ -83,10 +83,10 @@ public class GunsmithLibSharedDataExtension {
                 "gunsmithlib_extension.bullet_trails");
         this.hideVanillaBulletTrails = ExtensionJson.getBoolean(rawJson, "hide_vanilla_bullet_trails", true);
         this.enableOverheatFeedback = ExtensionJson.getBoolean(rawJson, "enable_overheat_feedback", false);
-        this.script = parseScript(rawJson);
+        this.scriptLocation = parseScript(rawJson);
         this.scriptParam = parseScriptParam(rawJson);
         this.bakedScript = Suppliers.memoize(() -> ScriptBakery
-                .bake(this.script, this.scriptParam)
+                .bake(this.scriptLocation, this.scriptParam)
                 .orElseGet(ScriptBakery::createDefault));
     }
 
@@ -97,7 +97,7 @@ public class GunsmithLibSharedDataExtension {
         if (raw == null) {
             return null;
         }
-        ResourceLocation location = ResourceLocation.tryParse(raw);
+        var location = ResourceLocation.tryParse(raw);
         if (location == null) {
             throw new IllegalArgumentException(
                     "gunsmithlib_extension.script must be a valid resource location, got: " + raw);
@@ -351,7 +351,7 @@ public class GunsmithLibSharedDataExtension {
     @NeedHumanReview
     @PureAiGenerated
     public @Nullable ResourceLocation getScriptId() {
-        return this.script;
+        return this.scriptLocation;
     }
 
     /**

@@ -50,23 +50,23 @@ public final class ScriptBakery {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static Optional<BakedScript> bake(@Nullable ResourceLocation scriptId,
+    public static Optional<BakedScript> bake(@Nullable ResourceLocation scriptLocation,
                                              @Nullable Map<String, Object> parameters) {
-        if (scriptId == null) {
+        if (scriptLocation == null) {
             return Optional.empty();
         }
-        DataScript script = ResourceApi.getDataScript(scriptId);
+        DataScript script = ResourceApi.getDataScript(scriptLocation);
         if (script == null) {
-            CgcmGunLib.LOGGER.warn("[{}] Script {} not found", MARKER_NAME, scriptId);
+            CgcmGunLib.LOGGER.warn("[{}] Script {} not found", MARKER_NAME, scriptLocation);
             return Optional.empty();
         }
         if (!script.isValid()) {
-            CgcmGunLib.LOGGER.warn("[{}] Script {} is not valid", MARKER_NAME, scriptId);
+            CgcmGunLib.LOGGER.warn("[{}] Script {} is not valid", MARKER_NAME, scriptLocation);
             return Optional.empty();
         }
         LuaTable clazz = script.getResultTable();
         if (clazz == null) {
-            CgcmGunLib.LOGGER.warn("[{}] Script {} produced no result table", MARKER_NAME, scriptId);
+            CgcmGunLib.LOGGER.warn("[{}] Script {} produced no result table", MARKER_NAME, scriptLocation);
             return Optional.empty();
         }
         LuaTable luaParams = bakeParameters(parameters);

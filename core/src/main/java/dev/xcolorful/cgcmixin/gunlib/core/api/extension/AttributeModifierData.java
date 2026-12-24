@@ -29,18 +29,18 @@ public final class AttributeModifierData {
 
     private static final String DEFAULT_NAME = "Gun / Attachment";
 
-    private final ResourceLocation attributeId;
+    private final ResourceLocation attributeLocation;
     private final UUID modifierId;
     private final String modifierName;
     private final double amount;
     private final AttributeModifier.Operation operation;
 
-    private AttributeModifierData(ResourceLocation attributeId,
+    private AttributeModifierData(ResourceLocation attributeLocation,
                                   UUID modifierId,
                                   String modifierName,
                                   double amount,
                                   AttributeModifier.Operation operation) {
-        this.attributeId = attributeId;
+        this.attributeLocation = attributeLocation;
         this.modifierId = modifierId;
         this.modifierName = modifierName;
         this.amount = amount;
@@ -72,12 +72,12 @@ public final class AttributeModifierData {
     @NeedHumanReview
     @PureAiGenerated
     private static AttributeModifierData fromJsonObject(JsonObject object, String path) {
-        ResourceLocation attributeId = parseResourceLocation(requireString(object, "attribute", path), path + ".attribute");
+        var attributeLocation = parseResourceLocation(requireString(object, "attribute", path), path + ".attribute");
         UUID modifierId = parseUuid(requireString(object, "id", path), path + ".id");
         String modifierName = optionalString(object, "name", DEFAULT_NAME, path + ".name");
         double amount = readAmount(object, path + ".amount");
         AttributeModifier.Operation operation = readOperation(object, path + ".operation");
-        return new AttributeModifierData(attributeId, modifierId, modifierName, amount, operation);
+        return new AttributeModifierData(attributeLocation, modifierId, modifierName, amount, operation);
     }
 
     @NeedHumanReview
@@ -148,7 +148,7 @@ public final class AttributeModifierData {
     @NeedHumanReview
     @PureAiGenerated
     private static ResourceLocation parseResourceLocation(String value, String path) {
-        ResourceLocation location = ResourceLocation.tryParse(value);
+        var location = ResourceLocation.tryParse(value);
         if (location == null) {
             throw new IllegalArgumentException(path + " is not a valid resource location: " + value);
         }
@@ -168,7 +168,7 @@ public final class AttributeModifierData {
     @NeedHumanReview
     @PureAiGenerated
     public ResourceLocation getAttributeId() {
-        return this.attributeId;
+        return this.attributeLocation;
     }
 
     @NeedHumanReview
@@ -201,7 +201,7 @@ public final class AttributeModifierData {
     @NeedHumanReview
     @PureAiGenerated
     public @Nullable Attribute resolveAttribute() {
-        return EntityUtils._Attribute.resolveAttributeLocation(this.attributeId);
+        return EntityUtils._Attribute.resolveAttributeLocation(this.attributeLocation);
     }
 
     @NeedHumanReview

@@ -100,7 +100,7 @@ public final class AaaParticleProxy {
      */
     @NeedHumanReview
     @PureAiGenerated
-    public static void addParticle(Level level, boolean force, ResourceLocation id, Vec3 pos, Vec3 normal,
+    public static void addParticle(Level level, boolean force, ResourceLocation particleLocation, Vec3 pos, Vec3 normal,
                                    float scale, @Nullable AAAParticleData aaaParticleData) {
         Api current = currentApi();
         if (current == null || level == null || pos == null) {
@@ -108,13 +108,13 @@ public final class AaaParticleProxy {
         }
         try {
             Vec2 rotation = rotationFromYUp(normal);
-            Object emitter = current.create.invoke(null, level, id);
+            Object emitter = current.create.invoke(null, level, particleLocation);
             emitter = invokeChain(emitter, current.position, pos);
             emitter = invokeChain(emitter, current.rotation, rotation.x, rotation.y, 0.0F);
             emitter = applyScaleAndData(current, emitter, scale, aaaParticleData);
             current.addParticle.invoke(null, level, force, emitter);
         } catch (Throwable t) {
-            logInvocationFailure("addParticle", id, t);
+            logInvocationFailure("addParticle", particleLocation, t);
         }
     }
 
@@ -123,7 +123,7 @@ public final class AaaParticleProxy {
      */
     @NeedHumanReview
     @PureAiGenerated
-    public static void addParticleZP(Level level, boolean force, ResourceLocation id, Vec3 pos, Vec3 normal,
+    public static void addParticleZP(Level level, boolean force, ResourceLocation particleLocation, Vec3 pos, Vec3 normal,
                                      float scale, @Nullable AAAParticleData aaaParticleData) {
         Api current = currentApi();
         if (current == null || level == null || pos == null) {
@@ -131,13 +131,13 @@ public final class AaaParticleProxy {
         }
         try {
             Vec2 rotation = rotationFromForward(normal);
-            Object emitter = current.create.invoke(null, level, id);
+            Object emitter = current.create.invoke(null, level, particleLocation);
             emitter = invokeChain(emitter, current.position, pos);
             emitter = invokeChain(emitter, current.rotation, rotation.x, rotation.y, 0.0F);
             emitter = applyScaleAndData(current, emitter, scale, aaaParticleData);
             current.addParticle.invoke(null, level, force, emitter);
         } catch (Throwable t) {
-            logInvocationFailure("addParticleZP", id, t);
+            logInvocationFailure("addParticleZP", particleLocation, t);
         }
     }
 
@@ -146,21 +146,21 @@ public final class AaaParticleProxy {
      */
     @NeedHumanReview
     @PureAiGenerated
-    public static void bindParticleZP(Entity entity, ResourceLocation id, Vec3 pos, float scale,
+    public static void bindParticleZP(Entity entity, ResourceLocation particleLocation, Vec3 pos, float scale,
                                       @Nullable AAAParticleData aaaParticleData) {
         Api current = currentApi();
         if (current == null || entity == null || pos == null) {
             return;
         }
         try {
-            Object emitter = current.create.invoke(null, entity.level(), id);
+            Object emitter = current.create.invoke(null, entity.level(), particleLocation);
             emitter = invokeChain(emitter, current.bindOnEntity, entity);
             emitter = invokeChain(emitter, current.entitySpaceRelativePosition, pos);
             emitter = invokeChain(emitter, current.useEntityVelocityAsRotation);
             emitter = applyScaleAndData(current, emitter, scale, aaaParticleData);
             current.addParticle.invoke(null, entity.level(), true, emitter);
         } catch (Throwable t) {
-            logInvocationFailure("bindParticleZP", id, t);
+            logInvocationFailure("bindParticleZP", particleLocation, t);
         }
     }
 
@@ -249,10 +249,10 @@ public final class AaaParticleProxy {
 
     @NeedHumanReview
     @PureAiGenerated
-    private static void logInvocationFailure(String action, @Nullable ResourceLocation id, Throwable throwable) {
+    private static void logInvocationFailure(String action, @Nullable ResourceLocation particleLocation, Throwable throwable) {
         if (INVOCATION_ERROR_LOGGED.compareAndSet(false, true)) {
             CgcmGunLib.LOGGER.warn("AAA Particles call {} failed for id {}; further failures are suppressed",
-                    action, id, throwable);
+                    action, particleLocation, throwable);
         }
     }
 

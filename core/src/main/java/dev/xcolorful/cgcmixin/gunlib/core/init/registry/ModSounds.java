@@ -41,7 +41,7 @@ public final class ModSounds {
     @NeedHumanReview
     @PureAiGenerated
     private static SoundEvent create(String path) {
-        ResourceLocation location = Objects.requireNonNull(
+        var location = Objects.requireNonNull(
                 CustomGun.getMcRegistry().createResourceLocation(LEGACY_NAMESPACE + ":" + path),
                 "Invalid sound event location: " + path);
         return SoundEvent.createVariableRangeEvent(location);

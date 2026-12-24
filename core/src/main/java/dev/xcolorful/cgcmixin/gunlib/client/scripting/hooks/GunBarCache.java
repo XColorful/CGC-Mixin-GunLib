@@ -10,7 +10,6 @@ import org.jetbrains.annotations.Nullable;
 import java.awt.Color;
 import java.util.Map;
 import java.util.Optional;
-import java.util.OptionalDouble;
 
 /**
  * 每帧缓存由动画脚本计算出的耐久条长度与颜色
@@ -60,9 +59,9 @@ public class GunBarCache {
 
     @NeedHumanReview
     @PureAiGenerated
-    public OptionalDouble getBarWidth() {
+    public @Nullable Double getBarWidth() {
         float width = barWidth;
-        return Float.isFinite(width) ? OptionalDouble.of(width) : OptionalDouble.empty();
+        return Float.isFinite(width) ? (double) width : null;
     }
 
     @NeedHumanReview

@@ -66,7 +66,7 @@ public final class BulletCreateEvent extends CustomEvent {
     @NeedHumanReview
     @PureAiGenerated
     public @NotNull ItemStack getGun() {
-        return this.gun.gunStack();
+        return this.gun.gunItem();
     }
 
     @NeedHumanReview

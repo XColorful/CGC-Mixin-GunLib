@@ -10,12 +10,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Optional;
 
 /**
  * 客户端动画脚本状态：当前帧 FOV、变体切换前的枪械信息与主手持枪变化跟踪
  * <p>
- * 对应上游 GunsmithLib {@code GunsmithLibClient.capturedFov} / {@code prevGunId} 等字段。
+ * 对应上游 GunsmithLib {@code GunsmithLibClient.capturedFov} / {@code prevGunLocation} 等字段。
  * 上游变体系统（F08）尚未实现时，本类在客户端 tick 中跟踪同一物品栈的枪械 ID 变化作为兜底；
  * 同时提供显式 setter，供未来的变体切换流程在触发 {@code gunsmithlib:variant_switched} 前写入。
  */
@@ -29,12 +28,12 @@ public final class ClientGunScriptingState {
 
     private static volatile double capturedFov = 70.0;
 
-    private static @Nullable String previousGunId = null;
+    private static @Nullable String previousGunLocation = null;
     private static int previousAmmoAmount = -1;
     private static boolean previousHasBulletInBarrel = false;
 
     private static @Nullable ItemStack lastObservedStack = null;
-    private static @Nullable ResourceLocation lastObservedGunId = null;
+    private static @Nullable ResourceLocation lastObservedGunLocation = null;
     private static int lastObservedAmmoAmount = -1;
     private static boolean lastObservedHasBulletInBarrel = false;
 
@@ -57,8 +56,8 @@ public final class ClientGunScriptingState {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static Optional<String> getPreviousGunId() {
-        return Optional.ofNullable(previousGunId);
+    public static @Nullable String getPreviousGunLocation() {
+        return previousGunLocation;
     }
 
     @NeedHumanReview
@@ -75,8 +74,8 @@ public final class ClientGunScriptingState {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static void setPreviousGunId(@Nullable ResourceLocation id) {
-        previousGunId = id == null ? null : id.toString();
+    public static void setPreviousGunLocation(@Nullable ResourceLocation gunLocation) {
+        previousGunLocation = gunLocation == null ? null : gunLocation.toString();
     }
 
     @NeedHumanReview
@@ -105,24 +104,24 @@ public final class ClientGunScriptingState {
             resetObserved();
             return;
         }
-        ResourceLocation gunId = gun.gunId();
-        int ammoAmount = gun.gunItem().getMagAmmoCount(stack);
-        boolean hasBarrelAmmo = gun.gunItem().hasBarrelAmmo(stack);
+        var gunLocation = gun.gunLocation();
+        int ammoAmount = gun.iGun().getMagAmmoCount(stack);
+        boolean hasBarrelAmmo = gun.iGun().hasBarrelAmmo(stack);
 
         if (lastObservedStack == stack
-                && lastObservedGunId != null
-                && !lastObservedGunId.equals(gunId)) {
-            previousGunId = lastObservedGunId.toString();
+                && lastObservedGunLocation != null
+                && !lastObservedGunLocation.equals(gunLocation)) {
+            previousGunLocation = lastObservedGunLocation.toString();
             previousAmmoAmount = lastObservedAmmoAmount;
             previousHasBulletInBarrel = lastObservedHasBulletInBarrel;
         } else if (lastObservedStack != stack) {
-            previousGunId = null;
+            previousGunLocation = null;
             previousAmmoAmount = -1;
             previousHasBulletInBarrel = false;
         }
 
         lastObservedStack = stack;
-        lastObservedGunId = gunId;
+        lastObservedGunLocation = gunLocation;
         lastObservedAmmoAmount = ammoAmount;
         lastObservedHasBulletInBarrel = hasBarrelAmmo;
     }
@@ -141,10 +140,10 @@ public final class ClientGunScriptingState {
     @PureAiGenerated
     private static void resetObserved() {
         lastObservedStack = null;
-        lastObservedGunId = null;
+        lastObservedGunLocation = null;
         lastObservedAmmoAmount = -1;
         lastObservedHasBulletInBarrel = false;
-        previousGunId = null;
+        previousGunLocation = null;
         previousAmmoAmount = -1;
         previousHasBulletInBarrel = false;
     }

@@ -68,26 +68,26 @@ public final class ScriptAsyncScheduler {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static void scheduleDelayed(AbstractCommonScriptingExtension host, String gunId,
+    public static void scheduleDelayed(AbstractCommonScriptingExtension host, String gunLocation,
                                        LuaValue callback, int delayTicks, Object... params) {
         LuaFunction function = ScriptLuaUtil.checkFunction(callback);
         if (host == null || function == null) {
             return;
         }
-        ScheduledTask task = new ScheduledTask(host, gunId, function, Math.max(0, delayTicks), 0, 1, params, false);
+        ScheduledTask task = new ScheduledTask(host, gunLocation, function, Math.max(0, delayTicks), 0, 1, params, false);
         task.elapsed = 0;
         addTask(host.gunsmithlib$isClientSide(), task);
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public static void scheduleCycled(AbstractCommonScriptingExtension host, String gunId,
+    public static void scheduleCycled(AbstractCommonScriptingExtension host, String gunLocation,
                                       LuaValue callback, int period, int count, Object... params) {
         LuaFunction function = ScriptLuaUtil.checkFunction(callback);
         if (host == null || function == null || count <= 0) {
             return;
         }
-        ScheduledTask task = new ScheduledTask(host, gunId, function, Math.max(1, period),
+        ScheduledTask task = new ScheduledTask(host, gunLocation, function, Math.max(1, period),
                 Math.max(1, period), count, params, true);
         addTask(host.gunsmithlib$isClientSide(), task);
     }
@@ -118,7 +118,7 @@ public final class ScriptAsyncScheduler {
             if (!shouldRun) {
                 continue;
             }
-            if (!isHoldingCurrentWeapon(task.host, task.gunId)) {
+            if (!isHoldingCurrentWeapon(task.host, task.gunLocation)) {
                 task.cancelled = true;
                 removeTask(list, task);
                 continue;
@@ -141,7 +141,7 @@ public final class ScriptAsyncScheduler {
                     removeTask(list, task);
                 }
             } catch (Exception exception) {
-                CgcmGunLib.LOGGER.warn("Script async callback failed for gun {}", task.gunId, exception);
+                CgcmGunLib.LOGGER.warn("Script async callback failed for gun {}", task.gunLocation, exception);
                 task.cancelled = true;
                 removeTask(list, task);
             }
@@ -154,19 +154,19 @@ public final class ScriptAsyncScheduler {
         }
     }
 
-    private static boolean isHoldingCurrentWeapon(AbstractCommonScriptingExtension host, String gunId) {
+    private static boolean isHoldingCurrentWeapon(AbstractCommonScriptingExtension host, String gunLocation) {
         LivingEntity shooter = host.gunsmithlib$getShooter().orElse(null);
         if (shooter == null || !shooter.isAlive()) {
             return false;
         }
         ItemStack mainHand = shooter.getMainHandItem();
         GunInfo info = Gunsmith.getGunInfo(mainHand).orElse(null);
-        return info != null && info.gunId().toString().equals(gunId);
+        return info != null && info.gunLocation().toString().equals(gunLocation);
     }
 
     private static final class ScheduledTask {
         final AbstractCommonScriptingExtension host;
-        final String gunId;
+        final String gunLocation;
         final LuaFunction callback;
         final int delay;
         final int period;
@@ -177,10 +177,10 @@ public final class ScriptAsyncScheduler {
         int counter;
         boolean cancelled;
 
-        ScheduledTask(AbstractCommonScriptingExtension host, String gunId, LuaFunction callback,
+        ScheduledTask(AbstractCommonScriptingExtension host, String gunLocation, LuaFunction callback,
                       int delay, int period, int count, Object[] params, boolean cycled) {
             this.host = host;
-            this.gunId = gunId;
+            this.gunLocation = gunLocation;
             this.callback = callback;
             this.delay = delay;
             this.period = period;

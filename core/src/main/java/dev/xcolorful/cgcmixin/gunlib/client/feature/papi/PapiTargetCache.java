@@ -81,7 +81,7 @@ public final class PapiTargetCache implements IEventHandler {
             return;
         }
         ItemStack gunItem = player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
             currentTarget = null;
             ammoStock = 0;

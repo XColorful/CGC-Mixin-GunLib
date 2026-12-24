@@ -71,17 +71,17 @@ public final class GunsmithLibStdlib {
         if (args.narg() >= 2) {
             String namespace = args.checkjstring(1);
             String path = args.checkjstring(2);
-            ResourceLocation parsed = ResourceLocation.tryParse(namespace + ":" + path);
-            if (parsed == null) {
+            var parsedLocation = ResourceLocation.tryParse(namespace + ":" + path);
+            if (parsedLocation == null) {
                 throw new LuaError("Invalid resource location: " + namespace + ":" + path);
             }
-            return parsed;
+            return parsedLocation;
         }
-        ResourceLocation parsed = ResourceLocation.tryParse(args.checkjstring(1));
-        if (parsed == null) {
+        var parsedLocation = ResourceLocation.tryParse(args.checkjstring(1));
+        if (parsedLocation == null) {
             throw new LuaError("Invalid resource location: " + args.checkjstring(1));
         }
-        return parsed;
+        return parsedLocation;
     }
 
     @NeedHumanReview

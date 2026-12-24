@@ -146,14 +146,14 @@ public final class DurabilitySystem implements ICustomEventHandler {
      */
     @NeedHumanReview
     @PureAiGenerated
-    public static boolean transformOnExhausted(ItemStack stack, ResourceLocation targetId) {
+    public static boolean transformOnExhausted(ItemStack stack, ResourceLocation targetLocation) {
         if (IGunGetter.fromItemStack(stack) != null) {
-            GunContentType.GUN.setId(stack, targetId);
-            GunContentType.GUN.initDefaultFireMode(stack, targetId);
+            GunContentType.GUN.setId(stack, targetLocation);
+            GunContentType.GUN.initDefaultFireMode(stack, targetLocation);
             return true;
         }
         if (IAttachmentGetter.fromItemStack(stack) != null) {
-            GunContentType.ATTACHMENT.setId(stack, targetId);
+            GunContentType.ATTACHMENT.setId(stack, targetLocation);
             return true;
         }
         return false;
@@ -161,14 +161,14 @@ public final class DurabilitySystem implements ICustomEventHandler {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static int damageGun(ItemStack gunStack, int amount, LivingEntity owner) {        if (amount <= 0 || DurabilitySystem.of(gunStack) == null) {
+    public static int damageGun(ItemStack gunItem, int amount, LivingEntity owner) {        if (amount <= 0 || DurabilitySystem.of(gunItem) == null) {
             return 0;
         }
-        int damageBefore = gunStack.getDamageValue();
-        gunStack.hurtAndBreak(amount, owner, broken ->
+        int damageBefore = gunItem.getDamageValue();
+        gunItem.hurtAndBreak(amount, owner, broken ->
                 broken.broadcastBreakEvent(InteractionHand.MAIN_HAND));
         syncInventory(owner);
-        return gunStack.isEmpty() ? Math.max(0, amount) : gunStack.getDamageValue() - damageBefore;
+        return gunItem.isEmpty() ? Math.max(0, amount) : gunItem.getDamageValue() - damageBefore;
     }
 
     @NeedHumanReview
@@ -177,12 +177,12 @@ public final class DurabilitySystem implements ICustomEventHandler {
         if (amount <= 0) {
             return 0;
         }
-        ItemStack attachment = gun.gunItem().getAttachment(gun.gunStack(), slot);
+        ItemStack attachment = gun.iGun().getAttachment(gun.gunItem(), slot);
         @Nullable AttachmentInfo attachmentInfo = Gunsmith.getAttachmentInfo(attachment).orElse(null);
         if (attachmentInfo == null || DurabilitySystem.of(attachmentInfo) == null) {
             return 0;
         }
-        ResourceLocation locationBefore = attachmentInfo.attachmentId();
+        var beforeLocation = attachmentInfo.attachmentLocation();
         int damageBefore = attachment.getDamageValue();
         int maxDamage = attachment.getMaxDamage();
         attachment.hurtAndBreak(amount, owner, broken ->
@@ -192,14 +192,14 @@ public final class DurabilitySystem implements ICustomEventHandler {
         int consumed = Math.max(0, damageAfter - damageBefore);
 
         if (broken) {
-            gun.gunItem().removeAttachment(gun.gunStack(), slot);
-            ShooterGunModifierManager.postChangeEvent(owner, gun.gunStack());
+            gun.iGun().removeAttachment(gun.gunItem(), slot);
+            ShooterGunModifierManager.postChangeEvent(owner, gun.gunItem());
         } else {
             persistAttachment(gun, slot, attachment);
             @Nullable AttachmentInfo afterInfo = Gunsmith.getAttachmentInfo(attachment).orElse(null);
-            ResourceLocation locationAfter = afterInfo != null ? afterInfo.attachmentId() : locationBefore;
-            if (!Objects.equals(locationBefore, locationAfter)) {
-                ShooterGunModifierManager.postChangeEvent(owner, gun.gunStack());
+            var afterLocation = afterInfo != null ? afterInfo.attachmentLocation() : beforeLocation;
+            if (!Objects.equals(beforeLocation, afterLocation)) {
+                ShooterGunModifierManager.postChangeEvent(owner, gun.gunItem());
             }
         }
         syncInventory(owner);
@@ -212,12 +212,12 @@ public final class DurabilitySystem implements ICustomEventHandler {
     @NeedHumanReview
     @PureAiGenerated
     private static void persistAttachment(GunInfo gun, AttachmentCategory slot, ItemStack attachment) {
-        if (gun.gunItem().installAttachment(gun.gunStack(), attachment)) {
+        if (gun.iGun().installAttachment(gun.gunItem(), attachment)) {
             return;
         }
         @Nullable CompoundTag customData = attachment.getTag();
         if (customData != null) {
-            gun.gunItem().setAttachmentCustomDataTag(gun.gunStack(), slot, customData);
+            gun.iGun().setAttachmentCustomDataTag(gun.gunItem(), slot, customData);
         }
     }
 
@@ -231,12 +231,12 @@ public final class DurabilitySystem implements ICustomEventHandler {
 
     @NeedHumanReview
     @PureAiGenerated
-    private static void builtinDamageGunOrAttachment(ItemStack gunStack, String damageCase,
+    private static void builtinDamageGunOrAttachment(ItemStack gunItem, String damageCase,
                                                      @Nullable LivingEntity shooter) {
         if (shooter == null) {
             return;
         }
-        @Nullable GunInfo gun = Gunsmith.getGunInfo(gunStack).orElse(null);
+        @Nullable GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);
         if (gun == null) {
             return;
         }
@@ -260,14 +260,14 @@ public final class DurabilitySystem implements ICustomEventHandler {
         if (cost <= 0) {
             return;
         }
-        damageGun(gun.gunStack(), cost, shooter);
+        damageGun(gun.gunItem(), cost, shooter);
     }
 
     @NeedHumanReview
     @PureAiGenerated
     private static void builtinDamageAttachment(GunInfo gun, AttachmentCategory slot, String damageCase,
                                                 LivingEntity shooter) {
-        ItemStack attachment = gun.gunItem().getAttachment(gun.gunStack(), slot);
+        ItemStack attachment = gun.iGun().getAttachment(gun.gunItem(), slot);
         @Nullable AttachmentInfo attachmentInfo = Gunsmith.getAttachmentInfo(attachment).orElse(null);
         if (attachmentInfo == null) {
             return;

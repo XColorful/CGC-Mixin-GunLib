@@ -100,7 +100,7 @@ public final class AttachmentScripting {
         try {
             ILivingShooter iLivingShooter = shooter != null
                     ? ILivingShooterGetter.cgc$fromLivingEntity(shooter) : null;
-            GunScriptApi gunApi = GunScriptApi.of(iLivingShooter, shooter, gun.gunItem(), gun.gunStack());
+            GunScriptApi gunApi = GunScriptApi.of(iLivingShooter, shooter, gun.iGun(), gun.gunItem());
             AttachmentCategory category = attachment.index().getPojo().getAttachmentCategory();
             AttachmentScriptingAPI attachApi = new AttachmentScriptingAPI(gunApi, category, attachment,
                     data.getScriptParams());
@@ -111,7 +111,7 @@ public final class AttachmentScripting {
             return ScriptLuaUtil.coerceResult(result, type, original);
         } catch (Exception exception) {
             CgcmGunLib.LOGGER.warn("Failed to modify attachment {}'s property {}={}",
-                    attachment.attachmentId(), id, original, exception);
+                    attachment.attachmentLocation(), id, original, exception);
             return original;
         }
     }
@@ -143,11 +143,11 @@ public final class AttachmentScripting {
         T value = original;
         String primaryMethod = "gunsmithlib_attachment_" + luaMethodName;
         for (AttachmentCategory category : SCRIPT_ORDER) {
-            ItemStack attachmentStack = gunInterface.getAttachment(gunItem, category);
-            if (attachmentStack == null || attachmentStack.isEmpty()) {
+            ItemStack attachmentItem = gunInterface.getAttachment(gunItem, category);
+            if (attachmentItem == null || attachmentItem.isEmpty()) {
                 continue;
             }
-            AttachmentInfo attachmentInfo = AttachmentInfo.of(attachmentStack).orElse(null);
+            AttachmentInfo attachmentInfo = AttachmentInfo.of(attachmentItem).orElse(null);
             if (attachmentInfo == null) {
                 continue;
             }
@@ -178,7 +178,7 @@ public final class AttachmentScripting {
                 value = ScriptLuaUtil.coerceResult(result, type, value);
             } catch (Exception exception) {
                 CgcmGunLib.LOGGER.warn("Attachment {} failed to modify gun property {}={}",
-                        attachmentInfo.attachmentId(), id, value, exception);
+                        attachmentInfo.attachmentLocation(), id, value, exception);
                 return value;
             }
         }

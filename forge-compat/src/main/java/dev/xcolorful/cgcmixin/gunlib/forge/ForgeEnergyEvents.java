@@ -33,10 +33,10 @@ import java.util.Objects;
 })
 public final class ForgeEnergyEvents {
 
-    public static final ResourceLocation ENERGY_WEAPON_CAP_ID = Objects.requireNonNull(
+    public static final ResourceLocation ENERGY_WEAPON_CAP_LOCATION = Objects.requireNonNull(
             CustomGun.getMcRegistry().createResourceLocation("gunsmithlib:energy_weapon_cap"),
             "Invalid capability id");
-    public static final ResourceLocation ENERGY_WEAPON_V2_CAP_ID = Objects.requireNonNull(
+    public static final ResourceLocation ENERGY_WEAPON_V2_CAP_LOCATION = Objects.requireNonNull(
             CustomGun.getMcRegistry().createResourceLocation("gunsmithlib:energy_weapon_v2_cap"),
             "Invalid capability id");
 
@@ -51,7 +51,7 @@ public final class ForgeEnergyEvents {
         EnergyWeaponV2Storage v2Storage = EnergyWeaponV2System.createStorage(stack);
         if (v2Storage != null) {
             EnergyWeaponV2CapabilityProvider provider = new EnergyWeaponV2CapabilityProvider(v2Storage);
-            event.addCapability(ENERGY_WEAPON_V2_CAP_ID, provider);
+            event.addCapability(ENERGY_WEAPON_V2_CAP_LOCATION, provider);
             event.addListener(provider::invalidate);
             return;
         }
@@ -59,7 +59,7 @@ public final class ForgeEnergyEvents {
             return;
         }
         EnergyWeaponCapabilityProvider provider = new EnergyWeaponCapabilityProvider(stack);
-        event.addCapability(ENERGY_WEAPON_CAP_ID, provider);
+        event.addCapability(ENERGY_WEAPON_CAP_LOCATION, provider);
         event.addListener(provider::invalidate);
     }
 

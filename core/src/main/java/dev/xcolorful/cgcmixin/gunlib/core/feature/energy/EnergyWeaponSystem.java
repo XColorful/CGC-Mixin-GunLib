@@ -180,7 +180,7 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         if (data == null) {
             return;
         }
-        IGun gun = event.getIGun();
+        @Nullable IGun gun = event.getIGun();
         if (gun == null) {
             gun = dev.xcolorful.customgun.core.api.item.gun.IGunGetter.fromItemStack(stack);
         }
@@ -207,7 +207,7 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         if (data == null) {
             return;
         }
-        IGun gun = event.getIGun();
+        @Nullable IGun gun = event.getIGun();
         if (gun == null) {
             gun = dev.xcolorful.customgun.core.api.item.gun.IGunGetter.fromItemStack(stack);
         }
@@ -242,7 +242,7 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         if (gun == null) {
             return;
         }
-        IGun iGun = gun.gunItem();
+        IGun iGun = gun.iGun();
         boolean needsReload = canEnergyWeaponReload(data, iGun, stack);
         if (needsReload) {
             // 需要换散热器时，将弹匣转移至备弹
@@ -375,30 +375,30 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
     @NeedHumanReview
     @PureAiGenerated
     public static void setEnergyStored(GunInfo gun, EnergyWeaponData data, int value) {
-        ItemStack stack = gun.gunStack();
+        ItemStack stack = gun.gunItem();
         int clamped = Math.max(0, value);
         int perShot = data.getEnergyPerShot();
         long totalAmmoLong = clamped / perShot;
         int totalAmmo = (int) Math.min(Integer.MAX_VALUE, totalAmmoLong);
         int remainder = (int) (clamped - (long) totalAmmo * perShot);
 
-        boolean needsReload = canEnergyWeaponReload(data, gun.gunItem(), stack);
+        boolean needsReload = canEnergyWeaponReload(data, gun.iGun(), stack);
         if (needsReload || totalAmmo == 0) {
-            gun.gunItem().setMagAmmoCount(stack, 0);
-            gun.gunItem().setBarrelAmmoCount(stack, 0);
-            setDummyAmmo(gun.gunItem(), stack, totalAmmo);
+            gun.iGun().setMagAmmoCount(stack, 0);
+            gun.iGun().setBarrelAmmoCount(stack, 0);
+            setDummyAmmo(gun.iGun(), stack, totalAmmo);
         } else {
             BoltType boltType = gun.index().getGunData().getBoltType();
             boolean hasBarrel = boltType != null && boltType.useBarrelAmmo();
             if (hasBarrel) {
-                gun.gunItem().setBarrelAmmoCount(stack, 1);
+                gun.iGun().setBarrelAmmoCount(stack, 1);
             }
             int totalExcludeBarrel = Math.max(0, totalAmmo - (hasBarrel ? 1 : 0));
-            int magSize = gun.gunItem().getMagAmmoLimit(stack);
+            int magSize = gun.iGun().getMagAmmoLimit(stack);
             int magAmmo = Math.min(totalExcludeBarrel, magSize);
             int batteryAmmo = Math.max(totalExcludeBarrel - magAmmo, 0);
-            gun.gunItem().setMagAmmoCount(stack, magAmmo);
-            setDummyAmmo(gun.gunItem(), stack, batteryAmmo);
+            gun.iGun().setMagAmmoCount(stack, magAmmo);
+            setDummyAmmo(gun.iGun(), stack, batteryAmmo);
         }
         stack.getOrCreateTag().putInt(EnergyWeaponData.NBT_ENERGY_STORED, remainder);
     }

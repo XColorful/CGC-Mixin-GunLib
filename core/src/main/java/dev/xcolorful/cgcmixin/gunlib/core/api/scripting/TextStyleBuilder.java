@@ -49,8 +49,8 @@ public class TextStyleBuilder {
 
     @NeedHumanReview
     @PureAiGenerated
-    public TextStyleBuilder font(ResourceLocation fontId) {
-        this.style = this.style.withFont(fontId);
+    public TextStyleBuilder font(ResourceLocation fontLocation) {
+        this.style = this.style.withFont(fontLocation);
         return this;
     }
 

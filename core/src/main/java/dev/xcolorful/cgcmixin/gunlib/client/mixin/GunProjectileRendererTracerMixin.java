@@ -22,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * F31 曳光起点修正：在 {@link GunProjectileRenderer#_renderTracer} 应用第一人称偏移前，
@@ -87,11 +88,11 @@ public abstract class GunProjectileRendererTracerMixin {
     @PureAiGenerated
     private static boolean hasScope(LocalPlayer player) {
         ItemStack gunItem = player.getMainHandItem();
-        IGun iGun = IGunGetter.fromItemStack(gunItem);
+        @Nullable IGun iGun = IGunGetter.fromItemStack(gunItem);
         if (iGun == null) {
             return false;
         }
-        ResourceLocation scopeLocation = iGun.getAttachmentLocation(gunItem, AttachmentCategory.SCOPE);
+        var scopeLocation = iGun.getAttachmentLocation(gunItem, AttachmentCategory.SCOPE);
         if (ResourceTag.NULL_LOCATION.equals(scopeLocation)) {
             scopeLocation = iGun.getBuiltinAttachmentLocation(gunItem, AttachmentCategory.SCOPE);
         }

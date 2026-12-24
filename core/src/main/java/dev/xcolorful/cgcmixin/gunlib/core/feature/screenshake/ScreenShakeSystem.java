@@ -9,7 +9,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.extension.ScreenShakeEntryData;
 import dev.xcolorful.cgcmixin.gunlib.core.api.extension.ScreenShakeType;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.GunInfo;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.Gunsmith;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageScreenShake;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.screenshake.S2CMessageScreenShake;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.core.api.entity.IGunProjectile;
 import dev.xcolorful.customgun.core.api.event.CustomEventType;

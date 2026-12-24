@@ -137,13 +137,13 @@ public final class ScriptPropertyModification {
                     ? ILivingShooterGetter.cgc$fromLivingEntity(shooter) : null;
             double current = original;
 
-            Double ammoValue = AmmoScripting.modifyProperty(gun.gunStack(), livingShooter, shooter, gun.gunItem(),
+            Double ammoValue = AmmoScripting.modifyProperty(gun.gunItem(), livingShooter, shooter, gun.iGun(),
                     "modify_property", propertyId, Double.class, current);
             if (ammoValue != null) {
                 current = ammoValue;
             }
 
-            GunScriptApi api = GunScriptApi.of(livingShooter, shooter, gun.gunItem(), gun.gunStack());
+            GunScriptApi api = GunScriptApi.of(livingShooter, shooter, gun.iGun(), gun.gunItem());
             if (api.isCacheValid()) {
                 LuaTable script = api.getScript();
                 LuaFunction function = ScriptMethodType.UPDATE_MODIFIER_CACHE.getFunction(script);
@@ -167,8 +167,8 @@ public final class ScriptPropertyModification {
                 }
             }
 
-            Double attachValue = AttachmentScripting.modifyGunProperty(current, gun.gunItem(), livingShooter,
-                    gun.gunStack(), shooter, "modify_property", propertyId, Double.class);
+            Double attachValue = AttachmentScripting.modifyGunProperty(current, gun.iGun(), livingShooter,
+                    gun.gunItem(), shooter, "modify_property", propertyId, Double.class);
             if (attachValue != null) {
                 current = attachValue;
             }

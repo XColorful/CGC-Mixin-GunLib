@@ -32,22 +32,22 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
     private final Ingredient baseIngredient;
     private final Ingredient additionIngredient;
     private final GunContentType contentIdType;
-    private final ResourceLocation resultId;
+    private final ResourceLocation resultLocation;
 
     public SmithTableTransformTaCZContentIdRecipe(
-            ResourceLocation id,
+            ResourceLocation location,
             Ingredient template,
             Ingredient base,
             Ingredient addition,
             GunContentType contentIdType,
-            ResourceLocation resultId
+            ResourceLocation resultLocation
     ) {
-        super(id, template, base, addition, contentIdType.createWithId(resultId));
+        super(location, template, base, addition, contentIdType.createWithId(resultLocation));
         this.templateIngredient = template;
         this.baseIngredient = base;
         this.additionIngredient = addition;
         this.contentIdType = contentIdType;
-        this.resultId = resultId;
+        this.resultLocation = resultLocation;
     }
 
     @NeedHumanReview
@@ -82,11 +82,11 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
         if (dst == null) {
             return false;
         }
-        ResourceLocation srcAmmoId = src.index().getGunData().getAmmoLocation();
-        ResourceLocation dstAmmoId = dst.index().getGunData().getAmmoLocation();
+        var srcAmmoLocation = src.index().getGunData().getAmmoLocation();
+        var dstAmmoLocation = dst.index().getGunData().getAmmoLocation();
         // 转换前后武器的子弹种类一致，
         // 且待转换武器内的子弹数量小于等于转换后的武器的总弹容量时，才可以转换
-        return Objects.equals(srcAmmoId, dstAmmoId) && src.getTotalAmmo() <= dst.getTotalMagazineSize();
+        return Objects.equals(srcAmmoLocation, dstAmmoLocation) && src.getTotalAmmo() <= dst.getTotalMagazineSize();
     }
 
     @NeedHumanReview
@@ -99,8 +99,8 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
             return src.copy();
         }
         ItemStack dst = src.copy();
-        type.setId(dst, this.resultId);
-        type.initDefaultFireMode(dst, this.resultId);
+        type.setId(dst, this.resultLocation);
+        type.initDefaultFireMode(dst, this.resultLocation);
         return dst;
     }
 
@@ -110,7 +110,7 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
         @NeedHumanReview
         @PureAiGenerated
         @Override
-        public SmithTableTransformTaCZContentIdRecipe fromJson(ResourceLocation id, JsonObject data) {
+        public SmithTableTransformTaCZContentIdRecipe fromJson(ResourceLocation location, JsonObject data) {
             Ingredient template = Ingredient.fromJson(GsonHelper.getNonNull(data, "template"));
             Ingredient base = Ingredient.fromJson(GsonHelper.getNonNull(data, "base"));
             Ingredient addition = Ingredient.fromJson(GsonHelper.getNonNull(data, "addition"));
@@ -122,16 +122,16 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
                 throw new JsonParseException("Invalid tacz_content_type: " + typeName, e);
             }
             String resultIdStr = GsonHelper.getAsString(data, "result_id");
-            ResourceLocation resultId = Optional
+            var resultLocation = Optional
                     .ofNullable(ResourceLocation.tryParse(resultIdStr))
                     .orElseThrow(() -> new JsonParseException("Invalid resource location: " + resultIdStr));
-            return new SmithTableTransformTaCZContentIdRecipe(id, template, base, addition, type, resultId);
+            return new SmithTableTransformTaCZContentIdRecipe(location, template, base, addition, type, resultLocation);
         }
 
         @NeedHumanReview
         @PureAiGenerated
         @Override
-        public SmithTableTransformTaCZContentIdRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
+        public SmithTableTransformTaCZContentIdRecipe fromNetwork(ResourceLocation location, FriendlyByteBuf buf) {
             Ingredient template = Ingredient.fromNetwork(buf);
             Ingredient base = Ingredient.fromNetwork(buf);
             Ingredient addition = Ingredient.fromNetwork(buf);
@@ -139,10 +139,10 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
             try {
                 type = GunContentType.valueOf(buf.readUtf());
             } catch (IllegalArgumentException e) {
-                throw new JsonParseException("Invalid tacz_content_type in network recipe: " + id, e);
+                throw new JsonParseException("Invalid tacz_content_type in network recipe: " + location, e);
             }
-            ResourceLocation resultId = buf.readResourceLocation();
-            return new SmithTableTransformTaCZContentIdRecipe(id, template, base, addition, type, resultId);
+            var resultLocation = buf.readResourceLocation();
+            return new SmithTableTransformTaCZContentIdRecipe(location, template, base, addition, type, resultLocation);
         }
 
         @NeedHumanReview
@@ -153,7 +153,7 @@ public class SmithTableTransformTaCZContentIdRecipe extends SmithingTransformRec
             instance.baseIngredient.toNetwork(buf);
             instance.additionIngredient.toNetwork(buf);
             buf.writeUtf(instance.contentIdType.name());
-            buf.writeResourceLocation(instance.resultId);
+            buf.writeResourceLocation(instance.resultLocation);
         }
     }
 }

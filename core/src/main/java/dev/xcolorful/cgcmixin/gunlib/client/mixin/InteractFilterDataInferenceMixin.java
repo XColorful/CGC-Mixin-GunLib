@@ -43,8 +43,8 @@ public abstract class InteractFilterDataInferenceMixin {
         if (cir.getReturnValueZ() || !GunLibConfig.isInteractKeyInferencingEnabled()) {
             return;
         }
-        ResourceLocation blockId = CustomGun.getMcRegistry().getBlockRl(blockState.getBlock());
-        if (blockId != null && BLOCK_FILTER.get(blockId) != null) {
+        var blockLocation = CustomGun.getMcRegistry().getBlockRl(blockState.getBlock());
+        if (blockLocation != null && BLOCK_FILTER.get(blockLocation) != null) {
             return;
         }
         if (blockState.is(InteractKeyType.BLOCK.getBlacklist())) {
@@ -62,8 +62,8 @@ public abstract class InteractFilterDataInferenceMixin {
         if (cir.getReturnValueZ() || !GunLibConfig.isInteractKeyInferencingEnabled()) {
             return;
         }
-        ResourceLocation entityId = CustomGun.getMcRegistry().getEntityTypeRl(entity.getType());
-        if (entityId != null && ENTITY_FILTER.get(entityId) != null) {
+        var entityLocation = CustomGun.getMcRegistry().getEntityTypeRl(entity.getType());
+        if (entityLocation != null && ENTITY_FILTER.get(entityLocation) != null) {
             return;
         }
         if (EntityUtils.is(entity, InteractKeyType.ENTITY.getBlacklist())) {

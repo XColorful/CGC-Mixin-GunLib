@@ -60,19 +60,19 @@ public final class AttachmentScriptingAPI {
     @NeedHumanReview
     @PureAiGenerated
     public ItemStack attachment_stack() {
-        return this.attachmentInfo.attachmentStack();
-    }
-
-    @NeedHumanReview
-    @PureAiGenerated
-    public IAttachment attachment_item_interface() {
         return this.attachmentInfo.attachmentItem();
     }
 
     @NeedHumanReview
     @PureAiGenerated
+    public IAttachment attachment_item_interface() {
+        return this.attachmentInfo.iAttachment();
+    }
+
+    @NeedHumanReview
+    @PureAiGenerated
     public ResourceLocation attachment_id() {
-        return this.attachmentInfo.attachmentId();
+        return this.attachmentInfo.attachmentLocation();
     }
 
     @NeedHumanReview
@@ -99,7 +99,7 @@ public final class AttachmentScriptingAPI {
     public SyncedData synced_data() {
         LivingEntity shooter = this.gun.getLivingShooter();
         boolean readonly = shooter != null && shooter.level().isClientSide;
-        return new ItemSyncedDataImpl(this.attachmentInfo.attachmentStack(), readonly, this::updateAttachment);
+        return new ItemSyncedDataImpl(this.attachmentInfo.attachmentItem(), readonly, this::updateAttachment);
     }
 
     @NeedHumanReview
@@ -151,7 +151,7 @@ public final class AttachmentScriptingAPI {
 
     @NeedHumanReview
     @PureAiGenerated
-    public ResourceLocation getAttachmentId() {
+    public ResourceLocation getAttachmentLocation() {
         return this.attachment_id();
     }
 
@@ -188,12 +188,12 @@ public final class AttachmentScriptingAPI {
     @NeedHumanReview
     @PureAiGenerated
     private void updateAttachment(ItemStack attachment) {
-        IGun gunItem = this.gun.getIGun();
-        ItemStack gunStack = this.gun.getGunItem();
-        if (gunItem == null || gunStack == null || gunStack.isEmpty() || this.category == null) {
+        IGun iGun = this.gun.getIGun();
+        ItemStack gunItem = this.gun.getGunItem();
+        if (iGun == null || gunItem == null || gunItem.isEmpty() || this.category == null) {
             return;
         }
-        gunItem.setAttachmentCustomDataTag(gunStack, this.category,
+        iGun.setAttachmentCustomDataTag(gunItem, this.category,
                 attachment != null && !attachment.isEmpty() ? attachment.getTag() : null);
         LivingEntity shooter = this.gun.getLivingShooter();
         if (shooter instanceof ServerPlayer serverPlayer) {

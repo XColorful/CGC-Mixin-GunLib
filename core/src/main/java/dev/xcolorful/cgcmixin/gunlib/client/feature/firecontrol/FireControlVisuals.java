@@ -176,9 +176,9 @@ public final class FireControlVisuals implements IEventHandler {
         }
         TargetSearcher.SearchResult previous = aiming;
         Entity oldEntity = previous != null ? previous.entity() : null;
-        ItemStack gunStack = player.getMainHandItem();
-        version = GunDisplayExtensionApi.getFireControlHudVersion(gunStack);
-        GunInfo gun = Gunsmith.getGunInfo(gunStack).orElse(null);
+        ItemStack gunItem = player.getMainHandItem();
+        version = GunDisplayExtensionApi.getFireControlHudVersion(gunItem);
+        GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);
         aiming = gun != null ? TargetSearcher.search(player, gun, partialTick).orElse(null) : null;
         Entity newEntity = aiming != null ? aiming.entity() : null;
         if (newEntity != oldEntity) {

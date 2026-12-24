@@ -18,7 +18,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
-import java.util.OptionalDouble;
 
 /**
  * F12 火控行为（服务端主逻辑）
@@ -58,8 +57,8 @@ public final class FireControlBehavior {
             return;
         }
         FireControlData fireControlData = GunsmithLibExtensions.getFireControl(gunData);
-        OptionalDouble torque = fireControlData != null ? fireControlData.getTorque() : OptionalDouble.empty();
-        if (torque.isEmpty()) {
+        Double torque = fireControlData != null ? fireControlData.getTorque() : null;
+        if (torque == null) {
             if (!(bullet instanceof FireControlProjectileState holder)) {
                 return;
             }
@@ -82,7 +81,7 @@ public final class FireControlBehavior {
                     fireControlData != null ? fireControlData.getAngularRange() : -1.0D,
                     fireControlData != null ? fireControlData.getRangeOverride() : -1.0D);
         } else {
-            HomingProjectileBehavior.onBulletCreate(shooter, bullet, torque.getAsDouble(),
+            HomingProjectileBehavior.onBulletCreate(shooter, bullet, torque,
                     fireControlData.getTorqueLerpRate(), aimResult.entity());
         }
     }

@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
-import java.util.OptionalDouble;
 
 /**
  * {@code gunsmithlib_extension.fire_control} 数据
@@ -90,8 +89,8 @@ public final class FireControlData {
 
     @NeedHumanReview
     @PureAiGenerated
-    public OptionalDouble getTorque() {
-        return this.torque == null ? OptionalDouble.empty() : OptionalDouble.of(this.torque);
+    public @Nullable Double getTorque() {
+        return this.torque;
     }
 
     @NeedHumanReview

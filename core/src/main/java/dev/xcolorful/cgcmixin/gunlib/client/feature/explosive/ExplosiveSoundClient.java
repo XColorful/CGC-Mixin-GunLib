@@ -34,12 +34,12 @@ public final class ExplosiveSoundClient {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static void playFireSelectSound(ItemStack gunStack) {
+    public static void playFireSelectSound(ItemStack gunItem) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
             return;
         }
-        GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(gunStack);
+        GunDisplayInstance display = ClientResourceApi.getGunDisplayInstance(gunItem);
         if (display == null) {
             return;
         }

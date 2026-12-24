@@ -22,29 +22,29 @@ import java.util.Objects;
 @NeedHumanReview
 @PureAiGenerated(comments = {"使用 CGC ResourceApi.getAttachmentIndexInstance 判断配件是否在数据库中"})
 public class IsAttachmentInstalledInDatabase implements LootItemCondition {
-    private final ResourceLocation attachmentId;
+    private final ResourceLocation attachmentLocation;
 
-    public IsAttachmentInstalledInDatabase(ResourceLocation attachmentId) {
-        this.attachmentId = attachmentId;
+    public IsAttachmentInstalledInDatabase(ResourceLocation attachmentLocation) {
+        this.attachmentLocation = attachmentLocation;
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public static Builder isAttachmentInstalledInDatabase(ResourceLocation attachmentId) {
-        return new Builder().attachmentId(attachmentId);
+    public static Builder isAttachmentInstalledInDatabase(ResourceLocation attachmentLocation) {
+        return new Builder().attachmentLocation(attachmentLocation);
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public ResourceLocation getAttachmentId() {
-        return this.attachmentId;
+    public ResourceLocation getAttachmentLocation() {
+        return this.attachmentLocation;
     }
 
     @NeedHumanReview
     @PureAiGenerated
     @Override
     public boolean test(LootContext context) {
-        return ResourceApi.getAttachmentIndexInstance(this.attachmentId) != null;
+        return ResourceApi.getAttachmentIndexInstance(this.attachmentLocation) != null;
     }
 
     @NeedHumanReview
@@ -57,12 +57,12 @@ public class IsAttachmentInstalledInDatabase implements LootItemCondition {
     @NeedHumanReview
     @PureAiGenerated
     public static class Builder implements LootItemCondition.Builder {
-        private ResourceLocation attachmentId;
+        private ResourceLocation attachmentLocation;
 
         @NeedHumanReview
         @PureAiGenerated
-        public Builder attachmentId(ResourceLocation attachmentId) {
-            this.attachmentId = attachmentId;
+        public Builder attachmentLocation(ResourceLocation attachmentLocation) {
+            this.attachmentLocation = attachmentLocation;
             return this;
         }
 
@@ -70,7 +70,7 @@ public class IsAttachmentInstalledInDatabase implements LootItemCondition {
         @PureAiGenerated
         @Override
         public IsAttachmentInstalledInDatabase build() {
-            return new IsAttachmentInstalledInDatabase(this.attachmentId);
+            return new IsAttachmentInstalledInDatabase(this.attachmentLocation);
         }
     }
 
@@ -81,19 +81,19 @@ public class IsAttachmentInstalledInDatabase implements LootItemCondition {
         @PureAiGenerated
         @Override
         public void serialize(JsonObject json, IsAttachmentInstalledInDatabase instance, JsonSerializationContext serializationContext) {
-            json.addProperty("attachment_id", instance.attachmentId.toString());
+            json.addProperty("attachment_id", instance.attachmentLocation.toString());
         }
 
         @NeedHumanReview
         @PureAiGenerated
         @Override
         public IsAttachmentInstalledInDatabase deserialize(JsonObject json, JsonDeserializationContext deserializationContext) {
-            String attachmentIdStr = GsonHelper.getAsString(json, "attachment_id");
-            ResourceLocation attachmentId = ResourceLocation.tryParse(attachmentIdStr);
-            if (attachmentId == null) {
-                throw new JsonParseException("Invalid resource location: " + attachmentIdStr);
+            String attachmentLocationStr = GsonHelper.getAsString(json, "attachment_id");
+            var attachmentLocation = ResourceLocation.tryParse(attachmentLocationStr);
+            if (attachmentLocation == null) {
+                throw new JsonParseException("Invalid resource location: " + attachmentLocationStr);
             }
-            return new IsAttachmentInstalledInDatabase(attachmentId);
+            return new IsAttachmentInstalledInDatabase(attachmentLocation);
         }
     }
 }

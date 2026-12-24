@@ -27,20 +27,20 @@ import java.util.List;
 })
 public final class DamageSourceControlData {
 
-    private final @Nullable ResourceLocation masterType;
-    private final @Nullable ResourceLocation masterApType;
-    private final @Nullable ResourceLocation explosionMasterType;
+    private final @Nullable ResourceLocation masterTypeLocation;
+    private final @Nullable ResourceLocation masterApTypeLocation;
+    private final @Nullable ResourceLocation explosionMasterTypeLocation;
     private final List<TagKey<DamageType>> isTags;
     private final List<TagKey<DamageType>> isNotTags;
 
-    private DamageSourceControlData(@Nullable ResourceLocation masterType,
-                                    @Nullable ResourceLocation masterApType,
-                                    @Nullable ResourceLocation explosionMasterType,
+    private DamageSourceControlData(@Nullable ResourceLocation masterTypeLocation,
+                                    @Nullable ResourceLocation masterApTypeLocation,
+                                    @Nullable ResourceLocation explosionMasterTypeLocation,
                                     List<TagKey<DamageType>> isTags,
                                     List<TagKey<DamageType>> isNotTags) {
-        this.masterType = masterType;
-        this.masterApType = masterApType;
-        this.explosionMasterType = explosionMasterType;
+        this.masterTypeLocation = masterTypeLocation;
+        this.masterApTypeLocation = masterApTypeLocation;
+        this.explosionMasterTypeLocation = explosionMasterTypeLocation;
         this.isTags = isTags;
         this.isNotTags = isNotTags;
     }
@@ -70,13 +70,13 @@ public final class DamageSourceControlData {
         if (raw == null) {
             return null;
         }
-        ResourceLocation id = ResourceLocation.tryParse(raw);
-        if (id == null) {
+        var location = ResourceLocation.tryParse(raw);
+        if (location == null) {
             CgcmGunLib.LOGGER.error("Invalid damage type id in gunsmithlib_extension.damage_source_control.{}: {}",
                     key, raw);
             return null;
         }
-        return id;
+        return location;
     }
 
     @NeedHumanReview
@@ -86,13 +86,13 @@ public final class DamageSourceControlData {
         List<TagKey<DamageType>> result = new ArrayList<>(entries.length);
         for (String entry : entries) {
             if (entry.startsWith("#")) {
-                ResourceLocation id = ResourceLocation.tryParse(entry.substring(1));
-                if (id == null) {
+                var location = ResourceLocation.tryParse(entry.substring(1));
+                if (location == null) {
                     CgcmGunLib.LOGGER.error("Invalid damage type tag in gunsmithlib_extension.damage_source_control.{}: {}",
                             key, entry);
                     continue;
                 }
-                result.add(TagKey.create(Registries.DAMAGE_TYPE, id));
+                result.add(TagKey.create(Registries.DAMAGE_TYPE, location));
             } else {
                 CgcmGunLib.LOGGER.error("""
                         gunsmithlib_extension.damage_source_control.{}: injecting damage type values is not supported, \
@@ -105,19 +105,19 @@ public final class DamageSourceControlData {
     @NeedHumanReview
     @PureAiGenerated
     public @Nullable ResourceLocation getMasterType() {
-        return this.masterType;
+        return this.masterTypeLocation;
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public @Nullable ResourceLocation getMasterApType() {
-        return this.masterApType;
+        return this.masterApTypeLocation;
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public @Nullable ResourceLocation getExplosionMasterType() {
-        return this.explosionMasterType;
+        return this.explosionMasterTypeLocation;
     }
 
     @NeedHumanReview

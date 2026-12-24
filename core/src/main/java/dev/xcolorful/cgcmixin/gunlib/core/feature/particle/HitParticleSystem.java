@@ -205,12 +205,12 @@ public final class HitParticleSystem implements ICustomEventHandler {
             }
             Boolean isAaa = data.isAaaParticle();
             if (Boolean.TRUE.equals(isAaa)) {
-                ResourceLocation id = data.getParticleId();
-                if (id == null) {
+                var particleLocation = data.getParticleId();
+                if (particleLocation == null) {
                     continue;
                 }
                 float scale = explosionEvent && isFar ? getExplodeScale(bullet, projectile) : 1.0F;
-                AaaParticleProxy.addParticle(serverLevel, true, id, hitPosAaa, normal, scale,
+                AaaParticleProxy.addParticle(serverLevel, true, particleLocation, hitPosAaa, normal, scale,
                         data.getAaaParticleData());
                 continue;
             }
@@ -295,8 +295,8 @@ public final class HitParticleSystem implements ICustomEventHandler {
         }
         Vec3 mojPos = new Vec3(pos.x(), pos.y(), pos.z());
         if (Boolean.TRUE.equals(isAaa)) {
-            ResourceLocation id = data.getParticleId();
-            if (id == null) {
+            var particleLocation = data.getParticleId();
+            if (particleLocation == null) {
                 return;
             }
             Vec3 normal = new Vec3(data.getDX(), data.getDY(), data.getDZ());
@@ -305,7 +305,7 @@ public final class HitParticleSystem implements ICustomEventHandler {
             } else {
                 normal = normal.normalize();
             }
-            AaaParticleProxy.addParticle(level, true, id, mojPos, normal, 1.0F, data.getAaaParticleData());
+            AaaParticleProxy.addParticle(level, true, particleLocation, mojPos, normal, 1.0F, data.getAaaParticleData());
             return;
         }
         if (!(level instanceof ServerLevel serverLevel)) {

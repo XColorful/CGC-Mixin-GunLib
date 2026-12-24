@@ -2,16 +2,14 @@ package dev.xcolorful.cgcmixin.gunlib.core.feature.behavior;
 
 import dev.xcolorful.cgcmixin.gunlib.CgcmGunLib;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
+import dev.xcolorful.cgcmixin.gunlib.core.api.entity.SpecialHurtTag;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 
 import java.util.Collections;
 import java.util.LinkedHashSet;
-import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -27,8 +25,7 @@ public interface SpecialHurtable {
 
     Set<EntityType<?>> UNSUPPORTED_TYPES = Collections.synchronizedSet(new LinkedHashSet<>());
 
-    TagKey<EntityType<?>> USE_SPECIAL_HURT = TagKey.create(Registries.ENTITY_TYPE,
-            Objects.requireNonNull(ResourceLocation.tryParse("gunsmithlib:use_special_hurt")));
+    TagKey<EntityType<?>> USE_SPECIAL_HURT = SpecialHurtTag.USE_SPECIAL_HURT;
 
     @NeedHumanReview
     @dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated(comments = {"异常时记录不支持的类型并输出 warn 日志，与上游一致"})

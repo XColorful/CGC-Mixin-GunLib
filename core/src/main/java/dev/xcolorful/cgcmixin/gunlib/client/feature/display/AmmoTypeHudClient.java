@@ -139,7 +139,7 @@ public final class AmmoTypeHudClient implements IEventHandler {
         if (ammoIndex == null) {
             return null;
         }
-        ResourceLocation ammoLocation = ammoIndexLocation(gunItem);
+        var ammoLocation = ammoIndexLocation(gunItem);
         AmmoDisplay display = null;
         if (ammoLocation != null) {
             ClientAmmoIndexInstance instance = ClientResourceApi.getClientAmmoIndexInstance(ammoLocation);
@@ -148,18 +148,18 @@ public final class AmmoTypeHudClient implements IEventHandler {
             }
         }
         if (display == null) {
-            ResourceLocation displayLocation = ammoIndex.getDisplayIndexLocation();
+            var displayLocation = ammoIndex.getDisplayIndexLocation();
             display = displayLocation == null ? null : ClientResourceApi.getAmmoDisplay(displayLocation);
         }
         if (display == null) {
             return null;
         }
-        ResourceLocation texture = display.getSlotTextureLocation();
-        return texture == null || ResourceTag.NULL_LOCATION.equals(texture) ? null : texture;
+        var textureLocation = display.getSlotTextureLocation();
+        return textureLocation == null || ResourceTag.NULL_LOCATION.equals(textureLocation) ? null : textureLocation;
     }
 
     private static @Nullable AmmoIndex getAmmoIndex(ItemStack gunItem) {
-        ResourceLocation ammoLocation = ammoIndexLocation(gunItem);
+        var ammoLocation = ammoIndexLocation(gunItem);
         return ammoLocation == null ? null : ResourceApi.getAmmoIndex(ammoLocation);
     }
 
@@ -205,8 +205,8 @@ public final class AmmoTypeHudClient implements IEventHandler {
         if (alpha <= 8) {
             return;
         }
-        ResourceLocation texture = getSlotTexture(player.getMainHandItem());
-        if (texture == null) {
+        var textureLocation = getSlotTexture(player.getMainHandItem());
+        if (textureLocation == null) {
             return;
         }
         GuiGraphics graphics = event.getGuiGraphics();
@@ -227,7 +227,7 @@ public final class AmmoTypeHudClient implements IEventHandler {
         RenderSystem.defaultBlendFunc();
         try {
             RenderSystem.setShaderColor(tint, tint, tint, alpha / 255.0F);
-            graphics.blit(texture, iconX, iconY, 0, 0, ICON_WIDTH, ICON_HEIGHT, ICON_WIDTH, ICON_HEIGHT);
+            graphics.blit(textureLocation, iconX, iconY, 0, 0, ICON_WIDTH, ICON_HEIGHT, ICON_WIDTH, ICON_HEIGHT);
         } finally {
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         }

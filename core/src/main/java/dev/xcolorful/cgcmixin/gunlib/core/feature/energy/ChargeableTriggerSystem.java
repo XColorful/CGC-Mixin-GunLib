@@ -66,9 +66,9 @@ public final class ChargeableTriggerSystem {
         if (user == null || gun == null || user.level().isClientSide) {
             return;
         }
-        setChargeBeginTime(gun.gunStack(), user.level().getGameTime());
+        setChargeBeginTime(gun.gunItem(), user.level().getGameTime());
         CgcmGunLib.LOGGER.debug("[cgcmgunlib-debug] chargeable trigger began time={} gun={}",
-                user.level().getGameTime(), gun.gunId());
+                user.level().getGameTime(), gun.gunLocation());
     }
 
     @NeedHumanReview

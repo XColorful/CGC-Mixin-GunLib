@@ -55,12 +55,12 @@ public final class Gunsmith {
         if (iGun == null) {
             return Optional.empty();
         }
-        ResourceLocation gunId = iGun.getGunLocation(gun);
-        @Nullable GunIndexInstance index = ResourceApi.getGunIndexInstance(gunId);
+        var gunLocation = iGun.getGunLocation(gun);
+        @Nullable GunIndexInstance index = ResourceApi.getGunIndexInstance(gunLocation);
         if (index == null) {
             return Optional.empty();
         }
-        return Optional.of(new GunInfo(gun, iGun, gunId, index));
+        return Optional.of(new GunInfo(gun, iGun, gunLocation, index));
     }
 
     @NeedHumanReview
@@ -70,12 +70,12 @@ public final class Gunsmith {
         if (iAmmo == null) {
             return Optional.empty();
         }
-        ResourceLocation ammoId = iAmmo.getAmmoLocation(ammo);
-        @Nullable AmmoIndexInstance index = ResourceApi.getAmmoIndexInstance(ammoId);
+        var ammoLocation = iAmmo.getAmmoLocation(ammo);
+        @Nullable AmmoIndexInstance index = ResourceApi.getAmmoIndexInstance(ammoLocation);
         if (index == null) {
             return Optional.empty();
         }
-        return Optional.of(new AmmoInfo(ammo, iAmmo, ammoId, index));
+        return Optional.of(new AmmoInfo(ammo, iAmmo, ammoLocation, index));
     }
 
     @NeedHumanReview
@@ -85,12 +85,12 @@ public final class Gunsmith {
         if (iAttachment == null) {
             return Optional.empty();
         }
-        ResourceLocation attachmentId = iAttachment.getAttachmentLocation(attachment);
-        @Nullable AttachmentIndexInstance index = ResourceApi.getAttachmentIndexInstance(attachmentId);
+        var attachmentLocation = iAttachment.getAttachmentLocation(attachment);
+        @Nullable AttachmentIndexInstance index = ResourceApi.getAttachmentIndexInstance(attachmentLocation);
         if (index == null) {
             return Optional.empty();
         }
-        return Optional.of(new AttachmentInfo(attachment, iAttachment, attachmentId, index));
+        return Optional.of(new AttachmentInfo(attachment, iAttachment, attachmentLocation, index));
     }
 
     /**
@@ -98,32 +98,32 @@ public final class Gunsmith {
      */
     @NeedHumanReview
     @PureAiGenerated
-    public static ItemStack createGunItemFromId(ResourceLocation id) {
+    public static ItemStack createGunItemFromId(ResourceLocation contentLocation) {
         return GunBuilder.create(ModItems.GUN.get())
-                .setProperty(GunProperty.GUN_LOCATION, ResourceLocation.class, id)
+                .setProperty(GunProperty.GUN_LOCATION, ResourceLocation.class, contentLocation)
                 .build();
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public static ItemStack createAmmoItemFromId(ResourceLocation id) {
-        return createAmmoItemFromId(id, 1);
+    public static ItemStack createAmmoItemFromId(ResourceLocation contentLocation) {
+        return createAmmoItemFromId(contentLocation, 1);
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public static ItemStack createAmmoItemFromId(ResourceLocation id, int count) {
+    public static ItemStack createAmmoItemFromId(ResourceLocation contentLocation, int count) {
         return AmmoBuilder.create(ModItems.AMMO.get())
-                .setProperty(AmmoProperty.AMMO_LOCATION, ResourceLocation.class, id)
+                .setProperty(AmmoProperty.AMMO_LOCATION, ResourceLocation.class, contentLocation)
                 .setProperty(AmmoProperty.AMMO_COUNT, Integer.class, count)
                 .build();
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public static ItemStack createAttachmentItemFromId(ResourceLocation id) {
+    public static ItemStack createAttachmentItemFromId(ResourceLocation contentLocation) {
         return AttachmentBuilder.create(ModItems.ATTACHMENT.get())
-                .setProperty(AttachmentProperty.ATTACHMENT_LOCATION, ResourceLocation.class, id)
+                .setProperty(AttachmentProperty.ATTACHMENT_LOCATION, ResourceLocation.class, contentLocation)
                 .build();
     }
 
@@ -241,6 +241,6 @@ public final class Gunsmith {
         if (info == null) {
             return false;
         }
-        return !info.gunItem().getAttachment(info.gunStack(), AttachmentCategory.SCOPE).isEmpty();
+        return !info.iGun().getAttachment(info.gunItem(), AttachmentCategory.SCOPE).isEmpty();
     }
 }

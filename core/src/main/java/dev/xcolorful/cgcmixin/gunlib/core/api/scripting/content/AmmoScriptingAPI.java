@@ -48,7 +48,7 @@ public final class AmmoScriptingAPI {
     @NeedHumanReview
     @PureAiGenerated
     public ResourceLocation ammo_id() {
-        return this.ammoInfo.ammoId();
+        return this.ammoInfo.ammoLocation();
     }
 
     @NeedHumanReview

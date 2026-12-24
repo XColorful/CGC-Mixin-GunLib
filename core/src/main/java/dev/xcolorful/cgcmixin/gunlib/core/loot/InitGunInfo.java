@@ -27,31 +27,31 @@ import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 @NeedHumanReview
 @PureAiGenerated(comments = {"对应 GunsmithLib InitGunInfo；弹药总量复用 GunInfo.setTotalAmmo，热量重置读取 GunData.getHeatData"})
 public class InitGunInfo extends LootItemConditionalFunction {
-    private final ResourceLocation gunId;
+    private final ResourceLocation gunLocation;
     private final NumberProvider ammo;
 
-    public InitGunInfo(LootItemCondition[] conditions, ResourceLocation gunId, NumberProvider ammoCount) {
+    public InitGunInfo(LootItemCondition[] conditions, ResourceLocation gunLocation, NumberProvider ammoCount) {
         super(conditions);
-        this.gunId = gunId;
+        this.gunLocation = gunLocation;
         this.ammo = ammoCount;
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public static LootItemConditionalFunction.Builder<?> initGunInfo(ResourceLocation gunId) {
-        return initGunInfo(gunId, ConstantValue.exactly(0));
+    public static LootItemConditionalFunction.Builder<?> initGunInfo(ResourceLocation gunLocation) {
+        return initGunInfo(gunLocation, ConstantValue.exactly(0));
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public static LootItemConditionalFunction.Builder<?> initGunInfo(ResourceLocation gunId, NumberProvider ammo) {
-        return simpleBuilder(conditions -> new InitGunInfo(conditions, gunId, ammo));
+    public static LootItemConditionalFunction.Builder<?> initGunInfo(ResourceLocation gunLocation, NumberProvider ammo) {
+        return simpleBuilder(conditions -> new InitGunInfo(conditions, gunLocation, ammo));
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public ResourceLocation getGunId() {
-        return this.gunId;
+    public ResourceLocation getGunLocation() {
+        return this.gunLocation;
     }
 
     @NeedHumanReview
@@ -65,7 +65,7 @@ public class InitGunInfo extends LootItemConditionalFunction {
     @Override
     public ItemStack run(ItemStack stack, LootContext context) {
         if (IGunGetter.fromItemStack(stack) != null) {
-            GunContentType.GUN.setId(stack, this.gunId);
+            GunContentType.GUN.setId(stack, this.gunLocation);
         }
         Gunsmith.getGunInfo(stack).ifPresent(gun -> {
             // 初始化开火模式
@@ -77,7 +77,7 @@ public class InitGunInfo extends LootItemConditionalFunction {
             gun.setTotalAmmo(this.ammo.getInt(context));
             // 初始化热量
             if (gun.index().getGunData().getHeatData() != null) {
-                gun.gunItem().setHeatCount(gun.gunStack(), 0.0F);
+                gun.iGun().setHeatCount(gun.gunItem(), 0.0F);
             }
         });
         return stack;
@@ -98,7 +98,7 @@ public class InitGunInfo extends LootItemConditionalFunction {
         @Override
         public void serialize(JsonObject json, InitGunInfo instance, JsonSerializationContext serializationContext) {
             super.serialize(json, instance, serializationContext);
-            json.addProperty("gun_id", instance.gunId.toString());
+            json.addProperty("gun_id", instance.gunLocation.toString());
             json.add("ammo", serializationContext.serialize(instance.ammo));
         }
 
@@ -106,14 +106,14 @@ public class InitGunInfo extends LootItemConditionalFunction {
         @PureAiGenerated
         @Override
         public InitGunInfo deserialize(JsonObject json, JsonDeserializationContext deserializationContext, LootItemCondition[] conditions) {
-            String gunIdStr = GsonHelper.getAsString(json, "gun_id");
-            ResourceLocation gunId = ResourceLocation.tryParse(gunIdStr);
-            if (gunId == null) {
-                throw new JsonParseException("Invalid resource location: " + gunIdStr);
+            String gunLocationStr = GsonHelper.getAsString(json, "gun_id");
+            var gunLocation = ResourceLocation.tryParse(gunLocationStr);
+            if (gunLocation == null) {
+                throw new JsonParseException("Invalid resource location: " + gunLocationStr);
             }
             NumberProvider ammoCount = GsonHelper.getAsObject(
                     json, "ammo", ConstantValue.exactly(0), deserializationContext, NumberProvider.class);
-            return new InitGunInfo(conditions, gunId, ammoCount);
+            return new InitGunInfo(conditions, gunLocation, ammoCount);
         }
     }
 }

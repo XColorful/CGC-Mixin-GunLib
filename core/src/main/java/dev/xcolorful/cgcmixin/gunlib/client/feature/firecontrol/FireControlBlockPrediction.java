@@ -155,6 +155,6 @@ public final class FireControlBlockPrediction {
         }
         lastDebugTick = gameTime;
         CgcmGunLib.LOGGER.debug("[cgcmgunlib-debug] fire control block prediction gun={} distance={} drop={} pos=({}, {}, {})",
-                gun.gunId(), distance, drop, pos.x, pos.y, pos.z);
+                gun.gunLocation(), distance, drop, pos.x, pos.y, pos.z);
     }
 }

@@ -14,7 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
-import java.util.OptionalDouble;
 
 /**
  * F13 空爆装表与挡位查询（对应上游 AirburstSystem 的枪械物品与 NBT 部分）
@@ -62,27 +61,27 @@ public final class AirburstSystem {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static OptionalDouble getSelectedDistance(GunInfo gun) {
+    public static @Nullable Double getSelectedDistance(GunInfo gun) {
         GunExplosiveData data = GunExplosiveData.fromGun(gun).orElse(null);
-        return getSelectedDistance(data, gun.gunStack());
+        return getSelectedDistance(data, gun.gunItem());
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public static OptionalDouble getSelectedDistance(@Nullable GunExplosiveData data, @Nullable ItemStack stack) {
+    public static @Nullable Double getSelectedDistance(@Nullable GunExplosiveData data, @Nullable ItemStack stack) {
         if (data == null || stack == null) {
-            return OptionalDouble.empty();
+            return null;
         }
         double stored = getAirburstRangefinderStoredDistance(data, stack);
         if (stored > 0.0D) {
-            return OptionalDouble.of(stored);
+            return stored;
         }
         double[] distances = data.getAirburstDistances();
         if (distances.length == 0) {
-            return OptionalDouble.empty();
+            return null;
         }
         int index = Mth.clamp(getSelectedDistanceIndex(stack), 0, distances.length - 1);
-        return OptionalDouble.of(distances[index]);
+        return distances[index];
     }
 
     @NeedHumanReview
@@ -101,16 +100,16 @@ public final class AirburstSystem {
 
     @NeedHumanReview
     @PureAiGenerated
-    public static OptionalDouble getAirburstRangefinderMaxDistance(GunInfo gun) {
-        return GunExplosiveData.fromGun(gun)
-                .map(GunExplosiveData::getAirburstRangefinderMaxDistance)
-                .orElse(OptionalDouble.empty());
+    public static @Nullable Double getAirburstRangefinderMaxDistance(GunInfo gun) {
+        GunExplosiveData data = GunExplosiveData.fromGun(gun).orElse(null);
+        return data != null ? data.getAirburstRangefinderMaxDistance() : null;
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public static boolean isAirburstRangefinderSupported(GunInfo gun) {
-        return getAirburstRangefinderMaxDistance(gun).orElse(0.0D) > 0.0D;
+        Double maxDistance = getAirburstRangefinderMaxDistance(gun);
+        return maxDistance != null && maxDistance > 0.0D;
     }
 
     @NeedHumanReview
@@ -123,7 +122,11 @@ public final class AirburstSystem {
     @NeedHumanReview
     @PureAiGenerated
     private static double getAirburstRangefinderStoredDistance(@Nullable GunExplosiveData data, ItemStack stack) {
-        if (data == null || data.getAirburstRangefinderMaxDistance().orElse(0.0D) <= 0.0D) {
+        if (data == null) {
+            return 0.0D;
+        }
+        Double maxDistance = data.getAirburstRangefinderMaxDistance();
+        if (maxDistance == null || maxDistance <= 0.0D) {
             return 0.0D;
         }
         CompoundTag tag = stack.getTag();
@@ -161,8 +164,8 @@ public final class AirburstSystem {
     @NeedHumanReview
     @PureAiGenerated
     public static void cycleSelectedDistanceIndex(ServerPlayer player) {
-        ItemStack gunStack = player.getMainHandItem();
-        GunInfo gun = Gunsmith.getGunInfo(gunStack).orElse(null);
+        ItemStack gunItem = player.getMainHandItem();
+        GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);
         if (gun == null) {
             return;
         }
@@ -170,8 +173,8 @@ public final class AirburstSystem {
         if (count < 2) {
             return;
         }
-        int next = (getSelectedDistanceIndex(gunStack) + 1) % count;
-        setSelectedDistanceIndex(gunStack, next);
+        int next = (getSelectedDistanceIndex(gunItem) + 1) % count;
+        setSelectedDistanceIndex(gunItem, next);
         player.inventoryMenu.broadcastChanges();
     }
 }

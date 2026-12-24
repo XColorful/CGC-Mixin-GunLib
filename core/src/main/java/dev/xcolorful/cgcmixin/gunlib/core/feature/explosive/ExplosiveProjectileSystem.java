@@ -27,7 +27,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.OptionalDouble;
 import java.util.function.Predicate;
 
 /**
@@ -91,11 +90,11 @@ public final class ExplosiveProjectileSystem {
         if (!_TempExplode.isExplode(projectile, projectile)) {
             return;
         }
-        ItemStack gunStack = findMatchingGunStack(shooter, gunLocation);
-        OptionalDouble selected = AirburstSystem.getSelectedDistance(data, gunStack);
-        if (selected.isPresent() && selected.getAsDouble() > 0.0D) {
+        ItemStack gunItem = findMatchingGunStack(shooter, gunLocation);
+        Double selected = AirburstSystem.getSelectedDistance(data, gunItem);
+        if (selected != null && selected > 0.0D) {
             double distance = GunExplosiveProperties.resolve(projectile, shooter,
-                    GunExplosiveProperties.PROGRAMMED_AIRBURST_DISTANCE, selected.getAsDouble());
+                    GunExplosiveProperties.PROGRAMMED_AIRBURST_DISTANCE, selected);
             double distribution = data.getAirburstDistancesDistribution();
             if (distribution > 0.0D) {
                 double gaussian = (shooter != null ? shooter.getRandom() : projectile.level().getRandom()).nextGaussian();
@@ -126,7 +125,7 @@ public final class ExplosiveProjectileSystem {
                 continue;
             }
             var info = dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.Gunsmith.getGunInfo(stack).orElse(null);
-            if (info != null && info.gunId().equals(gunLocation)) {
+            if (info != null && info.gunLocation().equals(gunLocation)) {
                 return stack;
             }
         }
@@ -301,7 +300,7 @@ public final class ExplosiveProjectileSystem {
         if (!tag.contains(NBT_SAFETY_DISTANCE)) {
             return;
         }
-        ResourceLocation gunLocation = projectile.getGunLocation(projectile);
+        var gunLocation = projectile.getGunLocation(projectile);
         GunIndexInstance gunIndex = ResourceApi.getGunIndexInstance(gunLocation);
         GunExplosiveData data = gunIndex != null ? GunsmithLibExtensions.getGunExplosive(gunIndex.getGunData()) : null;
         if (data == null) {

@@ -123,32 +123,32 @@ public final class EnergyWeaponV2Data {
 
     @NeedHumanReview
     @PureAiGenerated
-    public long getCapacity(ItemStack gunStack, @Nullable LivingEntity shooter) {
-        Objects.requireNonNull(gunStack);
+    public long getCapacity(ItemStack gunItem, @Nullable LivingEntity shooter) {
+        Objects.requireNonNull(gunItem);
         if (!this.isCapacityDynamic()) {
             return this.getStaticCapacity();
         }
-        return GunEnergyProperties.resolve(gunStack, shooter, PROP_NAME_MAX_CAPACITY, this.getStaticCapacity());
+        return GunEnergyProperties.resolve(gunItem, shooter, PROP_NAME_MAX_CAPACITY, this.getStaticCapacity());
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public long getMaxInputSpeed(ItemStack gunStack, @Nullable LivingEntity shooter) {
-        Objects.requireNonNull(gunStack);
+    public long getMaxInputSpeed(ItemStack gunItem, @Nullable LivingEntity shooter) {
+        Objects.requireNonNull(gunItem);
         if (!this.isInputSpeedDynamic()) {
             return this.getStaticMaxInputSpeed();
         }
-        return GunEnergyProperties.resolve(gunStack, shooter, PROP_NAME_MAX_INPUT_SPEED, this.getStaticMaxInputSpeed());
+        return GunEnergyProperties.resolve(gunItem, shooter, PROP_NAME_MAX_INPUT_SPEED, this.getStaticMaxInputSpeed());
     }
 
     @NeedHumanReview
     @PureAiGenerated
-    public long getMaxOutputSpeed(ItemStack gunStack, @Nullable LivingEntity shooter) {
-        Objects.requireNonNull(gunStack);
+    public long getMaxOutputSpeed(ItemStack gunItem, @Nullable LivingEntity shooter) {
+        Objects.requireNonNull(gunItem);
         if (!this.isOutputSpeedDynamic()) {
             return this.getStaticMaxOutputSpeed();
         }
-        return GunEnergyProperties.resolve(gunStack, shooter, PROP_NAME_MAX_OUTPUT_SPEED, this.getStaticMaxOutputSpeed());
+        return GunEnergyProperties.resolve(gunItem, shooter, PROP_NAME_MAX_OUTPUT_SPEED, this.getStaticMaxOutputSpeed());
     }
 
     @NeedHumanReview

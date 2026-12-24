@@ -17,9 +17,9 @@ import java.util.Optional;
 @NeedHumanReview
 @PureAiGenerated
 public record AmmoInfo(
-        ItemStack ammoStack,
-        IAmmo ammoItem,
-        ResourceLocation ammoId,
+        ItemStack ammoItem,
+        IAmmo iAmmo,
+        ResourceLocation ammoLocation,
         AmmoIndexInstance index
 ) {
 

@@ -8,7 +8,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.extension.PotionEffectData;
 import dev.xcolorful.cgcmixin.gunlib.core.api.scripting.GunScriptAPIExtension;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.overheat.OverheatFeedbackSystem;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.particle.HitParticleSystem;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageGunAnimation;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.shield.S2CMessageGunAnimation;
 import dev.xcolorful.customgun.core.util.SendUtils;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;

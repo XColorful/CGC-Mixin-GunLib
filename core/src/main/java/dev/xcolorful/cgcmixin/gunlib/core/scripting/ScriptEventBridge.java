@@ -242,10 +242,10 @@ public final class ScriptEventBridge implements ICustomEventHandler {
             return;
         }
         try {
-            GunScriptApi api = GunScriptApi.of(event.getILivingShooter(), shooter, gun.gunItem(), gun.gunStack());
+            GunScriptApi api = GunScriptApi.of(event.getILivingShooter(), shooter, gun.iGun(), gun.gunItem());
             function.call(CoerceJavaToLua.coerce(api));
         } catch (Exception exception) {
-            CgcmGunLib.LOGGER.warn("Script hook {} failed for gun {}", hookName, gun.gunId(), exception);
+            CgcmGunLib.LOGGER.warn("Script hook {} failed for gun {}", hookName, gun.gunLocation(), exception);
         }
     }
 
@@ -327,14 +327,14 @@ public final class ScriptEventBridge implements ICustomEventHandler {
         if (!(bullet instanceof IGunProjectile projectile)) {
             return Optional.empty();
         }
-        ResourceLocation gunLocation = projectile.getGunLocation(bullet);
+        var gunLocation = projectile.getGunLocation(bullet);
         if (gunLocation == null) {
             return Optional.empty();
         }
         if (bullet instanceof Projectile entityProjectile
                 && entityProjectile.getOwner() instanceof LivingEntity shooter) {
             GunInfo handGun = Gunsmith.getGunInfo(shooter.getMainHandItem()).orElse(null);
-            if (handGun != null && gunLocation.equals(handGun.gunId())) {
+            if (handGun != null && gunLocation.equals(handGun.gunLocation())) {
                 return Optional.of(handGun);
             }
         }

@@ -4,7 +4,7 @@ import dev.xcolorful.cgcmixin.gunlib.CgcmGunLib;
 import dev.xcolorful.cgcmixin.gunlib.client.mixin.CameraAccessor;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageScreenShake;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.screenshake.S2CMessageScreenShake;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.client.api.event.IComputeCameraAnglesEvent;
 import dev.xcolorful.customgun.core.api.event.EventType;

@@ -20,7 +20,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 
 import java.util.Locale;
-import java.util.OptionalDouble;
 
 /**
  * F13 空爆 HUD：主手枪械启用空爆时在右下角显示 {@code 💥<距离>m}
@@ -75,13 +74,13 @@ public final class AirburstHudClient implements IEventHandler {
         if (gun == null) {
             return;
         }
-        OptionalDouble distance = AirburstSystem.getSelectedDistance(gun);
-        if (distance.isEmpty()) {
+        Double distance = AirburstSystem.getSelectedDistance(gun);
+        if (distance == null) {
             return;
         }
         Font font = minecraft.font;
         Component text = EXPLOSION_EMOJI.copy().append(Component
-                .literal(String.format(Locale.ROOT, "%.0fm", distance.getAsDouble()))
+                .literal(String.format(Locale.ROOT, "%.0fm", distance))
                 .withStyle(ChatFormatting.GRAY));
         int width = graphics.guiWidth();
         int height = graphics.guiHeight();

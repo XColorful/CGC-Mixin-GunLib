@@ -3,20 +3,19 @@ package dev.xcolorful.cgcmixin.gunlib.forge;
 import dev.xcolorful.cgcmixin.gunlib.CgcmGunLib;
 import dev.xcolorful.cgcmixin.gunlib.forgeclient.CgcmGunLibForgeClient;
 import dev.xcolorful.customgun.core.api.common.McSide;
-import net.minecraftforge.api.distmarker.Dist;
+import dev.xcolorful.customgun.forge.CustomGunForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.fml.loading.FMLLoader;
 
 @Mod(CgcmGunLib.MOD_ID)
 public class CgcmGunLibForge {
 
     public CgcmGunLibForge() {
-        Dist dist = FMLLoader.getDist();
+        var dist = CustomGunForge.getDist();
         McSide mcSide = dist.isClient() ? McSide.CLIENT : McSide.DEDICATED_SERVER;
 
-        CgcmGunLib.init();
+        CgcmGunLib.init(mcSide);
 
         ForgeConfigRegistration.register();
 

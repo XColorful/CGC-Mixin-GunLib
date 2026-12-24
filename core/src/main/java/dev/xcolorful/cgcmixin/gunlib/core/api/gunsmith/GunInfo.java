@@ -19,9 +19,9 @@ import java.util.Optional;
 @NeedHumanReview
 @PureAiGenerated
 public record GunInfo(
-        ItemStack gunStack,
-        IGun gunItem,
-        ResourceLocation gunId,
+        ItemStack gunItem,
+        IGun iGun,
+        ResourceLocation gunLocation,
         GunIndexInstance index
 ) {
 
@@ -34,16 +34,16 @@ public record GunInfo(
     @NeedHumanReview
     @PureAiGenerated
     public int getTotalAmmo() {
-        int mag = this.gunItem.getMagAmmoCount(this.gunStack);
+        int mag = this.iGun.getMagAmmoCount(this.gunItem);
         int barrel = this.index.getGunData().getBoltType().useBarrelAmmo()
-                && this.gunItem.hasBarrelAmmo(this.gunStack) ? 1 : 0;
+                && this.iGun.hasBarrelAmmo(this.gunItem) ? 1 : 0;
         return mag + barrel;
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public int getTotalMagazineSize() {
-        int mag = this.gunItem.getMagAmmoLimit(this.gunStack);
+        int mag = this.iGun.getMagAmmoLimit(this.gunItem);
         int barrel = this.index.getGunData().getBoltType().useBarrelAmmo() ? 1 : 0;
         return mag + barrel;
     }
@@ -52,45 +52,45 @@ public record GunInfo(
     @PureAiGenerated
     public void setTotalAmmo(int value) {
         if (!this.index.getGunData().getBoltType().useBarrelAmmo()) {
-            this.gunItem.setMagAmmoCount(this.gunStack, value);
+            this.iGun.setMagAmmoCount(this.gunItem, value);
         } else if (value > 0) {
-            this.gunItem.setBarrelAmmoCount(this.gunStack, 1);
-            this.gunItem.setMagAmmoCount(this.gunStack, value - 1);
+            this.iGun.setBarrelAmmoCount(this.gunItem, 1);
+            this.iGun.setMagAmmoCount(this.gunItem, value - 1);
         } else {
-            this.gunItem.setBarrelAmmoCount(this.gunStack, 0);
-            this.gunItem.setMagAmmoCount(this.gunStack, 0);
+            this.iGun.setBarrelAmmoCount(this.gunItem, 0);
+            this.iGun.setMagAmmoCount(this.gunItem, 0);
         }
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public int getDummyAmmoAmount() {
-        return this.gunItem.getDummyAmmoCount(this.gunStack);
+        return this.iGun.getDummyAmmoCount(this.gunItem);
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public void setDummyAmmoAmount(int amount) {
-        this.gunItem.setDummyAmmoCount(this.gunStack, amount);
+        this.iGun.setDummyAmmoCount(this.gunItem, amount);
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public void addDummyAmmoAmount(int amount) {
-        this.gunItem.addDummyAmmoCount(this.gunStack, amount);
+        this.iGun.addDummyAmmoCount(this.gunItem, amount);
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public FireModeType getFireMode() {
-        return this.gunItem.getFireModeType(this.gunStack);
+        return this.iGun.getFireModeType(this.gunItem);
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public void setFireMode(@Nullable FireModeType fireModeType) {
         if (fireModeType != null) {
-            this.gunItem.setFireModeType(this.gunStack, fireModeType);
+            this.iGun.setFireModeType(this.gunItem, fireModeType);
         }
     }
 }

@@ -63,14 +63,14 @@ public final class AirburstSelectSystem implements ICustomEventHandler {
         if (shooter == null || !shooter.isShiftKeyDown()) {
             return;
         }
-        ItemStack gunStack = event.getGunItem();
-        GunInfo gun = Gunsmith.getGunInfo(gunStack).orElse(null);
+        ItemStack gunItem = event.getGunItem();
+        GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);
         if (gun == null || AirburstSystem.getAirburstDistanceCount(gun) < 2) {
             return;
         }
         event.setCanceled(true);
-        int next = (AirburstSystem.getSelectedDistanceIndex(gunStack) + 1) % AirburstSystem.getAirburstDistanceCount(gun);
-        AirburstSystem.setSelectedDistanceIndex(gunStack, next);
+        int next = (AirburstSystem.getSelectedDistanceIndex(gunItem) + 1) % AirburstSystem.getAirburstDistanceCount(gun);
+        AirburstSystem.setSelectedDistanceIndex(gunItem, next);
         if (shooter instanceof ServerPlayer player) {
             player.inventoryMenu.broadcastChanges();
         }
@@ -82,8 +82,8 @@ public final class AirburstSelectSystem implements ICustomEventHandler {
     @NeedHumanReview
     @PureAiGenerated
     public static void onSelectRequest(ServerPlayer player, int requestedIndex) {
-        ItemStack gunStack = player.getMainHandItem();
-        GunInfo gun = Gunsmith.getGunInfo(gunStack).orElse(null);
+        ItemStack gunItem = player.getMainHandItem();
+        GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);
         if (gun == null) {
             return;
         }
@@ -92,7 +92,7 @@ public final class AirburstSelectSystem implements ICustomEventHandler {
             return;
         }
         int normalized = Math.floorMod(requestedIndex, count);
-        AirburstSystem.setSelectedDistanceIndex(gunStack, normalized);
+        AirburstSystem.setSelectedDistanceIndex(gunItem, normalized);
         player.inventoryMenu.broadcastChanges();
     }
 }

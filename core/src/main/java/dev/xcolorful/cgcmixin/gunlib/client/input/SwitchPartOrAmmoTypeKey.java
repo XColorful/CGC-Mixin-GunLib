@@ -1,5 +1,6 @@
 package dev.xcolorful.cgcmixin.gunlib.client.input;
 
+import dev.xcolorful.cgcmixin.gunlib.client.api.minecraft.input.CustomInputKey;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.variant.GunVariantClientSystem;
 import dev.xcolorful.cgcmixin.gunlib.client.gui.GunVariantSelectWheelScreen;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
@@ -7,16 +8,16 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.Gunsmith;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.variant.AmmoVariantSystem;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.variant.GunAmmoVariantSet;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.C2SMessageSwitchNextPart;
-import dev.xcolorful.customgun.client.CustomGunClient;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.variant.C2SMessageSwitchNextPart;
 import dev.xcolorful.customgun.client.api.event.IInputKeyEvent;
 import dev.xcolorful.customgun.client.api.event.IMouseButtonEvent;
 import dev.xcolorful.customgun.client.api.input.IInputKeyManager;
-import dev.xcolorful.customgun.client.api.input.IInputKeySubManager;
 import dev.xcolorful.customgun.client.api.input.IKeyConflictContext;
 import dev.xcolorful.customgun.client.api.input.IKeyMapping;
 import dev.xcolorful.customgun.client.api.input.IKeyModifier;
 import dev.xcolorful.customgun.client.api.input.InputAction;
+import dev.xcolorful.customgun.client.init.registry.ClientInputCategory;
+import dev.xcolorful.customgun.client.input.InputKey;
 import dev.xcolorful.customgun.client.util.ClientInputUtils;
 import dev.xcolorful.customgun.core.api.entity.ILivingShooter;
 import dev.xcolorful.customgun.core.api.entity.shooter.ILivingShooterGetter;
@@ -33,7 +34,7 @@ import java.util.Optional;
 /**
  * F08 切换部位 / 弹种按键（默认 X）：短按切换下一个部位，长按打开变体轮盘
  * <p>
- * 对应上游 {@code SwitchPartOrAmmoTypeKey}；通过 CGC {@link IInputKeySubManager} 注册按键，
+ * 对应上游 {@code SwitchPartOrAmmoTypeKey}；通过 CGC {@link InputKey} 与 CGC {@code IInputKeySubManager} 注册按键，
  * 长按判定由客户端 tick 事件驱动（见 {@link GunVariantClientSystem}）。
  */
 @NeedHumanReview
@@ -42,7 +43,7 @@ import java.util.Optional;
         "长按阈值 500ms；换弹中忽略短按与长按；长按仅在主手存在变体集合且当前部位变体数 > 1 时打开轮盘",
         "未做运行时验证：按键焦点、长按打开界面与松开选择变体的时序待游戏内测试"
 })
-public final class SwitchPartOrAmmoTypeKey implements IInputKeySubManager {
+public final class SwitchPartOrAmmoTypeKey extends InputKey {
 
     public static final long SHORT_CLICK_THRESHOLD_MS = 500L;
 
@@ -50,19 +51,21 @@ public final class SwitchPartOrAmmoTypeKey implements IInputKeySubManager {
         private static final SwitchPartOrAmmoTypeKey INSTANCE = new SwitchPartOrAmmoTypeKey();
     }
 
-    private final IKeyMapping keyMapping;
     private int pressingCount;
     private long lastPressTime;
 
     private SwitchPartOrAmmoTypeKey() {
-        this.keyMapping = CustomGunClient.getKeyMappingCreator().create(
-                "key.gunsmithlib.switch_part_or_ammo_type",
+        super(CustomInputKey.SWITCH_PART_OR_AMMO_TYPE);
+    }
+
+    @Override
+    protected IKeyMapping createKeyMapping(IKeyMapping.Creator creator) {
+        return creator.create(this.key.getCategoryLang().getString(),
                 IKeyConflictContext.Type.IN_GAME,
                 IKeyModifier.Type.NONE,
                 ClientInputUtils.KeyType.keyboard(),
                 ClientInputUtils.KeyCode._KEY_X(),
-                GunLibInputKeys.CATEGORY);
-        CustomGunClient.getInputKeyManager().registerSubManager(this);
+                ClientInputCategory.SHOOTER);
     }
 
     @NeedHumanReview
@@ -74,13 +77,13 @@ public final class SwitchPartOrAmmoTypeKey implements IInputKeySubManager {
     @NeedHumanReview
     @PureAiGenerated
     public static boolean matchesKey(int keyCode, int scanCode) {
-        return get().keyMapping.get().matches(keyCode, scanCode);
+        return get().getKeyMapping().get().matches(keyCode, scanCode);
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public static boolean matchesMouse(int button) {
-        return get().keyMapping.get().matchesMouse(button);
+        return get().getKeyMapping().get().matchesMouse(button);
     }
 
     @NeedHumanReview
@@ -102,13 +105,6 @@ public final class SwitchPartOrAmmoTypeKey implements IInputKeySubManager {
     @Override
     public boolean unregisterEventHandler() {
         return true;
-    }
-
-    @NeedHumanReview
-    @PureAiGenerated
-    @Override
-    public IKeyMapping getKeyMapping() {
-        return this.keyMapping;
     }
 
     @NeedHumanReview

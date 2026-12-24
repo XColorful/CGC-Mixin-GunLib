@@ -6,7 +6,7 @@ import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.GunInfo;
 import dev.xcolorful.cgcmixin.gunlib.core.api.gunsmith.Gunsmith;
 import dev.xcolorful.cgcmixin.gunlib.core.feature.explosive.AirburstSystem;
-import dev.xcolorful.cgcmixin.gunlib.core.network.message.C2SMessageSelectAirburst;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.explosive.C2SMessageSelectAirburst;
 import dev.xcolorful.customgun.CustomGun;
 import dev.xcolorful.customgun.core.api.event.CustomEventType;
 import dev.xcolorful.customgun.core.api.event.ICustomEvent;
@@ -66,8 +66,8 @@ public final class AirburstSelectClientSystem implements ICustomEventHandler {
         if (player == null || player.isSpectator()) {
             return;
         }
-        ItemStack gunStack = event.getGunItem();
-        GunInfo gun = Gunsmith.getGunInfo(gunStack).orElse(null);
+        ItemStack gunItem = event.getGunItem();
+        GunInfo gun = Gunsmith.getGunInfo(gunItem).orElse(null);
         if (gun == null) {
             return;
         }
@@ -76,12 +76,12 @@ public final class AirburstSelectClientSystem implements ICustomEventHandler {
             return;
         }
         event.setCanceled(true);
-        int next = (AirburstSystem.getSelectedDistanceIndex(gunStack) + 1) % count;
-        AirburstSystem.setSelectedDistanceIndex(gunStack, next);
+        int next = (AirburstSystem.getSelectedDistanceIndex(gunItem) + 1) % count;
+        AirburstSystem.setSelectedDistanceIndex(gunItem, next);
         if (AirburstSystem.isAirburstRangefinderSupported(gun)) {
             ExplosiveSoundClient.playComputerButtonSound();
         } else {
-            ExplosiveSoundClient.playFireSelectSound(gunStack);
+            ExplosiveSoundClient.playFireSelectSound(gunItem);
         }
         SendUtils.sendMessageToServer(new C2SMessageSelectAirburst(next));
     }

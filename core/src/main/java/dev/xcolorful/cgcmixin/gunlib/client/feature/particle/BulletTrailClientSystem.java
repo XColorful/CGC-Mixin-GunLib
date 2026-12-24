@@ -126,11 +126,11 @@ public final class BulletTrailClientSystem implements IEventHandler {
             if (!entity.isAlive() || entity.isRemoved() || !entity.level().isClientSide()) {
                 continue;
             }
-            ResourceLocation id = pending.trail().getParticleId();
-            if (id == null) {
+            var particleLocation = pending.trail().getParticleId();
+            if (particleLocation == null) {
                 continue;
             }
-            AaaParticleProxy.bindParticleZP(entity, id, Vec3.ZERO, 1.0F, pending.trail().getAaaParticleData());
+            AaaParticleProxy.bindParticleZP(entity, particleLocation, Vec3.ZERO, 1.0F, pending.trail().getAaaParticleData());
         }
     }
 

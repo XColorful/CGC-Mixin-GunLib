@@ -90,7 +90,7 @@ public final class OverheatFeedbackClient implements IEventHandler {
             if (!OverheatFeedbackSystem.isEnabled(gunInfo)) {
                 continue;
             }
-            if (!gunInfo.gunItem().hasOverheatLock(gunItem)) {
+            if (!gunInfo.iGun().hasOverheatLock(gunItem)) {
                 continue;
             }
             if ((gameTime + living.hashCode()) % UPDATE_INTERVAL != 0) {

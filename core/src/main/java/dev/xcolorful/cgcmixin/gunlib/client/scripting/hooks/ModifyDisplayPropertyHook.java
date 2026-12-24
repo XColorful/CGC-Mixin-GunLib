@@ -84,7 +84,7 @@ public final class ModifyDisplayPropertyHook {
             return true;
         }
         return computeDurabilityBarCached(stack)
-                .filter(cache -> cache.getBarWidth().isPresent())
+                .filter(cache -> cache.getBarWidth() != null)
                 .isPresent();
     }
 
@@ -92,7 +92,10 @@ public final class ModifyDisplayPropertyHook {
     @PureAiGenerated
     public static int modifyBarWidth(int original, ItemStack stack) {
         return computeDurabilityBarCached(stack)
-                .map(cache -> cache.getBarWidth().orElse(Double.NaN))
+                .map(cache -> {
+                    Double width = cache.getBarWidth();
+                    return width != null ? width : Double.NaN;
+                })
                 .filter(Double::isFinite)
                 .map(width -> (int) Math.round(width * 13))
                 .orElse(original);

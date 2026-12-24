@@ -117,11 +117,11 @@ public final class DamageSourceControlSystem implements ICustomEventHandler {
     @NeedHumanReview
     @PureAiGenerated
     private static @Nullable DamageSource replaceDamageSource(RegistryAccess registryAccess,
-                                                              DamageSource original, ResourceLocation damageTypeId) {
-        @Nullable Holder<DamageType> holder = resolveDamageType(registryAccess, damageTypeId);
+                                                              DamageSource original, ResourceLocation damageTypeLocation) {
+        @Nullable Holder<DamageType> holder = resolveDamageType(registryAccess, damageTypeLocation);
         if (holder == null) {
             CgcmGunLib.LOGGER.error("Unknown damage type in gunsmithlib_extension.damage_source_control: {}",
-                    damageTypeId);
+                    damageTypeLocation);
             return null;
         }
         return new DamageSource(holder, original.getDirectEntity(), original.getEntity(),
@@ -131,8 +131,8 @@ public final class DamageSourceControlSystem implements ICustomEventHandler {
     @NeedHumanReview
     @PureAiGenerated
     private static @Nullable Holder<DamageType> resolveDamageType(RegistryAccess registryAccess,
-                                                                  ResourceLocation damageTypeId) {
-        ResourceKey<DamageType> key = ResourceKey.create(Registries.DAMAGE_TYPE, damageTypeId);
+                                                                  ResourceLocation damageTypeLocation) {
+        ResourceKey<DamageType> key = ResourceKey.create(Registries.DAMAGE_TYPE, damageTypeLocation);
         return registryAccess.registryOrThrow(Registries.DAMAGE_TYPE).getHolder(key).orElse(null);
     }
 
@@ -167,11 +167,11 @@ public final class DamageSourceControlSystem implements ICustomEventHandler {
         if (data == null || data.getExplosionMasterType() == null) {
             return null;
         }
-        ResourceLocation damageTypeId = data.getExplosionMasterType();
-        @Nullable Holder<DamageType> holder = resolveDamageType(exploder.level().registryAccess(), damageTypeId);
+        var damageTypeLocation = data.getExplosionMasterType();
+        @Nullable Holder<DamageType> holder = resolveDamageType(exploder.level().registryAccess(), damageTypeLocation);
         if (holder == null) {
             CgcmGunLib.LOGGER.error("Unknown explosion damage type in gunsmithlib_extension.damage_source_control: {}",
-                    damageTypeId);
+                    damageTypeLocation);
             return null;
         }
         Entity direct = original == null ? exploder : original.getDirectEntity();

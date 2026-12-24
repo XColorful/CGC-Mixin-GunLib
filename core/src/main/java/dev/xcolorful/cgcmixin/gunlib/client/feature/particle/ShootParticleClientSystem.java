@@ -113,11 +113,11 @@ public final class ShootParticleClientSystem implements ICustomEventHandler {
             if (entry == null || !Boolean.TRUE.equals(entry.isAaaParticle())) {
                 continue;
             }
-            ResourceLocation id = entry.getParticleId();
-            if (id == null) {
+            var particleLocation = entry.getParticleId();
+            if (particleLocation == null) {
                 continue;
             }
-            AaaParticleProxy.addParticleZP(user.level(), false, id, spawnPos, front, 1.0F,
+            AaaParticleProxy.addParticleZP(user.level(), false, particleLocation, spawnPos, front, 1.0F,
                     entry.getAaaParticleData());
         }
     }

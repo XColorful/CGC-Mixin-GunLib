@@ -134,15 +134,15 @@ public interface AbstractCommonScriptingExtension extends CommonScriptingExtensi
     @PureAiGenerated
     @Override
     default void gunsmith_asyncRunDelayed(LuaValue callback, int delayTicks, Object... params) {
-        String gunId = this.gunsmith_getGunId();
-        ScriptAsyncScheduler.scheduleDelayed(this, gunId, callback, delayTicks, params);
+        String gunLocation = this.gunsmith_getGunId();
+        ScriptAsyncScheduler.scheduleDelayed(this, gunLocation, callback, delayTicks, params);
     }
 
     @NeedHumanReview
     @PureAiGenerated
     @Override
     default void gunsmith_asyncRunCycled(LuaValue callback, int period, int count, Object... params) {
-        String gunId = this.gunsmith_getGunId();
-        ScriptAsyncScheduler.scheduleCycled(this, gunId, callback, period, count, params);
+        String gunLocation = this.gunsmith_getGunId();
+        ScriptAsyncScheduler.scheduleCycled(this, gunLocation, callback, period, count, params);
     }
 }

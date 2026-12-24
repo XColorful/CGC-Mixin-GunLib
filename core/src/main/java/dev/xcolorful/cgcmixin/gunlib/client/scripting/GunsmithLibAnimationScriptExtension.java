@@ -46,13 +46,13 @@ public class GunsmithLibAnimationScriptExtension extends GunsmithLibCommonScript
     @NeedHumanReview
     @PureAiGenerated
     public boolean has_previous_gun_id() {
-        return ClientGunScriptingState.getPreviousGunId().isPresent();
+        return ClientGunScriptingState.getPreviousGunLocation() != null;
     }
 
     @NeedHumanReview
     @PureAiGenerated
     public String get_previous_gun_id() {
-        String ret = ClientGunScriptingState.getPreviousGunId().orElse(null);
+        String ret = ClientGunScriptingState.getPreviousGunLocation();
         if (ret == null) {
             throw new IllegalStateException("get_previous_gun_id can only be called during gun variant switching.");
         }
