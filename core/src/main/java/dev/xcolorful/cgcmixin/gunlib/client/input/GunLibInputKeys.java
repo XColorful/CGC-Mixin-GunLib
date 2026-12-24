@@ -24,4 +24,10 @@ public final class GunLibInputKeys {
     public static BallisticComputerKey getBallisticComputerKey() {
         return BallisticComputerKey.get();
     }
+
+    @NeedHumanReview
+    @PureAiGenerated
+    public static SwitchPartOrAmmoTypeKey getSwitchPartOrAmmoTypeKey() {
+        return SwitchPartOrAmmoTypeKey.get();
+    }
 }

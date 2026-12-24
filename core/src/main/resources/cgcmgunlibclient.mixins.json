@@ -23,6 +23,7 @@
     "LuaAnimStateMachineMixin",
     "LuaAnimStateMachineBuilderMixin",
     "AnimStateContextInanimatableMixin",
+    "AnimStateContextVariantMixin",
     "GuiGraphicsAccessor",
     "GameRendererFovClientMixin",
     "ItemStackDisplayPropertyMixin",

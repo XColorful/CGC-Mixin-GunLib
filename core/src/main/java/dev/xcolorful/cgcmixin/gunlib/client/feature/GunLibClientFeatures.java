@@ -15,6 +15,7 @@ import dev.xcolorful.cgcmixin.gunlib.client.feature.scripting.ClientScriptingFea
 import dev.xcolorful.cgcmixin.gunlib.client.feature.tooltip.AmmoTooltipNewLineFix;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.tooltip.DescriptionalGunAffix;
 import dev.xcolorful.cgcmixin.gunlib.client.feature.tracer.TracerStartPositionFixClient;
+import dev.xcolorful.cgcmixin.gunlib.client.feature.variant.GunVariantClientSystem;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
 import dev.xcolorful.cgcmixin.gunlib.core.scripting.ScriptAsyncScheduler;
@@ -54,5 +55,6 @@ public final class GunLibClientFeatures {
         FireControlVisuals.register();
         ScriptAsyncScheduler.registerClient();
         ClientScriptingFeature.register();
+        GunVariantClientSystem.register();
     }
 }

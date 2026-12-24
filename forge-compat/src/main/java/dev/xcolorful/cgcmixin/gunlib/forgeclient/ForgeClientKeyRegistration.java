@@ -37,5 +37,6 @@ public final class ForgeClientKeyRegistration {
     @PureAiGenerated
     private static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(GunLibInputKeys.getBallisticComputerKey().getKeyMapping().get());
+        event.register(GunLibInputKeys.getSwitchPartOrAmmoTypeKey().getKeyMapping().get());
     }
 }

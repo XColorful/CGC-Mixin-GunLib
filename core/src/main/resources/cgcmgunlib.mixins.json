@@ -11,6 +11,8 @@
     "TempExplodeHitParticleMixin",
     "TempExplodeExplosionParticleMixin",
     "GunItemMixin",
+    "GunItemVariantMixin",
+    "GunActionManagerVariantMixin",
     "DefaultGunActionMixin",
     "DamageSourceMixin",
     "ExplosionDamageSourceAccessor",
