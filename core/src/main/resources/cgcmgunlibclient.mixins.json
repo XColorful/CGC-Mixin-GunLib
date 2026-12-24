@@ -8,7 +8,9 @@
     "ItemOverridesMixin",
     "CameraAccessor",
     "ClientGunTooltipMixin",
-    "GunDescriptionPartMixin"
+    "GunDescriptionPartMixin",
+    "GunProjectileRendererTracerMixin",
+    "InteractFilterDataInferenceMixin"
   ],
   "injectors": {
     "defaultRequire": 1
