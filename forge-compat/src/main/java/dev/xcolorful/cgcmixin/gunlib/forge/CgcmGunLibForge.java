@@ -36,6 +36,7 @@ public class CgcmGunLibForge {
         ForgeRangefinderRegistration.register(modEventBus);
         ForgeEnergyRegistration.register(modEventBus);
         ForgeFireControlRegistration.register(modEventBus);
+        ForgeScriptRegistration.register(modEventBus);
 
         if (mcSide == McSide.CLIENT) {
             _CgcmGunLibForgeClient.init();

@@ -18,7 +18,8 @@
     "GunDisplayInstanceMixin",
     "AssetsInstanceManagerMixin",
     "GunHudBuilderMixin",
-    "GuiOverlayMessageAccessor"
+    "GuiOverlayMessageAccessor",
+    "GunAnimStateContextScriptingMixin"
   ],
   "injectors": {
     "defaultRequire": 1
