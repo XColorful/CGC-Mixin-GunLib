@@ -3,9 +3,9 @@
 - 范围：TODO「玩法系统」F09 能量武器 V1（旧版 battery）、F10 能量武器 V2（battery_v2）
 - 基线：CGC `core1.20.1`（提交 `9ee90ee`），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
 - 功能提交：`041a648 feat: implement F09 legacy battery energy weapon`、`93bda2f feat: implement F10 battery_v2 energy weapon`、`2ac81b0 fix: hold F09 overheat lock until reload`
-- 文档 / 测试 / Wiki：本分支后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 同步更新 `GunsmithLib-extension.md`（wiki 版本 `.11` → `.12`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；未推送
+- 文档 / 测试 / Wiki：本分支后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 同步更新 `GunsmithLib-extension.md`（wiki 版本 `.11` → `.12`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；分支与本地 wiki 均已推送
 - 运行时测试状态：**尚未进行运行时 / 游戏内验证**；未启动游戏、未创建测试服务器 / 测试枪包。待测项见 [TESTING.md](../../TESTING.md) 的「当前测试」F09 / F10 小节
-- PR：未创建（仅本地分支提交，未 push）
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/9（待审查）
 
 ## 功能清单
 
