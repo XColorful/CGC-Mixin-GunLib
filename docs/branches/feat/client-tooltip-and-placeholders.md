@@ -2,8 +2,9 @@
 
 - 范围：TODO「客户端界面与显示」F22 客户端 Tooltip 扩展、F23 PAPI / Textshow 占位符
 - 基线：CGC `core1.20.1`（提交 `b372baf`，已含 PR #3 / F19 合并结果），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/4（待审查）
 - 运行时测试状态：**尚未进行运行时 / 游戏内验证**；未启动游戏、未创建测试服务器 / 测试枪包。待测项见 [TESTING.md](../../TESTING.md) 的「当前测试」F22 / F23 小节
-- Wiki：已同步至 `D:\Github\CGC-Mixin-GunLib.wiki`（本地提交 `b77b2c3 docs: document client tooltip and placeholders`，未推送），新增页面 `Client-tooltip-and-placeholders.md`
+- Wiki：已同步至 `D:\Github\CGC-Mixin-GunLib.wiki`（提交 `b77b2c3 docs: document client tooltip and placeholders`，已推送），新增页面 `Client-tooltip-and-placeholders.md`
 
 ## 功能提交
 
