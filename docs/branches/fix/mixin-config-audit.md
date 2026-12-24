@@ -1,5 +1,7 @@
 # fix/mixin-config-audit
 
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/17（已合并）
+
 - 范围：GunLib Mixin 放置与 Mixin 配置审计修复；`TODO.md` 只读核对
 - 基线：`core1.20.1`（提交 `2c78f5bb254399027310abd51ec5c6570f32b1de`）
 - CGC 参照：`Custom-Gun-Continued` `core1.20.1`（提交 `f0991ebbb`）与 Mesh 修复分支 `fix/mixin-config-audit`（提交 `8f5e76c`）
