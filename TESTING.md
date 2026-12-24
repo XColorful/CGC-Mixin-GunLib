@@ -268,6 +268,42 @@
 - [ ] AAA 未安装 / API 不兼容回退：移除 AAA Particles 模组或使用不兼容版本启动，`bullet_trails` 被忽略，CGC 原版曳光正常显示；日志出现一次 AAA API 解析 warn 且不刷屏、不崩溃。
 - [ ] 多人 / 专用服务端回归：专用服务端未安装 AAA 时客户端轨迹仍按客户端配置生成（客户端侧 AAA），服务端无缺失类异常；多人下每个客户端只绑定自身可见枪射物一次，无重复轨迹或明显卡顿。
 
+### F20 客户端显示扩展
+
+#### 当前可测（启动 / 配置 / 资源加载校验）
+
+- [ ] 启动与 Mixin：使用 `:forge-compat:reobfJar` 产物启动专用服务端与客户端，日志无 Mixin 注入失败、`NoSuchMethodError`、`NoClassDefFoundError`、`ClassCastException`；专用服务端不加载客户端类，客户端 `GunDisplayMixin` / `GunDisplayInstanceMixin` / `AssetsInstanceManagerMixin` / `GunHudBuilderMixin` 均应用；`config/cgcmgunlib-client.toml` 生成 `hud_ammo_type_name_option = "STYLED"`、`hud_ammo_type_icon_option = "STYLED"`（F21 配置同次验证），修改为 `ENABLE` / `DISABLE` 并重启无配置回写循环或反复重载日志。
+- [ ] 未配置显示扩展的枪械：HUD、第一人称渲染、模型与动画与原版 CGC 一致；`enable_overheat_feedback` 缺省不产生烟雾或音效；无额外日志 / 性能异常。
+- [ ] 配置校验：在客户端枪械显示 JSON 的 `gunsmithlib_extension` 写入 `current_ammo_display_type: "battery"` / `"counter"` / `"default"` 正常加载；写入非法值（如 `"foo"`）时资源加载阶段明确报错 `must be one of default, battery, counter`；`variant_icon` 非法资源位置报错；字段类型错误（如 `"unlock_transparency": "yes"`、`"fire_control_hud_version": "x"`、`"hide_heat_bar_overlay": 1`）按 `gunsmithlib_extension.<field>` 定位报错。
+- [ ] 资源重载：客户端 F3+T 重载资源 / 数据包后无异常，显示 redirection 覆盖状态（若有 F08 或调试代码调用 `GunDisplayRedirection.setRedirectionData`）在重载后仍保持，不会丢失或被重复挂载。
+- [ ] 客户端 API（需测试模组 / 调试代码）：通过 `GunDisplayExtensionApi` 读取显示扩展字段与 `EnhancedGunDisplay` / `EnhancedGunDisplayInstance` 接口不抛异常；`getVariantName` / `getVariantIcon` / `getFireControlHudVersion` / `hideHeatBarOverlay` 返回值与 JSON 一致；`GunDisplayRedirection.setRedirectionData(map)` 后主显示实例覆盖到变体并可通过 `cgcm$acceptOverride(null)` 清除。
+
+#### 需要测试枪包数据（客户端枪械显示 `gunsmithlib_extension` + 枪械 data）
+
+- [ ] `unlock_transparency: true`：第一人称持枪渲染变为半透明（`entityTranslucent`），与 CGC 原生 `enable_transparency` 表现一致；设为 `false` 且原 `enable_transparency` 为 `false` 时保持不透明；第三人称不受影响。
+- [ ] `current_ammo_display_type`：普通枪械分别配置 `default`（原弹药计数样式）与 `battery`（HUD 显示 `百分比%` + 备弹 + 开火模式括号）；`counter` 时强制不显示电池 HUD；能量武器（`battery` / `battery_v2`）`default` 显示百分比、满电 `100%` 青色 / `0%` 红色 / 其余白色，备弹（`getBackupAmmoDisplay`）大于 0 时以暗青色显示；普通枪械强制 `battery` 时百分比按（弹匣 + 枪管 + 虚拟备弹）/ 总弹容量计算；`battery` 模式下 F21 弹药类型名称仍追加显示。
+- [ ] `hide_heat_bar_overlay`：CGC 无热量条 overlay，配置后无视觉效果也不报错（仅验证解析与 `hideHeatBarOverlay` 返回 `true`）。
+- [ ] `variant_name` / `variant_icon` / `fire_control_hud_version`：仅验证解析与 API 读取（F08 / F12 未实现，无界面效果）；`fire_control_hud_version` 缺省返回 `2`。
+- [ ] 显示 redirection（F08 / 测试模组）：调用 `GunDisplayRedirection.setRedirectionData` 将主枪械 ID 指向变体枪械 ID 列表后，变体枪械的 `getGunModel()` / `getAnimStateMachine()` 返回主枪械显示实例的模型 / 状态机；重载资源后覆盖仍生效；`cgcm$acceptOverride(null)` 后恢复自身模型；变体不存在或主变体相同不报错。
+
+### F21 弹药类型 HUD 与过热视听反馈
+
+#### 当前可测（配置生成 / 未配置兼容 / 启动 Mixin）
+
+- [ ] 配置生成：`config/cgcmgunlib-client.toml` 生成 `hud_ammo_type_name_option = "STYLED"` 与 `hud_ammo_type_icon_option = "STYLED"`（枚举值 `DISABLE` / `ENABLE` / `STYLED`）；分别改为 `ENABLE` / `DISABLE` 重启确认配置值保持且无 Forge 配置回写循环 / 反复重载日志。
+- [ ] 启动与 Mixin：客户端启动无 `GuiOverlayMessageAccessor` / `DefaultGunFireOverheatMixin` 注入失败、`NoSuchFieldError`（`overlayMessageTime` 映射 `f_92991_`）或 `IllegalArgumentException`；专用服务端仅加载 core Mixin 且无客户端类加载错误；`GunLibClientFeatures.init` 注册 `AmmoTypeHudClient` / `OverheatFeedbackClient` 无 `IllegalArgumentException`。
+- [ ] 未配置 `enable_overheat_feedback` 的枪械：过热锁定后无 `POOF` 烟雾、锁定瞬间无 `FIRE_EXTINGUISH` 音效；未持枪 / 主手非枪械 / 弹药索引无 `name_lang` 时 HUD 文本保持 CGC 原样、不绘制图标。
+- [ ] 配置校验：`enable_overheat_feedback` 非 boolean 类型在枪械 data 资源加载阶段报错并定位字段；弹药索引中该字段不生效（不回退弹药扩展）；缺省为 `false`。
+- [ ] 图标 / 消息判定（无需特殊枪包）：普通 action bar 消息（如 `/title @s actionbar ...`）或聊天提示不触发弹药类型图标绘制；持枪时 action bar 枪械 HUD 持续刷新期间图标与文字同步淡出，HUD 关闭 / 切枪后图标立即消失。
+
+#### 需要测试枪包数据（枪械显示 / 枪械 data / 弹药索引 + 客户端配置）
+
+- [ ] 名称模式：分别将 `hud_ammo_type_name_option` 设为 `ENABLE` / `STYLED` / `DISABLE`，持枪显示枪械 HUD：`DISABLE` 保持 CGC 原样；`ENABLE` 在 HUD 末尾追加弹药类型 `name_lang` 本地化文本并保留 `§` 原色；`STYLED` 去除格式并显示统一 `#D0D0D0` 颜色；无 `name_lang` 或空文本时不追加；名称与电池 HUD（F20）文本同时生效；长名称观察是否超出 action bar 可用区域（当前未截断）。
+- [ ] 图标模式：分别设置 `hud_ammo_type_icon_option` 为 `ENABLE` / `STYLED` / `DISABLE`：`DISABLE` 不显示图标；`ENABLE` 在 HUD 文本左侧显示 `×` + 弹药 `slot_texture_location` 16×16 贴图；`STYLED` 贴图统一乘 `#D0D0D0` 着色（无 `gunsmithlib:ammo_type` shader）；无槽位贴图或 `NULL_LOCATION` 时不绘制；图标与 action bar 文本同步淡出（剩余 20 tick 内透明度递减），且不因其他 action bar 消息覆盖而残留；验证 GUI 缩放 / 不同分辨率下位置对齐。
+- [ ] 过热反馈烟雾：枪械 data 配置 `"enable_overheat_feedback": true` 且带热量数据（`heat_data`）的枪械持续射击至过热锁定，锁定期间约每 2 tick 在枪口近似位置生成 `POOF` 烟雾（速度向上 `0.25`），视野内其他玩家可见相同烟雾；未过热 / 解锁降温后烟雾停止；第三人称 / 其他玩家过热时本地客户端同样能看到烟雾；多个实体同时过热时各自独立节奏。
+- [ ] 过热反馈音效：过热锁定瞬间服务端播放 `minecraft:entity.generic.extinguish_fire` 音效（音量 `1`、音调 `0.8`），锁定保持期间不重复播放，解锁降温后不播放；关闭 `enable_overheat_feedback` 或枪械未过热时不播放；多人下附近玩家均能听到；对比 `needs_reload_on_full_heat` 枪械换弹解锁后再次过热仍播放一次；脚本 / 调试直接 `setOverheatLock` 不播放（F24 未实现）。
+- [ ] 既有实现回归：F09 / F10 能量武器 HUD（F20）与电池行为、F13 空爆 HUD、F22 描述性词缀、F31 曳光起点修正无回归；HUD 消息链 `GunHudBuilderMixin` 不导致原版 action bar 消息重复或异常。
+
 ## 堆积测试
 
 ### F19 屏幕震动

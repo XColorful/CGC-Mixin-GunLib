@@ -1,7 +1,7 @@
 [English](#English)
 
 # 客户端 Tooltip 与占位符
-> wiki 版本：`0.0.0`.10
+> wiki 版本：`0.0.0`.11
 
 ## 枪械 Tooltip 展开
 
@@ -55,6 +55,8 @@
 | `hint_arcana_installation` | `true` | 布尔值 | 枪械使用 TaCZ Arcana 弹药类型扩展且未安装 `taczexpands` 时显示安装提示词缀 |
 | `papi_rangefinding_distance` | `128.0` | `0`–`1024` | 瞄准目标缓存的最大射线检测距离；`0` 时不缓存目标 |
 | `improve_tracer_start_position_when_aiming` | `true` | 布尔值 | 第一人称曳光起点修正（近距离与开镜瞄准），详见 [GunsmithLib 数据扩展](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/GunsmithLib-extension#行为修复与可选配置) |
+| `hud_ammo_type_name_option` | `STYLED` | `DISABLE` / `ENABLE` / `STYLED` | 枪械 HUD 追加弹药类型名称：`DISABLE` 保持 CGC 原样、`ENABLE` 保留原色、`STYLED` 统一 `#D0D0D0`；详见 [GunsmithLib 数据扩展](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/GunsmithLib-extension#客户端显示扩展与弹药类型-hud) |
+| `hud_ammo_type_icon_option` | `STYLED` | `DISABLE` / `ENABLE` / `STYLED` | 枪械 HUD 弹药类型图标（action bar 文本左侧 `×` + 槽位贴图）：`DISABLE` 不显示、`ENABLE` 原样、`STYLED` 统一颜色 tint；详见 [GunsmithLib 数据扩展](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/GunsmithLib-extension#客户端显示扩展与弹药类型-hud) |
 
 ## Tooltip 事件 API
 
@@ -65,7 +67,7 @@
 - `RenderGunTooltipTextEvent.BeforeDescription` / `AfterDescription` / `AfterAmmoInfo` / `AfterBaseInfo` / `AfterExtraDamageInfo` / `AfterUpgradeTip` / `AfterPackInfo`：对应 CGC Tooltip 部件渲染阶段，可 `enqueue` 自定义渲染器并使用 `pumpHeight` 留空；取消阶段事件会跳过对应 CGC 部件的文本、图片与高度
 
 # English
-> wiki version: `0.0.0`.10
+> wiki version: `0.0.0`.11
 
 ## Gun tooltip expansion
 
@@ -119,6 +121,8 @@ Client configuration lives in `config/cgcmgunlib-client.toml`:
 | `hint_arcana_installation` | `true` | boolean | Show the install hint affix for guns using TaCZ Arcana ammo type extensions when `taczexpands` is not installed |
 | `papi_rangefinding_distance` | `128.0` | `0`–`1024` | Maximum ray-trace distance for the aimed target cache; `0` disables target caching |
 | `improve_tracer_start_position_when_aiming` | `true` | boolean | First-person tracer start correction (close-range and scope aiming); see [GunsmithLib data extension](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/GunsmithLib-extension#behavior-fixes-and-optional-configs) |
+| `hud_ammo_type_name_option` | `STYLED` | `DISABLE` / `ENABLE` / `STYLED` | Appends the ammo type name to the gun HUD: `DISABLE` keeps CGC's original HUD, `ENABLE` keeps original colors, `STYLED` uses unified `#D0D0D0`; see [GunsmithLib data extension](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/GunsmithLib-extension#client-display-extension-and-ammo-type-hud) |
+| `hud_ammo_type_icon_option` | `STYLED` | `DISABLE` / `ENABLE` / `STYLED` | Gun HUD ammo type icon (`×` + slot texture left of the action bar text): `DISABLE` hides it, `ENABLE` shows it as-is, `STYLED` applies a unified color tint; see [GunsmithLib data extension](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/GunsmithLib-extension#client-display-extension-and-ammo-type-hud) |
 
 ## Tooltip event API
 
