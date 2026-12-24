@@ -3,9 +3,9 @@
 - 范围：TODO「玩法系统」F08 多弹种 / 枪械变体系统
 - 基线：CGC `core1.20.1`（提交 `8820f2d`），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
 - 功能提交：`e35a933 feat: implement F08 gun ammo variants`
-- 文档 / 测试 / Wiki：后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 提交 `613e8f4 docs: document gun ammo variants and variant wheel`（`GunsmithLib-extension.md` 版本 `.18` → `.19`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；分支与本地 wiki 均未推送
+- 文档 / 测试 / Wiki：后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 提交 `613e8f4 docs: document gun ammo variants and variant wheel`（`GunsmithLib-extension.md` 版本 `.18` → `.19`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；分支与本地 wiki 均已推送
 - 运行时测试状态：**尚未进行运行时 / 游戏内验证**；未启动游戏、未创建测试服务器 / 测试枪包。待测项见 [TESTING.md](../../TESTING.md) 的「当前测试」F08 小节
-- PR：待创建（未推送）
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/16（待审查）
 
 ## 功能清单
 
