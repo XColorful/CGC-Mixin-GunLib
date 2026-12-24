@@ -1,4 +1,4 @@
-package dev.xcolorful.cgcmixin.gunlib.forge.mixin;
+package dev.xcolorful.cgcmixin.gunlib.core.mixin;
 
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
