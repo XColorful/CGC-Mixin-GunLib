@@ -14,7 +14,12 @@
 
 ## 当前状态
 
-- GunsmithLib 7.3.0 已实现；依赖 TaCZ `AmmoHitBlockEvent`（可取消命中）、`EntityKineticBullet` 速度 / 重力字段与客户端 RPC。CGC Mixin GunLib 尚未实现。
+- ✅ 已在本仓库实现（2026-12-24，分支 `feat/data-extension-and-gameplay`）：
+  - `RicochetData` 解析 `gunsmithlib_extension.ricochet` 的 `min_angle_of_incidence`、`max_ricochet_times`、`gravity_scale`、`min_bounciness`、`max_bounciness`，按枪械优先、弹药次之读取。
+  - `ProjectileImpactManagerMixin` 在 `ProjectileHitBlockEvent` 未取消后、默认方块命中处理前调用 `RicochetSystem`；反射公式 `R = I - 2(I·N)N`，按入射角在 min/max 弹力间插值并乘以方块材质弹力，低于 `0.1` 速度阈值时速度归零且重力缩放归零；首次反弹应用 `gravity_scale`。
+  - `BuiltinMaterialBounciness` 复用上游 SoundType / 金块标签表（默认 0.5）；`RicochetEvent` 使用 CGC 自定义事件系统，携带已计算的材质弹力，处理器可修改或取消跳弹（合并上游内部 `RicochetBounciness` 事件）；反弹计数按实体 WeakHashMap 维护。
+  - 服务端反弹位置（沿法线推出半个碰撞箱）、速度与重力通过 CGC `SyncedEntityData` 同步（`RicochetSyncKey`，在 `CgcmGunLib.init()` 注册）；客户端 `GunProjectileClientMixin` 在 tick 末尾应用更高版本号的同步数据。
+  - 已知限制：客户端同步依赖 CGC `LivingShooterSyncHandler` 的服务器 tick 脏数据发送，可能存在 1 tick 左右延迟与弹道平滑差异；同步仅针对 `GunProjectile` 实体类；尚未游戏内验证。
 
 ## 能否接到 CGC
 

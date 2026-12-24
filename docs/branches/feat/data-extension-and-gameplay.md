@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | F01 数据扩展与 Gunsmith API | ✅ 已完成 | `feat: implement F01 data extension and Gunsmith API` | 见下方“F01 实现说明” |
 | F16 射线检测控制 | ✅ 已完成 | `feat: implement F16 raytrace control` | 见下方“F16 实现说明” |
-| F15 跳弹系统 | ⚠️ 待办 | - | 待实现 |
+| F15 跳弹系统 | ✅ 已完成 | `feat: implement F15 ricochet` | 见下方“F15 实现说明” |
 
 ## F01 实现说明
 
@@ -24,6 +24,12 @@
 - 扩展 `RaytraceControlData` 与 `RaytraceControlSystem`；通过 `ProjectilePhysicsManagerMixin` 在 `ProjectilePhysicsManager.physicTick` 的 `rayTraceBlocksWithFilter` 调用点合并过滤谓词。
 - `obstructs` 优先于 `ignores`，未匹配时回退 CGC 全局 `PROJECTILE_TARGET_BLOCK_FILTER`；`#tacz:bullet_ignore` 映射为 CGC 穿透标签。
 - 已知限制：仅覆盖弹丸方块射线；`@Redirect` 与其他模组同点 `@Redirect` 存在冲突风险；未做运行时验证。
+
+## F15 实现说明
+
+- 扩展 `RicochetData`、`RicochetSystem`、`BuiltinMaterialBounciness`、`RicochetEvent`、`RicochetSyncKey`；通过 `ProjectileImpactManagerMixin` 在 `ProjectileHitBlockEvent` 之后、默认方块命中处理之前执行跳弹。
+- 服务端通过 CGC `SyncedEntityData` 同步跳弹位置 / 速度 / 重力；客户端 `GunProjectileClientMixin` 应用更高版本号数据；`CgcmGunLib.init()` 增加同步键注册（已有入口方法补丁）。
+- 已知限制：合并上游 `RicochetBounciness` 到 `RicochetEvent`；同步仅针对 `GunProjectile`；客户端同步依赖 CGC 服务器 tick 发送，可能延迟约 1 tick；未做运行时验证。
 
 ## 测试状态
 

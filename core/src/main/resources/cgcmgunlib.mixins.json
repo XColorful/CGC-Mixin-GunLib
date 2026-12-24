@@ -5,7 +5,8 @@
   "refmap": "cgcmgunlib.refmap.json",
   "mixins": [
     "ResourcePojoMixin",
-    "ProjectilePhysicsManagerMixin"
+    "ProjectilePhysicsManagerMixin",
+    "ProjectileImpactManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
