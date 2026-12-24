@@ -3,9 +3,9 @@
 - 范围：TODO「脚本系统」F24 逻辑脚本扩展 API（v1）、F25 脚本 API v2 与 gunsmithlib 标准库
 - 基线：CGC `core1.20.1`（提交 `c4061ef`），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
 - 功能提交：`07a5d7e feat: implement F24 scripting v1 extension API`、`4ed263e feat: implement F25 scripting v2 API and gunsmithlib stdlib`
-- 文档 / 测试 / Wiki：本分支后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 同步更新 `GunsmithLib-extension.md`（wiki 版本 `.16` → `.17`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；分支与本地 wiki 仅本地提交，**未推送**
+- 文档 / 测试 / Wiki：本分支后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 同步更新 `GunsmithLib-extension.md`（wiki 版本 `.16` → `.17`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；分支与本地 wiki 均已推送
 - 运行时测试状态：**尚未进行运行时 / 游戏内验证**；未启动游戏、未创建测试服务器 / 测试枪包。待测项见 [TESTING.md](../../TESTING.md) 的「当前测试」F24 / F25 小节
-- PR：未创建
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/14（待审查）
 
 ## 功能清单
 
