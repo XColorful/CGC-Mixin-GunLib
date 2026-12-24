@@ -42,6 +42,16 @@ public final class GunsmithLibExtensions {
         return Optional.ofNullable(get(pojo));
     }
 
+    /**
+     * F20 客户端显示扩展字段（仅客户端枪械显示 JSON 使用）
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable GunDisplayExtensionData getGunDisplayExtensionData(@Nullable ResourcePojo<?> pojo) {
+        GunsmithLibSharedDataExtension extension = get(pojo);
+        return extension != null ? extension.getGunDisplayExtensionData() : null;
+    }
+
     @NeedHumanReview
     @PureAiGenerated
     public static <T> @Nullable T getGunOrAmmo(GunData gunData, Function<GunsmithLibSharedDataExtension, T> getter) {

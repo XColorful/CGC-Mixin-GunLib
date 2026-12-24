@@ -22,6 +22,7 @@ public class GunsmithLibSharedDataExtension {
     private final @Nullable RicochetData ricochetData;
     private final @Nullable ScreenShakeData screenShakeData;
     private final @Nullable DescriptionalAffixData descriptionalAffixData;
+    private final @Nullable GunDisplayExtensionData gunDisplayExtensionData;
     private final @Nullable DamageSourceControlData damageSourceControlData;
     private final List<AttributeModifierData> attributeModifiers;
     private final List<PotionEffectData> potionEffects;
@@ -43,6 +44,7 @@ public class GunsmithLibSharedDataExtension {
         this.ricochetData = RicochetData.fromJson(rawJson.get("ricochet"));
         this.screenShakeData = ScreenShakeData.fromJson(rawJson.get("screen_shake"));
         this.descriptionalAffixData = DescriptionalAffixData.fromJson(rawJson.get("descriptional_affixes"));
+        this.gunDisplayExtensionData = GunDisplayExtensionData.fromJson(rawJson);
         this.damageSourceControlData = DamageSourceControlData.fromJson(rawJson.get("damage_source_control"));
         this.attributeModifiers = AttributeModifierData.fromJsonArray(rawJson.get("attribute_modifiers"));
         this.potionEffects = PotionEffectData.fromJsonArray(rawJson.get("potion_effects"));
@@ -102,6 +104,15 @@ public class GunsmithLibSharedDataExtension {
     @PureAiGenerated
     public @Nullable DescriptionalAffixData getDescriptionalAffixData() {
         return this.descriptionalAffixData;
+    }
+
+    /**
+     * 客户端显示 JSON 扩展字段；未配置任何显示字段时返回 null
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable GunDisplayExtensionData getGunDisplayExtensionData() {
+        return this.gunDisplayExtensionData;
     }
 
     @NeedHumanReview
