@@ -43,6 +43,8 @@ public final class ForgeScreenShakeRegistration {
         event.enqueueWork(_ClientSetup::init);
     }
 
+    @NeedHumanReview
+    @PureAiGenerated
     private static final class _ClientSetup {
 
         private _ClientSetup() {

@@ -112,6 +112,8 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
         sendNearby(serverLevel, hitPos, entry, ScreenShakeType.EXPLOSION);
     }
 
+    @NeedHumanReview
+    @PureAiGenerated
     private static void onGunFire(GunFireEvent event) {
         if (!event.getLogicalSide().isServer()) {
             return;
@@ -136,6 +138,8 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
         sendNearby((ServerLevel) shooter.level(), shooter.getEyePosition(), entry, ScreenShakeType.SHOOT);
     }
 
+    @NeedHumanReview
+    @PureAiGenerated
     private static void onProjectileHitBlock(ProjectileHitBlockEvent event) {
         Entity gunProjectile = event.getGunProjectile();
         IGunProjectile iGunProjectile = event.getIGunProjectile();
@@ -157,6 +161,8 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
         sendNearby(serverLevel, event.getBlockHitResult().getLocation(), entry, ScreenShakeType.IMPACT);
     }
 
+    @NeedHumanReview
+    @PureAiGenerated
     private static void onProjectileHitEntity(ProjectileHitEntityFinishEvent event) {
         if (!event.getLogicalSide().isServer()) {
             return;
@@ -191,6 +197,8 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
         }
     }
 
+    @NeedHumanReview
+    @PureAiGenerated
     private static void sendToHitTarget(ServerPlayer victim, @Nullable Entity gunProjectile,
                                         ScreenShakeEntryData entry) {
         Vec3 eyePos = victim.getEyePosition();
@@ -217,6 +225,8 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
                 ScreenShakeType.HIT.name(), sourcePos.x, sourcePos.y, sourcePos.z);
     }
 
+    @NeedHumanReview
+    @PureAiGenerated
     private static void sendNearby(ServerLevel level, Vec3 pos, ScreenShakeEntryData entry, ScreenShakeType type) {
         double range = entry.getRange();
         if (range <= 0.0D) {
@@ -240,6 +250,8 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
                 type.name(), pos.x, pos.y, pos.z, sent);
     }
 
+    @NeedHumanReview
+    @PureAiGenerated
     private static S2CMessageScreenShake createMessage(Vec3 pos, double power, ScreenShakeEntryData entry,
                                                        ScreenShakeType type) {
         return new S2CMessageScreenShake(
@@ -257,6 +269,8 @@ public final class ScreenShakeSystem implements ICustomEventHandler {
                 type);
     }
 
+    @NeedHumanReview
+    @PureAiGenerated
     private static boolean isExplosive(IGunProjectile iGunProjectile, Entity gunProjectile) {
         _ExplosionData explosionData = iGunProjectile.getExplosionData(gunProjectile);
         return explosionData != null && explosionData.getEnableExplode();
