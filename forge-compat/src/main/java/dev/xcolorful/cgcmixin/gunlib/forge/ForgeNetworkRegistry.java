@@ -2,6 +2,7 @@ package dev.xcolorful.cgcmixin.gunlib.forge;
 
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.NeedHumanReview;
 import dev.xcolorful.cgcmixin.gunlib.core.api.annotation.PureAiGenerated;
+import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageGunAnimation;
 import dev.xcolorful.cgcmixin.gunlib.core.network.message.S2CMessageScreenShake;
 import dev.xcolorful.customgun.core.api.network.INetworkAdapter;
 import dev.xcolorful.customgun.core.api.network.MessageDirection;
@@ -18,6 +19,7 @@ import dev.xcolorful.customgun.forge.CustomGunForge;
 public final class ForgeNetworkRegistry {
 
     private static final int S2C_SCREEN_SHAKE_MESSAGE_ID = 1100;
+    private static final int S2C_GUN_ANIMATION_MESSAGE_ID = 1101;
 
     private static boolean registered;
 
@@ -36,6 +38,8 @@ public final class ForgeNetworkRegistry {
         }
         adapter.registerMessage(S2C_SCREEN_SHAKE_MESSAGE_ID,
                 S2CMessageScreenShake.class, S2CMessageScreenShake::decode, MessageDirection.SERVER_TO_CLIENT);
+        adapter.registerMessage(S2C_GUN_ANIMATION_MESSAGE_ID,
+                S2CMessageGunAnimation.class, S2CMessageGunAnimation::decode, MessageDirection.SERVER_TO_CLIENT);
         registered = true;
     }
 }

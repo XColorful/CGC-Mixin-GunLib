@@ -28,6 +28,9 @@ public final class ModSounds {
     public static final IRegistryObject<SoundEvent> GIGA_AMMO_BLOCK_INSTRUMENT = SOUNDS.register(
             "note_block_instrument.giga_ammo_block",
             () -> create("note_block_instrument.giga_ammo_block"));
+    public static final IRegistryObject<SoundEvent> SHIELD_BLOCKS_BULLET = SOUNDS.register(
+            "shield_blocks_bullet",
+            () -> create("shield_blocks_bullet"));
 
     private ModSounds() {
     }

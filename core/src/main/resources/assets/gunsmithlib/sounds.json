@@ -10,5 +10,14 @@
     "sounds": [
       "gunsmithlib:note_block_instrument/giga_ammo_block"
     ]
+  },
+  "shield_blocks_bullet": {
+    "subtitle": "subtitle.gunsmithlib.shield_blocks_bullet",
+    "sounds": [
+      {
+        "name": "item.shield.block",
+        "type": "event"
+      }
+    ]
   }
 }
