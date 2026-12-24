@@ -156,6 +156,19 @@ public final class EnergyWeaponSystem implements ICustomEventHandler {
         return data.needsReloadOnFullHeat() && gun.hasOverheatLock(stack);
     }
 
+    /**
+     * {@code needs_reload_on_full_heat} 枪械过热锁定期间是否阻止 CGC 自动降温解锁（由 DefaultGunStateMixin 调用）
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean shouldHoldOverheatLock(ItemStack stack, @Nullable IGun gun) {
+        if (gun == null) {
+            return false;
+        }
+        EnergyWeaponData data = dataOf(stack);
+        return data != null && data.needsReloadOnFullHeat() && gun.hasOverheatLock(stack);
+    }
+
     @NeedHumanReview
     @PureAiGenerated
     private static void onReload(ShooterReloadEvent event) {

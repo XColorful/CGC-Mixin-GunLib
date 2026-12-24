@@ -24,7 +24,8 @@
     "ProjectilePhysicsManagerExplosiveMixin",
     "TempExplodeSafetyMixin",
     "TempExplodeFragMixin",
-    "TempExplodeMercyLootMixin"
+    "TempExplodeMercyLootMixin",
+    "DefaultGunStateMixin"
   ],
   "injectors": {
     "defaultRequire": 1
