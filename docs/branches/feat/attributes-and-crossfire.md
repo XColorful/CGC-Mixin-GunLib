@@ -2,9 +2,9 @@
 
 - 范围：TODO「基础与数据扩展」F02 枪械属性系统与属性修饰器、「玩法系统」F07 Crossfire 状态效果
 - 基线：CGC `core1.20.1`（提交 `1b995db`，已含 PR #4 / F22-F23 合并结果），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
-- PR：待创建
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/5（待审查）
 - 运行时测试状态：**尚未进行运行时 / 游戏内验证**；未启动游戏、未创建测试服务器 / 测试枪包。待测项见 [TESTING.md](../../TESTING.md) 的「当前测试」F02 / F07 小节
-- Wiki：已同步至 `D:\Github\CGC-Mixin-GunLib.wiki`（提交 `3825f59 docs: document gun attributes and crossfire effect`，仅本地提交，未推送），更新 `GunsmithLib-extension.md`、`Home.md`、`Content-and-recipes.md`、`Client-tooltip-and-placeholders.md`（wiki 版本 `.7` → `.8`）
+- Wiki：已同步至 `D:\Github\CGC-Mixin-GunLib.wiki`（提交 `3825f59 docs: document gun attributes and crossfire effect`，已推送），更新 `GunsmithLib-extension.md`、`Home.md`、`Content-and-recipes.md`、`Client-tooltip-and-placeholders.md`（wiki 版本 `.7` → `.8`）
 
 ## 功能提交
 
