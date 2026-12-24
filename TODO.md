@@ -1,6 +1,6 @@
 # TODO
 
-GunsmithLib 7.3.0（上游仓库 `D:\Github\GunsmithLib`，`master` 分支提交 `42a8a5e`，Minecraft 1.20.1 / Forge 47.3.19，依赖 TaCZ 1.2.0 hotfix 系列）功能统计与 CGC 接入评估。
+CGC Mixin GunLib（上游基线：GunsmithLib 7.3.0，上游仓库 [ChloePrime/GunsmithLib](https://github.com/ChloePrime/GunsmithLib)，`master` 分支提交 `42a8a5e`，Minecraft 1.20.1 / Forge 47.3.19，依赖 TaCZ 1.2.0 hotfix 系列）功能统计与 CGC 接入评估。
 
 状态说明：
 

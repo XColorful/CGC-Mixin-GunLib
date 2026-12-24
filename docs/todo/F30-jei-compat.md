@@ -29,7 +29,7 @@
 
 依据：
 
-- CGC 官方兼容文档 `D:\Github\Custom-Gun-Continued\docs\wiki\developer\Mod compat framework.md` 的兼容状态表明确写着：`JEI | ❌尚未兼容 | ⚠️需添加 JEI 物品注册 | 计划会兼容，但 CGC 尚未实现生存模式配方，兼容优先级与当前已覆盖场景相关`。CGC 尚未提供 JEI 物品注册 / 配方目录适配，也没有可供 JEI 分类使用的生存模式配方体系。
+- CGC 官方兼容文档 [Mod compat framework](https://github.com/XColorful/Custom-Gun-Continued/wiki/Mod-compat-framework) 的兼容状态表明确写着：`JEI | ❌尚未兼容 | ⚠️需添加 JEI 物品注册 | 计划会兼容，但 CGC 尚未实现生存模式配方，兼容优先级与当前已覆盖场景相关`。CGC 尚未提供 JEI 物品注册 / 配方目录适配，也没有可供 JEI 分类使用的生存模式配方体系。
 - CGC 本体虽保留配方数据层（`core/init/registry/ModRecipe.java` 的 `TableRecipe` 序列化 / 类型，以及 `core/recipe/TableRecipe.java`），但 `core` 中不存在任何 JEI 代码、JEI compat 模块或 JEI 插件；CGC Mixin Addon 的 TODO 中也把工作台 / JEI 相关项标记为阻塞（工作台方块与界面已移除为 `@Deprecated(forRemoval = true)` 空壳）。
 - 这两个 JEI 插件本身依赖 TaCZ 内容物品与 JEI API 的注册/渲染接口；在 CGC 未提供 JEI 集成前，即使单独注册 JEI 插件，也缺少 CGC 物品作为 JEI 配方的统一注册与分类支持，且这两个插件还依赖本仓库尚未实现的 F04 耐久系统与 F08 变体系统。
 - 暂不研究适配方式；待 CGC 本体实现 JEI 兼容 / 生存配方体系后重新评估。可先关注 CGC 后续 JEI 适配进展及新增 CGC 侧注入点。
