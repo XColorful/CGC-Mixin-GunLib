@@ -1,7 +1,7 @@
 [English](#English)
 
 # GunsmithLib 数据扩展
-> wiki 版本：`0.0.0`.11
+> wiki 版本：`0.0.0`.12
 
 ## 数据位置
 
@@ -30,6 +30,8 @@
 | `durability` | object | 枪械数据 / 配件数据 | 枪械与配件的耐久度配置，见下文 |
 | `shield` | object | 枪械数据 / 配件数据 | 枪盾格挡角度与条件，见下文 |
 | `gun_explosive` | object | 枪械数据 | 空爆 / 近炸 / 破片 / 安全距离，见下文 |
+| `battery` | object | 枪械数据 | 旧版能量武器配置（与 `battery_v2` 互斥），见下文 |
+| `battery_v2` | object | 枪械数据 | 新版能量武器容量、充放电速率与动态属性开关，见下文 |
 | `descriptional_affixes` | object | 客户端枪械显示 | Tooltip 描述性词缀文本行，见下文 |
 
 扩展 JSON 类型错误会在资源加载阶段报错并在日志中定位到对应资源。
@@ -303,6 +305,37 @@
 - 弹道计算机：瞄准时按鼠标中键测距，命中且不短于安全距离时写入自定义空爆距离并显示标记，播放 `gunsmithlib:ballistic_computer` 音效（原版 `block.note_block.bit` 事件别名，无新增音频资产）；未瞄准时清除已存距离；超出射程 / 过近分别显示 `gunsmithlib.message.airburst_rangefinder.too_far` / `too_close` 提示
 - 占位符 `rangefinder_result` 与 `airburst_distance` 复用上述测距与空爆查询结果，详见 [客户端 Tooltip 与占位符](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/Client-tooltip-and-placeholders)
 
+## 能量武器（`battery` / `battery_v2`）
+
+```json
+"gunsmithlib_extension": {
+  "battery": {
+    "energy_per_shot": 100,
+    "charge_power": 50,
+    "needs_reload_on_full_heat": true
+  },
+  "battery_v2": {
+    "capacity": 100000,
+    "max_input_speed": 500,
+    "max_output_speed": 200,
+    "dynamic_capacity": false,
+    "dynamic_max_input_speed": false,
+    "dynamic_max_output_speed": false
+  }
+}
+```
+
+- 适用位置：仅枪械数据；存在 `battery_v2` 时旧版 `battery` 行为与能力全部禁用
+- `battery`（旧版兼容）：`energy_per_shot`（必填，整数 ≥ `1`）、`charge_power`（默认 `0`，整数 ≥ `0`）、`needs_reload_on_full_heat`（默认 `false`）
+  - 能量 = `energy_per_shot × (弹匣 + 枪管 + 虚拟备弹) + NBT 余数`，上限 = `energy_per_shot × 总弹容量`；余数存于 NBT `gunsmithlib:energy_stored`；备弹归零时移除该键，避免影响背包供弹枪械
+  - 挂接 Forge Energy 能力（`gunsmithlib:energy_weapon_cap`）：只接收不抽取（`canExtract = false`），单次接收上限 `charge_power`
+  - `needs_reload_on_full_heat: true` 时普通换弹被取消，仅过热锁可换弹；过热锁不会自动降温解除，换弹完成后清除过热锁并重置热量；过热期间弹匣 / 枪管弹药转入虚拟备弹（`dummy_ammo`），解除后可经 `Gunsmith.magicReload` 回填弹匣（仅弹匣供弹）
+- `battery_v2`：`capacity`、`max_input_speed`、`max_output_speed` 默认 `0`（整数 ≥ `0`）；`dynamic_*` 开关默认 `false`
+  - 能量以 long 存于 NBT `gunsmithlib:energy_v2_stored`；能力键 `gunsmithlib:energy_weapon_v2_cap` 同时实现 core `GunEnergyStorage` 与 Forge `IEnergyStorage`，Forge int 查询在超出范围时饱和截断；long 精度走 `GunBattery` / `GunEnergyStorage`
+  - 动态属性：`dynamic_capacity` / `dynamic_max_input_speed` / `dynamic_max_output_speed` 分别查询属性名 `gunsmithlib_energy_capacity` / `gunsmithlib_max_energy_input_speed` / `gunsmithlib_max_energy_output_speed`；当前默认恒等，由 F25 脚本通过 `GunEnergyProperties` 接入
+  - 激光：注册实体 `gunsmithlib:magic_laser`（客户端本地渲染载体，线段绘制、约 1.4s 淡出、无贴图）；`LaserManager.spawnPulse` 提供触发入口，与上游一致不自动接入开火；`MagicLaserUtils.clip` 使用 `Rangefinder.clip`
+- 未实现 / 延后（见分支记录）：电池 HUD（F20）、充电进度与过热视听反馈（F21）、开火扣能量与脚本 API（F25）、`enable_overheat_feedback`、旧版充能触发脚本回调；旧版 `charge_power` 无额外每 tick 自动充电
+
 ## Gunsmith API
 
 - `Gunsmith.getGunInfo` / `getAmmoInfo` / `getAttachmentInfo`：通过物品查询 CGC 索引实例
@@ -312,7 +345,7 @@
 - 通过 `GunsmithLibExtensions.get` 可从 CGC 数据对象读取扩展数据
 
 # English
-> wiki version: `0.0.0`.11
+> wiki version: `0.0.0`.12
 
 ## Data locations
 
@@ -341,6 +374,8 @@ Fields without dedicated handling are preserved verbatim and synced through CGC'
 | `durability` | object | Gun data / Attachment data | Durability configuration for guns and attachments, see below |
 | `shield` | object | Gun data / Attachment data | Gun shield blocking angles and conditions, see below |
 | `gun_explosive` | object | Gun data | Airburst / proximity fuse / fragments / safety distance, see below |
+| `battery` | object | Gun data | Legacy energy weapon configuration (mutually exclusive with `battery_v2`), see below |
+| `battery_v2` | object | Gun data | New energy weapon capacity, charge / discharge speeds and dynamic flags, see below |
 | `descriptional_affixes` | object | Client gun display | Tooltip descriptive affix text lines, see below |
 
 Invalid extension JSON types fail resource loading with the offending resource and field reported in the log.
@@ -613,6 +648,37 @@ Invalid extension JSON types fail resource loading with the offending resource a
 - `gunsmithlib:rangefinder_marker`: a synced marker spawned at the hit position after a successful ballistic computer measurement; the client draws a red crosshair with lines (no texture assets) and the marker disappears after about `100` ticks (5 seconds); the same entity type is also used off-world as the temporary ray-trace marker for `Rangefinder.clip`
 - Ballistic computer: while aiming, press middle mouse to range; a valid hit beyond the safety distance stores the custom airburst distance, spawns the marker and plays `gunsmithlib:ballistic_computer` (an event alias of vanilla `block.note_block.bit`, no new audio assets); pressing while not aiming clears the stored distance; out-of-range / too-close targets show `gunsmithlib.message.airburst_rangefinder.too_far` / `too_close`
 - The `rangefinder_result` and `airburst_distance` placeholders reuse these ranging and airburst queries; see [Client tooltip and placeholders](https://github.com/XColorful/CGC-Mixin-GunLib/wiki/Client-tooltip-and-placeholders#English)
+
+## Energy weapons (`battery` / `battery_v2`)
+
+```json
+"gunsmithlib_extension": {
+  "battery": {
+    "energy_per_shot": 100,
+    "charge_power": 50,
+    "needs_reload_on_full_heat": true
+  },
+  "battery_v2": {
+    "capacity": 100000,
+    "max_input_speed": 500,
+    "max_output_speed": 200,
+    "dynamic_capacity": false,
+    "dynamic_max_input_speed": false,
+    "dynamic_max_output_speed": false
+  }
+}
+```
+
+- Locations: gun data only; when `battery_v2` is present, legacy `battery` behavior and capability are fully disabled
+- `battery` (legacy compatibility): `energy_per_shot` (required integer >= `1`), `charge_power` (default `0`, integer >= `0`), `needs_reload_on_full_heat` (default `false`)
+  - Energy = `energy_per_shot × (magazine + barrel + virtual reserve) + NBT remainder`, max = `energy_per_shot × total magazine size`; the remainder is stored in NBT `gunsmithlib:energy_stored`; the reserve key is removed when empty to avoid affecting inventory-fed guns
+  - Exposes a Forge Energy capability (`gunsmithlib:energy_weapon_cap`): receive-only (`canExtract = false`), per-call receive capped by `charge_power`
+  - With `needs_reload_on_full_heat: true`, normal reloads are cancelled and only overheat-locked reloads are allowed; the overheat lock does not auto-clear by cooling, and reload completion clears the lock and resets heat; while overheated, magazine / barrel ammo moves into the virtual reserve (`dummy_ammo`) and is refilled through `Gunsmith.magicReload` after unlocking (magazine feed only)
+- `battery_v2`: `capacity`, `max_input_speed`, `max_output_speed` default `0` (integers >= `0`); `dynamic_*` flags default `false`
+  - Energy is stored as a long in NBT `gunsmithlib:energy_v2_stored`; the capability key `gunsmithlib:energy_weapon_v2_cap` implements both core `GunEnergyStorage` and Forge `IEnergyStorage`; Forge int queries saturate on overflow, while long precision is available via `GunBattery` / `GunEnergyStorage`
+  - Dynamic properties: `dynamic_capacity` / `dynamic_max_input_speed` / `dynamic_max_output_speed` query the property names `gunsmithlib_energy_capacity` / `gunsmithlib_max_energy_input_speed` / `gunsmithlib_max_energy_output_speed`; the default modifier is identity and is wired by F25 scripts through `GunEnergyProperties`
+  - Laser: registers entity `gunsmithlib:magic_laser` (client-local render carrier, line rendering, fades out in about 1.4s, no texture); `LaserManager.spawnPulse` is the trigger entry and, matching upstream, is not attached to firing automatically; `MagicLaserUtils.clip` uses `Rangefinder.clip`
+- Deferred / not implemented (see branch record): battery HUD (F20), charge progress and overheat audio-visual feedback (F21), firing energy deduction and script API (F25), `enable_overheat_feedback`, legacy charge-trigger script callback; legacy `charge_power` has no per-tick auto-charging
 
 ## Gunsmith API
 

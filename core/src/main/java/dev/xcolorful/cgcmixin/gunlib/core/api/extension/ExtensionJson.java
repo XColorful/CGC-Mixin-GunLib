@@ -95,6 +95,23 @@ final class ExtensionJson {
         return (int) value;
     }
 
+    @NeedHumanReview
+    @PureAiGenerated
+    static long getLong(JsonObject object, String key, long defaultValue) {
+        if (!hasValue(object, key)) {
+            return defaultValue;
+        }
+        JsonElement element = object.get(key);
+        if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isNumber()) {
+            throw new IllegalArgumentException(key + " must be a number");
+        }
+        double value = element.getAsDouble();
+        if (value != Math.rint(value) || value < Long.MIN_VALUE || value > Long.MAX_VALUE) {
+            throw new IllegalArgumentException(key + " must be an integer");
+        }
+        return (long) value;
+    }
+
     static boolean getBoolean(JsonObject object, String key, boolean defaultValue) {
         if (!hasValue(object, key)) {
             return defaultValue;
