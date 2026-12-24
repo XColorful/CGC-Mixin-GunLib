@@ -28,12 +28,12 @@
 
 ## 能否接到 CGC
 
-**结论：可接入 CGC（待办；粒子回退修复部分对 CGC 不适用）。**
+**结论：已完成（粒子回退部分经核实 CGC 枪械 / 弹药 / 配件物品同样使用 `builtin/entity` 模型、粒子图标缺失，已一并实现）。**
 
 依据（实现方式：使用 CGC 注册抽象注册方块 / 物品 / 音效，平台特定音符盒乐器回调放 compat 模块）：
 
 - CGC 有跨平台注册设施：`core/api/init/registry/IRegistrarFactory.java` 提供 `createBlocks`、`createItems`、`createSounds`、`createBlockEntities` 等，`core/init/registry/ModBlocks.java` / `ModItems.java` / `ModSounds.java` 是现有用法示例；本仓库可经 CGC registrar 注册两个方块、对应 `BlockItem` 与两个 `SoundEvent`（`note_block_instrument.*`），并在创造标签页注册（CGC `ModCreativeTabs` / 界面分类或使用原版 `BuildCreativeModeTabContentsEvent` 兼容层）。
 - 音符盒自定义乐器回调：上游依赖 Forge `IForgeBlock#getNoteBlockSound` 与 kuroutils `CustomInstrumentBlock`（1.20.1 平台 API）。CGC core 禁止平台 import，应在 compat 模块实现对应平台 mixin / 兼容接口（CGC 跨版本差异：高版本音符盒乐器 / 声音更多由数据驱动或 Block 方法名不同），并按 CLAUDE 要求报告新增平台 API；项目兼容政策也不建议为两个装饰方块引入 kuroutils 编译依赖，可直接自写平台适配。
 - `ParticleTextureBlockItem` 可移植为 CGC `BlockItem` 子类，高级 Tooltip 提示可用原版 `appendHoverText` 或 CGC Tooltip 兼容层；注意 CGC 跨版本 `appendHoverText` 签名变化。
-- 粒子回退部分：上游修复针对 TaCZ 内容物品（枪 / 配件 / 弹药物品）使用缺失 block model 作为粒子图标而显示黑紫方块。CGC 的枪 / 弹药 / 配件物品与模型体系不同（如 `AmmoItem`、`GunItem` 由 CGC 自身渲染 / 数据驱动），不能直接判断是否具有相同缺陷；需要先核实 CGC 物品实体粒子渲染路径，若不出现黑紫粒子则这部分不迁移，仅保留两个装饰方块 / 粒子纹理方块。
+- 粒子回退部分：上游修复针对 TaCZ 内容物品（枪 / 配件 / 弹药物品）使用缺失 block model 作为粒子图标而显示黑紫方块。已核实 CGC 枪械 / 弹药 / 配件物品使用 `builtin/entity` 物品模型，`BakedModel#getParticleIcon` 返回缺失贴图，同样存在黑紫粒子问题，因此已一并迁移 `ContentItemParticleTextureFixSystem` 与客户端 `ItemOverrides` 注入。
 - 不确定项：CGC `IRegistrarFactory` 是否已有方块属性 / 物品属性的跨版本封装需核对 `ModBlocks` 用法；CGC 现有创造标签页创建方式与 `ItemType` 体系需要把新物品接入哪个标签页；音符盒乐器的音效注册名需保留原命名空间或改用 addon 命名空间（取决于资源兼容策略）。
