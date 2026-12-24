@@ -175,6 +175,27 @@ public final class GunsmithLibExtensions {
         return getGunOrAmmo(gunData, GunsmithLibSharedDataExtension::getShootParticles);
     }
 
+    /**
+     * F18 弹道轨迹：枪械 data 优先，未配置时回退弹药索引扩展
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static @Nullable HitParticleData[] getBulletTrails(IGunProjectile projectile, Entity gunProjectile) {
+        return getForProjectile(projectile, gunProjectile, GunsmithLibSharedDataExtension::getBulletTrails);
+    }
+
+    /**
+     * F18 是否隐藏原版弹道曳光：仅当该枪械 / 弹药扩展配置了 {@code bullet_trails} 时读取对应扩展的
+     * {@code hide_vanilla_bullet_trails}（默认 true）；未配置轨迹时返回 false
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public static boolean hideVanillaBulletTrails(IGunProjectile projectile, Entity gunProjectile) {
+        Boolean value = getForProjectile(projectile, gunProjectile,
+                extension -> extension.getBulletTrails() != null ? extension.hideVanillaBulletTrails() : null);
+        return Boolean.TRUE.equals(value);
+    }
+
     @NeedHumanReview
     @PureAiGenerated
     public static @Nullable RicochetData getRicochet(IGunProjectile projectile, Entity gunProjectile) {

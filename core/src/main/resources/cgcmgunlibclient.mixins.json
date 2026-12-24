@@ -10,6 +10,7 @@
     "ClientGunTooltipMixin",
     "GunDescriptionPartMixin",
     "GunProjectileRendererTracerMixin",
+    "GunProjectileRendererBulletTrailMixin",
     "InteractFilterDataInferenceMixin"
   ],
   "injectors": {

@@ -34,6 +34,8 @@ public class GunsmithLibSharedDataExtension {
     private final @Nullable EnergyWeaponV2Data batteryV2Data;
     private final @Nullable HitParticleData[] hitParticles;
     private final @Nullable HitParticleData[] shootParticles;
+    private final @Nullable HitParticleData[] bulletTrails;
+    private final boolean hideVanillaBulletTrails;
 
     protected GunsmithLibSharedDataExtension(JsonObject rawJson) {
         this.rawJson = rawJson;
@@ -55,6 +57,9 @@ public class GunsmithLibSharedDataExtension {
                 "gunsmithlib_extension.hit_particles");
         this.shootParticles = HitParticleData.fromJsonArray(rawJson.get("shoot_particles"),
                 "gunsmithlib_extension.shoot_particles");
+        this.bulletTrails = HitParticleData.fromJsonArray(rawJson.get("bullet_trails"),
+                "gunsmithlib_extension.bullet_trails");
+        this.hideVanillaBulletTrails = ExtensionJson.getBoolean(rawJson, "hide_vanilla_bullet_trails", true);
     }
 
     @NeedHumanReview
@@ -178,6 +183,24 @@ public class GunsmithLibSharedDataExtension {
     @PureAiGenerated
     public @Nullable HitParticleData[] getShootParticles() {
         return this.shootParticles;
+    }
+
+    /**
+     * 弹道轨迹列表（仅 AAA 粒子）；未配置时返回 null，空数组表示显式覆盖为空
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public @Nullable HitParticleData[] getBulletTrails() {
+        return this.bulletTrails;
+    }
+
+    /**
+     * 配置了子弹轨迹时是否隐藏 CGC 原版弹道曳光，默认 true；仅在安装 AAA Particles 时生效
+     */
+    @NeedHumanReview
+    @PureAiGenerated
+    public boolean hideVanillaBulletTrails() {
+        return this.hideVanillaBulletTrails;
     }
 
     /**
