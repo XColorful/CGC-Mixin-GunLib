@@ -3,9 +3,9 @@
 - 范围：TODO「玩法系统」F12 火控与制导
 - 基线：CGC `core1.20.1`（提交 `8719ecd`），上游 GunsmithLib 7.3.0（提交 `42a8a5e`）
 - 功能提交：`dd7bac3 feat: implement F12 fire control and homing`
-- 文档 / 测试 / Wiki：本分支后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md`、`docs/wiki/Client-tooltip-and-placeholders.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 提交 `3949c09 docs: document fire control and homing extensions`（`GunsmithLib-extension.md` 版本 `.15` → `.16`，`Client-tooltip-and-placeholders.md` 版本 `.11` → `.12`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；仅本地提交，未 push
+- 文档 / 测试 / Wiki：本分支后续 docs commit 更新 `TODO.md`、`TESTING.md`、`docs/wiki/GunsmithLib-extension.md`、`docs/wiki/Client-tooltip-and-placeholders.md` 与本文件；本地 wiki 仓库 `D:\Github\CGC-Mixin-GunLib.wiki` 提交 `3949c09 docs: document fire control and homing extensions`（`GunsmithLib-extension.md` 版本 `.15` → `.16`，`Client-tooltip-and-placeholders.md` 版本 `.11` → `.12`；无新增页面，`Home.md` / `_Sidebar.md` 无需改动）；分支与本地 wiki 均已推送
 - 运行时测试状态：**尚未进行运行时 / 游戏内验证**；未启动游戏、未创建测试服务器 / 测试枪包。待测项见 [TESTING.md](../../TESTING.md) 的「当前测试」F12 小节
-- PR：待创建
+- PR：https://github.com/XColorful/CGC-Mixin-GunLib/pull/13（待审查）
 
 ## 功能清单
 
